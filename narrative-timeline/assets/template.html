@@ -4,10 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title id="page-title">多轨交叉时间轴与叙事拓扑图鉴</title>
+  
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cinzel, Noto Serif SC, Noto Sans SC, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -20,1133 +25,1513 @@
             mono: ['"JetBrains Mono"', 'monospace']
           },
           colors: {
-            canvas: {
-              bg: '#121318',
-              panel: '#181a22',
-              card: '#1f222d',
-              border: '#2d3242'
+            obsidian: {
+              deep: '#06070b',
+              bg: '#090b12',
+              surface: '#10131d',
+              card: '#151926',
+              border: 'rgba(255, 255, 255, 0.08)',
+              borderGold: 'rgba(212, 168, 83, 0.4)'
             },
-            parchment: '#f3ead8',
+            parchment: '#f4ede0',
             gold: {
-              light: '#fde68a',
+              light: '#fef08a',
+              glow: '#fbbf24',
               DEFAULT: '#d4a853',
-              muted: '#9a732c'
+              dark: '#855b1a'
             }
           }
         }
       }
     }
   </script>
+
   <style>
+    /* ==========================================================================
+       1. GLOBAL RESET & LUXURY TYPOGRAPHY
+       ========================================================================== */
     * {
       box-sizing: border-box;
       user-select: none;
     }
-    body {
-      background-color: #121318;
-      color: #f3ead8;
+    
+    html, body {
+      background-color: #07080e;
+      color: #ede5d5;
       overflow: hidden;
       height: 100vh;
       width: 100vw;
+      font-family: "Noto Sans SC", system-ui, sans-serif;
     }
 
+    /* Ambient Cosmic Vignette Background */
+    .cosmic-atmosphere {
+      background: 
+        radial-gradient(circle at 18% 22%, rgba(212, 168, 83, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 82% 62%, rgba(167, 139, 250, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 50% 92%, rgba(52, 211, 153, 0.05) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 0%, rgba(16, 22, 38, 0.95) 0%, #06070b 100%);
+    }
+
+    /* Static Planet Ring Arc (Fixed on viewport background - NEVER SCROLLS) */
+    .planet-arc {
+      position: fixed;
+      top: -160px;
+      left: -120px;
+      width: 520px;
+      height: 520px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.035);
+      box-shadow: inset 0 0 70px rgba(167, 139, 250, 0.03), 0 0 90px rgba(56, 189, 248, 0.02);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Static Stardust & Particle Canvas (Fixed on viewport - NEVER SCROLLS) */
+    #stardust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Static Mountain Wilderness Silhouette (Fixed on viewport bottom - NEVER SCROLLS) */
+    .macondo-scenery-layer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+      height: 280px;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .mountain-fog-flow {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 180px;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(26, 35, 52, 0.25) 25%, 
+        rgba(212, 168, 83, 0.05) 50%, 
+        rgba(26, 35, 52, 0.25) 75%, 
+        transparent 100%);
+      filter: blur(35px);
+      animation: fogDrift 45s linear infinite;
+    }
+    @keyframes fogDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Custom Luxury Gold & Obsidian Scrollbars */
     ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #121318;
+      background: rgba(9, 11, 18, 0.85);
     }
     ::-webkit-scrollbar-thumb {
-      background: #2d3242;
-      border-radius: 4px;
-      border: 1px solid rgba(212, 168, 83, 0.3);
+      background: rgba(212, 168, 83, 0.28);
+      border-radius: 3px;
+      border: 1px solid rgba(212, 168, 83, 0.18);
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #40485f;
+      background: rgba(212, 168, 83, 0.55);
+      box-shadow: 0 0 10px rgba(212, 168, 83, 0.45);
     }
 
-    #timeline-viewport {
-      cursor: grab;
-      background-color: #121318;
-      background-image:
-        radial-gradient(rgba(212, 168, 83, 0.055) 1px, transparent 1px),
-        linear-gradient(to right, rgba(24, 26, 34, 0.75), rgba(18, 19, 24, 0.95));
-      background-size: 28px 28px, 100% 100%;
-    }
-    #timeline-viewport.grabbing {
-      cursor: grabbing;
-    }
-
-    .track-path-glow {
-      fill: none;
+    /* ==========================================================================
+       2. SVG GLOW LINES & FLOW ANIMATIONS
+       ========================================================================== */
+    .track-aura-line {
       stroke-linecap: round;
       stroke-linejoin: round;
-      transition: opacity 0.3s ease, stroke-width 0.3s ease;
-      filter: blur(5px);
+      opacity: 0.38;
+      transition: opacity 0.4s ease, stroke-width 0.4s ease;
     }
-    .track-path-main {
-      fill: none;
+    .track-neon-line {
       stroke-linecap: round;
       stroke-linejoin: round;
-      transition: opacity 0.3s ease, stroke-width 0.3s ease;
+      opacity: 0.88;
+      transition: opacity 0.4s ease;
     }
-    .char-trajectory-line {
-      fill: none;
-      stroke: #fde047;
-      stroke-width: 3.5;
-      stroke-dasharray: 9 6;
-      animation: dashFlowVertical 1.2s linear infinite;
-      filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.85));
-    }
-    @keyframes dashFlowVertical {
-      to {
-        stroke-dashoffset: -30;
-      }
+    .track-core-line {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0.98;
+      transition: opacity 0.4s ease;
     }
 
-    .timeline-node-group {
-      cursor: pointer;
-      transition: opacity 0.25s ease;
+    .track-flow-pulse {
+      stroke-linecap: round;
+      stroke-dasharray: 20 180;
+      animation: trackFlowLoop 12s linear infinite;
+      pointer-events: none;
+      opacity: 0.85;
     }
-    .timeline-node-ring {
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
-    }
-    .timeline-node-group:hover .timeline-node-ring,
-    .timeline-node-group.node-active .timeline-node-ring {
-      transform: scale(1.28);
-      box-shadow: 0 0 24px currentColor;
-    }
-    .timeline-node-pill {
-      transition: all 0.2s ease;
-    }
-    .timeline-node-group:hover .timeline-node-pill,
-    .timeline-node-group.node-active .timeline-node-pill {
-      border-color: rgba(212, 168, 83, 0.85);
-      color: #fde68a;
-      transform: translateY(-1px);
+    @keyframes trackFlowLoop {
+      from { stroke-dashoffset: 1600; }
+      to { stroke-dashoffset: 0; }
     }
 
-    @keyframes pulseRing {
+    .char-trajectory-glow {
+      stroke-dasharray: 12 8;
+      animation: trajectoryFlow 22s linear infinite;
+      filter: drop-shadow(0 0 6px #fbbf24) drop-shadow(0 0 16px rgba(251, 191, 36, 0.55));
+    }
+    @keyframes trajectoryFlow {
+      from { stroke-dashoffset: 1000; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* ==========================================================================
+       3. CONCENTRIC RADIANT NODES (TRIPLE LAYER GLOW & PULSING RINGS)
+       ========================================================================== */
+    .node-outer-halo {
+      border-radius: 9999px;
+      animation: haloBreath 3.2s ease-in-out infinite;
+      transform-origin: center;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes haloBreath {
       0%, 100% {
         transform: scale(1);
-        opacity: 0.85;
+        opacity: 0.42;
       }
       50% {
-        transform: scale(1.58);
-        opacity: 0;
+        transform: scale(1.22);
+        opacity: 0.88;
       }
-    }
-    .node-pulse-halo {
-      animation: pulseRing 2s infinite;
     }
 
-    #node-popover {
-      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(212, 168, 83, 0.25);
+    .node-middle-ring {
+      border-radius: 9999px;
+      transition: all 0.25s ease;
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .node-inner-core {
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff, 0 0 16px currentColor;
+      transition: all 0.25s ease;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    .timeline-node-group:hover .node-outer-halo {
+      animation: none;
+      transform: scale(1.38);
+      opacity: 1;
+      filter: brightness(1.3);
     }
-    #timeline-viewport {
-      touch-action: pan-x pan-y pinch-zoom;
-      -webkit-overflow-scrolling: touch;
+    .timeline-node-group:hover .node-middle-ring {
+      transform: scale(1.15);
+      border-width: 2.5px;
     }
-    @media (max-width: 639px) {
-      #node-popover {
-        position: fixed !important;
-        left: 0 !important;
-        right: 0 !important;
-        bottom: 0 !important;
-        top: auto !important;
-        width: 100% !important;
-        max-height: 82vh !important;
-        border-radius: 1.5rem 1.5rem 0 0 !important;
-        border-bottom: none !important;
-        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(212, 168, 83, 0.3) !important;
-        transform: translateY(0) !important;
-      }
-      #node-popover.hidden {
-        display: none !important;
-      }
+    .timeline-node-group:hover .node-inner-core {
+      transform: scale(1.3);
+      box-shadow: 0 0 12px #ffffff, 0 0 22px #ffffff;
+    }
+
+    .node-leader-ray {
+      height: 1.5px;
+      background: linear-gradient(90deg, currentColor, rgba(255, 255, 255, 0.12));
+      box-shadow: 0 0 6px currentColor;
+      transition: all 0.3s ease;
+    }
+
+    /* ==========================================================================
+       4. OBSIDIAN FROSTED GLASS CARDS & CAPSULES
+       ========================================================================== */
+    .obsidian-glass {
+      background: rgba(14, 17, 26, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 36px -4px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .obsidian-glass-gold {
+      background: rgba(18, 21, 32, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 168, 83, 0.42);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 22px rgba(212, 168, 83, 0.14), inset 0 1px 0 rgba(254, 240, 138, 0.2);
+    }
+
+    /* Sleek 170px Compact Event Pill (Non-overlapping & Breathing) */
+    .node-card-pill {
+      background: rgba(14, 18, 27, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.58);
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .node-card-pill:hover {
+      background: rgba(22, 28, 42, 0.96);
+      border-color: rgba(212, 168, 83, 0.5);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.78), 0 0 18px rgba(212, 168, 83, 0.28);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       5. FIXED HUD OVERLAYS (NEVER SCROLL OUT OF VIEW!)
+       ========================================================================== */
+    /* Left ERA Master Card */
+    .era-master-card {
+      position: fixed;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 154px;
+      padding: 20px 16px;
+      border-radius: 14px;
+      background: rgba(16, 19, 30, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 168, 83, 0.48);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 30px rgba(212, 168, 83, 0.15);
+      z-index: 25;
+      pointer-events: auto;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .era-master-card:hover {
+      border-color: rgba(251, 191, 36, 0.8);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(251, 191, 36, 0.25);
+    }
+    .era-master-card::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      bottom: 12px;
+      right: -8px;
+      width: 3.5px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #fbbf24, #d4a853, transparent);
+      box-shadow: 0 0 12px #fbbf24;
+    }
+
+    /* Left Floating Trajectory Control Card */
+    .trajectory-floating-card {
+      position: fixed;
+      left: 20px;
+      top: calc(50% + 95px);
+      width: 154px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(16, 19, 30, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 168, 83, 0.4);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+      z-index: 25;
+      pointer-events: auto;
+    }
+
+    /* Right Quick Chapter Nav */
+    .chapter-quick-nav {
+      position: fixed;
+      right: 22px;
+      bottom: 28px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(13, 16, 26, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+      pointer-events: auto;
+    }
+    .chapter-nav-item {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+    .chapter-nav-item:hover {
+      background: rgba(212, 168, 83, 0.12);
+    }
+    .chapter-nav-item.active {
+      background: rgba(212, 168, 83, 0.18);
+      border-left: 2.5px solid #fbbf24;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.25);
     }
   </style>
 </head>
-<body class="flex flex-col h-screen w-screen bg-[#121318] text-[#f3ead8] font-sans overflow-hidden">
 
-  <!-- TOP HEADER & CONTROLS -->
-  <header class="flex-none bg-canvas-panel/95 backdrop-blur-md border-b border-canvas-border/80 z-30 shadow-2xl">
-    <div class="px-4 py-2.5 flex items-center justify-between border-b border-canvas-border/40 gap-4">
-      <!-- Title & Topology -->
-      <div class="flex items-center gap-3">
-        <div class="w-2.5 h-7 bg-gradient-to-b from-amber-400 via-amber-600 to-amber-700 rounded-full shadow-lg shadow-amber-500/20"></div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 id="header-title" class="text-base sm:text-lg font-serif font-bold text-amber-100 tracking-wide">叙事时间轴可视化</h1>
-            <span id="topology-badge" class="px-2 py-0.5 text-xs font-mono rounded border border-amber-500/30 bg-amber-500/10 text-amber-300">Topology</span>
-          </div>
-          <p id="header-subtitle" class="text-xs text-stone-400 font-serif truncate max-w-[280px] sm:max-w-md">基于 SOP V3.0 叙事拓扑与 Git 动态轨道建模引擎</p>
+<body class="flex flex-col h-screen w-screen overflow-hidden cosmic-atmosphere select-none">
+
+  <!-- ==========================================================================
+       FIXED BACKGROUND SCENERY (100% STATIC, NEVER ROLLS ON SCROLL!)
+       ========================================================================== -->
+  <div class="planet-arc"></div>
+  <canvas id="stardust-canvas"></canvas>
+  <div class="macondo-scenery-layer">
+    <div class="mountain-fog-flow"></div>
+    <svg viewBox="0 0 1600 300" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-[220px] opacity-75">
+      <path d="M0 240 Q 150 140, 320 180 T 680 150 T 1050 170 T 1380 130 T 1600 170 L 1600 300 L 0 300 Z" fill="#121624" opacity="0.6"/>
+      <path d="M0 260 Q 220 190, 480 230 T 920 200 T 1280 220 T 1600 210 L 1600 300 L 0 300 Z" fill="#0d111a" opacity="0.85"/>
+      <path d="M0 280 Q 160 250, 360 270 T 780 255 T 1200 270 T 1600 260 L 1600 300 L 0 300 Z" fill="#06070b"/>
+    </svg>
+  </div>
+
+  <!-- ==========================================================================
+       FIXED HUD OVERLAYS (100% FIXED ON SCREEN, NEVER SCROLLS!)
+       ========================================================================== -->
+  <!-- Left ERA Master Card -->
+  <div id="era-master-card" onclick="scrollToNextEra()" class="era-master-card hidden md:block" title="点击跳转至该时代">
+    <div class="text-[10px] font-cinzel font-bold text-gold tracking-[0.25em] uppercase mb-1">
+      ERA <span id="era-card-roman">I</span>
+    </div>
+    <h3 id="era-card-name" class="font-serif font-black text-sm text-parchment leading-snug mb-1 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] truncate">
+      创世与失眠
+    </h3>
+    <div id="era-card-sub" class="text-[10px] font-mono text-gold/80 tracking-wider truncate">
+      Ch. 01–03
+    </div>
+  </div>
+
+  <!-- Left Floating Trajectory Control Card -->
+  <div id="trajectory-floating-card" class="trajectory-floating-card hidden md:block">
+    <div class="flex items-center justify-between mb-1.5">
+      <div class="flex items-center gap-1.5 text-xs font-serif text-parchment font-bold">
+        <span class="w-3.5 h-3.5 text-gold flex items-center justify-center" id="icon-traj-card-flame"></span>
+        <span>轨迹追踪</span>
+      </div>
+      <span class="text-[10px] font-mono text-gold/70">HUD</span>
+    </div>
+
+    <select id="char-trajectory-select" onchange="setCharacterTrajectory(this.value)"
+            class="w-full bg-black/60 border border-gold/40 text-[11px] text-parchment rounded px-2 py-1.5 mb-2 focus:outline-none focus:border-gold">
+      <option value="">全景 (无追踪)</option>
+    </select>
+
+    <!-- Visual Zoom Level Pill -->
+    <div class="flex items-center justify-between pt-1 border-t border-white/10 text-[11px]">
+      <span class="text-slate-400 font-mono">画布缩放</span>
+      <div class="flex items-center gap-1">
+        <button id="icon-zoomout-btn" onclick="changeZoom(-0.1)" class="w-5 h-5 rounded bg-white/5 hover:bg-gold/20 text-slate-300 flex items-center justify-center font-mono" title="缩小">-</button>
+        <span id="zoom-label" class="font-mono text-gold px-1 font-bold">100%</span>
+        <button id="icon-zoomin-btn" onclick="changeZoom(0.1)" class="w-5 h-5 rounded bg-white/5 hover:bg-gold/20 text-slate-300 flex items-center justify-center font-mono" title="放大">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Quick Chapter Navigation -->
+  <div id="chapter-quick-nav" class="chapter-quick-nav hidden lg:flex">
+    <div class="text-[9px] font-cinzel tracking-[0.2em] text-slate-400 uppercase font-semibold mb-1">
+      CHAPTERS
+    </div>
+    <!-- Dynamically Populated by initChapterQuickNav -->
+  </div>
+
+  <!-- ==========================================================================
+       TOP FIXED NAVIGATION HEADER (EXQUISITE GOLD OBSIDIAN)
+       ========================================================================== -->
+  <header class="h-16 shrink-0 bg-obsidian-deep/95 border-b border-obsidian-border px-5 flex items-center justify-between z-30 relative backdrop-blur-md">
+    
+    <!-- Left: Classical Gold Stamp & Book Title (Clean and compact) -->
+    <div class="flex items-center gap-3.5 z-10 shrink-0 max-w-[260px] xl:max-w-[300px]">
+      <div class="w-9 h-9 rounded-lg border border-gold/60 p-0.5 shadow-[0_0_14px_rgba(212,168,83,0.35)] bg-gradient-to-br from-gold/25 to-black/70 flex items-center justify-center shrink-0">
+        <div id="header-stamp-char" class="w-full h-full border border-gold/40 rounded flex items-center justify-center font-serif font-black text-gold text-lg">
+          史
         </div>
       </div>
-
-      <!-- Right Action Tools -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <!-- Search Input -->
-        <div class="relative hidden sm:block">
-          <input id="search-input" type="text" placeholder="搜索事件/人物/信物/台词..." 
-            class="w-48 lg:w-64 pl-8 pr-3 py-1 bg-canvas-card border border-canvas-border rounded-lg text-xs text-parchment placeholder-stone-500 focus:outline-none focus:border-amber-400/70 transition-colors" />
-          <svg class="w-3.5 h-3.5 text-stone-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-          </svg>
+      <div class="min-w-0 overflow-hidden">
+        <div class="flex items-baseline gap-2">
+          <h1 id="header-title" class="font-serif font-black text-sm tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] truncate">
+            多轨交叉时间轴
+          </h1>
         </div>
-
-        <!-- Character Drawer Button -->
-        <button id="btn-open-drawer" onclick="toggleCharacterDrawer()" class="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium bg-canvas-card hover:bg-canvas-border/70 border border-canvas-border text-amber-200/90 rounded-lg transition-all shadow-sm">
-          <span>👥</span>
-          <span class="hidden md:inline">人物图鉴</span>
-        </button>
-
-        <!-- Reset View Button -->
-        <button onclick="resetZoomAndScroll()" title="重置视角" class="p-1.5 text-xs bg-canvas-card hover:bg-canvas-border border border-canvas-border text-stone-300 rounded-lg transition-colors">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-        </button>
+        <p id="header-tagline" class="text-[10px] font-mono text-slate-400/90 tracking-wide truncate">
+          竖向多轨交叉叙事图谱 · 典藏流光版
+        </p>
       </div>
     </div>
 
-    <!-- Second Control Bar: Filters, Chronology, LOD, Character Select -->
-    <div class="px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <!-- Chronology & LOD Controls -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <!-- Dual Chronology Toggle -->
-        <div class="inline-flex rounded-lg border border-canvas-border bg-canvas-bg/80 p-0.5 shadow-inner">
-          <button id="btn-chrono-fabula" onclick="setChronology('fabula')" class="px-2.5 py-1 rounded-md text-xs font-medium transition-all bg-amber-500/20 text-amber-300 border border-amber-500/30">
-            ⏳ 客观故事时序 (Fabula)
-          </button>
-          <button id="btn-chrono-syuzhet" onclick="setChronology('syuzhet')" class="px-2.5 py-1 rounded-md text-xs font-medium transition-all text-stone-400 hover:text-stone-200">
-            📖 原著叙事时序 (Syuzhet)
-          </button>
-        </div>
-
-        <div class="h-4 w-px bg-canvas-border hidden sm:block"></div>
-
-        <!-- LOD Level Selector -->
-        <div class="inline-flex rounded-lg border border-canvas-border bg-canvas-bg/80 p-0.5">
-          <button id="lod-filter-all" onclick="setLodFilter('all')" class="px-2 py-0.5 rounded text-xs font-medium bg-canvas-card text-amber-200 border border-amber-500/30">全部</button>
-          <button id="lod-filter-l1" onclick="setLodFilter(1)" class="px-2 py-0.5 rounded text-xs font-medium text-stone-400 hover:text-stone-200" title="麦基幕高潮 / 全局奇点">L1 奇点</button>
-          <button id="lod-filter-l2" onclick="setLodFilter(2)" class="px-2 py-0.5 rounded text-xs font-medium text-stone-400 hover:text-stone-200" title="巴特核心功能点">L1+L2 主干</button>
-          <button id="lod-filter-conv" onclick="toggleOnlyConvergence()" class="px-2 py-0.5 rounded text-xs font-medium text-stone-400 hover:text-stone-200" title="多轨交汇节点">仅交汇</button>
-        </div>
-      </div>
-
-      <!-- Character Trajectory Dropdown & Zoom -->
-      <div class="flex items-center gap-2 flex-wrap">
-        <!-- Character Trajectory Selector -->
-        <div class="flex items-center gap-1.5 bg-canvas-bg/80 border border-canvas-border px-2 py-0.5 rounded-lg">
-          <span class="text-amber-400 text-xs">✨</span>
-          <span class="text-stone-400 text-xs hidden lg:inline">生命轨迹:</span>
-          <select id="char-trajectory-select" onchange="setCharacterTrajectory(this.value)" class="bg-transparent text-xs text-amber-200 focus:outline-none cursor-pointer max-w-[140px] truncate">
-            <option value="" class="bg-[#181a22] text-stone-400">选择人物/麦高芬...</option>
-          </select>
-          <button id="btn-clear-traj" onclick="setCharacterTrajectory('')" title="清除轨迹" class="hidden text-stone-400 hover:text-amber-300 ml-1">✕</button>
-        </div>
-
-        <!-- Zoom Controls -->
-        <div class="hidden md:flex items-center gap-1 bg-canvas-bg/80 border border-canvas-border px-1 py-0.5 rounded-lg text-xs text-stone-400">
-          <button onclick="changeZoom(-0.1)" class="w-5 h-5 flex items-center justify-center hover:text-stone-200">-</button>
-          <span id="zoom-text" class="w-10 text-center font-mono">100%</span>
-          <button onclick="changeZoom(0.1)" class="w-5 h-5 flex items-center justify-center hover:text-stone-200">+</button>
-        </div>
-      </div>
+    <!-- Center: Track Column Filters (EXACT ALIGNED WITH TIMELINE TRACKS) -->
+    <div id="header-track-filters" class="absolute inset-0 pointer-events-none flex items-center overflow-hidden">
+      <div id="header-track-filters-container" class="relative w-full h-full pointer-events-none"></div>
     </div>
 
-    <!-- Active Tracks Legend Bar -->
-    <div id="tracks-legend-bar" class="px-4 py-1.5 flex items-center gap-2 overflow-x-auto border-t border-canvas-border/30 bg-canvas-bg/40 text-xs no-scrollbar">
-      <span class="text-stone-500 flex-none mr-1 font-mono">TRACKS:</span>
-      <div id="tracks-legend-list" class="flex items-center gap-2 flex-nowrap">
-        <!-- Track pills generated here -->
-      </div>
-    </div>
+    <!-- Right: High-tier Analysis Modals & Chronology Switch -->
+    <div class="flex items-center gap-2 z-20 shrink-0">
+      <!-- Chronology Toggle Button (Fabula vs Syuzhet) -->
+      <button id="btn-chrono-toggle" onclick="toggleChronology()" title="切换物理时序 / 叙事呈现次序"
+              class="px-2.5 py-1.5 rounded-lg bg-obsidian-surface/90 border border-obsidian-border text-xs text-slate-300 hover:text-parchment hover:border-gold/40 hover:bg-gold/10 transition flex items-center gap-1.5 shadow-sm">
+        <span class="w-3.5 h-3.5 text-gold flex items-center justify-center" id="icon-chrono-btn"></span>
+        <span id="chrono-label" class="font-serif">物理时序</span>
+      </button>
 
-    <!-- Era / Sub-Canvas Pagination Tabs Bar (SOP V3.0 Section 5.1 Sub-Canvas Pagination) -->
-    <div id="era-tabs-bar" class="px-4 py-1.5 flex items-center gap-2 overflow-x-auto border-t border-canvas-border/40 bg-canvas-bg/60 text-xs no-scrollbar">
-      <span class="text-stone-500 flex-none mr-1 font-mono">卷/纪元视图:</span>
-      <div id="era-tabs-list" class="flex items-center gap-1.5 flex-nowrap">
-        <!-- Era tabs generated here -->
-      </div>
+      <!-- Character Dossier Drawer Button -->
+      <button onclick="toggleCharacterDrawer()" title="人物全景图鉴"
+              class="px-2.5 py-1.5 rounded-lg bg-obsidian-surface/90 border border-obsidian-border text-xs text-slate-300 hover:text-parchment hover:border-gold/40 hover:bg-gold/10 transition flex items-center gap-1.5 shadow-sm">
+        <span class="w-3.5 h-3.5 text-gold flex items-center justify-center" id="icon-users-btn"></span>
+        <span class="hidden md:inline font-serif">人物图鉴</span>
+      </button>
+
+      <!-- Complete Genealogy / Relationship Matrix Modal Button -->
+      <button onclick="openGenealogyModal()" title="世系谱系与人物关系全景图"
+              class="px-2.5 py-1.5 rounded-lg bg-obsidian-surface/90 border border-gold/40 text-xs text-amber-300 hover:text-amber-100 hover:border-gold hover:bg-gold/15 transition flex items-center gap-1.5 shadow-[0_0_12px_rgba(212,168,83,0.18)]">
+        <span class="w-3.5 h-3.5 text-gold flex items-center justify-center" id="icon-tree-btn"></span>
+        <span class="hidden md:inline font-serif">关系谱系</span>
+      </button>
+
+      <!-- Thematic Analysis / Homonym Matrix Modal Button -->
+      <button onclick="openHomonymModal()" title="深度辨析与叙事脉络"
+              class="px-2.5 py-1.5 rounded-lg bg-obsidian-surface/90 border border-obsidian-border text-xs text-slate-300 hover:text-parchment hover:border-purple-400/50 hover:bg-purple-500/10 transition flex items-center gap-1.5 shadow-sm">
+        <span class="w-3.5 h-3.5 text-purple-300 flex items-center justify-center" id="icon-compass-btn"></span>
+        <span class="hidden md:inline font-serif">深度辨析</span>
+      </button>
     </div>
   </header>
 
-  <!-- MAIN VIEWPORT (PAN & ZOOM CONTAINER) -->
-  <main id="timeline-viewport" class="flex-1 relative overflow-auto select-none">
-    <div id="timeline-stage" class="relative" style="width: 1300px; height: 3000px; transform-origin: 0 0;">
+  <!-- Mobile Track Filter Bar -->
+  <div id="mobile-track-bar" class="md:hidden flex items-center justify-between px-3 py-2 bg-obsidian-deep/95 border-b border-obsidian-border overflow-x-auto gap-2 z-20"></div>
 
-      <!-- Top Fixed Track Headers Guide Inside Stage -->
-      <div id="stage-track-headers" class="absolute top-3 left-0 w-full flex pointer-events-none z-10">
-        <!-- Rendered by JS -->
-      </div>
+  <!-- Trajectory Active Banner -->
+  <div id="trajectory-banner" class="hidden absolute top-20 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full obsidian-glass-gold flex items-center gap-3 shadow-[0_8px_30px_rgba(251,191,36,0.3)] border border-gold">
+    <span class="w-4 h-4 text-gold flex items-center justify-center" id="icon-traj-flame"></span>
+    <span class="text-xs font-serif text-parchment">
+      正在追踪 <strong id="traj-char-name" class="text-gold font-bold"></strong> 的一生轨迹
+      (<span id="traj-node-count" class="font-mono text-amber-200">0</span> 处事件交汇)
+    </span>
+    <button onclick="setCharacterTrajectory('')" class="text-slate-400 hover:text-white transition p-0.5 ml-1">
+      <span class="w-3.5 h-3.5 block" id="icon-traj-close"></span>
+    </button>
+  </div>
 
-      <!-- LEFT VERTICAL RULER (Eras / Chapters) -->
-      <div id="timeline-ruler" class="absolute left-0 top-0 w-52 h-full z-10 pointer-events-auto">
-        <!-- Rendered by JS -->
-      </div>
+  <!-- ==========================================================================
+       MAIN TIMELINE VIEWPORT
+       ========================================================================== -->
+  <main id="timeline-viewport" class="flex-1 relative overflow-auto cursor-grab active:cursor-grabbing">
 
-      <!-- SVG LAYER (Grid guides, track glow paths, main bezier curves, trajectory) -->
-      <svg id="timeline-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0">
-        <defs>
-          <filter id="glow-filter" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="5" result="blur" />
+    <!-- Stage Container (Canvas Area: Dynamic width and height) -->
+    <div id="timeline-stage" class="relative mx-auto origin-top" style="width: 1440px; min-height: 5600px;">
+      
+      <!-- Left Ruler: Time / Era Vertical Milestones -->
+      <div id="timeline-left-ruler" class="absolute left-6 top-0 bottom-0 w-36 pointer-events-none z-10"></div>
+
+      <!-- Main SVG Layer: Glow Lines, Guides & Flowing Pulses -->
+      <svg id="timeline-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0" style="min-width: 1440px; min-height: 5600px;">
+        <defs id="svg-defs">
+          <!-- Standard Luxury Glow Filters -->
+          <filter id="glow-gold" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur2" />
             <feMerge>
-              <feMergeNode in="blur" />
+              <feMergeNode in="blur2" />
+              <feMergeNode in="blur1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="glow-purple" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur2" />
+            <feMerge>
+              <feMergeNode in="blur2" />
+              <feMergeNode in="blur1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="glow-red" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur2" />
+            <feMerge>
+              <feMergeNode in="blur2" />
+              <feMergeNode in="blur1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="glow-green" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur2" />
+            <feMerge>
+              <feMergeNode in="blur2" />
+              <feMergeNode in="blur1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="glow-cyan" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="11" result="blur2" />
+            <feMerge>
+              <feMergeNode in="blur2" />
+              <feMergeNode in="blur1" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="glow-sky" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur1" />
+            <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur2" />
+            <feMerge>
+              <feMergeNode in="blur2" />
+              <feMergeNode in="blur1" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
         </defs>
-        <g id="svg-grid-guides"></g>
+
+        <!-- Subtle Grid Guide Lines -->
+        <g id="svg-grid-guides" opacity="0.3"></g>
+
+        <!-- Track Outer Glow Atmosphere Paths -->
         <g id="svg-track-glows"></g>
+
+        <!-- Main Track Neon & Core Paths -->
         <g id="svg-track-paths"></g>
-        <g id="svg-git-lifecycle"></g>
+
+        <!-- Character Trajectory Highlight Path -->
         <g id="svg-char-trajectory"></g>
       </svg>
 
-      <!-- TIMELINE NODES LAYER (Interactive DOM elements) -->
-      <div id="timeline-nodes-layer" class="absolute inset-0 pointer-events-auto z-10">
-        <!-- Rendered by JS -->
-      </div>
+      <!-- Interactive Nodes Layer (170px Compact Sleek Cards, Zero Overlap!) -->
+      <div id="timeline-nodes-layer" class="absolute inset-0 pointer-events-auto z-10"></div>
+
     </div>
   </main>
 
-  <!-- FLOATING POPOVER CARD (HOVER / PINNED DETAIL) -->
-  <div id="node-popover" class="hidden absolute z-50 w-84 sm:w-96 bg-canvas-panel/95 backdrop-blur-xl border border-canvas-border rounded-xl p-4 shadow-2xl text-xs pointer-events-none">
-    <!-- Header: Time, Pin Badge, Close Button -->
-    <div class="flex items-center justify-between pb-2 border-b border-canvas-border/50 gap-2">
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <span id="popover-time" class="font-mono text-amber-300 font-semibold px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20">Ch.01</span>
-        <span id="popover-value-charge" class="font-mono font-semibold px-1.5 py-0.5 rounded bg-canvas-card border border-canvas-border text-stone-300">+ ➔ -</span>
-        <span id="popover-pin-badge" class="hidden px-1.5 py-0.5 text-[10px] font-medium rounded bg-amber-400 text-stone-900 font-bold">📌 锁定</span>
-      </div>
-      <button id="popover-close-btn" onclick="unpinNodePopover()" class="hidden pointer-events-auto text-stone-400 hover:text-amber-300 p-1">✕</button>
-    </div>
+  <!-- ==========================================================================
+       INTERACTIVE POPOVER: DETAILED EVENT MODAL (OBSIDIAN GLASS)
+       ========================================================================== -->
+  <div id="popover-backdrop" onclick="unpinNodePopover()"
+       class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity duration-300"></div>
 
-    <!-- Participating Tracks -->
-    <div id="popover-tracks" class="flex items-center gap-1.5 mt-2 flex-wrap"></div>
-
-    <!-- Full Title -->
-    <h3 id="popover-title" class="font-serif text-sm font-bold text-amber-100 mt-2 leading-snug">事件标题</h3>
-
-    <!-- Totem / MacGuffin -->
-    <div id="popover-totem-box" class="flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded bg-amber-500/5 border border-amber-500/20 text-amber-300/90 text-[11px]">
-      <span>🏺</span>
-      <span id="popover-totem" class="truncate font-serif">核心信物 / 象征意象</span>
-    </div>
-
-    <!-- Summary -->
-    <p id="popover-summary" class="mt-2.5 text-stone-300 leading-relaxed font-sans text-[11.5px]"></p>
-
-    <!-- Verbatim Quote -->
-    <div id="popover-quote-box" class="mt-2.5 p-2 rounded bg-canvas-bg/80 border-l-2 border-amber-500/70 text-stone-400 italic text-[11px] leading-relaxed">
-      <span id="popover-quote">“原著高光经典金句...”</span>
-    </div>
-
-    <!-- Characters -->
-    <div class="mt-3 pt-2 border-t border-canvas-border/40">
-      <span class="text-[10px] font-mono text-stone-500 block mb-1">登场人物 / 麦高芬:</span>
-      <div id="popover-characters" class="flex items-center gap-1.5 flex-wrap"></div>
-    </div>
-  </div>
-
-  <!-- TRAJECTORY FLOATING BANNER -->
-  <div id="trajectory-banner" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-canvas-panel/95 backdrop-blur-xl border border-amber-500/40 px-4 py-2 rounded-full shadow-2xl items-center gap-3 text-xs">
-    <span class="text-amber-400 animate-pulse text-sm">✨</span>
-    <span>正在追踪: <strong id="traj-char-name" class="text-amber-200 cursor-pointer underline">人物名</strong></span>
-    <span class="text-stone-500">|</span>
-    <span>参与 <span id="traj-node-count" class="font-mono text-amber-400 font-bold">0</span> 个时序节点</span>
-    <button id="traj-open-card-btn" class="px-2 py-0.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 rounded border border-amber-500/30 text-[11px]">查看档案</button>
-    <button onclick="setCharacterTrajectory('')" class="text-stone-400 hover:text-stone-200 ml-1">✕</button>
-  </div>
-
-  <!-- CHARACTER DOSSIER MODAL -->
-  <div id="character-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-    <div class="relative w-full max-w-lg bg-canvas-panel border border-amber-500/30 rounded-2xl p-6 shadow-2xl overflow-y-auto max-h-[90vh]">
-      <!-- Close Button -->
-      <button onclick="closeCharacterModal()" class="absolute top-4 right-4 text-stone-400 hover:text-amber-300 text-lg p-1">✕</button>
-
-      <!-- Faction & Totem -->
+  <div id="node-popover"
+       class="hidden fixed z-50 w-96 max-w-[92vw] obsidian-glass rounded-xl p-5 shadow-[0_20px_50px_rgba(0,0,0,0.85)] border border-gold/40 transition-all duration-300 pointer-events-auto">
+    <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
       <div class="flex items-center gap-2">
-        <span id="modal-char-faction" class="px-2 py-0.5 text-xs rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono">阵营定位</span>
-        <span id="modal-char-en" class="text-xs font-mono text-stone-400">Original Name</span>
+        <span id="pop-chapter" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-white/10 text-slate-300 border border-white/10"></span>
+        <div id="pop-tracks" class="flex items-center gap-1"></div>
+        <span id="pop-pin-badge" class="hidden px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-gold border border-gold/40 flex items-center gap-1">
+          <span class="w-3 h-3 block" id="icon-pop-pinned"></span> 已锁定
+        </span>
       </div>
+      <button onclick="unpinNodePopover()" class="text-slate-400 hover:text-white transition p-1">
+        <span class="w-3.5 h-3.5 block" id="icon-pop-close"></span>
+      </button>
+    </div>
 
-      <!-- Character Name -->
-      <h2 id="modal-char-name" class="font-serif text-2xl font-bold text-amber-100 mt-2">人物姓名</h2>
+    <h3 id="pop-title" class="font-serif font-black text-base text-parchment mb-2 leading-snug"></h3>
+    
+    <div class="flex items-center gap-2 mb-3">
+      <div id="pop-totem"></div>
+      <span id="pop-charge" class="hidden text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300"></span>
+    </div>
 
-      <!-- Character Arc Formula -->
-      <div class="mt-3 px-3 py-1.5 rounded-lg bg-canvas-card border border-canvas-border flex items-center gap-2 text-xs">
-        <span class="font-mono text-amber-400 font-semibold">弧光:</span>
-        <span id="modal-char-arc" class="text-stone-300 font-serif">起点 (+) ➔ 终点 (--)</span>
+    <p id="pop-summary" class="text-xs text-slate-300 leading-relaxed font-sans mb-4"></p>
+
+    <div id="pop-quote-container" class="relative pl-3.5 py-1 mb-4 border-l-2 border-gold/70 bg-gold/5 rounded-r">
+      <p id="pop-quote" class="text-xs italic text-amber-100/90 font-serif leading-relaxed"></p>
+    </div>
+
+    <div>
+      <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+        <span class="w-3.5 h-3.5 text-gold flex items-center justify-center" id="icon-pop-users"></span> 登场与牵涉人物
       </div>
+      <div id="pop-characters" class="flex flex-wrap gap-1.5"></div>
+    </div>
+  </div>
 
-      <!-- Symbol & Tags -->
-      <div class="mt-3 flex items-center gap-2 flex-wrap">
-        <div id="modal-char-totem" class="text-xs text-amber-300/90 font-serif bg-amber-500/5 px-2 py-0.5 rounded border border-amber-500/20">象征信物</div>
-        <div id="modal-char-tags" class="flex items-center gap-1.5 flex-wrap"></div>
+  <!-- ==========================================================================
+       CHARACTER DOSSIER DRAWER
+       ========================================================================== -->
+  <div id="character-drawer"
+       class="fixed top-0 right-0 bottom-0 w-96 max-w-[90vw] z-50 obsidian-glass border-l border-gold/30 shadow-[0_0_50px_rgba(0,0,0,0.8)] transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-white/10 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-5 h-5 text-gold flex items-center justify-center" id="icon-drawer-users"></span>
+        <h3 id="drawer-title" class="font-serif font-black text-base text-parchment">人物图鉴档案</h3>
       </div>
+      <button onclick="toggleCharacterDrawer()" class="text-slate-400 hover:text-white transition p-1">
+        <span class="w-4 h-4 block" id="icon-drawer-close"></span>
+      </button>
+    </div>
+    <div id="drawer-gen-tabs" class="flex border-b border-white/10 overflow-x-auto p-1 gap-1 text-xs font-serif bg-black/20"></div>
+    <div id="drawer-char-list" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+  </div>
 
-      <!-- Quote -->
-      <div id="modal-char-quote-box" class="mt-4 p-3 rounded-lg bg-canvas-bg/80 border-l-2 border-amber-500 text-stone-300 italic text-xs leading-relaxed font-serif">
-        <span id="modal-char-quote">“人物代表性名台词...”</span>
+  <!-- ==========================================================================
+       CHARACTER FULL MODAL
+       ========================================================================== -->
+  <div id="character-modal"
+       class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-2xl max-h-[90vh] obsidian-glass-gold rounded-2xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex flex-col border border-gold/40">
+      <button onclick="closeCharacterModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition p-1.5 rounded-lg bg-black/40 hover:bg-black/60 z-10">
+        <span class="w-4 h-4 block" id="icon-modal-close"></span>
+      </button>
+
+      <div class="overflow-y-auto p-7 space-y-5">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="modal-char-gen" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/20 text-gold border border-gold/30"></span>
+            <span id="modal-char-lifespan" class="text-xs font-mono text-slate-400"></span>
+          </div>
+          <h2 id="modal-char-name" class="font-serif font-black text-2xl text-parchment tracking-wide mb-1"></h2>
+          <div id="modal-char-spanish" class="font-cinzel text-xs text-gold/80 tracking-widest uppercase"></div>
+        </div>
+
+        <div id="modal-char-symbol"></div>
+
+        <div id="modal-quote-box" class="relative pl-4 py-2 border-l-2 border-gold bg-gold/5 rounded-r">
+          <p id="modal-char-quote" class="text-xs italic text-amber-100 font-serif leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-1.5">人物生平与宿命结局</h4>
+          <p id="modal-char-bio" class="text-xs text-slate-300 leading-relaxed font-sans"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">核心关系与纽带</h4>
+          <div id="modal-char-relations" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between border-t border-white/10">
+          <button id="modal-btn-trace" onclick=""
+                  class="px-4 py-2 rounded-lg bg-gold text-slate-950 font-serif font-bold text-xs hover:bg-amber-300 transition shadow-[0_0_15px_rgba(251,191,36,0.4)] flex items-center gap-2">
+            <span class="w-4 h-4 block" id="icon-modal-trace"></span>
+            <span>在时间轴上高亮此人一生轨迹</span>
+          </button>
+          <span class="text-[11px] text-slate-400 font-mono">共参与 <span id="modal-char-events-count" class="text-gold font-bold"></span> 处节点</span>
+        </div>
       </div>
+    </div>
+  </div>
 
-      <!-- Bio -->
-      <div class="mt-4">
-        <h4 class="text-xs font-mono text-stone-400 mb-1">人物生平与因果作用:</h4>
-        <p id="modal-char-bio" class="text-xs text-stone-300 leading-relaxed font-sans"></p>
-      </div>
-
-      <!-- Relations -->
-      <div class="mt-4 pt-3 border-t border-canvas-border/50">
-        <h4 class="text-xs font-mono text-stone-400 mb-2">关联人物网:</h4>
-        <div id="modal-char-relations" class="flex items-center gap-1.5 flex-wrap text-xs"></div>
-      </div>
-
-      <!-- Action Footer -->
-      <div class="mt-6 flex items-center justify-end gap-3 pt-3 border-t border-canvas-border/40">
-        <button id="modal-btn-track" onclick="trackFromModal()" class="px-4 py-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold rounded-lg text-xs shadow-lg shadow-amber-500/20 transition-all flex items-center gap-1.5">
-          <span>✨</span>
-          <span>在时间轴上追踪该人物</span>
+  <!-- ==========================================================================
+       HOMONYM & THEMATIC ANALYSIS MODAL
+       ========================================================================== -->
+  <div id="homonym-modal"
+       class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="relative w-full max-w-4xl max-h-[85vh] obsidian-glass-gold rounded-2xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex flex-col border border-purple-500/40">
+      
+      <div class="p-5 border-b border-white/10 flex items-center justify-between bg-black/30">
+        <div class="flex items-center gap-3">
+          <span class="w-5 h-5 text-purple-400 flex items-center justify-center" id="icon-homonym-compass"></span>
+          <h3 id="homonym-modal-title" class="font-serif font-black text-base text-parchment">叙事全景 · 核心阵营与人物宿命辨析</h3>
+        </div>
+        <button onclick="closeHomonymModal()" class="text-slate-400 hover:text-white transition p-1">
+          <span class="w-4 h-4 block" id="icon-homonym-close"></span>
         </button>
       </div>
+
+      <div class="overflow-y-auto p-6 space-y-6">
+        <div>
+          <h4 id="homonym-col1-title" class="font-serif font-bold text-sm text-sky-400 mb-3 flex items-center gap-1.5">
+            <span class="w-4 h-4 flex items-center justify-center" id="icon-hn-fish"></span> 核心主角与驱动者 — 命运探寻与关键抉择
+          </h4>
+          <div id="homonym-aurelianos" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div>
+          <h4 id="homonym-col2-title" class="font-serif font-bold text-sm text-amber-400 mb-3 flex items-center gap-1.5">
+            <span class="w-4 h-4 flex items-center justify-center" id="icon-hn-compass"></span> 宿命对抗与催化者 — 时代狂潮与激进力量
+          </h4>
+          <div id="homonym-arcadios" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </div>
+
+        <div>
+          <h4 id="homonym-col3-title" class="font-serif font-bold text-sm text-purple-400 mb-3 flex items-center gap-1.5">
+            <span class="w-4 h-4 flex items-center justify-center" id="icon-hn-butterfly"></span> 守护者、见证人与宿命纽带
+          </h4>
+          <div id="homonym-women" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- CHARACTER ROSTER DRAWER -->
-  <div id="character-drawer" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end">
-    <div class="w-full max-w-md bg-canvas-panel border-l border-canvas-border h-full flex flex-col p-4 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-canvas-border">
-        <div class="flex items-center gap-2">
-          <span class="text-amber-400 text-base">👥</span>
-          <h3 class="font-serif text-base font-bold text-amber-100">人物与信物图鉴</h3>
+  <!-- ==========================================================================
+       GENEALOGY COMPLETE TREE / RELATIONSHIP MATRIX MODAL
+       ========================================================================== -->
+  <div id="genealogy-modal"
+       class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div id="genealogy-modal-dialog"
+         class="relative w-full h-[92vh] max-w-6xl obsidian-glass-gold rounded-2xl overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.95)] flex flex-col border border-gold/40">
+      
+      <div class="p-4 px-6 border-b border-white/10 flex items-center justify-between bg-black/40">
+        <div class="flex items-center gap-3">
+          <span class="w-5 h-5 text-gold flex items-center justify-center" id="icon-tree-modal"></span>
+          <h3 id="tree-modal-title" class="font-serif font-black text-base text-parchment">人物关系世系谱图 · 全景矩阵</h3>
         </div>
-        <button onclick="toggleCharacterDrawer()" class="text-stone-400 hover:text-amber-300 text-base p-1">✕</button>
+
+        <div class="flex items-center gap-3">
+          <div class="flex items-center rounded-lg bg-black/40 border border-white/10 p-0.5">
+            <button onclick="setTreeZoom(-0.15)" class="p-1 px-2 text-slate-300 hover:text-white text-xs font-mono">-</button>
+            <span id="tree-zoom-text" class="px-1 text-[11px] font-mono text-gold">100%</span>
+            <button onclick="setTreeZoom(0.15)" class="p-1 px-2 text-slate-300 hover:text-white text-xs font-mono">+</button>
+            <button onclick="resetTreeZoom()" class="p-1 px-2 text-slate-400 hover:text-white text-xs font-mono">重置</button>
+          </div>
+          <button onclick="closeGenealogyModal()" class="text-slate-400 hover:text-white transition p-1">
+            <span class="w-5 h-5 block" id="icon-tree-close"></span>
+          </button>
+        </div>
       </div>
 
-      <!-- Search in Drawer -->
-      <div class="mt-3">
-        <input id="drawer-search-input" oninput="renderCharacterDrawerList(this.value)" type="text" placeholder="快速筛选人物/别名/阵营..." 
-          class="w-full px-3 py-1.5 bg-canvas-card border border-canvas-border rounded-lg text-xs text-parchment placeholder-stone-500 focus:outline-none focus:border-amber-400 transition-colors" />
+      <div id="tree-viewport" class="flex-1 relative overflow-hidden bg-obsidian-deep cursor-grab active:cursor-grabbing">
+        <div id="tree-canvas" class="absolute origin-top-left transition-transform duration-75" style="width: 1400px; height: 1100px;">
+          <div id="tree-axis-layer" class="absolute inset-0 pointer-events-none"></div>
+          <svg id="tree-svg-layer" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
+          <div id="tree-nodes-layer" class="absolute inset-0 pointer-events-auto"></div>
+        </div>
+
+        <div id="tree-hover-card" class="hidden absolute z-30 w-80 obsidian-glass rounded-xl p-4 border border-gold/40 shadow-2xl pointer-events-none">
+          <div class="flex items-center justify-between mb-1">
+            <span id="th-badge" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-gold border border-gold/30"></span>
+            <span id="th-lifespan" class="text-[10px] font-mono text-slate-400"></span>
+          </div>
+          <h4 id="th-name" class="font-serif font-black text-base text-parchment mb-0.5"></h4>
+          <div id="th-spanish" class="font-cinzel text-[10px] text-gold/80 mb-2"></div>
+          <div id="th-symbol" class="mb-2"></div>
+          <p id="th-bio" class="text-[11px] text-slate-300 font-sans leading-relaxed mb-3 line-clamp-3"></p>
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-gold font-serif">
+            <span>点击查看完整档案</span>
+            <span class="text-slate-400 font-mono">→</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Drawer Character List -->
-      <div id="drawer-char-list" class="flex-1 overflow-y-auto mt-3 space-y-2 pr-1"></div>
     </div>
   </div>
 
   <!-- EMBEDDED DATASET SCRIPT (Injected by builder or custom loaded) -->
   <script id="story-data" type="application/json">
-    /* __STORY_DATA_PLACEHOLDER__ */
+/* __STORY_DATA_PLACEHOLDER__ */
   </script>
 
-  <!-- TIMELINE ENGINE JAVASCRIPT -->
+  <!-- ==========================================================================
+       JAVASCRIPT APPLICATION ENGINE
+       ========================================================================== -->
   <script>
     // ============================================================================
-    // NARRATIVE TIMELINE ENGINE V3.0 (SOP V3.0 PRODUCTION SPECIFICATION)
+    // 0. NOBLE VECTOR SVG ICON REGISTRY (100% PURE SVG, ZERO EMOJI)
     // ============================================================================
+    const SVG_ICONS = {
+      'search': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+      'zoom-in': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="11" cy="11" r="8"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+      'zoom-out': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="11" cy="11" r="8"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+      'rotate-ccw': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`,
+      'pin': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>`,
+      'pinned': `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" class="w-full h-full"><polygon points="12 2 15 9 22 9 17 14 19 21 12 17 5 21 7 14 2 9 9 9 12 2"/></svg>`,
+      'close': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+      'users': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      'compass': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      'tree': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 19v3"/><path d="M12 19a7 7 0 0 1-7-7c0-2.3 1.1-4.3 2.8-5.6C7.5 4.8 9.6 4 12 4s4.5.8 4.2 2.4c1.7 1.3 2.8 3.3 2.8 5.6a7 7 0 0 1-7 7Z"/><path d="M12 9v5"/><path d="m9 12 3-3 3 3"/></svg>`,
+      'sparkles': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>`,
+      'convergence': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="3.5"/><path d="M3 5h6l3 7"/><path d="M3 19h6l3-7"/><path d="M15 12h6"/><polyline points="18 9 21 12 18 15"/></svg>`,
+      'trajectory': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 2c.5 2 2 3.5 2 5.5A4 4 0 0 1 10 11.5c0-.8.3-1.5.8-2C9.5 11 8 13 8 15a4 4 0 0 0 8 0c0-3.5-3-5.5-4-13Z"/><path d="M12 18v4"/><path d="m9 22 6 0"/></svg>`,
+      'chrono': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>`,
+      'book': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 2v20"/></svg>`,
+      'map-pin': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      'layers': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.84l8.57 3.9a2 2 0 0 0 1.66 0l8.57-3.9a1 1 0 0 0 0-1.84Z"/><path d="m2 12 10 4.5 10-4.5"/><path d="m2 17 10 4.5 10-4.5"/></svg>`,
+      'check': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><polyline points="20 6 9 17 4 12"/></svg>`,
+      'eye': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      'clock': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      'info': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
+      'ice': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>`,
+      'fish': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6s-7.56-2.54-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 10h.01"/><path d="M2 8l4.5 4L2 16l2-4-2-4Z"/></svg>`,
+      'butterfly': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m12 15-2-6a3 3 0 1 0-5 3c2 2 5 3 7 3Z"/><path d="m12 15 2-6a3 3 0 1 1 5 3c-2 2-5 3-7 3Z"/><path d="m12 15-1.5 5a1.5 1.5 0 0 0 3 0L12 15Z"/><line x1="12" y1="9" x2="12" y2="4"/></svg>`,
+      'scroll': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></svg>`,
+      'flame': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+      'cross': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M11 2h2v7h7v2h-7v11h-2V11H4V9h7V2z"/></svg>`,
+      'sword': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg>`,
+      'train': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><rect width="16" height="14" x="4" y="4" rx="2"/><path d="M4 11h16"/><path d="m8 18-2 3"/><path d="m18 21-2-3"/><circle cx="8" cy="15" r="1"/></svg>`,
+      'rain': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="m8 19-2 3"/><path d="m12 19-2 3"/><path d="m16 19-2 3"/></svg>`,
+      'storm': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12.8 3a8 8 0 0 0-8.6 3.2 8 8 0 0 0 1.2 9.8L3 18"/><path d="M18.8 8a8 8 0 0 1-.2 8.6 8 8 0 0 1-9.8 1.2L7 20"/><circle cx="12" cy="12" r="3"/></svg>`,
+      'crown': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>`,
+      'blood': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 2s-7 7.5-7 12a7 7 0 0 0 14 0c0-4.5-7-12-7-12Z"/></svg>`,
+      'tree-chestnut': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 22v-6"/><path d="M12 16a7 7 0 0 1-7-7c0-3.8 3.1-7 7-7s7 3.2 7 7a7 7 0 0 1-7 7Z"/><path d="M12 9v4"/><path d="m9 11 3-2 3 2"/></svg>`
+    };
 
+    function getIcon(name, extraClass = 'w-4 h-4', extraStyle = '') {
+      const svg = SVG_ICONS[name] || SVG_ICONS['info'];
+      return `<span class="inline-flex items-center justify-center shrink-0 ${extraClass}" style="${extraStyle}">${svg}</span>`;
+    }
+
+    function parseTotemOrSymbol(rawStr) {
+      if (!rawStr) return { key: 'info', text: '' };
+      let key = 'info';
+      if (rawStr.includes('冰块') || rawStr.includes('冰')) key = 'ice';
+      else if (rawStr.includes('金鱼') || rawStr.includes('鱼')) key = 'fish';
+      else if (rawStr.includes('蝴蝶')) key = 'butterfly';
+      else if (rawStr.includes('羊皮卷') || rawStr.includes('信') || rawStr.includes('书') || rawStr.includes('卷')) key = 'scroll';
+      else if (rawStr.includes('暴雨') || rawStr.includes('雨')) key = 'rain';
+      else if (rawStr.includes('风暴') || rawStr.includes('飓风')) key = 'storm';
+      else if (rawStr.includes('火车') || rawStr.includes('列车')) key = 'train';
+      else if (rawStr.includes('树') || rawStr.includes('林')) key = 'tree-chestnut';
+      else if (rawStr.includes('剑') || rawStr.includes('刀') || rawStr.includes('决斗')) key = 'sword';
+      else if (rawStr.includes('火') || rawStr.includes('炎') || rawStr.includes('枪')) key = 'flame';
+      else if (rawStr.includes('王') || rawStr.includes('皇') || rawStr.includes('冠')) key = 'crown';
+      else if (rawStr.includes('血') || rawStr.includes('亡魂') || rawStr.includes('鬼魂') || rawStr.includes('死')) key = 'blood';
+      else if (rawStr.includes('星') || rawStr.includes('光') || rawStr.includes('眼')) key = 'sparkles';
+      else if (rawStr.includes('十字') || rawStr.includes('圣')) key = 'cross';
+      else if (rawStr.includes('时间') || rawStr.includes('表') || rawStr.includes('钟')) key = 'clock';
+
+      const cleanText = rawStr.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]/g, '').trim();
+      return { key, text: cleanText };
+    }
+
+    function renderTotemBadge(rawStr, badgeClass = 'bg-amber-500/10 text-amber-300 border-amber-500/30') {
+      const { key, text } = parseTotemOrSymbol(rawStr);
+      return `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-serif font-medium border ${badgeClass} shadow-sm">
+          ${getIcon(key, 'w-3.5 h-3.5')}
+          <span class="truncate max-w-[280px]">${text}</span>
+        </span>
+      `;
+    }
+
+    // ============================================================================
+    // 1. DATA INGESTION & NORMALIZATION ENGINE (SOP V3.0)
+    // ============================================================================
     let STORY_DATA = window.__STORY_DATA__ || null;
-
-    // Try reading embedded script if not present on window
     if (!STORY_DATA) {
-      try {
-        const rawEl = document.getElementById('story-data');
-        if (rawEl) {
-          let raw = rawEl.textContent.trim();
-          if (raw && !raw.includes('__STORY_DATA_PLACEHOLDER__')) {
-            if (raw.startsWith('window.__STORY_DATA__ =')) {
-              raw = raw.replace(/^window\.__STORY_DATA__\s*=\s*/, '').replace(/;\s*$/, '');
-            }
+      const rawEl = document.getElementById('story-data');
+      if (rawEl) {
+        let raw = rawEl.textContent.trim();
+        if (raw && !raw.includes('__STORY_DATA_PLACEHOLDER__')) {
+          if (raw.startsWith('window.__STORY_DATA__ =')) {
+            raw = raw.replace(/^window\.__STORY_DATA__\s*=\s*/, '').replace(/;\s*$/, '');
+          }
+          try {
             STORY_DATA = JSON.parse(raw);
+          } catch (e) {
+            console.error("Failed to parse story-data JSON", e);
           }
         }
-      } catch (e) {
-        console.warn('No embedded JSON dataset found:', e);
       }
     }
 
-    // Default fallback dataset for standalone preview
+    // Default Fallback Dataset
     if (!STORY_DATA) {
       STORY_DATA = {
-        id: 'demo',
-        title: '叙事时间轴可视化引擎 (Demo)',
-        topologyType: 'orthogonal',
-        defaultChronology: 'fabula',
+        title: "多轨交叉时间轴",
+        subtitle: "NARRATIVE VISUALIZATION",
+        topologyType: "orthogonal",
+        defaultChronology: "fabula",
         tracks: [
-          { id: 0, name: '主线推进', icon: '🏛️', color: '#e5a93c', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/35', x: 300 },
-          { id: 1, name: '心智信念', icon: '📜', color: '#a78bfa', badge: 'bg-violet-500/15 text-violet-300 border-violet-500/35', x: 540 },
-          { id: 2, name: '对抗冲突', icon: '⚔️', color: '#ef4444', badge: 'bg-red-500/15 text-red-300 border-red-500/35', x: 780 },
-          { id: 3, name: '副线/社会', icon: '🌹', color: '#10b981', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35', x: 1020 }
+          { id: 0, name: "主线探索", color: "#f59e0b", badgeClass: "bg-amber-500/15 text-amber-200 border-amber-500/35" },
+          { id: 1, name: "宿命纽带", color: "#a855f7", badgeClass: "bg-purple-500/15 text-purple-200 border-purple-500/35" }
         ],
-        eras: [
-          { roman: 'Ⅰ', name: '序幕与入局', sub: '起点篇' },
-          { roman: 'Ⅱ', name: '中段与博弈', sub: '对抗篇' },
-          { roman: 'Ⅲ', name: '高潮与破局', sub: '终局篇' }
-        ],
-        nodes: [
-          {
-            id: 'n1',
-            fabulaOrder: 1,
-            syuzhetOrder: 1,
-            eraIndex: 0,
-            timeLabel: '第 1 幕',
-            lod: 1,
-            hostTrack: 0,
-            tracks: [0, 1],
-            shortTitle: '危机爆发与踏上征程',
-            title: '危机初现：主角直面不可逆困境并踏上征程',
-            valueCharge: '+ ➔ -',
-            totem: '🗝️ 关键信物',
-            summary: '平静被不可抗力打破，主角被迫离开熟悉的旧世界，带着关键信物走向未知领域。',
-            quote: '“每一段伟大旅程的开端，都源于一次无可挽回的决裂。”',
-            characters: ['protagonist']
-          },
-          {
-            id: 'n2',
-            fabulaOrder: 2,
-            syuzhetOrder: 2,
-            eraIndex: 1,
-            timeLabel: '第 2 幕',
-            lod: 2,
-            hostTrack: 2,
-            tracks: [0, 2],
-            shortTitle: '深渊对决与阵营碰撞',
-            title: '深渊博弈：双雄在核心利益点正面决战',
-            valueCharge: '- ➔ --',
-            totem: '⚔️ 决斗之刃',
-            summary: '双方在要地爆发正面冲突，主角遭遇严重背叛，陷入至暗时刻。',
-            quote: '“唯有置身至暗深渊，方能看清真正的敌友之分。”',
-            characters: ['protagonist', 'antagonist']
-          },
-          {
-            id: 'n3',
-            fabulaOrder: 3,
-            syuzhetOrder: 3,
-            eraIndex: 2,
-            timeLabel: '第 3 幕',
-            lod: 1,
-            hostTrack: 1,
-            tracks: [0, 1, 2],
-            shortTitle: '重获新生与终局救赎',
-            title: '终局破局：以意料之外的抉择实现全盘逆转',
-            valueCharge: '-- ➔ ++',
-            totem: '🕊️ 自由飞鸟',
-            summary: '主角参透真相，以出人意料的牺牲与信念打破死局，完成精神与现实的双重救赎。',
-            quote: '“希望是世界上最美好的事物，而美好的事物永不磨灭。”',
-            characters: ['protagonist', 'mentor']
-          }
-        ],
-        characters: {
-          'protagonist': {
-            id: 'protagonist',
-            name: '主角 (Protagonist)',
-            en: 'The Seeker',
-            faction: '探寻者 / 主线阵营',
-            arc: '天真蒙昧 (+) ➔ 历经试炼 (--) ➔ 终极觉醒 (++)',
-            totem: '🗝️ 救赎钥匙',
-            tags: ['坚韧不拔', '信念守卫', '破局者'],
-            quote: '“有些鸟儿是关不住的，它们的羽翼蕴含着自由的光辉。”',
-            bio: '故事的核心视角人物，在逆境中始终坚守内在信念，最终颠覆原有秩序。',
-            relations: ['mentor', 'antagonist']
-          },
-          'antagonist': {
-            id: 'antagonist',
-            name: '反派 (Antagonist)',
-            en: 'The Oppressor',
-            faction: '既得利益 / 秩序守旧派',
-            arc: '权威顶峰 (+) ➔ 算计崩塌 (--) ➔ 彻底覆灭 (--)',
-            totem: '⛓️ 铁锁与高墙',
-            tags: ['铁血统治', '权力执念', '冷酷算计'],
-            quote: '“在这里，我就是唯一的真理与法则。”',
-            bio: '旧秩序的代言人，拥有强大的控制欲与资源，是主角前进道路上的最大障碍。',
-            relations: ['protagonist']
-          },
-          'mentor': {
-            id: 'mentor',
-            name: '领路人 (Mentor)',
-            en: 'The Guide',
-            faction: '智慧阵营 / 中立伙伴',
-            arc: '隐忍求生 (0) ➔ 精神点化 (+) ➔ 迈向新生 (++)',
-            totem: '📜 岁月日记',
-            tags: ['世事洞明', '精神灯塔', '忠诚盟友'],
-            quote: '“忙着去活，或者忙着去死。”',
-            bio: '阅尽人世沧桑的智者，为主角提供关键的情报支持与心理支撑。',
-            relations: ['protagonist']
-          }
-        }
+        eras: [{ roman: "Ⅰ", name: "创世序章", sub: "Part 1" }],
+        nodes: [],
+        characters: {}
       };
     }
 
-    // Geometry & Layout Constants
-    const START_Y = 110;
-    const ROW_GAP = 162;
-    const TRACK_BASE_X = 300;
-    const TRACK_GAP = 220;
+    // Compute generous track spacing centered in stage
+    const rawTracks = STORY_DATA.tracks || [];
+    const TRACK_GAP = 280;
+    const totalTracksWidth = Math.max(0, (rawTracks.length - 1) * TRACK_GAP);
+    const calculatedStageWidth = Math.max(1440, totalTracksWidth + 600);
+    const startTrackX = Math.round((calculatedStageWidth - totalTracksWidth) / 2);
 
-    // Application Reactive State
-    const state = {
-      chronology: STORY_DATA.defaultChronology || 'fabula',
-      trackFilter: 'all',
-      eraFilter: 'all',
-      lodFilter: 'all',
-      onlyConvergence: false,
-      trajectoryCharId: '',
-      hoveredNodeId: null,
-      pinnedNodeId: null,
-      zoom: 1.0,
-      modalCharId: null
-    };
+    // If tracks are missing x or have crowded x (< 320), auto-center them
+    const needAutoSpacing = rawTracks.some(t => !t.x || t.x < 320);
 
-    // Auto-compute Track positions if not explicitly given
-    STORY_DATA.tracks.forEach((t, i) => {
-      if (!t.x) {
-        t.x = TRACK_BASE_X + i * TRACK_GAP;
-      }
-      if (!t.color) {
-        const defaultPalette = ['#e5a93c', '#a78bfa', '#ef4444', '#10b981', '#38bdf8', '#fb923c', '#ec4899'];
-        t.color = defaultPalette[i % defaultPalette.length];
-      }
-      if (!t.icon) t.icon = '📌';
+    const TRACKS = rawTracks.map((t, idx) => {
+      const defaultFilterId = ['glow-gold', 'glow-purple', 'glow-cyan', 'glow-red', 'glow-green', 'glow-sky'][idx % 6];
+      const assignedX = (!needAutoSpacing && t.x) ? t.x : (startTrackX + idx * TRACK_GAP);
+      return {
+        id: t.id !== undefined ? t.id : idx,
+        key: t.key || `track_${idx}`,
+        name: t.name || `Track ${idx + 1}`,
+        color: t.color || '#f59e0b',
+        glowColor: t.glowColor || t.color || 'rgba(245, 158, 11, 0.75)',
+        glowSoft: t.glowSoft || 'rgba(245, 158, 11, 0.15)',
+        filterId: t.filterId || defaultFilterId,
+        badgeClass: t.badgeClass || t.badge || 'bg-amber-500/15 text-amber-200 border-amber-500/35',
+        x: assignedX
+      };
     });
 
-    const STAGE_WIDTH = Math.max(1280, TRACK_BASE_X + STORY_DATA.tracks.length * TRACK_GAP + 240);
+    const CHARACTERS = STORY_DATA.characters || {};
+
+    // Global Interactive State
+    const state = {
+      chronology: STORY_DATA.defaultChronology || 'fabula',
+      activeTrackFilter: 'all',
+      onlyConvergence: false,
+      activeCharTrajectory: null,
+      zoomLevel: 1.0,
+      pinnedNodeId: null,
+      hoveredNodeId: null,
+      currentEraId: 1
+    };
+
+    const ROW_GAP = 180;
+    const START_Y = 140;
 
     function getSortedNodes() {
-      let nodes = [...STORY_DATA.nodes];
-      if (state.eraFilter !== 'all') {
-        nodes = nodes.filter(n => n.eraIndex === state.eraFilter);
-      }
+      if (!STORY_DATA || !STORY_DATA.nodes) return [];
+      const nodes = [...STORY_DATA.nodes];
       if (state.chronology === 'syuzhet') {
-        nodes.sort((a, b) => a.syuzhetOrder - b.syuzhetOrder);
+        nodes.sort((a, b) => (a.syuzhetOrder || 0) - (b.syuzhetOrder || 0));
       } else {
-        nodes.sort((a, b) => a.fabulaOrder - b.fabulaOrder);
+        nodes.sort((a, b) => (a.fabulaOrder || 0) - (b.fabulaOrder || 0));
       }
-      return nodes;
+      return nodes.map((n, idx) => ({
+        ...n,
+        row: idx,
+        chapCode: n.chapCode || n.timeLabel || `№ ${idx + 1}`,
+        chapter: n.chapter || n.timeLabel || `Ch. ${idx + 1}`,
+        shortTitle: n.shortTitle || n.title,
+        title: n.title || n.shortTitle,
+        totem: n.totem || n.symbol || '',
+        quote: n.quote || '',
+        summary: n.summary || '',
+        characters: n.characters || [],
+        isConvergence: n.tracks && n.tracks.length > 1
+      }));
     }
 
-    function getRowY(rowIndex) {
-      return START_Y + rowIndex * ROW_GAP;
-    }
-
-    // ============================================================================
-    // SVG BEZIER CURVE CALCULATION & GIT LIFECYCLE
-    // ============================================================================
-
-    function buildVerticalTrackSVGPath(trackId, sortedNodes) {
-      const track = STORY_DATA.tracks.find(t => t.id === trackId);
-      if (!track) return '';
-      const baseX = track.x;
-
-      // Check Git lifecycle bounds
-      let startRow = 0;
-      let endRow = sortedNodes.length - 1;
-
-      // Find spawn point if any
-      const spawnNodeIdx = sortedNodes.findIndex(n => n.spawnTracks && n.spawnTracks.some(st => st.trackId === trackId));
-      if (spawnNodeIdx !== -1) {
-        startRow = spawnNodeIdx;
+    function getNormalizedEras(sortedNodes) {
+      if (!STORY_DATA.eras || STORY_DATA.eras.length === 0) {
+        return [{
+          id: 1,
+          roman: 'Ⅰ',
+          name: '全篇纪元',
+          sub: `共 ${sortedNodes.length} 幕`,
+          startRow: 0,
+          endRow: Math.max(0, sortedNodes.length - 1),
+          color: 'border-amber-500/40 text-amber-300 bg-amber-500/5'
+        }];
       }
-
-      // Find terminate or merge point if any
-      const termNodeIdx = sortedNodes.findIndex((n, idx) => {
-        if (idx < startRow) return false;
-        const hasTerm = n.terminateTracks && n.terminateTracks.some(tt => tt.trackId === trackId);
-        const hasMerge = n.mergeTracks && n.mergeTracks.some(mt => mt.trackId === trackId);
-        return hasTerm || hasMerge;
+      return STORY_DATA.eras.map((era, idx) => {
+        const nodesInEra = sortedNodes.filter(n => n.eraIndex === idx);
+        let startRow = 0;
+        let endRow = sortedNodes.length - 1;
+        if (nodesInEra.length > 0) {
+          startRow = Math.min(...nodesInEra.map(n => n.row));
+          endRow = Math.max(...nodesInEra.map(n => n.row));
+        } else {
+          const chunk = Math.floor(sortedNodes.length / STORY_DATA.eras.length);
+          startRow = idx * chunk;
+          endRow = idx === STORY_DATA.eras.length - 1 ? sortedNodes.length - 1 : (idx + 1) * chunk - 1;
+        }
+        return {
+          id: idx + 1,
+          roman: era.roman || ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ'][idx] || `${idx + 1}`,
+          name: era.name,
+          sub: era.sub || '',
+          startRow: era.startRow !== undefined ? era.startRow : startRow,
+          endRow: era.endRow !== undefined ? era.endRow : endRow,
+          color: era.color || 'border-amber-500/40 text-amber-300 bg-amber-500/5'
+        };
       });
-      if (termNodeIdx !== -1) {
-        endRow = termNodeIdx;
+    }
+
+    function getRowY(row) {
+      return START_Y + row * ROW_GAP;
+    }
+
+    function getDimensions(sortedNodes) {
+      const totalRows = Math.max(sortedNodes.length, 1);
+      const stageHeight = START_Y + totalRows * ROW_GAP + 260;
+      const lastTrackX = TRACKS.length > 0 ? TRACKS[TRACKS.length - 1].x : 1200;
+      const stageWidth = Math.max(calculatedStageWidth, lastTrackX + 320);
+      return { totalRows, stageWidth, stageHeight };
+    }
+
+    // ============================================================================
+    // 2. HEADER TRACK FILTERS & REAL-TIME ALIGNMENT ENGINE
+    // ============================================================================
+    function renderTopTrackHeaders() {
+      const container = document.getElementById('header-track-filters-container');
+      if (!container) return;
+
+      let html = `
+        <!-- ALL TRACKS (Left Anchor in Header) -->
+        <button id="btn-track-all" onclick="setTrackFilter('all')"
+                style="left: 0px;"
+                class="pointer-events-auto absolute top-1/2 -translate-y-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full text-xs font-serif font-medium transition-all duration-300 flex items-center gap-1.5 bg-obsidian-surface/90 text-white border border-white/20 shadow-[0_0_12px_rgba(255,255,255,0.2)] hover:bg-white/20 hover:scale-105">
+          <span class="w-1.5 h-1.5 rounded-full bg-white shadow-[0_0_6px_#fff]"></span>
+          <span>全部</span>
+        </button>
+      `;
+
+      TRACKS.forEach(t => {
+        html += `
+          <!-- TRACK ${t.id} HEADER -->
+          <div id="track-col-header-${t.id}"
+               style="left: 0px;"
+               class="pointer-events-auto absolute top-1/2 -translate-y-1/2 -translate-x-1/2 flex items-center">
+            <button id="btn-track-${t.id}" onclick="setTrackFilter(${t.id})"
+                    class="px-3.5 py-1.5 rounded-full text-xs font-serif font-bold transition-all duration-300 flex items-center gap-1.5 text-parchment bg-obsidian-surface/95 border border-white/15 shadow-[0_0_14px_${t.glowColor}] hover:scale-105">
+              <span class="w-2.5 h-2.5 rounded-full shadow-[0_0_8px_${t.color}]" style="background-color: ${t.color};"></span>
+              <span>${t.name}</span>
+            </button>
+          </div>
+        `;
+      });
+
+      html += `
+        <!-- CONVERGENCE FILTER (Right Anchor in Header) -->
+        <button id="btn-only-convergence" onclick="toggleOnlyConvergence()"
+                style="left: 0px;"
+                class="pointer-events-auto absolute top-1/2 -translate-y-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full text-xs font-serif font-medium transition-all duration-300 flex items-center gap-1.5 text-cyan-200 bg-obsidian-surface/95 border border-cyan-500/30 hover:border-cyan-400 hover:bg-cyan-500/10 hover:scale-105">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#06b6d4]"></span>
+          <span>交汇点</span>
+        </button>
+      `;
+
+      container.innerHTML = html;
+      syncTrackHeadersPosition();
+
+      // Also populate mobile track bar
+      const mobileBar = document.getElementById('mobile-track-bar');
+      if (mobileBar) {
+        mobileBar.innerHTML = `
+          <button onclick="setTrackFilter('all')" class="px-2.5 py-1 rounded-full text-xs font-serif bg-white/10 text-white shrink-0">全部</button>
+          ${TRACKS.map(t => `
+            <button onclick="setTrackFilter(${t.id})" class="px-2.5 py-1 rounded-full text-xs font-serif shrink-0 border border-white/10" style="color: ${t.color}; background: ${t.color}18;">
+              ${t.name}
+            </button>
+          `).join('')}
+          <button onclick="toggleOnlyConvergence()" class="px-2.5 py-1 rounded-full text-xs font-serif text-cyan-300 bg-cyan-500/10 shrink-0">交汇点</button>
+        `;
+      }
+    }
+
+    function syncTrackHeadersPosition() {
+      const stage = document.getElementById('timeline-stage');
+      const headerContainer = document.getElementById('header-track-filters-container');
+      if (!stage || !headerContainer) return;
+
+      const hRect = headerContainer.getBoundingClientRect();
+      const sRect = stage.getBoundingClientRect();
+      const stageLeftInHeader = sRect.left - hRect.left;
+
+      TRACKS.forEach(t => {
+        const el = document.getElementById(`track-col-header-${t.id}`);
+        if (el) {
+          const screenX = stageLeftInHeader + (t.x * state.zoomLevel);
+          el.style.left = `${screenX}px`;
+        }
+      });
+
+      const allBtn = document.getElementById('btn-track-all');
+      if (allBtn && TRACKS.length > 0) {
+        allBtn.style.left = `${stageLeftInHeader + (TRACKS[0].x * state.zoomLevel) - 96}px`;
       }
 
-      let d = '';
-      let prevX = baseX;
-      let prevY = 36;
-
-      if (spawnNodeIdx !== -1) {
-        const spawnNode = sortedNodes[spawnNodeIdx];
-        const spawnConfig = spawnNode.spawnTracks.find(st => st.trackId === trackId);
-        const motherTrack = STORY_DATA.tracks.find(t => t.id === (spawnConfig ? spawnConfig.fromTrack : trackId));
-        prevX = motherTrack ? motherTrack.x : (STORY_DATA.tracks.find(t => t.id === spawnNode.hostTrack)?.x ?? baseX);
-        prevY = getRowY(spawnNodeIdx);
-        d = `M ${prevX} ${prevY}`;
-        startRow = spawnNodeIdx + 1;
-      } else {
-        d = `M ${baseX} 36`;
+      const convBtn = document.getElementById('btn-only-convergence');
+      if (convBtn && TRACKS.length > 0) {
+        convBtn.style.left = `${stageLeftInHeader + (TRACKS[TRACKS.length - 1].x * state.zoomLevel) + 98}px`;
       }
+    }
 
-      for (let row = startRow; row <= endRow; row++) {
+    // ============================================================================
+    // 3. SVG RENDERING ENGINE (MULTI-LAYER GLOW, S-CURVES & PULSES)
+    // ============================================================================
+    function buildVerticalTrackSVGPath(trackId, sortedNodes) {
+      const track = TRACKS.find(t => t.id === trackId) || TRACKS[0];
+      const baseX = track.x;
+      const totalRows = sortedNodes.length;
+      const rowPoints = [];
+
+      for (let row = 0; row < totalRows; row++) {
         const node = sortedNodes[row];
         const y = getRowY(row);
-        let currX = baseX;
-        if (node && node.tracks.includes(trackId)) {
-          const hostTrack = STORY_DATA.tracks.find(t => t.id === node.hostTrack);
-          currX = hostTrack ? hostTrack.x : baseX;
-        }
-
-        if (prevX === currX) {
-          d += ` L ${currX} ${y}`;
+        if (node && node.tracks && node.tracks.includes(trackId)) {
+          const host = TRACKS.find(t => t.id === node.hostTrack) || track;
+          rowPoints.push({ x: host.x, y });
         } else {
-          const startCurveY = prevY + (y - prevY) * 0.16;
-          const endCurveY = y - 14;
+          rowPoints.push({ x: baseX, y });
+        }
+      }
+
+      let d = `M ${baseX} 40`;
+      for (let i = 0; i < rowPoints.length; i++) {
+        const curr = rowPoints[i];
+        const prevX = i === 0 ? baseX : rowPoints[i - 1].x;
+        const prevY = i === 0 ? 40 : rowPoints[i - 1].y;
+
+        if (prevX === curr.x) {
+          d += ` L ${curr.x} ${curr.y}`;
+        } else {
+          const startCurveY = prevY + (curr.y - prevY) * 0.16;
+          const endCurveY = curr.y - 14;
           const cp1y = startCurveY + (endCurveY - startCurveY) * 0.52;
           const cp2y = endCurveY - (endCurveY - startCurveY) * 0.48;
 
           d += ` L ${prevX} ${startCurveY}`;
-          d += ` C ${prevX} ${cp1y}, ${currX} ${cp2y}, ${currX} ${endCurveY}`;
-          d += ` L ${currX} ${y}`;
+          d += ` C ${prevX} ${cp1y}, ${curr.x} ${cp2y}, ${curr.x} ${endCurveY}`;
+          d += ` L ${curr.x} ${curr.y}`;
         }
 
-        prevX = currX;
-        prevY = y;
+        if (i === rowPoints.length - 1) {
+          d += ` L ${curr.x} ${curr.y + 70}`;
+        }
       }
-
-      if (termNodeIdx === -1 && endRow >= startRow) {
-        d += ` L ${prevX} ${prevY + 55}`;
-      }
-
       return d;
-    }
-
-    // ============================================================================
-    // RENDERING FUNCTIONS
-    // ============================================================================
-
-    function renderTopTrackHeaders() {
-      const container = document.getElementById('stage-track-headers');
-      if (!container) return;
-
-      container.innerHTML = STORY_DATA.tracks.map(t => `
-        <div class="absolute -translate-x-1/2 flex items-center gap-1.5 px-3 py-1 rounded-full bg-canvas-panel/90 border border-canvas-border shadow-md" style="left: ${t.x}px;">
-          <span class="text-sm">${t.icon}</span>
-          <span class="font-serif font-bold text-xs" style="color: ${t.color}">${t.name}</span>
-        </div>
-      `).join('');
-    }
-
-    function renderTracksLegend() {
-      const list = document.getElementById('tracks-legend-list');
-      if (!list) return;
-
-      list.innerHTML = `
-        <button onclick="setTrackFilter('all')" class="px-2 py-0.5 rounded text-xs transition-colors ${state.trackFilter === 'all' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold' : 'text-stone-400 hover:text-stone-200 border border-transparent'}">
-          全部显示
-        </button>
-      ` + STORY_DATA.tracks.map(t => {
-        const isActive = state.trackFilter === t.id;
-        return `
-          <button onclick="setTrackFilter(${t.id})" class="flex items-center gap-1.5 px-2 py-0.5 rounded text-xs transition-all border ${isActive ? 'font-bold shadow-sm' : 'opacity-70 hover:opacity-100'}"
-            style="background-color: ${t.color}18; border-color: ${isActive ? t.color : t.color + '40'}; color: ${t.color};">
-            <span>${t.icon}</span>
-            <span>${t.name}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function renderEraTabs() {
-      const container = document.getElementById('era-tabs-list');
-      if (!container) return;
-
-      const totalNodes = STORY_DATA.nodes.length;
-      let html = `
-        <button onclick="setEraFilter('all')" class="px-2.5 py-1 rounded text-xs transition-all ${state.eraFilter === 'all' ? 'bg-amber-500/25 text-amber-200 border border-amber-500/50 font-bold shadow-sm' : 'text-stone-400 hover:text-stone-200 border border-transparent'}">
-          🌐 全书总览 (${totalNodes} 节拍)
-        </button>
-      `;
-
-      STORY_DATA.eras.forEach((era, idx) => {
-        const eraNodeCount = STORY_DATA.nodes.filter(n => n.eraIndex === idx).length;
-        const isActive = state.eraFilter === idx;
-        html += `
-          <button onclick="setEraFilter(${idx})" class="flex items-center gap-1.5 px-2.5 py-1 rounded text-xs transition-all border ${isActive ? 'bg-amber-500/25 text-amber-200 border-amber-500/50 font-bold shadow-sm' : 'border-canvas-border/50 text-stone-400 hover:text-stone-200 bg-canvas-card/60'}">
-            <span class="font-cinzel text-amber-400 font-bold">${era.roman}</span>
-            <span class="font-serif">${era.name}</span>
-            <span class="font-mono text-[10px] text-stone-500">(${eraNodeCount})</span>
-          </button>
-        `;
-      });
-
-      container.innerHTML = html;
-    }
-
-    function setEraFilter(eraIdx) {
-      state.eraFilter = eraIdx;
-      renderAll();
-      const viewport = document.getElementById('timeline-viewport');
-      if (viewport) viewport.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function renderLeftVerticalRuler(sortedNodes) {
-      const ruler = document.getElementById('timeline-ruler');
-      if (!ruler) return;
-
-      let html = '<div class="absolute right-0 top-0 w-px h-full bg-gradient-to-b from-amber-500/30 via-stone-700/40 to-transparent"></div>';
-
-      // Map eras to row ranges
-      STORY_DATA.eras.forEach((era, idx) => {
-        const eraNodes = sortedNodes.filter(n => n.eraIndex === idx);
-        if (eraNodes.length === 0) return;
-
-        const firstNode = eraNodes[0];
-        const lastNode = eraNodes[eraNodes.length - 1];
-        const startRow = sortedNodes.indexOf(firstNode);
-        const endRow = sortedNodes.indexOf(lastNode);
-
-        const topY = getRowY(startRow) - 40;
-        const bottomY = getRowY(endRow) + 40;
-        const height = Math.max(80, bottomY - topY);
-
-        html += `
-          <div class="absolute left-3 right-4 rounded-xl border border-amber-500/20 bg-amber-500/5 p-2.5 transition-all hover:border-amber-500/50 cursor-pointer shadow-lg"
-               style="top: ${topY}px; height: ${height}px;"
-               onclick="scrollToRow(${startRow})">
-            <div class="flex items-center gap-1.5">
-              <span class="font-cinzel text-base font-bold text-amber-400">${era.roman}</span>
-              <span class="font-serif font-bold text-xs text-amber-200 truncate">${era.name}</span>
-            </div>
-            <div class="text-[10px] text-stone-400 font-serif mt-1 truncate">${era.sub}</div>
-            <div class="text-[9px] font-mono text-stone-500 mt-1">${eraNodes.length} 个事件节拍</div>
-          </div>
-        `;
-      });
-
-      // Ticks along the ruler
-      sortedNodes.forEach((node, row) => {
-        const y = getRowY(row);
-        html += `
-          <div class="absolute right-0 flex items-center gap-1.5 pr-2 -translate-y-1/2 cursor-pointer group" style="top: ${y}px;" onclick="scrollToRow(${row})">
-            <span class="text-[10px] font-mono text-stone-500 group-hover:text-amber-300 transition-colors">${node.timeLabel}</span>
-            <div class="w-2.5 h-px bg-amber-500/30 group-hover:w-4 group-hover:bg-amber-400 transition-all"></div>
-          </div>
-        `;
-      });
-
-      ruler.innerHTML = html;
     }
 
     function renderSVGTracksAndGuides(sortedNodes) {
       const guidesGroup = document.getElementById('svg-grid-guides');
       const glowsGroup = document.getElementById('svg-track-glows');
       const pathsGroup = document.getElementById('svg-track-paths');
-      const lifecycleGroup = document.getElementById('svg-git-lifecycle');
-
+      const defs = document.getElementById('svg-defs');
       if (!guidesGroup || !glowsGroup || !pathsGroup) return;
 
-      const totalRows = sortedNodes.length;
-      const stageHeight = getRowY(totalRows) + 120;
-      document.getElementById('timeline-stage').style.height = `${stageHeight}px`;
+      const { totalRows, stageWidth, stageHeight } = getDimensions(sortedNodes);
 
-      // 1. Horizontal Row Connector Guides
-      let guidesHtml = '';
-      for (let row = 0; row < totalRows; row++) {
-        const y = getRowY(row);
-        const node = sortedNodes[row];
-        const hostTrack = STORY_DATA.tracks.find(t => t.id === node.hostTrack);
-        const targetX = hostTrack ? hostTrack.x : STAGE_WIDTH - 80;
-
-        guidesHtml += `<line x1="208" y1="${y}" x2="${targetX}" y2="${y}" stroke="rgba(212, 168, 83, 0.12)" stroke-width="1" stroke-dasharray="3 6" />`;
-        guidesHtml += `<line x1="${targetX}" y1="${y}" x2="${STAGE_WIDTH - 40}" y2="${y}" stroke="rgba(148, 163, 184, 0.04)" stroke-width="1" />`;
+      // Dynamically add track glow filters to defs if needed
+      if (defs) {
+        TRACKS.forEach(t => {
+          if (!document.getElementById(`glow-track-${t.id}`)) {
+            defs.innerHTML += `
+              <filter id="glow-track-${t.id}" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur1" />
+                <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur2" />
+                <feMerge>
+                  <feMergeNode in="blur2" />
+                  <feMergeNode in="blur1" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            `;
+          }
+        });
       }
 
-      STORY_DATA.tracks.forEach(t => {
-        guidesHtml += `<line x1="${t.x}" y1="36" x2="${t.x}" y2="${stageHeight - 40}" stroke="${t.color}" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2 8" />`;
+      let guidesHtml = '';
+      TRACKS.forEach(t => {
+        guidesHtml += `
+          <line x1="${t.x}" y1="30" x2="${t.x}" y2="${stageHeight - 60}"
+                stroke="rgba(255, 255, 255, 0.05)" stroke-width="1" stroke-dasharray="3 6" />
+        `;
       });
+      for (let r = 0; r < totalRows; r++) {
+        const y = getRowY(r);
+        guidesHtml += `
+          <line x1="180" y1="${y}" x2="${stageWidth - 100}"
+                stroke="rgba(255, 255, 255, 0.03)" stroke-width="1" stroke-dasharray="2 8" />
+        `;
+      }
       guidesGroup.innerHTML = guidesHtml;
 
-      // 2. Track SVG Paths
       let glowsHtml = '';
       let pathsHtml = '';
 
-      STORY_DATA.tracks.forEach(t => {
+      TRACKS.forEach(t => {
         const pathData = buildVerticalTrackSVGPath(t.id, sortedNodes);
-        if (!pathData) return;
-        glowsHtml += `<path id="track-glow-${t.id}" d="${pathData}" stroke="${t.color}" stroke-width="8.5" stroke-opacity="0.36" class="track-path-glow" />`;
-        pathsHtml += `<path id="track-main-${t.id}" d="${pathData}" stroke="${t.color}" stroke-width="3.6" stroke-opacity="0.88" class="track-path-main" />`;
+
+        glowsHtml += `
+          <path id="track-aura-${t.id}"
+                d="${pathData}"
+                fill="none"
+                stroke="${t.color}"
+                stroke-width="11"
+                filter="url(#${t.filterId})"
+                class="track-aura-line" />
+        `;
+
+        pathsHtml += `
+          <path id="track-neon-${t.id}"
+                d="${pathData}"
+                fill="none"
+                stroke="${t.color}"
+                stroke-width="3.8"
+                class="track-neon-line" />
+          <path id="track-core-${t.id}"
+                d="${pathData}"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="1.6"
+                class="track-core-line" />
+          <path d="${pathData}"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="2.2"
+                filter="drop-shadow(0 0 6px ${t.color})"
+                class="track-flow-pulse" />
+        `;
       });
 
       glowsGroup.innerHTML = glowsHtml;
       pathsGroup.innerHTML = pathsHtml;
-
-      // 3. Git Lifecycle Badges (Spawn, Merge, Terminate)
-      let lifeHtml = '';
-      sortedNodes.forEach((node, row) => {
-        const y = getRowY(row);
-
-        // Spawn badges
-        if (node.spawnTracks) {
-          node.spawnTracks.forEach(st => {
-            const track = STORY_DATA.tracks.find(t => t.id === st.trackId);
-            if (track) {
-              lifeHtml += `
-                <g transform="translate(${track.x}, ${y - 24})">
-                  <rect x="-45" y="-12" width="90" height="20" rx="10" fill="#181a22" stroke="${track.color}" stroke-width="1.5" />
-                  <text x="0" y="2" fill="${track.color}" font-size="10" font-family="'Noto Serif SC', serif" font-weight="bold" text-anchor="middle" dominant-baseline="central">┏ ${st.label || '分支诞生'}</text>
-                </g>
-              `;
-            }
-          });
-        }
-
-        // Merge badges
-        if (node.mergeTracks) {
-          node.mergeTracks.forEach(mt => {
-            const track = STORY_DATA.tracks.find(t => t.id === mt.trackId);
-            if (track) {
-              lifeHtml += `
-                <g transform="translate(${track.x}, ${y + 24})">
-                  <rect x="-45" y="-12" width="90" height="20" rx="10" fill="#181a22" stroke="${track.color}" stroke-width="1.5" stroke-dasharray="3 2" />
-                  <text x="0" y="2" fill="${track.color}" font-size="10" font-family="'Noto Serif SC', serif" text-anchor="middle" dominant-baseline="central">┛ ${mt.label || '并轨合流'}</text>
-                </g>
-              `;
-            }
-          });
-        }
-
-        // Terminate badges
-        if (node.terminateTracks) {
-          node.terminateTracks.forEach(tt => {
-            const track = STORY_DATA.tracks.find(t => t.id === tt.trackId);
-            if (track) {
-              lifeHtml += `
-                <g transform="translate(${track.x}, ${y + 28})">
-                  <rect x="-45" y="-12" width="90" height="20" rx="10" fill="#1f1315" stroke="#ef4444" stroke-width="1.5" />
-                  <text x="0" y="2" fill="#fca5a5" font-size="10" font-family="'Noto Serif SC', serif" font-weight="bold" text-anchor="middle" dominant-baseline="central">✕ ${tt.label || '支线覆灭'}</text>
-                </g>
-              `;
-            }
-          });
-        }
-      });
-
-      if (lifecycleGroup) {
-        lifecycleGroup.innerHTML = lifeHtml;
-      }
-
-      updateActiveVisuals(sortedNodes);
     }
 
+    // ============================================================================
+    // 4. TIMELINE NODES RENDERING (SPACIOUS 170PX COMPACT PILLS & ZERO OVERLAP)
+    // ============================================================================
     function renderTimelineNodes(sortedNodes) {
       const container = document.getElementById('timeline-nodes-layer');
       if (!container) return;
 
-      container.innerHTML = sortedNodes.map((node, row) => {
-        const hostTrack = STORY_DATA.tracks.find(t => t.id === node.hostTrack) || STORY_DATA.tracks[0];
+      container.innerHTML = sortedNodes.map((node) => {
+        const hostTrack = TRACKS.find(t => t.id === node.hostTrack) || TRACKS[0];
         const x = hostTrack.x;
-        const y = getRowY(row);
-        const isConvergence = node.tracks.length > 1;
+        const y = getRowY(node.row);
+        const primaryTrack = hostTrack;
+        const isConvergence = node.tracks && node.tracks.length > 1;
 
-        // Visual ring sizes
-        const isLOD1 = node.lod === 1;
-        const ringSize = isLOD1 ? 30 : (isConvergence ? 26 : 22);
-        const innerSize = isLOD1 ? 16 : (isConvergence ? 14 : 10);
+        const haloColor = isConvergence ? '#06b6d4' : primaryTrack.color;
+        const ringBorderColor = primaryTrack.color;
+        const outerSize = isConvergence ? 34 : (node.lod === 1 ? 32 : 26);
+        const middleSize = isConvergence ? 18 : (node.lod === 1 ? 16 : 14);
+        const coreSize = isConvergence ? 7 : (node.lod === 1 ? 6 : 5);
 
-        // Capsule label placement (balance left/right based on track index)
-        const trackIndex = STORY_DATA.tracks.findIndex(t => t.id === node.hostTrack);
-        const placeLeft = trackIndex >= Math.floor(STORY_DATA.tracks.length / 2);
+        // Smart pill placement to avoid collisions
+        let placeLeft = false;
+        const trackIdx = TRACKS.findIndex(t => t.id === node.hostTrack);
+        if (trackIdx === 0) {
+          placeLeft = false;
+        } else if (trackIdx === TRACKS.length - 1) {
+          placeLeft = true;
+        } else {
+          placeLeft = (node.row % 2 === 0);
+        }
 
-        const labelPositionStyle = placeLeft
-          ? 'right: 28px; text-align: right; align-items: flex-end;'
-          : 'left: 28px; text-align: left; align-items: flex-start;';
+        if (node.labelSide === 'left') placeLeft = true;
+        if (node.labelSide === 'right') placeLeft = false;
 
-        const secondaryTrack = isConvergence
-          ? STORY_DATA.tracks.find(t => t.id !== node.hostTrack && node.tracks.includes(t.id))
-          : null;
-        const secondaryColor = secondaryTrack ? secondaryTrack.color : hostTrack.color;
+        const cardWidth = 170;
+        const rayWidth = 22;
+        const pillLeftOffset = placeLeft ? -(cardWidth + rayWidth) : rayWidth;
+        const rayLeft = placeLeft ? -rayWidth : 0;
+
+        const { key: totemKey, text: totemCleanText } = parseTotemOrSymbol(node.totem);
 
         return `
           <div id="node-el-${node.id}"
-               class="timeline-node-group absolute z-10 -translate-x-1/2 -translate-y-1/2 flex items-center"
-               style="left: ${x}px; top: ${y}px;"
+               style="left: ${x}px; top: ${y}px; width: 40px; height: 40px;"
                onmouseenter="handleNodeHover('${node.id}', event)"
                onmouseleave="handleNodeLeave('${node.id}')"
-               onclick="handleNodeClick('${node.id}', event)">
+               onclick="handleNodeClick('${node.id}', event)"
+               class="timeline-node-group absolute -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center cursor-pointer">
 
-            <!-- Pulsing Halo for Convergence / LOD 1 -->
+            <!-- Triple Concentric Radiant Node -->
             <div id="node-halo-${node.id}"
-                 class="node-pulse-halo ${isLOD1 || isConvergence ? '' : 'hidden'} absolute rounded-full pointer-events-none"
-                 style="width: ${ringSize + 22}px; height: ${ringSize + 22}px; border: 2px solid ${hostTrack.color}; opacity: 0.65; transform: translate(-50%, -50%); left: 50%; top: 50%;">
+                 style="width: ${outerSize}px; height: ${outerSize}px; border-color: ${haloColor};"
+                 class="node-outer-halo absolute border border-opacity-70"></div>
+
+            <div style="width: ${middleSize}px; height: ${middleSize}px; border-color: ${ringBorderColor}; box-shadow: 0 0 8px ${ringBorderColor};"
+                 class="node-middle-ring absolute border-2 bg-obsidian-deep/90 flex items-center justify-center">
+              <div style="width: ${coreSize}px; height: ${coreSize}px; color: ${primaryTrack.color};"
+                   class="node-inner-core"></div>
             </div>
 
-            <!-- Central Circular Ring -->
-            <div class="timeline-node-ring relative rounded-full flex items-center justify-center shadow-lg border-2 z-10"
-                 style="width: ${ringSize}px; height: ${ringSize}px; background-color: #121318; border-color: ${hostTrack.color}; color: ${hostTrack.color};">
-              <div class="rounded-full" style="width: ${innerSize}px; height: ${innerSize}px; background: linear-gradient(135deg, ${hostTrack.color}, ${secondaryColor});"></div>
-            </div>
+            <!-- Connector Leader Ray -->
+            <div style="width: ${rayWidth}px; left: ${rayLeft}px; color: ${ringBorderColor};"
+                 class="node-leader-ray absolute top-1/2 -translate-y-1/2 pointer-events-none"></div>
 
-            <!-- Single Line Capsule Pill (Strict 6-10 Chinese characters) -->
-            <div class="absolute flex flex-col pointer-events-auto" style="${labelPositionStyle}">
-              <div id="node-pill-${node.id}"
-                   class="timeline-node-pill px-3 py-1 rounded-full text-xs font-serif font-semibold border shadow-md flex items-center gap-1.5 whitespace-nowrap bg-canvas-card/95 backdrop-blur-md border-canvas-border text-parchment">
-                ${node.shortTitle}
+            <!-- Compact Sleek Event Card (Non-overlapping 170px pill) -->
+            <div id="node-card-pill-${node.id}"
+                 style="width: ${cardWidth}px; left: ${pillLeftOffset}px;"
+                 class="node-card-pill absolute top-1/2 -translate-y-1/2 p-2.5 rounded-xl border border-white/10 transition-all duration-300">
+              
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[9px] font-mono font-bold text-gold/80 tracking-wide truncate max-w-[100px]">
+                  ${node.chapCode}
+                </span>
+                ${isConvergence ? `
+                  <span class="text-[9px] font-serif font-bold text-cyan-300 flex items-center gap-0.5">
+                    ${getIcon('convergence', 'w-2.5 h-2.5')} 汇聚
+                  </span>
+                ` : `
+                  <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${primaryTrack.color};"></span>
+                `}
               </div>
+
+              <h4 class="font-serif font-bold text-xs text-parchment line-clamp-2 mb-1.5 leading-snug">
+                ${node.shortTitle || node.title}
+              </h4>
+
+              <div class="flex items-center gap-1 text-[10px] text-slate-300/90 font-serif">
+                <span class="text-gold shrink-0">${getIcon(totemKey, 'w-3 h-3')}</span>
+                <span class="truncate">${totemCleanText || primaryTrack.name}</span>
+              </div>
+
             </div>
+
           </div>
         `;
       }).join('');
     }
 
-    // In-place performant update without DOM re-creation (Zero flicker guarantee)
+    // ============================================================================
+    // 5. LEFT VERTICAL RULER
+    // ============================================================================
+    function renderLeftVerticalRuler(sortedNodes) {
+      const ruler = document.getElementById('timeline-left-ruler');
+      if (!ruler) return;
+
+      const eras = getNormalizedEras(sortedNodes);
+      const erasHtml = eras.map(era => {
+        const top = getRowY(era.startRow) - 50;
+        const height = Math.max(90, (era.endRow - era.startRow + 1) * ROW_GAP);
+        return `
+          <div style="top: ${top}px; height: ${height}px;"
+               class="absolute left-0 w-full rounded-lg border border-gold/20 bg-gold/5 p-2.5 flex flex-col justify-between pointer-events-auto shadow-sm">
+            <div>
+              <div class="font-cinzel text-xs font-black text-gold mb-0.5">ERA ${era.roman}</div>
+              <div class="font-serif font-bold text-xs text-parchment leading-tight truncate">${era.name}</div>
+            </div>
+            <div class="font-mono text-[10px] text-gold/70 truncate">${era.sub}</div>
+          </div>
+        `;
+      }).join('');
+
+      let ticksHtml = '';
+      const totalRows = sortedNodes.length;
+      for (let r = 0; r < totalRows; r++) {
+        const y = getRowY(r);
+        const node = sortedNodes[r];
+        const chapShort = node ? node.chapCode : '';
+        ticksHtml += `
+          <div style="top: ${y}px;" class="absolute right-0 flex items-center gap-2 -translate-y-1/2">
+            <span class="font-mono text-[10px] text-slate-400 truncate max-w-[80px]">${chapShort}</span>
+            <div class="w-2.5 h-[1.5px] bg-gold/40"></div>
+          </div>
+        `;
+      }
+
+      ruler.innerHTML = erasHtml + ticksHtml;
+    }
+
+    // ============================================================================
+    // 6. VISUAL STATE & INTERACTIVITY UPDATES
+    // ============================================================================
     function updateActiveVisuals(sortedNodes = getSortedNodes()) {
-      const activeNodeId = state.pinnedNodeId || state.hoveredNodeId;
-      const activeNode = activeNodeId ? sortedNodes.find(n => n.id === activeNodeId) : null;
+      const { activeTrackFilter, onlyConvergence, activeCharTrajectory } = state;
 
-      // 1. Update Track Paths
-      STORY_DATA.tracks.forEach(t => {
-        const glowEl = document.getElementById(`track-glow-${t.id}`);
-        const mainEl = document.getElementById(`track-main-${t.id}`);
-        if (!glowEl || !mainEl) return;
-
-        let opacity = 0.88;
-        let strokeWidth = 3.6;
-
-        if (state.trackFilter !== 'all') {
-          opacity = state.trackFilter === t.id ? 1 : 0.12;
-          strokeWidth = state.trackFilter === t.id ? 4.8 : 2.0;
-        } else if (activeNode) {
-          const isParticipating = activeNode.tracks.includes(t.id);
-          opacity = isParticipating ? 1 : 0.16;
-          strokeWidth = isParticipating ? 4.8 : 2.2;
-        } else if (state.trajectoryCharId) {
-          opacity = 0.20;
-        }
-
-        mainEl.setAttribute('stroke-opacity', opacity);
-        mainEl.setAttribute('stroke-width', strokeWidth);
-        glowEl.setAttribute('stroke-opacity', opacity * 0.42);
-        glowEl.setAttribute('stroke-width', strokeWidth * 2.4);
+      ['all', ...TRACKS.map(t => t.id)].forEach(id => {
+        const btn = document.getElementById(`btn-track-${id}`);
+        if (!btn) return;
+        const isActive = activeTrackFilter === id;
+        btn.classList.toggle('ring-1', isActive);
+        btn.classList.toggle('ring-gold', isActive);
+        btn.classList.toggle('bg-white/20', isActive);
       });
 
-      // 2. Update Character Trajectory Spline
-      const trajGroup = document.getElementById('svg-char-trajectory');
-      if (trajGroup) {
-        if (state.trajectoryCharId) {
-          const charNodes = sortedNodes
-            .filter(n => n.characters.includes(state.trajectoryCharId))
-            .sort((a, b) => {
-              const rowA = sortedNodes.indexOf(a);
-              const rowB = sortedNodes.indexOf(b);
-              return rowA - rowB;
-            });
+      const convBtn = document.getElementById('btn-only-convergence');
+      if (convBtn) {
+        convBtn.classList.toggle('ring-1', onlyConvergence);
+        convBtn.classList.toggle('ring-cyan-400', onlyConvergence);
+        convBtn.classList.toggle('bg-cyan-500/20', onlyConvergence);
+      }
 
-          if (charNodes.length > 1) {
-            let trajD = '';
-            charNodes.forEach((n, idx) => {
-              const hostTrack = STORY_DATA.tracks.find(t => t.id === n.hostTrack) || STORY_DATA.tracks[0];
-              const x = hostTrack.x;
-              const y = getRowY(sortedNodes.indexOf(n));
+      TRACKS.forEach(t => {
+        const aura = document.getElementById(`track-aura-${t.id}`);
+        const neon = document.getElementById(`track-neon-${t.id}`);
+        const core = document.getElementById(`track-core-${t.id}`);
+        if (!aura || !neon || !core) return;
 
-              if (idx === 0) {
-                trajD += `M ${x} ${y}`;
-              } else {
-                const prev = charNodes[idx - 1];
-                const prevTrack = STORY_DATA.tracks.find(t => t.id === prev.hostTrack) || STORY_DATA.tracks[0];
-                const px = prevTrack.x;
-                const py = getRowY(sortedNodes.indexOf(prev));
-                const midY = (py + y) / 2;
-                trajD += ` C ${px} ${midY}, ${x} ${midY}, ${x} ${y}`;
-              }
-            });
-            trajGroup.innerHTML = `<path d="${trajD}" class="char-trajectory-line" />`;
-          } else {
-            trajGroup.innerHTML = '';
-          }
+        const isMatch = activeTrackFilter === 'all' || activeTrackFilter === t.id;
+        aura.style.opacity = isMatch ? '0.38' : '0.08';
+        neon.style.opacity = isMatch ? '0.88' : '0.15';
+        core.style.opacity = isMatch ? '0.98' : '0.2';
+      });
+
+      sortedNodes.forEach(node => {
+        const el = document.getElementById(`node-el-${node.id}`);
+        if (!el) return;
+
+        let visible = true;
+        if (activeTrackFilter !== 'all' && (!node.tracks || !node.tracks.includes(activeTrackFilter))) {
+          visible = false;
+        }
+        if (onlyConvergence && (!node.tracks || node.tracks.length < 2)) {
+          visible = false;
+        }
+
+        const isTrajectoryHit = activeCharTrajectory && node.characters && node.characters.includes(activeCharTrajectory);
+        el.style.opacity = visible ? '1' : '0.15';
+        el.style.filter = visible ? 'none' : 'grayscale(80%)';
+        
+        if (isTrajectoryHit) {
+          el.style.opacity = '1';
+          el.style.filter = 'none';
+          el.classList.add('scale-105');
         } else {
-          trajGroup.innerHTML = '';
+          el.classList.remove('scale-105');
+        }
+      });
+
+      renderCharacterTrajectoryPath(sortedNodes);
+    }
+
+    function renderCharacterTrajectoryPath(sortedNodes = getSortedNodes()) {
+      const trajGroup = document.getElementById('svg-char-trajectory');
+      const banner = document.getElementById('trajectory-banner');
+      if (!trajGroup) return;
+
+      if (!state.activeCharTrajectory) {
+        trajGroup.innerHTML = '';
+        banner?.classList.add('hidden');
+        return;
+      }
+
+      const charId = state.activeCharTrajectory;
+      const char = CHARACTERS[charId];
+      const matchingNodes = sortedNodes.filter(n => n.characters && n.characters.includes(charId));
+
+      if (banner && char) {
+        banner.classList.remove('hidden');
+        document.getElementById('traj-char-name').innerText = char.name;
+        document.getElementById('traj-node-count').innerText = matchingNodes.length;
+      }
+
+      if (matchingNodes.length < 2) {
+        trajGroup.innerHTML = '';
+        return;
+      }
+
+      let d = '';
+      for (let i = 0; i < matchingNodes.length; i++) {
+        const node = matchingNodes[i];
+        const host = TRACKS.find(t => t.id === node.hostTrack) || TRACKS[0];
+        const x = host.x;
+        const y = getRowY(node.row);
+
+        if (i === 0) {
+          d += `M ${x} ${y}`;
+        } else {
+          const prevNode = matchingNodes[i - 1];
+          const prevHost = TRACKS.find(t => t.id === prevNode.hostTrack) || TRACKS[0];
+          const px = prevHost.x;
+          const py = getRowY(prevNode.row);
+          const midY = (py + y) / 2;
+          d += ` C ${px} ${midY}, ${x} ${midY}, ${x} ${y}`;
         }
       }
 
-      // 3. Update Node Elements In-Place
-      sortedNodes.forEach(node => {
-        const el = document.getElementById(`node-el-${node.id}`);
-        const pill = document.getElementById(`node-pill-${node.id}`);
-        const halo = document.getElementById(`node-halo-${node.id}`);
-        if (!el || !pill) return;
-
-        const isConvergence = node.tracks.length > 1;
-        const isActive = activeNodeId === node.id;
-        const isPinned = state.pinnedNodeId === node.id;
-        const isTrajectoryHit = state.trajectoryCharId && node.characters.includes(state.trajectoryCharId);
-
-        let isDimmed = false;
-
-        // Filter checks
-        if (state.trackFilter !== 'all' && !node.tracks.includes(state.trackFilter)) {
-          isDimmed = true;
-        }
-        if (state.onlyConvergence && !isConvergence) {
-          isDimmed = true;
-        }
-        if (state.lodFilter === 1 && node.lod !== 1) {
-          isDimmed = true;
-        }
-        if (state.lodFilter === 2 && node.lod === 3) {
-          isDimmed = true;
-        }
-        if (state.trajectoryCharId && !node.characters.includes(state.trajectoryCharId)) {
-          isDimmed = true;
-        }
-
-        el.classList.toggle('opacity-20', isDimmed);
-        el.classList.toggle('opacity-100', !isDimmed);
-        el.classList.toggle('node-active', isActive);
-        el.classList.toggle('z-30', isActive);
-
-        if (halo) {
-          const showHalo = (node.lod === 1 || isConvergence || isTrajectoryHit || isActive) && !isDimmed;
-          halo.classList.toggle('hidden', !showHalo);
-          if (isTrajectoryHit) {
-            halo.style.borderColor = '#fde047';
-          } else {
-            const hostTrack = STORY_DATA.tracks.find(t => t.id === node.hostTrack) || STORY_DATA.tracks[0];
-            halo.style.borderColor = hostTrack.color;
-          }
-        }
-
-        pill.textContent = (isPinned ? '📌 ' : '') + node.shortTitle;
-        pill.classList.toggle('border-amber-400', isActive || isPinned);
-        pill.classList.toggle('text-amber-200', isActive || isPinned);
-        pill.classList.toggle('scale-[1.04]', isActive || isPinned);
-      });
-    }
-
-    function renderAll() {
-      const sortedNodes = getSortedNodes();
-      renderTopTrackHeaders();
-      renderTracksLegend();
-      renderEraTabs();
-      renderLeftVerticalRuler(sortedNodes);
-      renderSVGTracksAndGuides(sortedNodes);
-      renderTimelineNodes(sortedNodes);
-      initCharacterSelectOptions();
+      trajGroup.innerHTML = `
+        <path d="${d}" fill="none" stroke="#fbbf24" stroke-width="3"
+              class="char-trajectory-glow" />
+      `;
     }
 
     // ============================================================================
-    // POPOVER (PREVIEW & PINNED) LOGIC
+    // 7. POPOVER & PINNING LOGIC
     // ============================================================================
-
     function handleNodeHover(nodeId, event) {
       if (state.pinnedNodeId) return;
-      state.hoveredNodeId = nodeId;
-      showNodePopover(nodeId, event, false);
-      updateActiveVisuals();
+      showNodePopover(nodeId, event);
     }
 
     function handleNodeLeave(nodeId) {
       if (state.pinnedNodeId) return;
-      state.hoveredNodeId = null;
       hideNodePopover();
-      updateActiveVisuals();
     }
 
     function handleNodeClick(nodeId, event) {
@@ -1155,466 +1540,663 @@
         unpinNodePopover();
       } else {
         state.pinnedNodeId = nodeId;
-        state.hoveredNodeId = null;
         showNodePopover(nodeId, event, true);
-        updateActiveVisuals();
       }
+    }
+
+    function showNodePopover(nodeId, event, isPinned = false) {
+      const popover = document.getElementById('node-popover');
+      const backdrop = document.getElementById('popover-backdrop');
+      const sortedNodes = getSortedNodes();
+      const node = sortedNodes.find(n => n.id === nodeId);
+      if (!popover || !node) return;
+
+      const host = TRACKS.find(t => t.id === node.hostTrack) || TRACKS[0];
+      const { key: totemKey, text: totemCleanText } = parseTotemOrSymbol(node.totem);
+
+      document.getElementById('pop-chapter').innerText = node.chapCode || node.chapter;
+      
+      const tracksContainer = document.getElementById('pop-tracks');
+      tracksContainer.innerHTML = (node.tracks || [node.hostTrack]).map(tid => {
+        const t = TRACKS.find(tr => tr.id === tid);
+        if (!t) return '';
+        return `<span class="px-1.5 py-0.5 rounded text-[10px] font-serif border ${t.badgeClass}">${t.name}</span>`;
+      }).join('');
+
+      const pinBadge = document.getElementById('pop-pin-badge');
+      if (isPinned) {
+        pinBadge.classList.remove('hidden');
+        backdrop?.classList.remove('hidden');
+      } else {
+        pinBadge.classList.add('hidden');
+        backdrop?.classList.add('hidden');
+      }
+
+      document.getElementById('pop-title').innerText = node.title;
+      document.getElementById('pop-totem').innerHTML = renderTotemBadge(node.totem);
+      
+      const chargeEl = document.getElementById('pop-charge');
+      if (chargeEl && node.valueCharge) {
+        chargeEl.innerText = node.valueCharge;
+        chargeEl.classList.remove('hidden');
+      } else if (chargeEl) {
+        chargeEl.classList.add('hidden');
+      }
+
+      document.getElementById('pop-summary').innerText = node.summary;
+      
+      const quoteContainer = document.getElementById('pop-quote-container');
+      const quoteEl = document.getElementById('pop-quote');
+      if (node.quote && node.quote.trim()) {
+        quoteEl.innerText = `“${node.quote}”`;
+        quoteContainer?.classList.remove('hidden');
+      } else {
+        quoteContainer?.classList.add('hidden');
+      }
+
+      const charsContainer = document.getElementById('pop-characters');
+      charsContainer.innerHTML = (node.characters || []).map(cid => {
+        const c = CHARACTERS[cid];
+        const name = c ? c.name : cid;
+        return `
+          <button onclick="event.stopPropagation(); openCharacterModal('${cid}')"
+                  class="px-2 py-1 rounded bg-white/10 hover:bg-gold/20 text-parchment hover:text-gold text-xs font-serif transition flex items-center gap-1 border border-white/10">
+            ${getIcon('users', 'w-3 h-3')}
+            <span>${name}</span>
+          </button>
+        `;
+      }).join('');
+
+      const clickX = event.clientX;
+      const clickY = event.clientY;
+
+      let popX = clickX + 20;
+      let popY = clickY - 20;
+      if (popX + 384 > window.innerWidth) popX = clickX - 400;
+      if (popY + 380 > window.innerHeight) popY = window.innerHeight - 400;
+      if (popX < 10) popX = 10;
+      if (popY < 70) popY = 70;
+
+      popover.style.left = `${popX}px`;
+      popover.style.top = `${popY}px`;
+      popover.classList.remove('hidden');
+    }
+
+    function hideNodePopover() {
+      if (state.pinnedNodeId) return;
+      document.getElementById('node-popover')?.classList.add('hidden');
+      document.getElementById('popover-backdrop')?.classList.add('hidden');
     }
 
     function unpinNodePopover() {
       state.pinnedNodeId = null;
-      state.hoveredNodeId = null;
       hideNodePopover();
-      updateActiveVisuals();
     }
-
-    function showNodePopover(nodeId, event, isPinned) {
-      const node = STORY_DATA.nodes.find(n => n.id === nodeId);
-      const popover = document.getElementById('node-popover');
-      if (!node || !popover) return;
-
-      // Populate Popover Contents
-      document.getElementById('popover-time').textContent = node.timeLabel;
-      document.getElementById('popover-value-charge').textContent = node.valueCharge || '极性不变';
-      document.getElementById('popover-title').textContent = node.title;
-      document.getElementById('popover-summary').textContent = node.summary;
-      document.getElementById('popover-totem').textContent = node.totem || '常规意象';
-
-      const quoteBox = document.getElementById('popover-quote-box');
-      if (node.quote) {
-        document.getElementById('popover-quote').textContent = node.quote;
-        quoteBox.classList.remove('hidden');
-      } else {
-        quoteBox.classList.add('hidden');
-      }
-
-      // Track badges
-      const tracksEl = document.getElementById('popover-tracks');
-      tracksEl.innerHTML = node.tracks.map(tid => {
-        const t = STORY_DATA.tracks.find(tr => tr.id === tid);
-        if (!t) return '';
-        return `<span class="px-2 py-0.5 rounded text-[10px] font-serif border font-semibold" style="background-color: ${t.color}15; border-color: ${t.color}40; color: ${t.color};">${t.icon} ${t.name}</span>`;
-      }).join('');
-
-      // Character pills
-      const charsEl = document.getElementById('popover-characters');
-      charsEl.innerHTML = node.characters.map(cid => {
-        const c = STORY_DATA.characters[cid];
-        const name = c ? c.name : cid;
-        return `
-          <button onclick="openCharacterModal('${cid}', event)" class="pointer-events-auto px-2 py-0.5 rounded bg-canvas-card hover:bg-amber-500/20 text-stone-300 hover:text-amber-200 border border-canvas-border hover:border-amber-500/40 text-[11px] transition-all">
-            👤 ${name}
-          </button>
-        `;
-      }).join('');
-
-      // Pin badge & close button
-      const pinBadge = document.getElementById('popover-pin-badge');
-      const closeBtn = document.getElementById('popover-close-btn');
-
-      if (isPinned) {
-        pinBadge.classList.remove('hidden');
-        closeBtn.classList.remove('hidden');
-        popover.classList.remove('pointer-events-none');
-        popover.classList.add('pointer-events-auto');
-      } else {
-        pinBadge.classList.add('hidden');
-        closeBtn.classList.add('hidden');
-        popover.classList.remove('pointer-events-auto');
-        popover.classList.add('pointer-events-none');
-      }
-
-      // Positioning Popover
-      popover.classList.remove('hidden');
-
-      const nodeEl = document.getElementById(`node-el-${nodeId}`);
-      if (nodeEl) {
-        const rect = nodeEl.getBoundingClientRect();
-        const popW = popover.offsetWidth || 360;
-        const popH = popover.offsetHeight || 280;
-
-        let left = rect.right + 18;
-        let top = rect.top - 20;
-
-        // Boundary checks
-        if (left + popW > window.innerWidth - 20) {
-          left = rect.left - popW - 18;
-        }
-        if (top + popH > window.innerHeight - 20) {
-          top = window.innerHeight - popH - 20;
-        }
-        if (top < 70) top = 70;
-
-        popover.style.left = `${left}px`;
-        popover.style.top = `${top}px`;
-      }
-    }
-
-    function hideNodePopover() {
-      const popover = document.getElementById('node-popover');
-      if (popover && !state.pinnedNodeId) {
-        popover.classList.add('hidden');
-      }
-    }
-
-    // Auto-dismiss popover on window blur, ESC, or clicking outside
-    window.addEventListener('blur', () => {
-      if (!state.pinnedNodeId) hideNodePopover();
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        if (state.pinnedNodeId) unpinNodePopover();
-        closeCharacterModal();
-        const drawer = document.getElementById('character-drawer');
-        if (drawer && !drawer.classList.contains('hidden')) toggleCharacterDrawer();
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (state.pinnedNodeId && !e.target.closest('#node-popover') && !e.target.closest('.timeline-node-group')) {
-        unpinNodePopover();
-      }
-    });
 
     // ============================================================================
-    // CHARACTER MODAL & DRAWER
+    // 8. CHARACTER DOSSIER & MODAL LOGIC
     // ============================================================================
-
-    function openCharacterModal(charId, event) {
-      if (event) event.stopPropagation();
-      state.modalCharId = charId;
-      const c = STORY_DATA.characters[charId];
-      const modal = document.getElementById('character-modal');
-      if (!c || !modal) return;
-
-      document.getElementById('modal-char-name').textContent = c.name;
-      document.getElementById('modal-char-en').textContent = c.en || '';
-      document.getElementById('modal-char-faction').textContent = c.faction || '核心阵营';
-      document.getElementById('modal-char-arc').textContent = c.arc || '常态 (+) ➔ 破局 (++)';
-      document.getElementById('modal-char-totem').textContent = `🏺 象征信物: ${c.totem || '未知'}`;
-
-      const tagsEl = document.getElementById('modal-char-tags');
-      tagsEl.innerHTML = (c.tags || []).map(t => `<span class="px-2 py-0.5 rounded bg-canvas-card border border-canvas-border text-stone-300 text-[11px] font-mono">#${t}</span>`).join('');
-
-      const quoteBox = document.getElementById('modal-char-quote-box');
-      if (c.quote) {
-        document.getElementById('modal-char-quote').textContent = c.quote;
-        quoteBox.classList.remove('hidden');
-      } else {
-        quoteBox.classList.add('hidden');
-      }
-
-      document.getElementById('modal-char-bio').textContent = c.bio || '暂无详细生平描述。';
-
-      const relsEl = document.getElementById('modal-char-relations');
-      relsEl.innerHTML = (c.relations || []).map(relId => {
-        const rc = STORY_DATA.characters[relId];
-        const rName = rc ? rc.name : relId;
-        return `
-          <button onclick="openCharacterModal('${relId}', event)" class="px-2 py-1 rounded bg-canvas-card hover:bg-amber-500/20 text-stone-300 hover:text-amber-200 border border-canvas-border text-[11px] transition-all">
-            👤 ${rName}
-          </button>
-        `;
-      }).join('');
-
-      modal.classList.remove('hidden');
-    }
-
-    function closeCharacterModal() {
-      const modal = document.getElementById('character-modal');
-      if (modal) modal.classList.add('hidden');
-      state.modalCharId = null;
-    }
-
-    function trackFromModal() {
-      if (state.modalCharId) {
-        setCharacterTrajectory(state.modalCharId);
-        closeCharacterModal();
-      }
-    }
-
     function toggleCharacterDrawer() {
       const drawer = document.getElementById('character-drawer');
       if (!drawer) return;
-      drawer.classList.toggle('hidden');
-      if (!drawer.classList.contains('hidden')) {
-        renderCharacterDrawerList();
-      }
+      drawer.classList.toggle('translate-x-full');
     }
 
-    function renderCharacterDrawerList(filter = '') {
+    function initCharacterRoster() {
+      const select = document.getElementById('char-trajectory-select');
+      const tabs = document.getElementById('drawer-gen-tabs');
+      const list = document.getElementById('drawer-char-list');
+      if (!select || !tabs || !list) return;
+
+      let optionsHtml = '<option value="">全景 (无追踪)</option>';
+      Object.values(CHARACTERS).forEach(c => {
+        optionsHtml += `<option value="${c.id}">${c.name} (${c.faction || c.genLabel || '主要人物'})</option>`;
+      });
+      select.innerHTML = optionsHtml;
+
+      // Extract unique factions / generations
+      const factions = new Set();
+      Object.values(CHARACTERS).forEach(c => {
+        if (c.faction) factions.add(c.faction);
+        else if (c.genLabel) factions.add(c.genLabel);
+      });
+
+      const tabsData = [{ id: 'all', label: '全部' }];
+      Array.from(factions).slice(0, 8).forEach(f => {
+        tabsData.push({ id: f, label: f });
+      });
+
+      tabs.innerHTML = tabsData.map(g => `
+        <button onclick="filterDrawerChars('${g.id}')"
+                class="px-2.5 py-1 rounded text-slate-400 hover:text-white transition whitespace-nowrap">
+          ${g.label}
+        </button>
+      `).join('');
+
+      renderDrawerCharList('all');
+    }
+
+    function filterDrawerChars(filterKey) {
+      renderDrawerCharList(filterKey);
+    }
+
+    function renderDrawerCharList(filterKey) {
       const list = document.getElementById('drawer-char-list');
       if (!list) return;
 
-      const chars = Object.values(STORY_DATA.characters);
-      const query = filter.trim().toLowerCase();
-
-      const filtered = chars.filter(c => {
-        if (!query) return true;
-        return c.name.toLowerCase().includes(query) ||
-               (c.en && c.en.toLowerCase().includes(query)) ||
-               (c.faction && c.faction.toLowerCase().includes(query)) ||
-               (c.bio && c.bio.toLowerCase().includes(query));
+      const chars = Object.values(CHARACTERS).filter(c => {
+        if (filterKey === 'all') return true;
+        return (c.faction === filterKey) || (c.genLabel === filterKey);
       });
 
-      list.innerHTML = filtered.map(c => {
-        const isTracking = state.trajectoryCharId === c.id;
-        const count = STORY_DATA.nodes.filter(n => n.characters.includes(c.id)).length;
-
+      list.innerHTML = chars.map(c => {
+        const symbolStr = c.symbol || c.totem || '';
+        const { key: symbolKey, text: symbolText } = parseTotemOrSymbol(symbolStr);
         return `
-          <div class="p-3 rounded-xl bg-canvas-card border ${isTracking ? 'border-amber-400 bg-amber-500/10' : 'border-canvas-border'} hover:border-amber-500/50 transition-all shadow-sm">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h4 class="font-serif font-bold text-sm text-amber-200">${c.name}</h4>
-                <div class="text-[11px] font-mono text-stone-400">${c.faction || ''}</div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button onclick="setCharacterTrajectory('${c.id}'); toggleCharacterDrawer();" class="px-2.5 py-1 rounded text-xs font-semibold ${isTracking ? 'bg-amber-400 text-stone-900' : 'bg-amber-500/20 text-amber-300 hover:bg-amber-500/30'} transition-colors">
-                  ${isTracking ? '追踪中' : '✨ 轨迹'}
-                </button>
-                <button onclick="openCharacterModal('${c.id}', event)" class="px-2 py-1 rounded bg-canvas-bg hover:bg-canvas-border text-stone-300 text-xs transition-colors">
-                  详情
-                </button>
-              </div>
+          <div onclick="openCharacterModal('${c.id}')"
+               class="p-3.5 rounded-xl obsidian-glass hover:border-gold/50 cursor-pointer transition">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-mono text-gold px-1.5 py-0.5 rounded bg-gold/10 border border-gold/30">
+                ${c.faction || c.genLabel || '人物档案'}
+              </span>
+              <span class="text-[10px] font-mono text-slate-400">${c.lifespan || c.arc || ''}</span>
             </div>
-            <div class="mt-2 text-[11px] text-stone-400 line-clamp-2">${c.bio || ''}</div>
-            <div class="mt-2 flex items-center justify-between text-[10px] text-stone-500 font-mono">
-              <span>参与 ${count} 个叙事节拍</span>
-              <span class="truncate max-w-[180px]">${c.totem || ''}</span>
+            <h4 class="font-serif font-black text-sm text-parchment">${c.name}</h4>
+            <div class="text-[10px] font-cinzel text-gold/70 mb-2">${c.spanish || c.en || ''}</div>
+            <div class="text-xs text-slate-300 flex items-center gap-1.5 mb-2">
+              <span class="text-gold">${getIcon(symbolKey, 'w-3.5 h-3.5')}</span>
+              <span class="truncate">${symbolText || '标志信物'}</span>
             </div>
+            <p class="text-xs text-slate-400 line-clamp-2 italic font-serif">“${c.quote || c.bio || ''}”</p>
           </div>
         `;
       }).join('');
     }
 
-    // ============================================================================
-    // CONTROLS & INTERACTIVITY
-    // ============================================================================
+    function openCharacterModal(charId) {
+      const c = CHARACTERS[charId];
+      if (!c) return;
 
-    function setChronology(mode) {
-      state.chronology = mode;
-      const btnF = document.getElementById('btn-chrono-fabula');
-      const btnS = document.getElementById('btn-chrono-syuzhet');
-
-      if (mode === 'fabula') {
-        btnF.className = 'px-2.5 py-1 rounded-md text-xs font-medium transition-all bg-amber-500/20 text-amber-300 border border-amber-500/30';
-        btnS.className = 'px-2.5 py-1 rounded-md text-xs font-medium transition-all text-stone-400 hover:text-stone-200';
+      const modal = document.getElementById('character-modal');
+      document.getElementById('modal-char-gen').innerText = c.faction || c.genLabel || '人物阵营';
+      document.getElementById('modal-char-lifespan').innerText = c.lifespan || c.arc || '';
+      document.getElementById('modal-char-name').innerText = c.name;
+      document.getElementById('modal-char-spanish').innerText = c.spanish || c.en || '';
+      document.getElementById('modal-char-symbol').innerHTML = renderTotemBadge(c.symbol || c.totem || '');
+      
+      const quoteBox = document.getElementById('modal-quote-box');
+      const quoteEl = document.getElementById('modal-char-quote');
+      if (c.quote && c.quote.trim()) {
+        quoteEl.innerText = `“${c.quote}”`;
+        quoteBox?.classList.remove('hidden');
       } else {
-        btnS.className = 'px-2.5 py-1 rounded-md text-xs font-medium transition-all bg-amber-500/20 text-amber-300 border border-amber-500/30';
-        btnF.className = 'px-2.5 py-1 rounded-md text-xs font-medium transition-all text-stone-400 hover:text-stone-200';
+        quoteBox?.classList.add('hidden');
       }
 
-      renderAll();
+      document.getElementById('modal-char-bio').innerText = c.bio || '暂无生平详述';
+
+      const sortedNodes = getSortedNodes();
+      const count = sortedNodes.filter(n => n.characters && n.characters.includes(charId)).length;
+      document.getElementById('modal-char-events-count').innerText = count;
+
+      const traceBtn = document.getElementById('modal-btn-trace');
+      traceBtn.onclick = () => {
+        setCharacterTrajectory(charId);
+        closeCharacterModal();
+      };
+
+      const relsContainer = document.getElementById('modal-char-relations');
+      if (c.relations && typeof c.relations === 'object') {
+        relsContainer.innerHTML = Object.entries(c.relations).map(([relType, relTarget]) => {
+          const targetName = Array.isArray(relTarget) ? relTarget.map(tid => CHARACTERS[tid]?.name || tid).join(', ') : (CHARACTERS[relTarget]?.name || relTarget);
+          return `
+            <div class="p-2 rounded bg-white/5 border border-white/5 flex items-center justify-between">
+              <span class="text-slate-400">${relType}</span>
+              <span class="text-parchment font-serif font-medium truncate max-w-[140px]">${targetName}</span>
+            </div>
+          `;
+        }).join('');
+      } else {
+        relsContainer.innerHTML = '<span class="text-slate-500">无特殊关联记载</span>';
+      }
+
+      modal.classList.remove('hidden');
     }
 
-    function setTrackFilter(trackId) {
-      state.trackFilter = trackId;
-      renderTracksLegend();
-      updateActiveVisuals();
+    function closeCharacterModal() {
+      document.getElementById('character-modal')?.classList.add('hidden');
     }
 
-    function setLodFilter(lod) {
-      state.lodFilter = lod;
-      ['all', 1, 2].forEach(l => {
-        const btn = document.getElementById(l === 'all' ? 'lod-filter-all' : `lod-filter-l${l}`);
-        if (!btn) return;
-        if (state.lodFilter === l) {
-          btn.className = 'px-2 py-0.5 rounded text-xs font-medium bg-canvas-card text-amber-200 border border-amber-500/30';
-        } else {
-          btn.className = 'px-2 py-0.5 rounded text-xs font-medium text-stone-400 hover:text-stone-200';
+    // ============================================================================
+    // 9. HOMONYM & THEMATIC ANALYSIS MODAL
+    // ============================================================================
+    function openHomonymModal() {
+      const modal = document.getElementById('homonym-modal');
+      const chars = Object.values(CHARACTERS);
+
+      // Distribute characters or thematic groups into 3 columns
+      const col1 = chars.slice(0, Math.ceil(chars.length / 3));
+      const col2 = chars.slice(Math.ceil(chars.length / 3), Math.ceil((chars.length * 2) / 3));
+      const col3 = chars.slice(Math.ceil((chars.length * 2) / 3));
+
+      const renderItems = (items) => items.map(item => `
+        <div onclick="openCharacterModal('${item.id}')" class="p-3 rounded-xl obsidian-glass border border-white/5 hover:border-gold/40 cursor-pointer transition">
+          <div class="text-[10px] font-mono text-gold mb-1">${item.faction || item.genLabel || '核心角色'}</div>
+          <div class="font-serif font-black text-xs text-parchment mb-1">${item.name}</div>
+          <p class="text-[11px] text-slate-400 font-sans leading-relaxed line-clamp-2">${item.lifespan || item.arc || item.bio || ''}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('homonym-aurelianos').innerHTML = renderItems(col1);
+      document.getElementById('homonym-arcadios').innerHTML = renderItems(col2);
+      document.getElementById('homonym-women').innerHTML = renderItems(col3);
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeHomonymModal() {
+      document.getElementById('homonym-modal')?.classList.add('hidden');
+    }
+
+    // ============================================================================
+    // 10. GENEALOGY / RELATIONSHIP COMPLETE TREE MODAL (PAN & ZOOM)
+    // ============================================================================
+    let treeState = { zoom: 1.0, panX: 40, panY: 40 };
+
+    function openGenealogyModal() {
+      const modal = document.getElementById('genealogy-modal');
+      modal.classList.remove('hidden');
+      renderGenealogyCanvas();
+      applyTreeTransform();
+    }
+
+    function closeGenealogyModal() {
+      document.getElementById('genealogy-modal')?.classList.add('hidden');
+    }
+
+    function setTreeZoom(delta) {
+      treeState.zoom = Math.max(0.4, Math.min(2.0, treeState.zoom + delta));
+      applyTreeTransform();
+    }
+
+    function resetTreeZoom() {
+      treeState.zoom = 1.0;
+      treeState.panX = 40;
+      treeState.panY = 40;
+      applyTreeTransform();
+    }
+
+    function applyTreeTransform() {
+      const canvas = document.getElementById('tree-canvas');
+      const text = document.getElementById('tree-zoom-text');
+      if (!canvas || !text) return;
+      canvas.style.transform = `translate(${treeState.panX}px, ${treeState.panY}px) scale(${treeState.zoom})`;
+      text.innerText = `${Math.round(treeState.zoom * 100)}%`;
+    }
+
+    function renderGenealogyCanvas() {
+      const axisLayer = document.getElementById('tree-axis-layer');
+      const svgLayer = document.getElementById('tree-svg-layer');
+      const nodesLayer = document.getElementById('tree-nodes-layer');
+      if (!axisLayer || !svgLayer || !nodesLayer) return;
+
+      const chars = Object.values(CHARACTERS);
+      if (chars.length === 0) return;
+
+      const cols = 4;
+      const colWidth = 240;
+      const rowHeight = 140;
+      const startX = 80;
+      const startY = 80;
+
+      const treeNodes = chars.map((c, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = startX + col * colWidth;
+        const y = startY + row * rowHeight;
+        return { ...c, x, y };
+      });
+
+      const numRows = Math.ceil(chars.length / cols);
+      let axisHtml = '';
+      for (let r = 0; r < numRows; r++) {
+        const y = startY + r * rowHeight;
+        axisHtml += `
+          <div style="top: ${y}px;" class="absolute left-6 right-6 border-b border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-500">
+            <span>人物梯队 #${r + 1}</span>
+          </div>
+        `;
+      }
+      axisLayer.innerHTML = axisHtml;
+
+      // Build relationship links
+      const links = [];
+      treeNodes.forEach(src => {
+        if (src.relations && typeof src.relations === 'object') {
+          Object.values(src.relations).forEach(target => {
+            const targets = Array.isArray(target) ? target : [target];
+            targets.forEach(tgtId => {
+              const dst = treeNodes.find(n => n.id === tgtId);
+              if (dst && src.id !== dst.id) {
+                links.push([src, dst]);
+              }
+            });
+          });
         }
       });
+
+      let svgHtml = '';
+      links.forEach(([s, d]) => {
+        const midY = (s.y + d.y) / 2;
+        svgHtml += `
+          <path d="M ${s.x + 80} ${s.y + 24} C ${s.x + 80} ${midY}, ${d.x + 80} ${midY}, ${d.x + 80} ${d.y + 24}"
+                fill="none" stroke="rgba(212, 168, 83, 0.4)" stroke-width="1.8" />
+        `;
+      });
+      svgLayer.innerHTML = svgHtml;
+
+      nodesLayer.innerHTML = treeNodes.map(n => `
+        <div onclick="openCharacterModal('${n.id}')"
+             style="left: ${n.x}px; top: ${n.y}px;"
+             class="absolute w-44 p-2.5 rounded-xl obsidian-glass border border-gold/40 text-parchment hover:border-gold hover:scale-105 transition cursor-pointer text-center shadow-lg">
+          <div class="text-[9px] font-mono text-gold/70 mb-0.5 truncate">${n.faction || n.genLabel || '人物档案'}</div>
+          <div class="font-serif font-bold text-xs truncate">${n.name}</div>
+        </div>
+      `).join('');
+    }
+
+    // ============================================================================
+    // 11. STATIC AMBIENT PARTICLES (FIXED CANVAS LOOP)
+    // ============================================================================
+    function initSceneryEffects() {
+      const canvas = document.getElementById('stardust-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      for (let i = 0; i < 40; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          radius: Math.random() * 1.5 + 0.6,
+          isButterfly: i % 4 === 0,
+          speedY: -(Math.random() * 0.35 + 0.1),
+          speedX: (Math.random() - 0.5) * 0.3,
+          opacity: Math.random() * 0.5 + 0.2,
+          pulse: Math.random() * Math.PI * 2
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        particles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.pulse += 0.03;
+          if (p.y < -10) p.y = h + 10;
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+
+          const currentOpacity = p.opacity * (0.6 + 0.4 * Math.sin(p.pulse));
+
+          if (p.isButterfly) {
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.fillStyle = `rgba(251, 191, 36, ${currentOpacity * 0.8})`;
+            ctx.beginPath();
+            const wingAngle = Math.sin(p.pulse * 3) * 3;
+            ctx.ellipse(-2, 0, 3, Math.abs(wingAngle) + 1, 0, 0, Math.PI * 2);
+            ctx.ellipse(2, 0, 3, Math.abs(wingAngle) + 1, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          } else {
+            ctx.fillStyle = `rgba(212, 168, 83, ${currentOpacity})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    // ============================================================================
+    // 12. ERA OBSERVER & LIVE CHAPTER SYNC
+    // ============================================================================
+    function initEraMasterCardObserver(sortedNodes) {
+      const viewport = document.getElementById('timeline-viewport');
+      if (!viewport) return;
+
+      const eras = getNormalizedEras(sortedNodes);
+      const totalRows = sortedNodes.length;
+
+      viewport.addEventListener('scroll', () => {
+        const scrollTop = viewport.scrollTop;
+        const centerRow = Math.max(0, Math.min(totalRows - 1, Math.round((scrollTop + viewport.clientHeight / 2 - START_Y) / ROW_GAP)));
+        
+        const currentEra = eras.find(e => centerRow >= e.startRow && centerRow <= e.endRow) || eras[0];
+        if (currentEra && currentEra.id !== state.currentEraId) {
+          state.currentEraId = currentEra.id;
+          
+          const romanEl = document.getElementById('era-card-roman');
+          const nameEl = document.getElementById('era-card-name');
+          const subEl = document.getElementById('era-card-sub');
+          if (romanEl) romanEl.innerText = currentEra.roman;
+          if (nameEl) nameEl.innerText = currentEra.name;
+          if (subEl) subEl.innerText = currentEra.sub;
+
+          document.querySelectorAll('.chapter-nav-item').forEach((el, idx) => {
+            el.classList.toggle('active', (idx + 1) === currentEra.id);
+          });
+        }
+      });
+    }
+
+    function initChapterQuickNav(sortedNodes) {
+      const container = document.getElementById('chapter-quick-nav');
+      if (!container) return;
+
+      const eras = getNormalizedEras(sortedNodes);
+      container.innerHTML = `
+        <div class="text-[9px] font-cinzel tracking-[0.2em] text-slate-400 uppercase font-semibold mb-1">
+          CHAPTERS
+        </div>
+        ` + eras.map((era, idx) => `
+          <div class="chapter-nav-item ${idx === 0 ? 'active' : ''}" onclick="scrollToEra(${era.id})">
+            <span class="text-[10px] font-cinzel text-gold font-bold">${era.roman} · ${era.sub || ''}</span>
+            <span class="text-xs font-serif text-slate-300 truncate">${era.name}</span>
+          </div>
+        `).join('');
+    }
+
+    function scrollToEra(eraId) {
+      const sortedNodes = getSortedNodes();
+      const eras = getNormalizedEras(sortedNodes);
+      const era = eras.find(e => e.id === eraId);
+      if (!era) return;
+      const targetY = getRowY(era.startRow) - 100;
+      document.getElementById('timeline-viewport')?.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: 'smooth'
+      });
+    }
+
+    function scrollToNextEra() {
+      const sortedNodes = getSortedNodes();
+      const eras = getNormalizedEras(sortedNodes);
+      let nextId = state.currentEraId + 1;
+      if (nextId > eras.length) nextId = 1;
+      scrollToEra(nextId);
+    }
+
+    // Controls
+    function setTrackFilter(trackId) {
+      state.activeTrackFilter = trackId;
       updateActiveVisuals();
     }
 
     function toggleOnlyConvergence() {
       state.onlyConvergence = !state.onlyConvergence;
-      const btn = document.getElementById('lod-filter-conv');
-      if (btn) {
-        if (state.onlyConvergence) {
-          btn.className = 'px-2 py-0.5 rounded text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold';
-        } else {
-          btn.className = 'px-2 py-0.5 rounded text-xs font-medium text-stone-400 hover:text-stone-200';
-        }
-      }
       updateActiveVisuals();
     }
 
     function setCharacterTrajectory(charId) {
-      state.trajectoryCharId = charId;
-      const sel = document.getElementById('char-trajectory-select');
-      if (sel) sel.value = charId;
-      const banner = document.getElementById('trajectory-banner');
-      const clearBtn = document.getElementById('btn-clear-traj');
-
-      if (charId && STORY_DATA.characters[charId]) {
-        const c = STORY_DATA.characters[charId];
-        const nodes = STORY_DATA.nodes.filter(n => n.characters.includes(charId));
-        document.getElementById('traj-char-name').textContent = c.name;
-        document.getElementById('traj-char-name').onclick = () => openCharacterModal(charId);
-        document.getElementById('traj-node-count').textContent = nodes.length;
-        document.getElementById('traj-open-card-btn').onclick = () => openCharacterModal(charId);
-
-        banner.classList.remove('hidden');
-        banner.classList.add('flex');
-        if (clearBtn) clearBtn.classList.remove('hidden');
-
-        if (nodes.length > 0) {
-          const sorted = getSortedNodes();
-          const firstIdx = sorted.findIndex(n => n.characters.includes(charId));
-          if (firstIdx !== -1) scrollToRow(firstIdx);
-        }
-      } else {
-        banner.classList.add('hidden');
-        banner.classList.remove('flex');
-        if (clearBtn) clearBtn.classList.add('hidden');
-      }
-
+      state.activeCharTrajectory = charId || null;
+      const select = document.getElementById('char-trajectory-select');
+      if (select) select.value = charId || '';
       updateActiveVisuals();
     }
 
-    function initCharacterSelectOptions() {
-      const sel = document.getElementById('char-trajectory-select');
-      if (!sel) return;
-      sel.innerHTML = '<option value="" class="bg-[#181a22] text-stone-400">选择人物/信物...</option>' +
-        Object.values(STORY_DATA.characters).map(c => `
-          <option value="${c.id}" class="bg-[#181a22] text-parchment" ${state.trajectoryCharId === c.id ? 'selected' : ''}>${c.name}</option>
-        `).join('');
-    }
-
-    function scrollToRow(row) {
-      const y = getRowY(row);
-      const viewport = document.getElementById('timeline-viewport');
-      if (viewport) {
-        viewport.scrollTo({ top: Math.max(0, y - 220), behavior: 'smooth' });
-      }
+    function toggleChronology() {
+      state.chronology = (state.chronology === 'fabula') ? 'syuzhet' : 'fabula';
+      const label = document.getElementById('chrono-label');
+      if (label) label.innerText = (state.chronology === 'fabula') ? '物理时序' : '叙事时序';
+      renderAll();
     }
 
     function changeZoom(delta) {
-      state.zoom = Math.min(1.8, Math.max(0.6, state.zoom + delta));
+      state.zoomLevel = Math.max(0.6, Math.min(1.6, state.zoomLevel + delta));
       applyZoom();
     }
 
-    function resetZoomAndScroll() {
-      state.zoom = 1.0;
+    function resetZoom() {
+      state.zoomLevel = 1.0;
       applyZoom();
-      const viewport = document.getElementById('timeline-viewport');
-      if (viewport) viewport.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
     }
 
     function applyZoom() {
       const stage = document.getElementById('timeline-stage');
-      const text = document.getElementById('zoom-text');
-      if (stage) stage.style.transform = `scale(${state.zoom})`;
-      if (text) text.textContent = `${Math.round(state.zoom * 100)}%`;
+      const label = document.getElementById('zoom-label');
+      if (!stage || !label) return;
+      stage.style.transform = `scale(${state.zoomLevel})`;
+      label.innerText = `${Math.round(state.zoomLevel * 100)}%`;
+      syncTrackHeadersPosition();
     }
 
-    // Viewport Pan/Drag
-    function initViewportPan() {
-      const viewport = document.getElementById('timeline-viewport');
-      if (!viewport) return;
+    function mountStaticIcons() {
+      const setIcon = (id, iconName) => {
+        const el = document.getElementById(id);
+        if (el && SVG_ICONS[iconName]) el.innerHTML = SVG_ICONS[iconName];
+      };
+      setIcon('icon-chrono-btn', 'chrono');
+      setIcon('icon-users-btn', 'users');
+      setIcon('icon-tree-btn', 'tree');
+      setIcon('icon-compass-btn', 'compass');
+      setIcon('icon-zoomin-btn', 'zoom-in');
+      setIcon('icon-zoomout-btn', 'zoom-out');
+      setIcon('icon-traj-flame', 'trajectory');
+      setIcon('icon-traj-close', 'close');
+      setIcon('icon-pop-pinned', 'pinned');
+      setIcon('icon-pop-close', 'close');
+      setIcon('icon-pop-users', 'users');
+      setIcon('icon-drawer-users', 'users');
+      setIcon('icon-drawer-close', 'close');
+      setIcon('icon-modal-close', 'close');
+      setIcon('icon-modal-trace', 'trajectory');
+      setIcon('icon-homonym-compass', 'compass');
+      setIcon('icon-homonym-close', 'close');
+      setIcon('icon-hn-fish', 'fish');
+      setIcon('icon-hn-compass', 'compass');
+      setIcon('icon-hn-butterfly', 'butterfly');
+      setIcon('icon-tree-modal', 'tree');
+      setIcon('icon-tree-close', 'close');
+      setIcon('icon-traj-card-flame', 'trajectory');
+    }
 
-      let isDown = false;
-      let startX, startY, scrollLeft, scrollTop;
+    function initStoryMetadata() {
+      const title = STORY_DATA.title || '多轨交叉时间轴';
+      const cleanTitle = title.replace(/[《》]/g, '').trim();
+      const stampChar = cleanTitle ? cleanTitle.charAt(0) : '史';
+      
+      const stampEl = document.getElementById('header-stamp-char');
+      if (stampEl) stampEl.innerText = stampChar;
 
-      viewport.addEventListener('scroll', () => {
-        if (!state.pinnedNodeId) hideNodePopover();
-      });
+      const titleEl = document.getElementById('header-title');
+      if (titleEl) titleEl.innerText = title;
 
-      viewport.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.timeline-node-group') || e.target.closest('#node-popover') || e.target.closest('#timeline-ruler')) return;
-        isDown = true;
-        viewport.classList.add('grabbing');
-        startX = e.pageX - viewport.offsetLeft;
-        startY = e.pageY - viewport.offsetTop;
-        scrollLeft = viewport.scrollLeft;
-        scrollTop = viewport.scrollTop;
-      });
+      const subEl = document.getElementById('header-subtitle');
+      if (subEl) subEl.innerText = STORY_DATA.subtitle || 'NARRATIVE VISUALIZATION';
 
-      viewport.addEventListener('mouseleave', () => {
-        isDown = false;
-        viewport.classList.remove('grabbing');
-      });
+      const topoMap = {
+        'orthogonal': '正交多轨史诗拓扑',
+        'dual-helix': '双螺旋对立拓扑',
+        'git-polyphony': 'Git分支复调叙事拓扑',
+        'layered-spacetime': '分层时空跳跃拓扑'
+      };
+      const topoText = topoMap[STORY_DATA.topologyType] || '多轨交叉叙事图谱';
+      const tagEl = document.getElementById('header-tagline');
+      if (tagEl) tagEl.innerText = `${topoText} · 典藏流光版`;
 
-      viewport.addEventListener('mouseup', () => {
-        isDown = false;
-        viewport.classList.remove('grabbing');
-      });
+      const chronoLabel = document.getElementById('chrono-label');
+      if (chronoLabel) chronoLabel.innerText = (state.chronology === 'fabula') ? '物理时序' : '叙事时序';
 
-      viewport.addEventListener('mousemove', (e) => {
-        if (!isDown) return;
-        e.preventDefault();
-        const x = e.pageX - viewport.offsetLeft;
-        const y = e.pageY - viewport.offsetTop;
-        viewport.scrollLeft = scrollLeft - (x - startX);
-        viewport.scrollTop = scrollTop - (y - startY);
-      });
-
-      // Search functionality
-      const searchInput = document.getElementById('search-input');
-      if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          const query = e.target.value.trim().toLowerCase();
-          const sorted = getSortedNodes();
-          if (!query) {
-            sorted.forEach(node => {
-              const el = document.getElementById(`node-el-${node.id}`);
-              if (el) el.classList.remove('opacity-20');
-            });
-            return;
-          }
-
-          sorted.forEach((node, row) => {
-            const match = node.title.toLowerCase().includes(query) ||
-                          node.shortTitle.toLowerCase().includes(query) ||
-                          node.summary.toLowerCase().includes(query) ||
-                          (node.quote && node.quote.toLowerCase().includes(query)) ||
-                          (node.totem && node.totem.toLowerCase().includes(query)) ||
-                          node.characters.some(cid => {
-                            const c = STORY_DATA.characters[cid];
-                            return c && c.name.toLowerCase().includes(query);
-                          });
-
-            const el = document.getElementById(`node-el-${node.id}`);
-            if (el) el.classList.toggle('opacity-20', !match);
-            if (match && !state.hasScrolledToMatch) {
-              scrollToRow(row);
-              state.hasScrolledToMatch = true;
-            }
-          });
-          state.hasScrolledToMatch = false;
-        });
+      // Initialize ERA Master Card with actual Era 1 content immediately
+      const sortedNodes = getSortedNodes();
+      const eras = getNormalizedEras(sortedNodes);
+      if (eras.length > 0) {
+        const romanEl = document.getElementById('era-card-roman');
+        const nameEl = document.getElementById('era-card-name');
+        const subEl = document.getElementById('era-card-sub');
+        if (romanEl) romanEl.innerText = eras[0].roman;
+        if (nameEl) nameEl.innerText = eras[0].name;
+        if (subEl) subEl.innerText = eras[0].sub;
       }
     }
 
-    // ============================================================================
-    // INITIALIZATION
-    // ============================================================================
+    function renderAll() {
+      const sortedNodes = getSortedNodes();
+      const { stageWidth, stageHeight } = getDimensions(sortedNodes);
 
+      const stage = document.getElementById('timeline-stage');
+      const svg = document.getElementById('timeline-svg');
+      if (stage) {
+        stage.style.width = `${stageWidth}px`;
+        stage.style.minHeight = `${stageHeight}px`;
+      }
+      if (svg) {
+        svg.style.minWidth = `${stageWidth}px`;
+        svg.style.minHeight = `${stageHeight}px`;
+      }
+
+      renderTopTrackHeaders();
+      renderSVGTracksAndGuides(sortedNodes);
+      renderTimelineNodes(sortedNodes);
+      renderLeftVerticalRuler(sortedNodes);
+      initChapterQuickNav(sortedNodes);
+      updateActiveVisuals(sortedNodes);
+      syncTrackHeadersPosition();
+    }
+
+    // ============================================================================
+    // 13. INITIALIZATION SEQUENCE
+    // ============================================================================
     window.addEventListener('DOMContentLoaded', () => {
-      // Sync document metadata
-      if (STORY_DATA) {
-        document.title = `${STORY_DATA.title} | 竖向多轨交叉时间轴`;
-        const titleEl = document.getElementById('header-title');
-        const subtitleEl = document.getElementById('header-subtitle');
-        const badgeEl = document.getElementById('topology-badge');
-
-        if (titleEl) titleEl.textContent = STORY_DATA.title;
-        if (subtitleEl && STORY_DATA.subtitle) subtitleEl.textContent = STORY_DATA.subtitle;
-        if (badgeEl && STORY_DATA.topologyType) {
-          const topoLabels = {
-            'dual-helix': '双螺旋拓扑 (Type A)',
-            'orthogonal': '正交主副线 (Type B)',
-            'git-polyphony': 'Git分支复调 (Type C)',
-            'layered-spacetime': '多层时空嵌套 (Type D)'
-          };
-          badgeEl.textContent = topoLabels[STORY_DATA.topologyType] || STORY_DATA.topologyType;
-        }
-      }
-
-      initViewportPan();
+      initStoryMetadata();
+      mountStaticIcons();
+      initCharacterRoster();
       renderAll();
+      initSceneryEffects();
+
+      const sortedNodes = getSortedNodes();
+      initEraMasterCardObserver(sortedNodes);
+
+      // Viewport scroll & window resize synchronization for Header Track Filters
+      const viewport = document.getElementById('timeline-viewport');
+      if (viewport) {
+        viewport.addEventListener('scroll', syncTrackHeadersPosition);
+      }
+      window.addEventListener('resize', syncTrackHeadersPosition);
     });
   </script>
 </body>
