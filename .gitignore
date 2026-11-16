@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Test outputs and test generation scripts
+test_outputs/
+
+# Packaged distribution artifacts
+*.skill
+*.zip
+*.tar.gz
+
+# Process screenshots and visual debug captures
+*_screenshot.png
+*screenshot*.png
+
+# Operating System & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,3600 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《百年孤独》竖向多轨交叉时间轴与人物图鉴 | Cien años de soledad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+            cinzel: ['"Cinzel"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          },
+          colors: {
+            canvas: {
+              bg: '#121318',
+              panel: '#181a22',
+              card: '#1f222d',
+              border: '#2d3242'
+            },
+            parchment: '#f3ead8',
+            gold: {
+              light: '#fde68a',
+              DEFAULT: '#d4a853',
+              muted: '#9a732c'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      background-color: #121318;
+      color: #f3ead8;
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121318;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2d3242;
+      border-radius: 4px;
+      border: 1px solid rgba(212, 168, 83, 0.3);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #40485f;
+    }
+
+    /* Vertical Timeline Viewport Background */
+    #timeline-viewport {
+      cursor: grab;
+      background-color: #121318;
+      background-image:
+        radial-gradient(rgba(212, 168, 83, 0.055) 1px, transparent 1px),
+        linear-gradient(to right, rgba(24, 26, 34, 0.75), rgba(18, 19, 24, 0.95));
+      background-size: 28px 28px, 100% 100%;
+    }
+    #timeline-viewport.grabbing {
+      cursor: grabbing;
+    }
+
+    /* SVG Vertical Track Path Styling & Transitions */
+    .track-path-glow {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.3s ease, stroke-width 0.3s ease;
+      filter: blur(5px);
+    }
+    .track-path-main {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: opacity 0.3s ease, stroke-width 0.3s ease;
+    }
+    .char-trajectory-line {
+      fill: none;
+      stroke: #fde047;
+      stroke-width: 3.5;
+      stroke-dasharray: 9 6;
+      animation: dashFlowVertical 1.2s linear infinite;
+      filter: drop-shadow(0 0 8px rgba(253, 224, 71, 0.85));
+    }
+    @keyframes dashFlowVertical {
+      to {
+        stroke-dashoffset: -30;
+      }
+    }
+
+    /* Node Marker Styling */
+    .timeline-node-group {
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+    .timeline-node-ring {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+    }
+    .timeline-node-group:hover .timeline-node-ring,
+    .timeline-node-group.node-active .timeline-node-ring {
+      transform: scale(1.28);
+      box-shadow: 0 0 24px currentColor;
+    }
+    .timeline-node-pill {
+      transition: all 0.2s ease;
+    }
+    .timeline-node-group:hover .timeline-node-pill,
+    .timeline-node-group.node-active .timeline-node-pill {
+      border-color: rgba(212, 168, 83, 0.85);
+      color: #fde68a;
+      transform: translateY(-1px);
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.58);
+        opacity: 0;
+      }
+    }
+    .node-pulse-halo {
+      animation: pulseRing 2s infinite;
+    }
+
+    /* Floating Popover Card */
+    #node-popover {
+      transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(212, 168, 83, 0.25);
+    }
+
+    
+    
+    /* ============================================================================
+       TRUE FAMILY TREE DIAGRAM STYLES (真·家庭树状图样式)
+       ============================================================================ */
+    .tree-node {
+      position: absolute;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s, border-color 0.2s, background-color 0.2s;
+      white-space: nowrap;
+      cursor: pointer;
+      z-index: 20;
+    }
+    .tree-node-core {
+      background: linear-gradient(135deg, rgba(28, 30, 40, 0.96), rgba(16, 18, 24, 0.98));
+      border: 2px solid rgba(212, 168, 83, 0.75);
+      color: #fef3c7;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 10px rgba(212, 168, 83, 0.15);
+    }
+    .tree-node-core:hover, .tree-node-core.node-pinned {
+      transform: translate(-50%, -50%) scale(1.08) !important;
+      border-color: #fde047;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(45, 36, 22, 0.98), rgba(28, 22, 14, 0.98));
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.7), 0 0 24px rgba(253, 224, 71, 0.5);
+      z-index: 40;
+    }
+    .tree-node-ext {
+      background: linear-gradient(135deg, rgba(34, 22, 48, 0.96), rgba(20, 14, 30, 0.98));
+      border: 2px dashed rgba(192, 132, 252, 0.85);
+      color: #f3e8ff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 10px rgba(192, 132, 252, 0.18);
+    }
+    .tree-node-ext:hover, .tree-node-ext.node-pinned {
+      transform: translate(-50%, -50%) scale(1.08) !important;
+      border-color: #d8b4fe;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(50, 30, 72, 0.98), rgba(32, 18, 48, 0.98));
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.7), 0 0 24px rgba(192, 132, 252, 0.5);
+      z-index: 40;
+    }
+    .tree-svg-branch {
+      stroke: #eab308;
+      stroke-width: 2.2;
+      fill: none;
+      transition: stroke 0.2s, stroke-width 0.2s;
+    }
+    .tree-svg-marriage {
+      stroke: #d4a853;
+      stroke-width: 2.5;
+      fill: none;
+    }
+    .tree-svg-ext {
+      stroke: #c084fc;
+      stroke-width: 1.8;
+      stroke-dasharray: 5,4;
+      fill: none;
+    }
+    .tree-svg-incest {
+      stroke: #f43f5e;
+      stroke-width: 2.6;
+      stroke-dasharray: 6,4;
+      fill: none;
+      filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.4));
+    }
+    .tree-path-label {
+      font-family: monospace;
+      font-size: 10px;
+      font-weight: 600;
+      fill: #e2e8f0;
+      paint-order: stroke;
+      stroke: rgba(15, 23, 42, 0.9);
+      stroke-width: 4px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      text-anchor: middle;
+      dominant-baseline: central;
+      user-select: none;
+    }
+    .tree-path-label-ext {
+      fill: #d8b4fe;
+    }
+    .tree-path-label-marriage {
+      fill: #fde047;
+    }
+    .tree-path-label-incest {
+      fill: #fda4af;
+    }
+    .tree-subtext {
+      position: absolute;
+      transform: translate(-50%, 0);
+      font-size: 10.5px;
+      font-family: serif;
+      color: #94a3b8;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 10;
+    }
+
+    
+
+    /* Mobile-optimized touch scrolling & no-scrollbar utility */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    #timeline-viewport {
+      touch-action: pan-x pan-y pinch-zoom;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 639px) {
+      #node-popover {
+        position: fixed !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        top: auto !important;
+        width: 100% !important;
+        max-height: 82vh !important;
+        border-radius: 1.5rem 1.5rem 0 0 !important;
+        border-bottom: none !important;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(212, 168, 83, 0.3) !important;
+        transform: translateY(0) !important;
+      }
+      #node-popover.hidden {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col font-sans antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ================= 1. TOP CONTROL BAR & HEADER ================= -->
+  <header class="h-14 shrink-0 bg-canvas-panel/95 border-b border-canvas-border px-3 sm:px-4 lg:px-6 flex items-center justify-between gap-2 sm:gap-4 z-30 backdrop-blur-md">
+    <!-- Left: Brand Title -->
+    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400 font-serif font-black text-base shrink-0 shadow-sm">
+        百
+      </div>
+      <div class="flex items-baseline gap-2 truncate">
+        <h1 class="font-serif font-bold text-base sm:text-lg text-parchment tracking-wider truncate">百年孤独</h1>
+        <span class="hidden sm:inline-block font-cinzel text-xs text-slate-400 tracking-widest">CIEN AÑOS DE SOLEDAD</span>
+      </div>
+    </div>
+
+    <!-- Center: Storyline Track Filters & Convergence Highlight (Desktop md+) -->
+    <div class="hidden md:flex items-center gap-1 bg-canvas-bg/90 p-1 rounded-xl border border-canvas-border">
+      <button onclick="setTrackFilter('all')" id="btn-track-all" class="px-3 py-1 rounded-lg text-xs font-medium transition bg-slate-700 text-white shadow cursor-pointer">
+        全部
+      </button>
+      <button onclick="setTrackFilter(0)" id="btn-track-0" class="px-2.5 py-1 rounded-lg text-xs font-medium transition text-[#e5a93c] hover:bg-amber-500/10 flex items-center gap-1.5 cursor-pointer">
+        <span class="w-2 h-2 rounded-full bg-[#e5a93c]"></span>
+        <span>马孔多</span>
+      </button>
+      <button onclick="setTrackFilter(1)" id="btn-track-1" class="px-2.5 py-1 rounded-lg text-xs font-medium transition text-[#a78bfa] hover:bg-violet-500/10 flex items-center gap-1.5 cursor-pointer">
+        <span class="w-2 h-2 rounded-full bg-[#a78bfa]"></span>
+        <span>宿命预言</span>
+      </button>
+      <button onclick="setTrackFilter(2)" id="btn-track-2" class="px-2.5 py-1 rounded-lg text-xs font-medium transition text-[#ef4444] hover:bg-red-500/10 flex items-center gap-1.5 cursor-pointer">
+        <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span>
+        <span>战争抗争</span>
+      </button>
+      <button onclick="setTrackFilter(3)" id="btn-track-3" class="px-2.5 py-1 rounded-lg text-xs font-medium transition text-[#10b981] hover:bg-emerald-500/10 flex items-center gap-1.5 cursor-pointer">
+        <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+        <span>情欲孤独</span>
+      </button>
+      <div class="h-3.5 w-[1px] bg-canvas-border mx-1"></div>
+      <button onclick="toggleOnlyConvergence()" id="btn-only-convergence" class="px-2.5 py-1 rounded-lg text-xs font-medium transition text-slate-300 hover:text-white hover:bg-slate-800 flex items-center gap-1 cursor-pointer">
+        <span>🔀</span>
+        <span>交汇点</span>
+      </button>
+    </div>
+
+    <!-- Right: Character Trajectory Selector + Modals + Zoom + Mobile Menu Button -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <div class="relative hidden sm:block">
+        <select id="char-trajectory-select" onchange="setCharacterTrajectory(this.value)" class="bg-canvas-bg border border-canvas-border hover:border-amber-500/50 text-slate-200 text-xs rounded-lg px-2.5 py-1.5 pr-6 focus:outline-none focus:border-amber-400 cursor-pointer">
+          <option value="">🕯️ 人物轨迹</option>
+        </select>
+      </div>
+
+      <button onclick="toggleCharacterDrawer()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-medium transition cursor-pointer flex items-center gap-1">
+        <span>👥</span><span class="hidden xs:inline">人物</span><span>图鉴</span>
+      </button>
+
+      <button onclick="openHomonymModal()" class="px-2.5 py-1.5 rounded-lg bg-canvas-card hover:bg-slate-800 border border-canvas-border text-slate-300 text-xs font-medium transition hidden lg:inline-flex cursor-pointer">
+        同名谱
+      </button>
+
+      <button onclick="openGenealogyModal()" class="px-2.5 py-1.5 rounded-lg bg-canvas-card hover:bg-slate-800 border border-canvas-border text-slate-300 text-xs font-medium transition hidden xl:inline-flex cursor-pointer">
+        世系表
+      </button>
+
+      <div class="flex items-center bg-canvas-bg rounded-lg border border-canvas-border p-0.5 text-xs">
+        <button onclick="changeZoom(-0.1)" class="px-1.5 sm:px-2 py-1 text-slate-400 hover:text-white transition cursor-pointer" title="缩小画布">－</button>
+        <button onclick="resetZoom()" id="zoom-label" class="px-1 sm:px-1.5 py-1 font-mono text-[11px] text-slate-300 hover:text-amber-300 cursor-pointer" title="重置缩放 100%">100%</button>
+        <button onclick="changeZoom(0.1)" class="px-1.5 sm:px-2 py-1 text-slate-400 hover:text-white transition cursor-pointer" title="放大画布">＋</button>
+      </div>
+
+      <!-- Mobile Navigation Hamburger Button (Visible on < sm) -->
+      <button onclick="toggleMobileNavModal()" class="sm:hidden px-2.5 py-1.5 rounded-lg bg-canvas-card hover:bg-slate-800 border border-canvas-border text-amber-300 text-xs font-medium transition flex items-center gap-1 cursor-pointer" title="功能导航菜单">
+        <span>🧭</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sub-Header Filter Bar (Visible on mobile/tablet < md) -->
+  <div id="mobile-track-bar" class="flex md:hidden items-center gap-1.5 px-3 py-2 bg-canvas-panel/98 border-b border-canvas-border overflow-x-auto no-scrollbar shrink-0 z-20">
+    <button onclick="setTrackFilter('all')" id="m-btn-track-all" class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap bg-slate-700 text-white cursor-pointer shrink-0 shadow-sm">
+      全部
+    </button>
+    <button onclick="setTrackFilter(0); centerTrackOnMobile(0);" id="m-btn-track-0" class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-[#e5a93c] bg-canvas-card border border-canvas-border flex items-center gap-1 cursor-pointer shrink-0">
+      <span class="w-2 h-2 rounded-full bg-[#e5a93c]"></span><span>马孔多</span>
+    </button>
+    <button onclick="setTrackFilter(1); centerTrackOnMobile(1);" id="m-btn-track-1" class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-[#a78bfa] bg-canvas-card border border-canvas-border flex items-center gap-1 cursor-pointer shrink-0">
+      <span class="w-2 h-2 rounded-full bg-[#a78bfa]"></span><span>宿命预言</span>
+    </button>
+    <button onclick="setTrackFilter(2); centerTrackOnMobile(2);" id="m-btn-track-2" class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-[#ef4444] bg-canvas-card border border-canvas-border flex items-center gap-1 cursor-pointer shrink-0">
+      <span class="w-2 h-2 rounded-full bg-[#ef4444]"></span><span>战争抗争</span>
+    </button>
+    <button onclick="setTrackFilter(3); centerTrackOnMobile(3);" id="m-btn-track-3" class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-[#10b981] bg-canvas-card border border-canvas-border flex items-center gap-1 cursor-pointer shrink-0">
+      <span class="w-2 h-2 rounded-full bg-[#10b981]"></span><span>情欲孤独</span>
+    </button>
+    <div class="h-3.5 w-[1px] bg-canvas-border mx-0.5 shrink-0"></div>
+    <button onclick="toggleOnlyConvergence()" id="m-btn-only-convergence" class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap text-slate-300 bg-canvas-card border border-canvas-border flex items-center gap-1 cursor-pointer shrink-0">
+      <span>🔀</span><span>交汇点</span>
+    </button>
+  </div>
+
+  <!-- Active Character Trajectory Banner -->
+  <div id="trajectory-banner" class="hidden h-9 shrink-0 bg-amber-950/80 border-b border-amber-500/30 px-3 sm:px-4 lg:px-6 items-center justify-between text-xs z-20">
+    <div class="flex items-center gap-2 truncate">
+      <span class="text-amber-300">🕯️</span>
+      <strong id="traj-char-name" class="text-amber-300 underline cursor-pointer font-serif truncate"></strong>
+      <span class="text-slate-400 shrink-0">· 关联 <strong id="traj-node-count" class="text-amber-300 font-mono"></strong> 节点</span>
+    </div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button id="traj-open-card-btn" class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition cursor-pointer">
+        人物卡
+      </button>
+      <button onclick="setCharacterTrajectory('')" class="px-2 py-0.5 rounded bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-700 transition cursor-pointer">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= 2. MAIN VERTICAL TIMELINE VIEWPORT ================= -->
+  <div class="relative flex-1 flex overflow-hidden">
+
+    <!-- VERTICAL SCROLLABLE & PANNABLE TIMELINE CANVAS -->
+    <div id="timeline-viewport" class="flex-1 overflow-y-auto overflow-x-auto relative scroll-smooth">
+
+      <!-- STICKY TOP TRACK COLUMN HEADER BAR -->
+      <div class="sticky top-0 z-20 w-full bg-canvas-panel/90 backdrop-blur-md border-b border-canvas-border">
+        <div id="sticky-header-stage" class="relative mx-auto origin-top transition-transform duration-150 ease-out" style="width: 1240px; height: 52px;">
+          <div class="absolute left-4 top-2 bottom-2 w-[180px] flex items-center px-3">
+            <span class="text-[11px] font-mono uppercase tracking-widest text-slate-400">CAPÍTULOS · 纪元标尺</span>
+          </div>
+          <div id="top-track-column-headers" class="absolute inset-0 pointer-events-auto"></div>
+        </div>
+      </div>
+
+      <!-- CENTERED VERTICAL TIMELINE STAGE -->
+      <div class="w-full flex justify-center pb-28">
+        <div id="timeline-stage" class="relative origin-top transition-transform duration-150 ease-out" style="width: 1240px; height: 4720px;">
+
+          <!-- 2A. LEFT-SIDE VERTICAL TIME & CHAPTER RULER -->
+          <div id="timeline-left-ruler" class="absolute top-0 bottom-0 left-0 w-[215px] pointer-events-none z-10"></div>
+
+          <!-- 2B. SVG LAYER FOR VERTICAL TRACKS & INTERSECTING S-CURVES -->
+          <svg id="timeline-svg" class="absolute inset-0 w-full h-full pointer-events-none" width="1240" height="4720" xmlns="http://www.w3.org/2000/svg">
+            <g id="svg-grid-guides"></g>
+            <g id="svg-track-glows"></g>
+            <g id="svg-track-paths"></g>
+            <g id="svg-char-trajectory"></g>
+          </svg>
+
+          <!-- 2C. HTML INTERACTIVE NODES LAYER -->
+          <div id="timeline-nodes-layer" class="absolute inset-0 w-full h-full"></div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT-SIDE FLOATING VERTICAL ERA MINI-NAVIGATOR -->
+    <aside class="hidden lg:flex flex-col items-center gap-1.5 fixed right-5 top-1/2 -translate-y-1/2 z-20 bg-canvas-panel/90 backdrop-blur-md border border-canvas-border rounded-2xl p-2 shadow-2xl w-28">
+      <button onclick="scrollToRow(0)" class="w-full px-2.5 py-1.5 rounded-lg hover:bg-amber-500/15 text-left transition cursor-pointer group">
+        <div class="text-[10px] font-mono text-amber-400/80">Ⅰ · Ch.1-3</div>
+        <div class="text-xs font-serif font-semibold text-slate-300 group-hover:text-white">创世与失眠</div>
+      </button>
+      <button onclick="scrollToRow(6)" class="w-full px-2.5 py-1.5 rounded-lg hover:bg-red-500/15 text-left transition cursor-pointer group">
+        <div class="text-[10px] font-mono text-red-400/80">Ⅱ · Ch.4-9</div>
+        <div class="text-xs font-serif font-semibold text-slate-300 group-hover:text-white">三十二场战乱</div>
+      </button>
+      <button onclick="scrollToRow(13)" class="w-full px-2.5 py-1.5 rounded-lg hover:bg-emerald-500/15 text-left transition cursor-pointer group">
+        <div class="text-[10px] font-mono text-emerald-400/80">Ⅲ · Ch.10-12</div>
+        <div class="text-xs font-serif font-semibold text-slate-300 group-hover:text-white">黄金与飞升</div>
+      </button>
+      <button onclick="scrollToRow(17)" class="w-full px-2.5 py-1.5 rounded-lg hover:bg-violet-500/15 text-left transition cursor-pointer group">
+        <div class="text-[10px] font-mono text-violet-400/80">Ⅳ · Ch.12-15</div>
+        <div class="text-xs font-serif font-semibold text-slate-300 group-hover:text-white">香蕉大屠杀</div>
+      </button>
+      <button onclick="scrollToRow(22)" class="w-full px-2.5 py-1.5 rounded-lg hover:bg-amber-500/15 text-left transition cursor-pointer group">
+        <div class="text-[10px] font-mono text-amber-300/80">Ⅴ · Ch.16-20</div>
+        <div class="text-xs font-serif font-semibold text-slate-300 group-hover:text-white">大雨与终局</div>
+      </button>
+      <div class="w-full h-[1px] bg-canvas-border my-0.5"></div>
+      <div class="flex items-center gap-1 w-full">
+        <button onclick="scrollToRow(0)" class="flex-1 py-1 rounded bg-canvas-bg hover:bg-slate-800 text-[11px] text-slate-400 hover:text-white border border-canvas-border cursor-pointer">↑</button>
+        <button onclick="scrollToRow(27)" class="flex-1 py-1 rounded bg-canvas-bg hover:bg-slate-800 text-[11px] text-slate-400 hover:text-white border border-canvas-border cursor-pointer">↓</button>
+      </div>
+    </aside>
+
+    <!-- ================= 3. FLOATING NODE DETAIL POPOVER / MOBILE BOTTOM SHEET ================= -->
+    <div id="popover-backdrop" onclick="unpinNodePopover()" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-35 hidden transition-opacity" style="z-index: 38;"></div>
+
+    <div id="node-popover" class="fixed z-40 hidden w-[360px] sm:w-[410px] rounded-2xl bg-canvas-card/95 backdrop-blur-xl border border-amber-500/35 p-4 sm:p-5 text-parchment pointer-events-none" onclick="event.stopPropagation()">
+      <!-- Mobile Drag Handle -->
+      <div class="w-10 h-1 bg-slate-600 rounded-full mx-auto mb-2.5 sm:hidden"></div>
+
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <span id="pop-chapter" class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-[11px]"></span>
+          <div id="pop-tracks" class="flex flex-wrap gap-1"></div>
+          <span id="pop-pin-badge" class="hidden px-2 py-0.5 rounded text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">📌 已固定</span>
+          <span id="pop-hover-hint" class="hidden sm:inline-block text-[11px] text-slate-400">点击固定</span>
+        </div>
+        <button id="pop-close-btn" onclick="unpinNodePopover()" class="w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer shrink-0" title="关闭详情">
+          ✕
+        </button>
+      </div>
+
+      <div class="overflow-y-auto max-h-[calc(78vh-70px)] sm:max-h-[70vh] pr-1 space-y-2.5">
+        <div>
+          <h3 id="pop-title" class="font-serif font-bold text-base sm:text-lg text-white leading-snug"></h3>
+          <div id="pop-totem" class="text-xs text-amber-300/90 mt-1 font-serif"></div>
+        </div>
+
+        <p id="pop-summary" class="text-xs sm:text-[13px] text-slate-300 leading-relaxed select-text"></p>
+
+        <blockquote id="pop-quote" class="px-3 py-2 rounded-lg bg-slate-900/75 border-l-2 border-amber-400/80 font-serif italic text-xs text-amber-100/90 select-text"></blockquote>
+
+        <div class="pt-2 border-t border-slate-800">
+          <div class="text-[11px] text-slate-400 mb-1.5 font-medium">相关出场人物：</div>
+          <div id="pop-characters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 4. SLIDE-OVER CHARACTER ROSTER DRAWER ================= -->
+    <div id="character-drawer" class="fixed inset-y-0 right-0 z-40 w-full max-w-md bg-canvas-panel/98 border-l border-canvas-border shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col backdrop-blur-xl">
+      <div class="p-4 border-b border-canvas-border flex items-center justify-between">
+        <h2 class="font-serif font-bold text-base text-amber-300">布恩迪亚七代人物图鉴</h2>
+        <button onclick="toggleCharacterDrawer()" class="w-8 h-8 rounded-full bg-canvas-card hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="p-3 border-b border-canvas-border flex flex-wrap gap-1.5 bg-canvas-bg/60" id="drawer-gen-tabs"></div>
+      <div id="drawer-char-list" class="flex-1 overflow-y-auto p-4 space-y-2"></div>
+    </div>
+
+  </div>
+
+  <!-- ================= 6. CHARACTER CARD MODAL ================= -->
+  <div id="character-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm" onclick="closeCharacterModal()">
+    <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-canvas-panel border border-amber-500/40 shadow-2xl text-slate-100 p-5 sm:p-7" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-4 border-b border-canvas-border pb-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modal-char-gen" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 border border-amber-500/50 text-amber-300"></span>
+            <span id="modal-char-lifespan" class="px-2.5 py-0.5 rounded-full text-xs bg-slate-800 border border-slate-700 text-slate-300"></span>
+          </div>
+          <h2 id="modal-char-name" class="font-serif text-2xl sm:text-3xl font-black text-amber-300 tracking-wide"></h2>
+          <p id="modal-char-spanish" class="font-cinzel text-xs sm:text-sm text-slate-400 mt-0.5"></p>
+        </div>
+        <button onclick="closeCharacterModal()" class="w-9 h-9 rounded-full bg-canvas-card hover:bg-slate-700 border border-canvas-border flex items-center justify-center text-slate-300 text-lg transition shrink-0 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="space-y-5 mt-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-canvas-bg/90 border border-canvas-border rounded-xl p-4">
+          <div>
+            <div class="text-[11px] text-amber-400/80 uppercase tracking-wider mb-1">象征信物</div>
+            <div id="modal-char-symbol" class="font-serif font-bold text-sm sm:text-base text-slate-100"></div>
+          </div>
+          <div>
+            <div class="text-[11px] text-amber-400/80 uppercase tracking-wider mb-1.5">宿命特征</div>
+            <div id="modal-char-tags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <blockquote class="p-3.5 rounded-xl bg-amber-500/10 border-l-4 border-amber-400 italic font-serif text-sm text-amber-100 select-text">
+          <span id="modal-char-quote"></span>
+        </blockquote>
+
+        <div>
+          <h3 class="font-serif font-bold text-sm text-amber-400 mb-1.5">人物生平</h3>
+          <p id="modal-char-bio" class="text-sm text-slate-300 leading-relaxed select-text"></p>
+        </div>
+
+        <div>
+          <h3 class="font-serif font-bold text-sm text-amber-400 mb-2">家族关系</h3>
+          <div id="modal-char-relations" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <h3 class="font-serif font-bold text-sm text-amber-400">关联事件</h3>
+            <button id="modal-btn-trace" class="px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition shadow flex items-center gap-1 cursor-pointer">
+              <span>🕯️</span><span>追踪轨迹</span>
+            </button>
+          </div>
+          <div id="modal-char-events" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 7. HOMONYM GUIDE MODAL ================= -->
+  <div id="homonym-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-sm" onclick="closeHomonymModal()">
+    <div class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-canvas-panel border border-amber-500/40 shadow-2xl text-slate-100 p-5 sm:p-7" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b border-canvas-border pb-4 mb-5">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-amber-300">同名人物辨析</h2>
+          <p class="text-xs text-slate-400 mt-1">“奥雷里亚诺们性格孤僻但头脑敏锐，阿尔卡蒂奥们生性冲动而富于事业心。”</p>
+        </div>
+        <button onclick="closeHomonymModal()" class="w-8 h-8 rounded-full bg-canvas-card hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">✕</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-canvas-bg/80 border border-sky-500/30 rounded-xl p-4">
+          <h3 class="font-serif font-bold text-sm text-sky-400 mb-3">🐟 奥雷里亚诺 (Los Aurelianos)</h3>
+          <div id="homonym-aurelianos" class="space-y-2"></div>
+        </div>
+        <div class="bg-canvas-bg/80 border border-amber-500/30 rounded-xl p-4">
+          <h3 class="font-serif font-bold text-sm text-amber-400 mb-3">🧭 何塞·阿尔卡蒂奥 (Los José Arcadios)</h3>
+          <div id="homonym-arcadios" class="space-y-2"></div>
+        </div>
+      </div>
+      <div class="mt-5 bg-canvas-bg/80 border border-purple-500/30 rounded-xl p-4">
+        <h3 class="font-serif font-bold text-sm text-purple-400 mb-3">🦋 蕾梅黛丝 (Remedios) 与 阿玛兰妲 (Amaranta)</h3>
+        <div id="homonym-women" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Floating Era Jumper Button (Visible on < lg) -->
+  <button id="mobile-era-btn" onclick="toggleMobileEraSheet()" class="lg:hidden fixed right-4 bottom-5 z-30 px-3.5 py-2 rounded-full bg-canvas-panel/95 border border-amber-500/40 text-amber-300 shadow-2xl backdrop-blur-md text-xs font-serif font-bold flex items-center gap-1.5 cursor-pointer hover:bg-amber-500/20 transition active:scale-95" title="快速跳转纪元">
+    <span>📍</span>
+    <span>纪元</span>
+  </button>
+
+  <!-- Mobile Era Quick Sheet Modal -->
+  <div id="mobile-era-sheet" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-xs p-0 sm:p-4" onclick="closeMobileEraSheet()">
+    <div class="w-full sm:max-w-md bg-canvas-panel border-t sm:border border-amber-500/40 rounded-t-3xl sm:rounded-2xl p-5 text-slate-100 shadow-2xl space-y-3" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-2 border-b border-canvas-border">
+        <div class="flex items-center gap-2">
+          <span class="text-amber-400">📍</span>
+          <h3 class="font-serif font-bold text-sm text-parchment">快速跳转历史纪元</h3>
+        </div>
+        <button onclick="closeMobileEraSheet()" class="w-7 h-7 rounded-full bg-canvas-card hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs cursor-pointer">✕</button>
+      </div>
+      <div class="space-y-2">
+        <button onclick="scrollToRow(0); closeMobileEraSheet();" class="w-full p-2.5 rounded-xl bg-canvas-card hover:bg-amber-500/15 border border-canvas-border flex items-center justify-between text-left transition cursor-pointer">
+          <div>
+            <span class="font-mono text-xs text-amber-400">Ⅰ · Ch.01-03</span>
+            <div class="font-serif font-semibold text-sm text-slate-100">创世与失眠</div>
+          </div>
+          <span class="text-xs font-mono text-slate-400">#1-6 →</span>
+        </button>
+        <button onclick="scrollToRow(6); closeMobileEraSheet();" class="w-full p-2.5 rounded-xl bg-canvas-card hover:bg-red-500/15 border border-canvas-border flex items-center justify-between text-left transition cursor-pointer">
+          <div>
+            <span class="font-mono text-xs text-red-400">Ⅱ · Ch.04-09</span>
+            <div class="font-serif font-semibold text-sm text-slate-100">三十二场内战</div>
+          </div>
+          <span class="text-xs font-mono text-slate-400">#7-13 →</span>
+        </button>
+        <button onclick="scrollToRow(13); closeMobileEraSheet();" class="w-full p-2.5 rounded-xl bg-canvas-card hover:bg-emerald-500/15 border border-canvas-border flex items-center justify-between text-left transition cursor-pointer">
+          <div>
+            <span class="font-mono text-xs text-emerald-400">Ⅲ · Ch.10-12</span>
+            <div class="font-serif font-semibold text-sm text-slate-100">黄金与飞升</div>
+          </div>
+          <span class="text-xs font-mono text-slate-400">#14-17 →</span>
+        </button>
+        <button onclick="scrollToRow(17); closeMobileEraSheet();" class="w-full p-2.5 rounded-xl bg-canvas-card hover:bg-violet-500/15 border border-canvas-border flex items-center justify-between text-left transition cursor-pointer">
+          <div>
+            <span class="font-mono text-xs text-violet-400">Ⅳ · Ch.12-15</span>
+            <div class="font-serif font-semibold text-sm text-slate-100">香蕉大屠杀</div>
+          </div>
+          <span class="text-xs font-mono text-slate-400">#18-22 →</span>
+        </button>
+        <button onclick="scrollToRow(22); closeMobileEraSheet();" class="w-full p-2.5 rounded-xl bg-canvas-card hover:bg-amber-500/15 border border-canvas-border flex items-center justify-between text-left transition cursor-pointer">
+          <div>
+            <span class="font-mono text-xs text-amber-300">Ⅴ · Ch.16-20</span>
+            <div class="font-serif font-semibold text-sm text-slate-100">大雨与终局</div>
+          </div>
+          <span class="text-xs font-mono text-slate-400">#23-28 →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer / Menu (Visible when hamburger tapped) -->
+  <div id="mobile-nav-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-xs p-0 sm:p-4" onclick="closeMobileNavModal()">
+    <div class="w-full sm:max-w-md bg-canvas-panel border-t sm:border border-amber-500/40 rounded-t-3xl sm:rounded-2xl p-5 text-slate-100 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between pb-3 border-b border-canvas-border">
+        <div class="flex items-center gap-2">
+          <span class="text-amber-400 font-serif font-bold text-base">百年孤独 · 导航手册</span>
+        </div>
+        <button onclick="closeMobileNavModal()" class="w-8 h-8 rounded-full bg-canvas-card hover:bg-slate-700 text-slate-300 flex items-center justify-center text-xs cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-xs font-mono text-slate-400 mb-1.5">🕯️ 人物生平轨迹追踪：</label>
+          <select id="m-char-trajectory-select" onchange="setCharacterTrajectory(this.value); closeMobileNavModal();" class="w-full bg-canvas-bg border border-canvas-border hover:border-amber-500 text-slate-200 text-xs rounded-xl px-3 py-2.5 focus:outline-none focus:border-amber-400 cursor-pointer">
+            <option value="">选择人物追踪生平轨迹...</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button onclick="closeMobileNavModal(); toggleCharacterDrawer();" class="p-3 rounded-xl bg-canvas-card hover:bg-amber-500/15 border border-canvas-border text-left transition cursor-pointer">
+            <div class="text-lg mb-1">👥</div>
+            <div class="font-serif font-bold text-sm text-slate-100">人物图鉴</div>
+            <div class="text-[11px] text-slate-400">七代26位人物</div>
+          </button>
+          <button onclick="closeMobileNavModal(); openHomonymModal();" class="p-3 rounded-xl bg-canvas-card hover:bg-amber-500/15 border border-canvas-border text-left transition cursor-pointer">
+            <div class="text-lg mb-1">📖</div>
+            <div class="font-serif font-bold text-sm text-slate-100">同名人物谱</div>
+            <div class="text-[11px] text-slate-400">区分奥雷与阿尔</div>
+          </button>
+          <button onclick="closeMobileNavModal(); openGenealogyModal();" class="p-3 rounded-xl bg-canvas-card hover:bg-amber-500/15 border border-canvas-border text-left transition cursor-pointer">
+            <div class="text-lg mb-1">🌳</div>
+            <div class="font-serif font-bold text-sm text-slate-100">七代世系表</div>
+            <div class="text-[11px] text-slate-400">布恩迪亚完整家谱</div>
+          </button>
+          <button onclick="closeMobileNavModal(); toggleMobileEraSheet();" class="p-3 rounded-xl bg-canvas-card hover:bg-amber-500/15 border border-canvas-border text-left transition cursor-pointer">
+            <div class="text-lg mb-1">📍</div>
+            <div class="font-serif font-bold text-sm text-slate-100">纪元跳转</div>
+            <div class="text-[11px] text-slate-400">五大历史分期</div>
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-canvas-border flex items-center justify-between text-xs text-slate-400">
+          <span>双指可在画布上缩放视野</span>
+          <button onclick="resetZoom(); closeMobileNavModal();" class="text-amber-400 underline cursor-pointer">重置缩放 100%</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 8. 7-GEN FAMILY TREE MODAL ================= -->
+  <div id="genealogy-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 md:p-6 bg-black/85 backdrop-blur-md" onclick="hideTreeHoverCard(true); closeGenealogyModal();">
+    <div id="genealogy-modal-dialog" class="relative w-full max-w-7xl max-h-[94vh] flex flex-col rounded-3xl bg-canvas-panel border border-amber-500/40 shadow-2xl text-slate-100 p-3 sm:p-5 md:p-6 select-text" onclick="hideTreeHoverCard(true); event.stopPropagation();">
+      <!-- Header -->
+      <div class="flex items-start justify-between border-b border-canvas-border pb-3 mb-3 shrink-0">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 border border-amber-500/40 text-amber-300">
+              🌳 百年世系 · 完整家庭树状图
+            </span>
+            <span class="text-xs text-slate-400 font-cinzel">ÁRBOL GENEALÓGICO DE LOS BUENDÍA</span>
+          </div>
+          <h2 class="font-serif text-lg sm:text-2xl font-bold text-parchment mt-0.5">
+            布恩迪亚七代家庭树状图（全景连线网络）
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            全景无断层树状图：金色实线为直系繁衍，紫色虚线为外姓引入；<span class="text-amber-300 font-medium">树上节点严格仅显示人名</span>，鼠标悬停或轻触即可查看人物详尽卡片。
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Zoom Controls -->
+          <div class="flex items-center bg-canvas-bg rounded-xl border border-canvas-border p-1 gap-1">
+            <button onclick="setTreeZoom(0.15)" class="w-7 h-7 rounded-lg hover:bg-slate-700 text-slate-200 flex items-center justify-center text-sm font-bold transition" title="放大树状图">＋</button>
+            <span id="tree-zoom-text" class="text-[11px] font-mono px-1.5 text-amber-300 min-w-[42px] text-center">100%</span>
+            <button onclick="setTreeZoom(-0.15)" class="w-7 h-7 rounded-lg hover:bg-slate-700 text-slate-200 flex items-center justify-center text-sm font-bold transition" title="缩小树状图">－</button>
+            <button onclick="resetTreeZoom()" class="px-2 h-7 rounded-lg hover:bg-slate-700 text-slate-300 text-xs transition" title="重置缩放">⊙ 重置</button>
+          </div>
+          <button onclick="hideTreeHoverCard(true); closeGenealogyModal();" class="w-8 h-8 rounded-full bg-canvas-card hover:bg-slate-700 text-slate-300 flex items-center justify-center text-sm transition cursor-pointer" title="关闭世系表">✕</button>
+        </div>
+      </div>
+
+      <!-- Controls: Filter Chips + Fast Generation Jump Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-3 p-2.5 rounded-2xl bg-canvas-bg/90 border border-canvas-border shrink-0">
+        <!-- Filter chips -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-xs text-slate-400 font-medium mr-1">人物筛选：</span>
+          <button onclick="setTreeFilter('all')" id="tree-filter-all" class="px-3 py-1 rounded-lg text-xs font-medium bg-slate-700 text-white transition cursor-pointer shadow-sm">
+            全部人物 (26)
+          </button>
+          <button onclick="setTreeFilter('core')" id="tree-filter-core" class="px-3 py-1 rounded-lg text-xs font-medium text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition cursor-pointer">
+            🏛️ 直系血亲 (17)
+          </button>
+          <button onclick="setTreeFilter('external')" id="tree-filter-external" class="px-3 py-1 rounded-lg text-xs font-medium text-purple-300 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 transition cursor-pointer">
+            🌿 外姓引入 (9)
+          </button>
+        </div>
+
+        <!-- Fast Generation Jump Chips -->
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
+          <span class="text-xs text-slate-400 font-medium mr-1 hidden md:inline">代际速览：</span>
+          <button onclick="jumpToTreeGen(80)" class="px-2 py-0.5 rounded-lg text-xs font-mono text-purple-300 bg-purple-500/10 hover:bg-purple-500/25 border border-purple-500/30 transition cursor-pointer">✦ 先知</button>
+          <button onclick="jumpToTreeGen(220)" class="px-2 py-0.5 rounded-lg text-xs font-mono text-amber-300 bg-canvas-card hover:bg-amber-500/15 border border-canvas-border transition cursor-pointer">Ⅰ 始祖</button>
+          <button onclick="jumpToTreeGen(460)" class="px-2 py-0.5 rounded-lg text-xs font-mono text-amber-300 bg-canvas-card hover:bg-amber-500/15 border border-canvas-border transition cursor-pointer">Ⅱ 内战</button>
+          <button onclick="jumpToTreeGen(700)" class="px-2 py-0.5 rounded-lg text-xs font-mono text-amber-300 bg-canvas-card hover:bg-amber-500/15 border border-canvas-border transition cursor-pointer">Ⅲ 独裁</button>
+          <button onclick="jumpToTreeGen(950)" class="px-2 py-0.5 rounded-lg text-xs font-mono text-amber-300 bg-canvas-card hover:bg-amber-500/15 border border-canvas-border transition cursor-pointer">Ⅳ 飞升</button>
+          <button onclick="jumpToTreeGen(1210)" class="px-2 py-0.5 rounded-lg text-xs font-mono text-amber-300 bg-canvas-card hover:bg-amber-500/15 border border-canvas-border transition cursor-pointer">Ⅴ 蝴蝶</button>
+          <button onclick="jumpToTreeGen(1480)" class="px-2 py-0.5 rounded-lg text-xs font-mono text-amber-300 bg-canvas-card hover:bg-amber-500/15 border border-canvas-border transition cursor-pointer">Ⅵ 破译</button>
+          <button onclick="jumpToTreeGen(1730)" class="px-2 py-0.5 rounded-lg text-xs font-mono text-amber-300 bg-canvas-card hover:bg-amber-500/15 border border-canvas-border transition cursor-pointer">Ⅶ 终局</button>
+        </div>
+      </div>
+
+      <!-- Legend Bar -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-[11px] text-slate-400 mb-2 px-1 pb-2 border-b border-canvas-border/80 shrink-0">
+        <div class="flex items-center gap-1.5">
+          <span class="w-3.5 h-3.5 rounded-full bg-amber-500/20 border-2 border-amber-400"></span>
+          <span class="text-amber-200 font-medium">布恩迪亚直系血亲（金实线框 · 仅显示人名）</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3.5 h-3.5 rounded-full bg-purple-950/40 border-2 border-dashed border-purple-400"></span>
+          <span class="text-purple-200 font-medium">外姓引入人物（紫虚线框 · 联姻/情缘/寄养/先知）</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-5 h-0.5 bg-amber-400"></span>
+          <span>婚恋结合 / 繁衍传承分支</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-5 h-0.5 border-t-2 border-dashed border-purple-400"></span>
+          <span>外姓引入分支路径</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-5 h-0.5 border-t-2 border-dashed border-red-500"></span>
+          <span class="text-rose-300">近亲乱伦禁忌结合</span>
+        </div>
+      </div>
+
+      <!-- Tree Diagram Viewport (Infinite canvas feel with smooth scroll & zoom) -->
+      <div id="tree-viewport" class="relative flex-1 overflow-x-auto overflow-y-auto rounded-2xl bg-canvas-bg/95 border border-canvas-border shadow-inner p-2 select-none" style="min-height: 480px;">
+        <div id="tree-canvas" class="relative origin-top-left transition-transform duration-100 ease-out" style="width: 1760px; height: 1920px;">
+          <!-- Left Generation Axis and Guidelines -->
+          <div id="tree-axis-layer" class="absolute inset-0 pointer-events-none"></div>
+
+          <!-- SVG Branch and Connection Lines Layer -->
+          <svg id="tree-svg-layer" class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="tree-arrow-gold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#eab308" />
+              </marker>
+              <marker id="tree-arrow-ext" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc" />
+              </marker>
+              <marker id="tree-arrow-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e" />
+              </marker>
+            </defs>
+            <g id="tree-svg-paths"></g>
+          </svg>
+
+          <!-- HTML Nodes Layer (Only Person Names) -->
+          <div id="tree-nodes-layer" class="absolute inset-0"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tree Character Hover Detail Card -->
+    <div id="tree-hover-card" class="fixed z-60 hidden w-[340px] sm:w-[400px] rounded-2xl bg-canvas-card/98 backdrop-blur-2xl border border-amber-500/45 p-4 sm:p-5 shadow-2xl text-parchment pointer-events-none transition-opacity duration-150" onclick="event.stopPropagation()">
+      <!-- Top Badges & Pin close btn -->
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="th-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono"></span>
+          <span id="th-lifespan" class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 border border-slate-700 text-slate-300 font-mono"></span>
+        </div>
+        <button id="th-close-btn" onclick="hideTreeHoverCard(true)" class="hidden w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer shrink-0" title="关闭">✕</button>
+      </div>
+
+      <!-- Character Name & Spanish -->
+      <div class="mb-2">
+        <h3 id="th-name" class="font-serif font-bold text-base sm:text-lg text-white"></h3>
+        <p id="th-spanish" class="font-cinzel text-xs text-slate-400"></p>
+      </div>
+
+      <!-- External Intro Context (Shown only for external figures) -->
+      <div id="th-intro-box" class="hidden mb-2.5 p-2.5 rounded-xl bg-purple-950/40 border border-purple-500/35 text-[11px] text-purple-200">
+        <div class="font-bold text-purple-300 mb-1 flex items-center gap-1">
+          <span>🌿</span><span>【外姓引入因由与影响】</span>
+        </div>
+        <p id="th-intro-desc" class="leading-relaxed"></p>
+      </div>
+
+      <!-- Totem, Quote, Bio -->
+      <div class="space-y-1.5 text-xs text-slate-300 mb-3 select-text">
+        <div id="th-symbol" class="text-amber-300 font-serif font-medium"></div>
+        <p id="th-bio" class="text-slate-300 leading-relaxed line-clamp-3"></p>
+        <blockquote id="th-quote" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border-l-2 border-amber-400 text-[11px] font-serif italic text-amber-100/90 line-clamp-2"></blockquote>
+      </div>
+
+      <!-- Relations Pills -->
+      <div class="mb-3 pt-2 border-t border-slate-800">
+        <div class="text-[10px] text-slate-400 mb-1 font-medium">关联核心人物：</div>
+        <div id="th-relations" class="flex flex-wrap gap-1 text-[11px]"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 pt-2 border-t border-slate-800 pointer-events-auto">
+        <button id="th-btn-modal" class="flex-1 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 text-xs font-serif font-bold transition flex items-center justify-center gap-1 cursor-pointer shadow-sm">
+          <span>📖</span><span>查看人物完整档案</span>
+        </button>
+        <button id="th-btn-traj" class="px-3 py-1.5 rounded-xl bg-canvas-bg hover:bg-slate-800 border border-slate-700 hover:border-amber-400 text-slate-200 hover:text-amber-300 text-xs transition flex items-center gap-1 cursor-pointer" title="在时间轴追踪该人物轨迹">
+          <span>🕯️</span><span>轨迹</span>
+        </button>
+      </div>
+    </div>
+  </div><!-- Legend Bar -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-[11px] text-slate-400 mb-5 px-1 pb-3 border-b border-canvas-border/80">
+        <div class="flex items-center gap-1.5">
+          <span class="w-3.5 h-3.5 rounded-lg bg-amber-500/20 border-2 border-amber-400"></span>
+          <span class="text-amber-200 font-medium">布恩迪亚直系血亲（金实线 · 悬停显卡片）</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3.5 h-3.5 rounded-lg bg-purple-950/40 border-2 border-dashed border-purple-400"></span>
+          <span class="text-purple-200 font-medium">外姓引入人物（紫虚线 · 联姻/情缘/寄养/先知）</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-amber-400 font-bold font-mono">══</span>
+          <span>婚恋结合 / 伴侣联结</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-emerald-400 font-bold font-mono">↳</span>
+          <span>繁衍传承分支</span>
+        </div>
+      </div>
+
+      <!-- Family Tree Container -->
+      <div id="genealogy-content" class="space-y-6"></div>
+    </div>
+
+    <!-- Tree Character Hover Detail Card -->
+    <div id="tree-hover-card" class="fixed z-60 hidden w-[340px] sm:w-[400px] rounded-2xl bg-canvas-card/98 backdrop-blur-2xl border border-amber-500/45 p-4 sm:p-5 shadow-2xl text-parchment pointer-events-none transition-opacity duration-150" onclick="event.stopPropagation()">
+      <!-- Top Badges & Pin close btn -->
+      <div class="flex items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span id="th-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono"></span>
+          <span id="th-lifespan" class="px-2 py-0.5 rounded-full text-[10px] bg-slate-800 border border-slate-700 text-slate-300 font-mono"></span>
+        </div>
+        <button id="th-close-btn" onclick="hideTreeHoverCard(true)" class="hidden w-7 h-7 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center text-xs transition cursor-pointer shrink-0" title="关闭">✕</button>
+      </div>
+
+      <!-- Character Name & Spanish -->
+      <div class="mb-2">
+        <h3 id="th-name" class="font-serif font-bold text-base sm:text-lg text-white"></h3>
+        <p id="th-spanish" class="font-cinzel text-xs text-slate-400"></p>
+      </div>
+
+      <!-- External Intro Context (Shown only for external figures) -->
+      <div id="th-intro-box" class="hidden mb-2.5 p-2.5 rounded-xl bg-purple-950/40 border border-purple-500/35 text-[11px] text-purple-200">
+        <div class="font-bold text-purple-300 mb-1 flex items-center gap-1">
+          <span>🌿</span><span>【外姓引入因由与影响】</span>
+        </div>
+        <p id="th-intro-desc" class="leading-relaxed"></p>
+      </div>
+
+      <!-- Totem, Quote, Bio -->
+      <div class="space-y-1.5 text-xs text-slate-300 mb-3 select-text">
+        <div id="th-symbol" class="text-amber-300 font-serif font-medium"></div>
+        <p id="th-bio" class="text-slate-300 leading-relaxed line-clamp-3"></p>
+        <blockquote id="th-quote" class="px-2.5 py-1.5 rounded-lg bg-slate-900/80 border-l-2 border-amber-400 text-[11px] font-serif italic text-amber-100/90 line-clamp-2"></blockquote>
+      </div>
+
+      <!-- Relations Pills -->
+      <div class="mb-3 pt-2 border-t border-slate-800">
+        <div class="text-[10px] text-slate-400 mb-1 font-medium">关联核心人物：</div>
+        <div id="th-relations" class="flex flex-wrap gap-1 text-[11px]"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center gap-2 pt-2 border-t border-slate-800 pointer-events-auto">
+        <button id="th-btn-modal" class="flex-1 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 text-xs font-serif font-bold transition flex items-center justify-center gap-1 cursor-pointer shadow-sm">
+          <span>📖</span><span>查看人物完整档案</span>
+        </button>
+        <button id="th-btn-traj" class="px-3 py-1.5 rounded-xl bg-canvas-bg hover:bg-slate-800 border border-slate-700 hover:border-amber-400 text-slate-200 hover:text-amber-300 text-xs transition flex items-center gap-1 cursor-pointer" title="在时间轴追踪该人物轨迹">
+          <span>🕯️</span><span>轨迹</span>
+        </button>
+      </div>
+    </div>
+  </div><!-- Legend Bar -->
+      <div class="flex flex-wrap items-center gap-3 sm:gap-5 text-[11px] text-slate-400 mb-5 px-1 pb-3 border-b border-canvas-border/80">
+        <div class="flex items-center gap-1.5">
+          <span class="w-3.5 h-3.5 rounded-lg bg-amber-500/20 border-2 border-amber-400"></span>
+          <span class="text-amber-200 font-medium">布恩迪亚直系血亲（金实线框）</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3.5 h-3.5 rounded-lg bg-purple-950/40 border-2 border-dashed border-purple-400"></span>
+          <span class="text-purple-200 font-medium">外姓引入人物（紫虚线框 · 联姻/情缘/寄养/先知）</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-amber-400 font-bold font-mono">══</span>
+          <span>婚恋结合 / 伴侣联结</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-emerald-400 font-bold font-mono">↳</span>
+          <span>繁衍传承下一代</span>
+        </div>
+      </div>
+
+      <!-- Family Tree Container -->
+      <div id="genealogy-content" class="space-y-6"></div>
+    </div>
+  </div>
+
+  <!-- ================= APPLICATION DATA & CORE ENGINE ================= -->
+  <script>
+    // ============================================================================
+    // 1. VERTICAL TRACK DEFINITIONS (Generous 220px horizontal spacing)
+    // ============================================================================
+    const TRACKS = [
+      {
+        id: 0,
+        key: 'macondo',
+        name: '马孔多兴衰',
+        icon: '🏛️',
+        color: '#e5a93c',
+        badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+        x: 330
+      },
+      {
+        id: 1,
+        key: 'prophecy',
+        name: '家族宿命',
+        icon: '📜',
+        color: '#a78bfa',
+        badgeClass: 'bg-violet-500/15 text-violet-300 border-violet-500/35',
+        x: 550
+      },
+      {
+        id: 2,
+        key: 'war',
+        name: '战争抗争',
+        icon: '⚔️',
+        color: '#ef4444',
+        badgeClass: 'bg-red-500/15 text-red-300 border-red-500/35',
+        x: 770
+      },
+      {
+        id: 3,
+        key: 'love',
+        name: '情欲与孤独',
+        icon: '🌹',
+        color: '#10b981',
+        badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
+        x: 990
+      }
+    ];
+
+    // Vertical Layout Geometry Constants
+    const STAGE_WIDTH = 1240;
+    const START_Y = 110;
+    const ROW_GAP = 162;
+    const TOTAL_ROWS = 28;
+    const STAGE_HEIGHT = START_Y + TOTAL_ROWS * ROW_GAP + 100;
+
+    function getRowY(rowIndex) {
+      return START_Y + rowIndex * ROW_GAP;
+    }
+
+    // 5 Historical Eras for the Left Vertical Ruler
+    const ERAS = [
+      { id: 1, roman: 'Ⅰ', name: '创世与失眠', sub: 'Ch. 01–03', startRow: 0, endRow: 5, color: 'border-amber-500/40 text-amber-300 bg-amber-500/5' },
+      { id: 2, roman: 'Ⅱ', name: '内战与上校', sub: 'Ch. 04–09', startRow: 6, endRow: 12, color: 'border-red-500/40 text-red-300 bg-red-500/5' },
+      { id: 3, roman: 'Ⅲ', name: '黄金与飞升', sub: 'Ch. 10–12', startRow: 13, endRow: 16, color: 'border-emerald-500/40 text-emerald-300 bg-emerald-500/5' },
+      { id: 4, roman: 'Ⅳ', name: '香蕉大屠杀', sub: 'Ch. 12–15', startRow: 17, endRow: 21, color: 'border-violet-500/40 text-violet-300 bg-violet-500/5' },
+      { id: 5, roman: 'Ⅴ', name: '大雨与终局', sub: 'Ch. 16–20', startRow: 22, endRow: 27, color: 'border-amber-400/50 text-amber-200 bg-amber-500/10' }
+    ];
+
+    // ============================================================================
+    // 2. VERTICAL TIMELINE NODES DATA (Concise `shortTitle` on canvas, full `title` in popover)
+    // ============================================================================
+    const TIMELINE_NODES = [
+      {
+        id: 'n0',
+        row: 0,
+        hostTrack: 0,
+        tracks: [0, 1],
+        chapCode: 'Ch.01',
+        chapter: '第1章 · 创世起点',
+        shortTitle: '决斗亡魂与建立马孔多',
+        title: '决斗亡魂与建立“镜子之城”马孔多',
+        labelSide: 'right',
+        totem: '🩸 咽喉塞茅草的鬼魂 & 镜子之城',
+        summary: '表兄妹何塞·阿尔卡蒂奥·布恩迪亚与乌尔苏拉成婚，终生背负“生出猪尾巴后代”的诅咒恐惧。因斗鸡决斗刺死普鲁邓希奥并受其亡魂困扰，夫妇俩率二十余名青年翻山越岭，在河岸建立马孔多。',
+        quote: '“世界新生伊始，许多事物还没有名字，提到的时候尚需用手指指点点。”',
+        characters: ['jab1', 'ursula', 'prudencio']
+      },
+      {
+        id: 'n1',
+        row: 1,
+        hostTrack: 1,
+        tracks: [1, 0],
+        chapCode: 'Ch.01',
+        chapter: '第1章 · 吉普赛神迹',
+        shortTitle: '梅尔基亚德斯与初识冰块',
+        title: '梅尔基亚德斯到来与遥远下午触摸冰块',
+        labelSide: 'right',
+        totem: '🧊 世上最大的钻石——冰块',
+        summary: '吉普赛智者梅尔基亚德斯将磁铁、望远镜与炼金术实验室带入马孔多。在一个遥远的下午，老族长带着年幼的奥雷里亚诺走进帐篷触摸冰块，这一幕成为奥雷里亚诺上校一生面对行刑队时的永恒记忆。',
+        quote: '“多年以后，面对行刑队，奥雷里亚诺·布恩迪亚上校将会回想起父亲带他去见识冰块的那个遥远的下午。”',
+        characters: ['jab1', 'melquiades', 'aureliano_col', 'ja2']
+      },
+      {
+        id: 'n2',
+        row: 2,
+        hostTrack: 3,
+        tracks: [3, 0],
+        chapCode: 'Ch.02',
+        chapter: '第2章 · 欲望与商道',
+        shortTitle: '长子私奔与打通外部商道',
+        title: '庇拉尔纸牌帐篷、长子私奔与打通外部商道',
+        labelSide: 'left',
+        totem: '🃏 占卜纸牌与吉普赛大篷车',
+        summary: '用纸牌占卜的女人庇拉尔·特尔内拉成为长子何塞·阿尔卡蒂奥的情欲启蒙者。得知庇拉尔怀孕后，惊慌的少年随吉普赛剧团私奔；乌尔苏拉追寻儿子五个月，意外打通了马孔多与外部世界的商道。',
+        quote: '“她那爽朗的笑声最后变成了鸽子般的咕咕低吟，开启了布恩迪亚家族两代男人的宿命。”',
+        characters: ['ja2', 'pilar', 'ursula', 'arcadio']
+      },
+      {
+        id: 'n3',
+        row: 3,
+        hostTrack: 3,
+        tracks: [3],
+        chapCode: 'Ch.03',
+        chapter: '第3章 · 孤女入宅',
+        shortTitle: '孤女丽贝卡与食土怪癖',
+        title: '孤女丽贝卡携父母遗骨入宅与吃湿土怪癖',
+        labelSide: 'left',
+        totem: '🏺 父母骨殖袋与潮湿泥土',
+        summary: '远房表亲寄养的孤女丽贝卡带着装有父母遗骨的帆布袋来到布恩迪亚家。她性格孤僻，喜欢吮吸手指，并在极度孤独或焦虑时偷偷去花园里大把吞吃潮湿的泥土和蚯蚓。',
+        quote: '“只有把带着蚯蚓和蜗牛壳的泥土塞进嘴里，她那颗焦灼的心才能得到片刻安宁。”',
+        characters: ['rebeca', 'ursula', 'amaranta']
+      },
+      {
+        id: 'n4',
+        row: 4,
+        hostTrack: 0,
+        tracks: [0, 1],
+        chapCode: 'Ch.03',
+        chapter: '第3章 · 遗忘瘟疫',
+        shortTitle: '失眠症瘟疫与魔药解救',
+        title: '马孔多失眠症瘟疫与梅尔基亚德斯魔药解救',
+        labelSide: 'right',
+        totem: '🏷️ “这是奶牛，每天要挤奶”木牌',
+        summary: '失眠症席卷马孔多，全镇人不仅不困，还逐渐丧失记忆。奥雷里亚诺在器物上贴满标签，族长在镇口竖起“上帝存在”的牌子。危急时刻，死而复生的梅尔基亚德斯带着淡黄色魔药归来，恢复了全镇记忆。',
+        quote: '“就这样，人们一直生活在捉摸不定的现实里，靠纸牌和标签维系着短暂的实在。”',
+        characters: ['jab1', 'aureliano_col', 'melquiades', 'rebeca', 'ursula']
+      },
+      {
+        id: 'n5',
+        row: 5,
+        hostTrack: 2,
+        tracks: [2, 0],
+        chapCode: 'Ch.04',
+        chapter: '第3-4章 · 权力介入',
+        shortTitle: '摩斯科特镇长与蓝门之争',
+        title: '摩斯科特镇长空降与蓝色漆门自治之争',
+        labelSide: 'right',
+        totem: '🏛️ 强令刷成蓝色的政府木牌',
+        summary: '外部政府派来保守党镇长唐·阿波利纳尔·摩斯科特，强令全镇房屋刷成代表保守党的蓝色。老族长大怒，带着壮汉缴了警察的械，迫使镇长承诺让马孔多保持自治，但政治冲突火种已然埋下。',
+        quote: '“在这个镇上，我们不用纸片发号施令；而且请你永远记住，我们不需要别人指手画脚。”',
+        characters: ['jab1', 'aureliano_col', 'remedios_moscote']
+      },
+      {
+        id: 'n6',
+        row: 6,
+        hostTrack: 3,
+        tracks: [3],
+        chapCode: 'Ch.04',
+        chapter: '第4章 · 姐妹情劫',
+        shortTitle: '克雷斯皮到来与姐妹反目',
+        title: '意大利技师克雷斯皮到来与姐妹反目成仇',
+        labelSide: 'left',
+        totem: '🎹 自动钢琴与暗藏的毒药',
+        summary: '意大利技师皮埃特罗·克雷斯皮前来组装自动钢琴，其优雅气质令丽贝卡与阿玛兰妲同时陷入狂恋。克雷斯皮与丽贝卡订婚，嫉妒发狂的阿玛兰妲暗自发誓，哪怕下毒杀人也绝不让姐姐结婚。',
+        quote: '“阿玛兰妲在刺绣时冷静地想：哪怕把整个家变成坟墓，我也绝不让丽贝卡嫁给他。”',
+        characters: ['pietro', 'rebeca', 'amaranta', 'ursula']
+      },
+      {
+        id: 'n7',
+        row: 7,
+        hostTrack: 1,
+        tracks: [1],
+        chapCode: 'Ch.04',
+        chapter: '第4章 · 星期一循环',
+        shortTitle: '老族长发疯被捆栗子树',
+        title: '梅尔基亚德斯溺亡与老族长发疯被绑于栗子树',
+        labelSide: 'right',
+        totem: '🌳 栗子树与永不停歇的星期一',
+        summary: '梅尔基亚德斯在河中溺亡，成为马孔多墓地第一位死者，留下无人能懂的梵文羊皮卷。不久，老族长因发现“每天都是完全一样的星期一”而彻底疯癫，砸毁实验室，被十几个壮汉捆在后院大栗子树下度过余生。',
+        quote: '“时间机器坏了……今天还是星期一，就像昨天一样，永远都是星期一。”',
+        characters: ['melquiades', 'jab1', 'ursula', 'prudencio']
+      },
+      {
+        id: 'n8',
+        row: 8,
+        hostTrack: 3,
+        tracks: [3, 1],
+        chapCode: 'Ch.05',
+        chapter: '第4-5章 · 纯真与惨剧',
+        shortTitle: '小新娘惨死与刺青巨人归来',
+        title: '迎娶小新娘蕾梅黛丝、鸦片毒咖啡误杀与刺青巨人归来',
+        labelSide: 'left',
+        totem: '🐍 刺青巨人与带血的双胞胎',
+        summary: '十四岁的蕾梅黛丝嫁给奥雷里亚诺后温暖了整座老宅，却在怀上双胞胎时误喝阿玛兰妲准备毒害丽贝卡的鸦片咖啡惨死。葬礼后，环游世界六十五圈的长子何塞·阿尔卡蒂奥满身刺青归来，与养妹丽贝卡闪电成婚。',
+        quote: '“他的出现像一场地震，把地板震得嗡嗡作响，丽贝卡一眼便认出了自己命中注定的男人。”',
+        characters: ['aureliano_col', 'remedios_moscote', 'amaranta', 'rebeca', 'ja2']
+      },
+      {
+        id: 'n9',
+        row: 9,
+        hostTrack: 2,
+        tracks: [2, 0],
+        chapCode: 'Ch.06',
+        chapter: '第5-6章 · 铁血起义',
+        shortTitle: '上校发动三十二场起义',
+        title: '选票舞弊激发：奥雷里亚诺上校发动三十二场起义',
+        labelSide: 'right',
+        totem: '⚔️ 三十二场武装起义序幕',
+        summary: '痛失爱妻的奥雷里亚诺亲眼目睹保守党军警操纵选举并当街活活打死无辜妇人。他连夜率二十一名青年夺取驻军武器，自封“奥雷里亚诺·布恩迪亚上校”，从此投身长达二十余年、三十二场无一胜绩的武装起义。',
+        quote: '“如果非要做点什么，我就是为了自由党不再允许保守党随便杀害无辜百姓而战！”',
+        characters: ['aureliano_col', 'arcadio', 'aureliano_jose']
+      },
+      {
+        id: 'n10',
+        row: 10,
+        hostTrack: 3,
+        tracks: [3],
+        chapCode: 'Ch.06',
+        chapter: '第6章 · 灼手黑纱',
+        shortTitle: '克雷斯皮自尽与阿玛兰妲灼手',
+        title: '克雷斯皮亡灵节割腕自尽，阿玛兰妲灼手终生缠黑纱',
+        labelSide: 'left',
+        totem: '🖤 炭火灼伤的手与黑纱绷带',
+        summary: '失去丽贝卡的皮埃特罗·克雷斯皮转而追求阿玛兰妲，阿玛兰妲却在婚礼前夕残酷拒绝了他。亡灵节之夜克雷斯皮割断双腕自杀，痛悔莫及的阿玛兰妲把右手伸进通红的炭火炉，从此终生缠着黑色纱布绷带。',
+        quote: '“只有肉体被炭火烧焦的剧痛，才能稍稍减轻她灵魂深处那蚀骨的悔恨。”',
+        characters: ['amaranta', 'pietro', 'ursula']
+      },
+      {
+        id: 'n11',
+        row: 11,
+        hostTrack: 2,
+        tracks: [1, 2, 3],
+        chapCode: 'Ch.07',
+        chapter: '第6-7章 · 枪决与血案',
+        shortTitle: '行刑队获救与穿过街道的鲜血',
+        title: '阿尔卡蒂奥被枪决、行刑队获救与穿过街道寻母的鲜血',
+        labelSide: 'left',
+        totem: '🩸 穿过半个小镇找母亲的细长血迹',
+        summary: '代管马孔多的第三代阿尔卡蒂奥在墓地墙边被行刑队枪决。随后上校被押回马孔多即将枪决时被哥哥救下。不久，哥哥何塞·阿尔卡蒂奥在紧闭浴室里离奇中弹身亡，鲜血穿过街道流到母亲乌尔苏拉脚边。',
+        quote: '“一条鲜血的细流从门下涌出，穿过客厅，绕过餐桌，一直流到乌尔苏拉脚边。”',
+        characters: ['arcadio', 'ja2', 'aureliano_col', 'ursula', 'rebeca', 'santa_sofia']
+      },
+      {
+        id: 'n12',
+        row: 12,
+        hostTrack: 1,
+        tracks: [0, 1, 2],
+        chapCode: 'Ch.08',
+        chapter: '第7-9章 · 黄花雨与粉笔圈',
+        shortTitle: '漫天黄花雨与三米粉笔圈',
+        title: '老族长辞世天降黄花雨、十七个私生子与三米白粉笔圈',
+        labelSide: 'right',
+        totem: '🌼 漫天微小的黄花雨 & 三米粉笔圈',
+        summary: '第一代老族长在栗子树下辞世，夜里天降微小黄花雨铺满全镇。奥雷里亚诺·何塞迷恋姑妈未果被枪杀；上校成为最高统帅并生下17个名叫奥雷里亚诺的私生子，权力使他冰冷孤绝，脚下画起三米禁区白粉笔圈。',
+        quote: '“他站在白色粉笔圈中央，比以往任何时候都更强大，也比以往任何时候都更孤独。”',
+        characters: ['jab1', 'ursula', 'aureliano_col', 'seventeen_aurelianos', 'aureliano_jose', 'amaranta']
+      },
+      {
+        id: 'n13',
+        row: 13,
+        hostTrack: 2,
+        tracks: [1, 2],
+        chapCode: 'Ch.10',
+        chapter: '第9-10章 · 虚无终战',
+        shortTitle: '内兰迪亚停战与小金鱼作坊',
+        title: '《内兰迪亚停战协定》、朝心口开枪未死与小金鱼作坊',
+        labelSide: 'left',
+        totem: '🐟 熔化重铸的二十五条纯金小金鱼',
+        summary: '看透两党皆只为争权夺利的上校签署《内兰迪亚停战协定》，随后朝医生在胸口画出的圆圈开枪自尽，子弹却避开一切要害穿胸而出。大难不死的上校将余生囚禁在作坊里，日复一日制作小金鱼，满二十五条便熔化重做。',
+        quote: '“他用小金鱼换金币，再用金币做小金鱼，在周而复始的劳作中抵抗深入骨髓的虚无。”',
+        characters: ['aureliano_col', 'ursula']
+      },
+      {
+        id: 'n14',
+        row: 14,
+        hostTrack: 3,
+        tracks: [0, 1, 3],
+        chapCode: 'Ch.10',
+        chapter: '第10章 · 黄金时代',
+        shortTitle: '双胞胎换名与牲畜狂欢繁殖',
+        title: '第四代双胞胎换名游戏、牲畜狂欢繁殖与钞票糊墙',
+        labelSide: 'left',
+        totem: '🪗 手风琴与糊满钞票的老宅墙壁',
+        summary: '第四代双胞胎何塞·阿尔卡蒂奥第二与奥雷里亚诺第二幼年互换身份。奥雷里亚诺第二与情妇佩特拉·科特斯的炽热交合引发牲畜超自然狂欢繁殖，使布恩迪亚家富可敌国，甚至用钞票糊满整座老宅墙壁。',
+        quote: '“请让开吧，母牛们，生命短暂啊！”',
+        characters: ['aureliano_second', 'ja_segundo', 'petra', 'santa_sofia']
+      },
+      {
+        id: 'n15',
+        row: 15,
+        hostTrack: 3,
+        tracks: [1, 3],
+        chapCode: 'Ch.11',
+        chapter: '第10-11章 · 王后入宅',
+        shortTitle: '狂欢节与高原王后费尔南达',
+        title: '血腥狂欢节与高原没落“王后”费尔南达入主老宅',
+        labelSide: 'left',
+        totem: '👑 黄金便盆与高原修道院礼教',
+        summary: '在马孔多流血狂欢节上，奥雷里亚诺第二迎娶了来自内陆阴冷高原没落贵族的选美王后费尔南达。费尔南达只用刻有家徽的黄金便盆，用僵化严苛的宗教禁忌关闭了老宅所有的窗户。',
+        quote: '“她把高原城市阴冷墓室般的礼教规矩带进了马孔多，却管不住丈夫回情妇佩特拉的床榻。”',
+        characters: ['fernanda', 'aureliano_second', 'petra', 'ursula']
+      },
+      {
+        id: 'n16',
+        row: 16,
+        hostTrack: 3,
+        tracks: [0, 1, 3],
+        chapCode: 'Ch.12',
+        chapter: '第12章 · 白日飞升',
+        shortTitle: '俏姑娘蕾梅黛丝白日飞升',
+        title: '俏姑娘蕾梅黛丝抓着洁白亚麻床单白日飞升天际',
+        labelSide: 'left',
+        totem: '🕊️ 随风飞升的洁白亚麻床单',
+        summary: '拥有致命美貌（令四名求爱男子暴毙）却赤子般纯粹的俏姑娘蕾梅黛丝，在一个三月的下午帮费尔南达叠白色亚麻床单时，随一阵发光的微风抓着床单微笑着挥手告别，直接飞升到连候鸟也无法企及的九霄云外。',
+        quote: '“她抓着床单向众人挥手道别，在金龟子和耀眼的大丽花丛中冉冉升起，消失在九霄云外。”',
+        characters: ['remedios_bella', 'fernanda', 'ursula']
+      },
+      {
+        id: 'n17',
+        row: 17,
+        hostTrack: 0,
+        tracks: [0, 2],
+        chapCode: 'Ch.12',
+        chapter: '第11-12章 · 现代入侵',
+        shortTitle: '黄色火车与香蕉公司入侵',
+        title: '黄色蒸汽火车通车与美国香蕉公司殖民入侵',
+        labelSide: 'right',
+        totem: '🚂 挂着黄花的蒸汽火车与带电网飞地',
+        summary: '黄色火车拉来了发电厂、电影院与留声机。美国人布朗先生品尝香蕉后引来强大的“香蕉公司”，在镇外建起电网围绕的豪华飞地，甚至连河流改道都被工程师操纵，马孔多陷入商业殖民狂热。',
+        quote: '“这列无辜的黄色火车，注定要为马孔多带来数不清的疑虑与确定、甜蜜与灾祸。”',
+        characters: ['aureliano_second', 'ja_segundo', 'seventeen_aurelianos', 'ursula']
+      },
+      {
+        id: 'n18',
+        row: 18,
+        hostTrack: 2,
+        tracks: [1, 2],
+        chapCode: 'Ch.13',
+        chapter: '第12-13章 · 灰烬灭门',
+        shortTitle: '圣灰十字暗杀与上校辞世',
+        title: '十七个奥雷里亚诺循圣灰十字被暗杀与上校倚树辞世',
+        labelSide: 'left',
+        totem: '✝️ 额头洗不掉的圣灰十字',
+        summary: '上校的十七个儿子额头在圣灰星期三被画上永远洗不掉的灰烬十字。因年迈的上校扬言要武装赶走美国人，秘密杀手循着额头十字在一夜之间将十六人全部暗杀。不久，奥雷里亚诺上校在栗子树下小便时孤独死去。',
+        quote: '“他把脑袋抵在栗子树干上，在看着马戏团走过的恍惚记忆中咽下了最后一口气。”',
+        characters: ['seventeen_aurelianos', 'aureliano_col', 'ursula', 'amaranta']
+      },
+      {
+        id: 'n19',
+        row: 19,
+        hostTrack: 3,
+        tracks: [1, 3],
+        chapCode: 'Ch.14',
+        chapter: '第14章 · 寿衣之约',
+        shortTitle: '阿玛兰妲织完寿衣如期辞世',
+        title: '阿玛兰妲织完精美寿衣，在预告的黄昏如期辞世',
+        labelSide: 'left',
+        totem: '🧶 精美的亚麻寿衣与亡者信箱',
+        summary: '缠着黑纱绷带终生未嫁的阿玛兰妲得到蓝衣死神的预告：她将在织完自己寿衣的当晚无痛死去。她向全镇宣告死期并收集带给亡者的信件，在完成最后一针的黄昏换上寿衣躺上床，分秒不差地平静离世。',
+        quote: '“她一生都在用怨恨与孤独编织尸布，直到死亡真正降临时才获得了彻底的平静。”',
+        characters: ['amaranta', 'ursula', 'fernanda', 'meme']
+      },
+      {
+        id: 'n20',
+        row: 20,
+        hostTrack: 3,
+        tracks: [3, 1],
+        chapCode: 'Ch.15',
+        chapter: '第14-15章 · 黄蝴蝶绝恋',
+        shortTitle: '梅梅与马乌里肖的黄蝴蝶恋',
+        title: '梅梅与马乌里肖的黄蝴蝶之恋及枪声扼杀、私生子降生',
+        labelSide: 'left',
+        totem: '🦋 遮天蔽日的黄蝴蝶群',
+        summary: '五代少女梅梅与车间学徒马乌里肖·巴比伦相恋，马乌里肖所到之处总有成群黄蝴蝶飞舞。严酷的母亲费尔南达请警卫在浴室屋顶设伏，一枪打断马乌里肖的脊柱；受创的梅梅从此终生失语，在修道院生下私生子奥雷里亚诺·巴比伦。',
+        quote: '“从她爱上他的那一刻起，漫天飞舞的黄蝴蝶便占据了老宅的每一个角落。”',
+        characters: ['meme', 'mauricio', 'fernanda', 'aureliano_second', 'aureliano_babilonia']
+      },
+      {
+        id: 'n21',
+        row: 21,
+        hostTrack: 2,
+        tracks: [0, 1, 2],
+        chapCode: 'Ch.15',
+        chapter: '第15章 · 历史抹除',
+        shortTitle: '车站三千工人大屠杀',
+        title: '火车站广场三千工人大屠杀与两百节死亡运尸列车',
+        labelSide: 'left',
+        totem: '🚂 装满三千具尸体的两百节车厢',
+        summary: '何塞·阿尔卡蒂奥第二领导香蕉工人大罢工，军方在车站广场用机枪屠杀了三千多名工人与家属。他从装满三千具尸体的两百节运尸列车上跳车生还，全镇人却被官方谎言洗脑，一口咬定“马孔多从未死过人”。他从此躲进房间研读羊皮卷。',
+        quote: '“记住，他们一共是三千多人，全都被装上两百节车厢扔进了大海！”',
+        characters: ['ja_segundo', 'aureliano_babilonia', 'santa_sofia']
+      },
+      {
+        id: 'n22',
+        row: 22,
+        hostTrack: 0,
+        tracks: [0, 1, 3],
+        chapCode: 'Ch.16',
+        chapter: '第16-17章 · 洪水灭世',
+        shortTitle: '四年大雨与乌尔苏拉辞世',
+        title: '四年十一个月零两天大暴雨与百岁支柱乌尔苏拉辞世',
+        labelSide: 'right',
+        totem: '🌧️ 四年十一个月零两天的大暴雨',
+        summary: '香蕉公司引发了一场持续四年十一个月零两天的倾盆大雨，淹没了马孔多的繁华与奥雷里亚诺第二的全部牲畜。雨停之后，活了约一百二十岁的家族支柱乌尔苏拉看透了时间原地打转的秘密，萎缩成婴儿大小在圣周四安然离世。',
+        quote: '“马孔多在下雨……时间不是在流逝，而是在原地打转。”',
+        characters: ['ursula', 'aureliano_second', 'ja_segundo', 'fernanda', 'petra']
+      },
+      {
+        id: 'n23',
+        row: 23,
+        hostTrack: 1,
+        tracks: [1, 3],
+        chapCode: 'Ch.17',
+        chapter: '第17-18章 · 双生同寂',
+        shortTitle: '双胞胎同秒咽气与错换棺木',
+        title: '第四代双胞胎同一秒咽气错葬棺木，费尔南达死于王后礼服',
+        labelSide: 'right',
+        totem: '⚰️ 放错棺材的孪生兄弟',
+        summary: '何塞·阿尔卡蒂奥第二在羊皮卷前喊出“记住三千多人”死去的同一秒，孪生弟弟奥雷里亚诺第二也在佩特拉家中咽气。醉酒的送葬人把两人的尸体放错了棺材，使他们死后恢复了儿时互换前的身份。随后桑塔索菲亚出走，费尔南达也死于王后礼服中。',
+        quote: '“直到死后被放错棺材，这对纠缠了一生的孪生兄弟才终于做回了自己。”',
+        characters: ['ja_segundo', 'aureliano_second', 'petra', 'santa_sofia', 'fernanda']
+      },
+      {
+        id: 'n24',
+        row: 24,
+        hostTrack: 1,
+        tracks: [1],
+        chapCode: 'Ch.18',
+        chapter: '第18章 · 黄金之祸',
+        shortTitle: '五代长子挖出金币浴池遇害',
+        title: '五代“未来教皇”挖出乌尔苏拉金币，浴池遭村童溺毙',
+        labelSide: 'right',
+        totem: '🪙 床底埋藏的三大袋金币',
+        summary: '从罗马归来的五代长子何塞·阿尔卡蒂奥揭穿了自己从未进过神学院的秘密。他意外挖出曾外祖母乌尔苏拉埋在床底的巨额金币，与四个顽童挥霍度日，最终在洒满浴盐的泳池里被这四个少年活活溺死并洗劫一空。',
+        quote: '“乌尔苏拉守护了半个世纪的黄金，最终成了溺死她曾外孙的催命符。”',
+        characters: ['ja_papal', 'aureliano_babilonia', 'ursula']
+      },
+      {
+        id: 'n25',
+        row: 25,
+        hostTrack: 3,
+        tracks: [1, 3],
+        chapCode: 'Ch.19',
+        chapter: '第19-20章 · 末日狂恋',
+        shortTitle: '红蚂蚁围城与姨甥狂恋',
+        title: '阿玛兰妲·乌尔苏拉归来与红蚂蚁围城中的乱伦狂恋',
+        labelSide: 'left',
+        totem: '🌹 红蚂蚁攻占的花园与禁忌欢愉',
+        summary: '五代小女儿阿玛兰妲·乌尔苏拉从布鲁塞尔归来。在丈夫加斯通离开后，不知自己真实身世的六代青年奥雷里亚诺·巴比伦与小姨爆发了毁天灭地的乱伦狂恋。亿万只红蚂蚁正在掏空老宅地基，他们却在废墟中迎来了家族百年最纯粹的爱情。',
+        quote: '“在红蚂蚁啃噬梁柱的轰鸣声中，他们成了整个宇宙间唯一幸福却注定毁灭的生灵。”',
+        characters: ['amaranta_ursula', 'aureliano_babilonia', 'pilar']
+      },
+      {
+        id: 'n26',
+        row: 26,
+        hostTrack: 1,
+        tracks: [1, 3],
+        chapCode: 'Ch.20',
+        chapter: '第20章 · 诅咒应验',
+        shortTitle: '猪尾巴男婴降生与难产血崩',
+        title: '长猪尾巴的第七代男婴降生，母亲产后大出血惨死',
+        labelSide: 'right',
+        totem: '🐖 卷曲的软骨猪尾巴',
+        summary: '阿玛兰妲·乌尔苏拉分娩生下第七代男婴——百年来唯一因爱情受孕的布恩迪亚，但婴儿尾椎赫然长着一条卷曲的猪尾巴！乌尔苏拉恐惧百年的诅咒终于应验。紧接着，阿玛兰妲·乌尔苏拉遭遇无法止住的大出血，在爱人怀中流尽鲜血死去。',
+        quote: '“他是百年里唯一一个由于爱情而非傲慢受孕诞生的布恩迪亚，却长着那条宿命的猪尾巴。”',
+        characters: ['last_aureliano', 'amaranta_ursula', 'aureliano_babilonia', 'ursula']
+      },
+      {
+        id: 'n27',
+        row: 27,
+        hostTrack: 1,
+        tracks: [0, 1, 2, 3],
+        chapCode: 'Ch.20',
+        chapter: '第20章终局 · 百年句号',
+        shortTitle: '破译羊皮卷与飓风抹去马孔多',
+        title: '红蚂蚁吞噬末代婴儿，破译羊皮卷与飓风抹去马孔多',
+        labelSide: 'right',
+        totem: '🌪️ 梵文羊皮卷与《圣经》飓风',
+        summary: '奥雷里亚诺·巴比伦目睹长猪尾巴的儿子已被红蚂蚁拖出摇篮啃食殆尽！他瞬间顿悟梅尔基亚德斯羊皮卷扉页的梵文：“家族的第一个人被捆在树上，最后一个人正被蚂蚁吃掉。”在《圣经》飓风将马孔多从地表彻底抹去的同一秒，他读完了预言自己结局的最后一行字。',
+        quote: '“因为注定经受百年孤独的家族不会有第二次机会在大地上出现。”',
+        characters: ['aureliano_babilonia', 'last_aureliano', 'melquiades', 'jab1']
+      }
+    ];
+
+    // ============================================================================
+    // 3. CHARACTERS DATABASE (22 Core Characters across 7 Generations)
+    // ============================================================================
+    const CHARACTERS = {
+      'jab1': {
+        id: 'jab1',
+        name: '何塞·阿尔卡蒂奥·布恩迪亚',
+        spanish: 'José Arcadio Buendía',
+        gen: 1,
+        genLabel: '第一代 · 家族缔造者',
+        lifespan: '创世远征 → 捆于栗子树下逝世',
+        symbol: '🧊 冰块、放大镜、星盘与栗子树',
+        tags: ['创世族长', '炼金狂热', '星期一循环', '黄花雨送葬'],
+        quote: '“世界上正在发生不可思议的事情，就在河对岸已经有各种魔法机器，而我们却还像驴子一样生活。”',
+        bio: '布恩迪亚家族第一代大家长。青年时充满魄力与幻想，因斗鸡杀死普鲁邓希奥后率众翻山越岭建立马孔多。受吉普赛人梅尔基亚德斯启发，沉迷于磁铁寻金、炼金术以及拍摄上帝存在的证据。晚年因陷入“时间停滞在星期一”的哲学癫狂，被绑在院子里的栗子树下度过余生，死时天降微小的黄色花雨。',
+        relations: {
+          parents: [],
+          partners: ['ursula'],
+          children: ['ja2', 'aureliano_col', 'amaranta', 'rebeca'],
+          others: ['melquiades', 'prudencio']
+        }
+      },
+      'ursula': {
+        id: 'ursula',
+        name: '乌尔苏拉·伊瓜兰',
+        spanish: 'Úrsula Iguarán',
+        gen: 1,
+        genLabel: '第一代 · 家族百年支柱',
+        lifespan: '创世远征 → 活至约120岁高龄逝世',
+        symbol: '🍬 小糖动物与帆布贞操裤',
+        tags: ['坚韧母神', '猪尾巴恐惧', '洞察轮回', '百岁支柱'],
+        quote: '“时间不是在流逝，而是在原地打转。”',
+        bio: '布恩迪亚家族真正的脊梁。由于和丈夫是表兄妹，她终生恐惧生下长猪尾巴的后代。当丈夫沉迷炼金、儿孙投身疯狂战争时，她靠制作小糖动物撑起庞大的家业，并打通了马孔多与外部世界的第一条商道。晚年双目失明却凭借对家人习惯的熟悉洞察一切，最终在四年大雨过后的圣周四缩成婴儿大小安然离世。',
+        relations: {
+          parents: [],
+          partners: ['jab1'],
+          children: ['ja2', 'aureliano_col', 'amaranta', 'rebeca'],
+          others: ['fernanda', 'amaranta_ursula']
+        }
+      },
+      'melquiades': {
+        id: 'melquiades',
+        name: '梅尔基亚德斯',
+        spanish: 'Melquíades',
+        gen: 0,
+        genLabel: '传奇先知 · 吉普赛智者',
+        lifespan: '跨越死亡归来 → 马孔多第一位死者',
+        symbol: '📜 梵文羊皮卷与炼金实验室',
+        tags: ['全知先知', '失眠症救星', '超越生死', '宿命书写者'],
+        quote: '“家族的第一个人被捆在树上，最后一个人正被蚂蚁吃掉。”',
+        bio: '把科学奇迹带入马孔多的吉普赛智者。他赠予族长炼金实验室，并在马孔多爆发失眠症导致集体失忆时用解药拯救全镇。他在马孔多河里溺亡后成为全镇墓地的第一位死者，但他的灵魂始终留在老宅房间里，用梵文写下了预言布恩迪亚家族一百年兴衰的羊皮卷。',
+        relations: {
+          parents: [],
+          partners: [],
+          children: [],
+          others: ['jab1', 'ja_segundo', 'aureliano_babilonia']
+        }
+      },
+      'prudencio': {
+        id: 'prudencio',
+        name: '普鲁邓希奥·阿吉拉尔',
+        spanish: 'Prudencio Aguilar',
+        gen: 0,
+        genLabel: '宿命引路人 · 决斗亡魂',
+        lifespan: '死于斗鸡场的长矛之下',
+        symbol: '🩸 塞着茅草的咽喉伤口',
+        tags: ['原罪鬼魂', '迫使迁徙', '跨越仇恨'],
+        quote: '“两个昔日的仇敌在死亡与疯癫的荒漠中成了最亲密的旅伴。”',
+        bio: '在斗鸡场上因嘲讽何塞·阿尔卡蒂奥·布恩迪亚而被一矛刺穿咽喉。他的鬼魂日夜在水缸旁用茅草堵塞流血的伤口，迫使布恩迪亚夫妇远走他乡建立马孔多。几十年后，苍老的鬼魂找到了被绑在栗子树下的老族长，两人化敌为友。',
+        relations: {
+          parents: [],
+          partners: [],
+          children: [],
+          others: ['jab1', 'ursula']
+        }
+      },
+      'ja2': {
+        id: 'ja2',
+        name: '何塞·阿尔卡蒂奥 (二代长子)',
+        spanish: 'José Arcadio',
+        gen: 2,
+        genLabel: '第二代 · 刺青巨人长子',
+        lifespan: '翻山越岭途中出生 → 离奇枪声身亡',
+        symbol: '🐍 全身刺青、猎枪与寻母血迹',
+        tags: ['原始野性', '浪迹天涯', '迎娶养妹', '血迹寻母'],
+        quote: '“一条鲜血的细流从门下涌出，穿过街道和客厅，一直流到乌尔苏拉脚边。”',
+        bio: '家族长子，继承了父亲魁梧的体格。少年时令庇拉尔怀孕后随吉普赛歌舞团私奔。多年后满身刺青归来，无视伦理与养妹丽贝卡成婚。他在行刑队前救下弟弟奥雷里亚诺，随后在家中紧闭的浴室里死于神秘枪声，鲜血穿过半个小镇向母亲报丧。',
+        relations: {
+          parents: ['jab1', 'ursula'],
+          partners: ['pilar', 'rebeca'],
+          children: ['arcadio'],
+          others: ['aureliano_col', 'amaranta']
+        }
+      },
+      'aureliano_col': {
+        id: 'aureliano_col',
+        name: '奥雷里亚诺·布恩迪亚上校',
+        spanish: 'Coronel Aureliano Buendía',
+        gen: 2,
+        genLabel: '第二代 · 革命最高统帅',
+        lifespan: '马孔多第一位出生者 → 栗子树下小便时辞世',
+        symbol: '🐟 纯金小金鱼与三米白粉笔圈',
+        tags: ['预知直觉', '32场起义', '权力异化', '冰冷孤独'],
+        quote: '“骄傲把你引向了歧途，你现在比以往任何时候都更害怕孤独。”',
+        bio: '在母亲腹中便会哭泣，马孔多出生的第一个孩子。小妻子蕾梅黛丝惨死后，他化身“奥雷里亚诺上校”发动了32场武装起义，生下17个私生子。看透战争虚无后签署停战协定并朝心脏开枪未死，将余生囚禁在作坊里日复一日制作再熔化小金鱼，最终在栗子树下孤独死去。',
+        relations: {
+          parents: ['jab1', 'ursula'],
+          partners: ['remedios_moscote', 'pilar'],
+          children: ['aureliano_jose', 'seventeen_aurelianos'],
+          others: ['jab1', 'ursula', 'amaranta']
+        }
+      },
+      'amaranta': {
+        id: 'amaranta',
+        name: '阿玛兰妲',
+        spanish: 'Amaranta',
+        gen: 2,
+        genLabel: '第二代 · 黑纱与寿衣的化身',
+        lifespan: '马孔多初建期 → 织完寿衣当晚如期逝世',
+        symbol: '🖤 黑纱绷带与亲手编织的寿衣',
+        tags: ['嫉妒执念', '灼手悔恨', '终生未嫁', '织寿衣赴死'],
+        quote: '“她对丽贝卡的恨，比她对皮埃特罗·克雷斯皮的爱还要深沉持久。”',
+        bio: '家族长女。因与养姐丽贝卡争夺皮埃特罗·克雷斯皮而准备鸦片毒药，却误杀小嫂子蕾梅黛丝。当克雷斯皮转而向她求婚时，她残忍拒绝致其割腕自杀。悔恨中她将右手伸进炭火炉，终生缠着黑纱绷带，晚年在死神预告下织完自己的寿衣平静离世。',
+        relations: {
+          parents: ['jab1', 'ursula'],
+          partners: ['pietro'],
+          children: [],
+          others: ['rebeca', 'aureliano_jose']
+        }
+      },
+      'rebeca': {
+        id: 'rebeca',
+        name: '丽贝卡',
+        spanish: 'Rebeca',
+        gen: 2,
+        genLabel: '第二代 · 吃湿土的养女',
+        lifespan: '携父母遗骨袋到来 → 幽居荒宅孤独终老',
+        symbol: '🏺 父母骨殖袋与花园湿泥土',
+        tags: ['食土怪癖', '失眠症源头', '狂野婚姻', '自我活埋'],
+        quote: '“每当陷入绝望的思念，她便偷偷去花园里大把吞吃潮湿的泥土和墙皮。”',
+        bio: '带着父母骨殖袋来到布恩迪亚家的孤女，把失眠症带到了马孔多。她先与克雷斯皮订婚，后被狂野归来的养兄何塞·阿尔卡蒂奥征服成婚。丈夫离奇被枪杀后，她把门窗全部钉死，在阴暗腐朽的老宅里自我活埋了半个多世纪直至死去。',
+        relations: {
+          parents: ['jab1', 'ursula'],
+          partners: ['pietro', 'ja2'],
+          children: [],
+          others: ['amaranta']
+        }
+      },
+      'pilar': {
+        id: 'pilar',
+        name: '庇拉尔·特尔内拉',
+        spanish: 'Pilar Ternera',
+        gen: 2,
+        genLabel: '家族暗影地母 · 纸牌占卜者',
+        lifespan: '创世远征随行者 → 活过145岁葬于藤椅中',
+        symbol: '🃏 占卜纸牌与黄金动物妓院',
+        tags: ['纸牌预言', '两兄弟情人', '血脉之母', '百岁见证人'],
+        quote: '“百年来的纸牌秘密告诉她，这个家族的历史不过是一连串不可逆转的重复。”',
+        bio: '随第一代创立马孔多的爽朗女子，用纸牌占卜未来。她是何塞·阿尔卡蒂奥和奥雷里亚诺两兄弟共同的启蒙情人，并为他们分别生下第三代的阿尔卡蒂奥和奥雷里亚诺·何塞。她活了一百四十多岁，见证了马孔多从诞生到毁灭前夕的全部悲欢。',
+        relations: {
+          parents: [],
+          partners: ['ja2', 'aureliano_col'],
+          children: ['arcadio', 'aureliano_jose'],
+          others: ['aureliano_babilonia']
+        }
+      },
+      'remedios_moscote': {
+        id: 'remedios_moscote',
+        name: '蕾梅黛丝·摩斯科特',
+        spanish: 'Remedios Moscote',
+        gen: 2,
+        genLabel: '第二代配偶 · 纯真早夭新娘',
+        lifespan: '9岁初见 → 14岁怀双胞胎中毒早逝',
+        symbol: '🌸 白色百合花与洋娃娃',
+        tags: ['天真烂漫', '化解戾气', '误食毒药'],
+        quote: '“她像一缕最温柔的微风吹进了这座充满疯癫与怨恨的宅院。”',
+        bio: '保守党镇长的小女儿。奥雷里亚诺对年仅9岁的她一见钟情。14岁嫁入布恩迪亚家后深得全家人喜爱，却在怀上双胞胎时误食阿玛兰妲为丽贝卡准备的鸦片咖啡惨死，成为奥雷里亚诺投身铁血内战的转折点。',
+        relations: {
+          parents: [],
+          partners: ['aureliano_col'],
+          children: [],
+          others: ['amaranta', 'rebeca']
+        }
+      },
+      'pietro': {
+        id: 'pietro',
+        name: '皮埃特罗·克雷斯皮',
+        spanish: 'Pietro Crespi',
+        gen: 2,
+        genLabel: '外姓人物 · 意大利钢琴技师',
+        lifespan: '安装自动钢琴到来 → 亡灵节割腕自尽',
+        symbol: '🎹 自动钢琴与发条玩具',
+        tags: ['优雅浪漫', '姐妹情劫', '割腕殉情'],
+        quote: '“他金黄的卷发和忧郁的礼仪，在布恩迪亚家的女人们心中掀起了一场毁灭性的风暴。”',
+        bio: '来自意大利的英俊技师。先与丽贝卡订婚，在丽贝卡移情嫁给何塞·阿尔卡蒂奥后转而向阿玛兰妲求婚，遭阿玛兰妲报复性拒绝后，在亡灵节之夜用剃刀割断双腕自杀。',
+        relations: {
+          parents: [],
+          partners: ['rebeca', 'amaranta'],
+          children: [],
+          others: ['ursula']
+        }
+      },
+      'arcadio': {
+        id: 'arcadio',
+        name: '阿尔卡蒂奥',
+        spanish: 'Arcadio',
+        gen: 3,
+        genLabel: '第三代 · 残暴的年轻独裁者',
+        lifespan: '不知身世的私生子 → 墓地墙边被行刑队枪决',
+        symbol: '🎺 自封元帅制服与行刑队墙垣',
+        tags: ['暴虐独裁', '乱伦执念', '从容赴死'],
+        quote: '“告诉我的妻子，给女儿取名乌尔苏拉，给儿子取名何塞·阿尔卡蒂奥……自由党万岁！”',
+        bio: '何塞·阿尔卡蒂奥与庇拉尔的私生子。代叔叔奥雷里亚诺上校管理马孔多期间变成残酷的独裁者。在庇拉尔设计下与桑塔索菲亚结合生下第四代三兄妹，最终在保守党攻陷马孔多后面对行刑队慷慨就义。',
+        relations: {
+          parents: ['ja2', 'pilar'],
+          partners: ['santa_sofia'],
+          children: ['remedios_bella', 'ja_segundo', 'aureliano_second'],
+          others: ['aureliano_col', 'ursula']
+        }
+      },
+      'aureliano_jose': {
+        id: 'aureliano_jose',
+        name: '奥雷里亚诺·何塞',
+        spanish: 'Aureliano José',
+        gen: 3,
+        genLabel: '第三代 · 沉溺乱伦的军人',
+        lifespan: '上校长子 → 剧院门口被保守党上尉枪杀',
+        symbol: '🎭 姑妈的蚊帐与宿命子弹',
+        tags: ['恋姑情结', '盲目狂热', '中弹横死'],
+        quote: '“哪怕去到罗马向教皇下跪，我也要娶阿玛兰妲为妻。”',
+        bio: '奥雷里亚诺上校与庇拉尔的私生子，由姑妈阿玛兰妲抚养长大。成年后对姑妈产生无法克制的乱伦迷恋，遭拒绝后在剧院门口被保守党军官一枪击穿后背身亡。',
+        relations: {
+          parents: ['aureliano_col', 'pilar'],
+          partners: ['amaranta'],
+          children: [],
+          others: ['aureliano_col']
+        }
+      },
+      'seventeen_aurelianos': {
+        id: 'seventeen_aurelianos',
+        name: '十七个奥雷里亚诺',
+        spanish: 'Los 17 Aurelianos',
+        gen: 3,
+        genLabel: '第三代 · 额头印灰烬十字的私生子',
+        lifespan: '军营受孕 → 循额头灰烬十字一夜惨遭暗杀',
+        symbol: '✝️ 额头永远洗不掉的圣灰十字',
+        tags: ['集体宿命', '死亡印记', '一夜灭门'],
+        quote: '“他们的额头上都被画上了一个永远洗不掉的灰烬十字，那是死神辨认猎物的记号。”',
+        bio: '奥雷里亚诺上校在战争期间与17位不同女子所生的17个儿子。圣灰星期三神父在他们额头画上的灰烬十字竟永远无法洗去。多年后秘密杀手根据额头的十字印记，在一夜之间将他们暗杀殆尽。',
+        relations: {
+          parents: ['aureliano_col'],
+          partners: [],
+          children: [],
+          others: ['ursula', 'amaranta']
+        }
+      },
+      'santa_sofia': {
+        id: 'santa_sofia',
+        name: '桑塔索菲亚·德·拉·皮埃达',
+        spanish: 'Santa Sofía de la Piedad',
+        gen: 3,
+        genLabel: '第三代配偶 · 隐忍无声的母亲',
+        lifespan: '受雇入宅 → 老宅破败时拎小包袱悄然离去',
+        symbol: '🧹 沉默的家务与小包袱',
+        tags: ['绝对隐忍', '无声奉献', '悄然离去'],
+        quote: '“她仿佛根本不存在，只有在需要她干活的时候人们才会想起她。”',
+        bio: '代替庇拉尔在暗室中与阿尔卡蒂奥结合，生下了俏姑娘蕾梅黛丝以及双胞胎。丈夫被枪决后，她在老宅默默劳作了半个多世纪，最终在老宅破败时收拾小包袱平静地离开了马孔多。',
+        relations: {
+          parents: [],
+          partners: ['arcadio'],
+          children: ['remedios_bella', 'ja_segundo', 'aureliano_second'],
+          others: ['ursula', 'pilar']
+        }
+      },
+      'remedios_bella': {
+        id: 'remedios_bella',
+        name: '俏姑娘蕾梅黛丝',
+        spanish: 'Remedios, la bella',
+        gen: 4,
+        genLabel: '第四代 · 白日飞升的绝色精灵',
+        lifespan: '生于战乱 → 抓着洁白床单飞升九霄云外',
+        symbol: '🕊️ 洁白亚麻床单与致命体香',
+        tags: ['绝世美貌', '超脱尘俗', '白日飞升'],
+        quote: '“俏姑娘蕾梅黛丝并不是一个属于这个世界的人，她游离于一切世俗规矩之外。”',
+        bio: '阿尔卡蒂奥的长女，拥有令四个爱慕她的男人先后暴毙的惊世美貌与摄魂体香，心智却纯粹如赤子。在一个三月的下午，她帮费尔南达叠白色亚麻床单时随一阵发光的微风直接飞升天际。',
+        relations: {
+          parents: ['arcadio', 'santa_sofia'],
+          partners: [],
+          children: [],
+          others: ['ursula', 'fernanda']
+        }
+      },
+      'ja_segundo': {
+        id: 'ja_segundo',
+        name: '何塞·阿尔卡蒂奥第二',
+        spanish: 'José Arcadio Segundo',
+        gen: 4,
+        genLabel: '第四代双胞胎 · 大屠杀唯一见证者',
+        lifespan: '儿时互换身份 → 与孪生弟弟同一秒咽气',
+        symbol: '🚂 装满三千具尸体的两百节车厢',
+        tags: ['身份错位', '罢工领袖', '历史孤证', '研读羊皮卷'],
+        quote: '“记住，他们一共是三千多人，全都被扔进了大海！”',
+        bio: '第四代双胞胎之一，儿时换名后性格像奥雷里亚诺派系。他领导香蕉公司工人大罢工，亲历车站广场三千人机枪大屠杀并从运尸列车跳车幸存。面对全镇被洗脑后的否认，他将余生关在梅尔基亚德斯房间研读羊皮卷，与孪生弟弟同一秒死去。',
+        relations: {
+          parents: ['arcadio', 'santa_sofia'],
+          partners: ['petra'],
+          children: [],
+          others: ['aureliano_second', 'aureliano_babilonia', 'melquiades']
+        }
+      },
+      'aureliano_second': {
+        id: 'aureliano_second',
+        name: '奥雷里亚诺第二',
+        spanish: 'Aureliano Segundo',
+        gen: 4,
+        genLabel: '第四代双胞胎 · 黄金时代的享乐王',
+        lifespan: '儿时互换身份 → 与孪生兄长同一秒咽气',
+        symbol: '🪗 手风琴与糊满钞票的墙壁',
+        tags: ['纵情声色', '牲畜狂欢繁殖', '钞票糊墙', '错葬棺木'],
+        quote: '“请让开吧，母牛们，生命短暂啊！”',
+        bio: '第四代双胞胎之一，长相与脾气完全继承了阿尔卡蒂奥派系。他与情妇佩特拉的爱情引发牲畜超自然繁殖，成为马孔多首富；迎娶高原王后费尔南达后依然心系佩特拉，最终与双胞胎哥哥在同一秒去世并被错换棺木。',
+        relations: {
+          parents: ['arcadio', 'santa_sofia'],
+          partners: ['fernanda', 'petra'],
+          children: ['ja_papal', 'meme', 'amaranta_ursula'],
+          others: ['ja_segundo', 'ursula']
+        }
+      },
+      'fernanda': {
+        id: 'fernanda',
+        name: '费尔南达·德尔·卡皮奥',
+        spanish: 'Fernanda del Carpio',
+        gen: 4,
+        genLabel: '第四代正妻 · 没落高原的“王后”',
+        lifespan: '狂欢节选美王后到来 → 穿戴破烂王后礼服死于老宅',
+        symbol: '👑 黄金便盆与王后斗篷',
+        tags: ['刻板虚伪', '宗教枷锁', '棒打鸳鸯'],
+        quote: '“她把高原城市阴冷墓室般的礼教规矩带进了马孔多，关上了老宅所有的窗户。”',
+        bio: '来自内陆高原没落贵族的女子，从小被当成王后培养。嫁给奥雷里亚诺第二后用严苛死板的宗教禁忌统治老宅。发现女儿梅梅与马乌里肖相恋后，请警卫开枪致马乌里肖瘫痪，将怀孕的梅梅送入修道院，并把外孙锁在深宅。',
+        relations: {
+          parents: [],
+          partners: ['aureliano_second'],
+          children: ['ja_papal', 'meme', 'amaranta_ursula'],
+          others: ['ursula', 'petra', 'aureliano_babilonia']
+        }
+      },
+      'petra': {
+        id: 'petra',
+        name: '佩特拉·科特斯',
+        spanish: 'Petra Cotes',
+        gen: 4,
+        genLabel: '外姓传奇 · 丰饶与忠贞的情妇',
+        lifespan: '随彩票摊到来 → 晚年默默供养费尔南达母子',
+        symbol: '🎟️ 摇奖彩券与疯狂繁殖的牲畜',
+        tags: ['旺盛生命力', '催生万物', '以德报怨'],
+        quote: '“她那美洲豹般炽热躯体的爱，让母马一胎生三驹，母鸡一天下两次蛋。”',
+        bio: '与奥雷里亚诺第二相守一生的情妇，创造了家族最辉煌的财富神话。当奥雷里亚诺第二死后，曾被费尔南达百般羞辱的佩特拉不计前嫌，每天派人送去食物，默默养活了赤贫的费尔南达和奥雷里亚诺·巴比伦。',
+        relations: {
+          parents: [],
+          partners: ['ja_segundo', 'aureliano_second'],
+          children: [],
+          others: ['fernanda']
+        }
+      },
+      'meme': {
+        id: 'meme',
+        name: '蕾娜塔·蕾梅黛丝 (梅梅)',
+        spanish: 'Renata Remedios (Meme)',
+        gen: 5,
+        genLabel: '第五代 · 黄蝴蝶围绕的悲剧少女',
+        lifespan: '黄金时代出生 → 修道院医院终生失语去世',
+        symbol: '🦋 成群结队的黄蝴蝶与古钢琴',
+        tags: ['叛逆青春', '黄蝴蝶之恋', '终生失语'],
+        quote: '“从她爱上马乌里肖的那一刻起，无论她走到哪里，身边总有成群的黄蝴蝶翩翩飞舞。”',
+        bio: '奥雷里亚诺第二与费尔南达的长女。与汽车学徒马乌里肖·巴比伦坠入爱河，恋情被母亲费尔南达用枪声残酷扼杀后，梅梅从此封锁声带不再说一句话，在修道院生下儿子奥雷里亚诺·巴比伦后孤独终老。',
+        relations: {
+          parents: ['aureliano_second', 'fernanda'],
+          partners: ['mauricio'],
+          children: ['aureliano_babilonia'],
+          others: ['amaranta_ursula', 'ja_papal']
+        }
+      },
+      'mauricio': {
+        id: 'mauricio',
+        name: '马乌里肖·巴比伦',
+        spanish: 'Mauricio Babilonia',
+        gen: 5,
+        genLabel: '外姓人物 · 黄蝴蝶伴随的青年技师',
+        lifespan: '车间学徒 → 脊柱中枪瘫痪在床孤独终老',
+        symbol: '🦋 永不消散的黄蝴蝶群',
+        tags: ['纯洁狂恋', '吉普赛后裔', '含冤瘫痪'],
+        quote: '“他翻开浴室屋顶瓦片准备见心上人时，被一颗子弹打碎了脊梁，余生从未喊过一声疼。”',
+        bio: '无论走到哪里都有黄蝴蝶围绕的青年技师。每晚揭开浴室瓦片与梅梅私会，被费尔南达请来的警卫当作“偷鸡贼”一枪打断脊柱，卧床几十年孤独终老。',
+        relations: {
+          parents: [],
+          partners: ['meme'],
+          children: ['aureliano_babilonia'],
+          others: ['fernanda']
+        }
+      },
+      'ja_papal': {
+        id: 'ja_papal',
+        name: '何塞·阿尔卡蒂奥 (五代长子)',
+        spanish: 'José Arcadio',
+        gen: 5,
+        genLabel: '第五代 · 虚假的“未来教皇”',
+        lifespan: '送往罗马 → 浴池中被四个少年溺杀夺金',
+        symbol: '🪙 乌尔苏拉床底的黄金窖藏',
+        tags: ['颓废虚无', '挖出金币', '浴池遇害'],
+        quote: '“乌尔苏拉藏了半个世纪的黄金，最终成了溺死他的催命符。”',
+        bio: '从小被送去罗马培养要做“教皇”的第五代长子。回到马孔多后意外挖出乌尔苏拉埋在床底的三大袋金币，最终在泳池里被四个顽劣少年按进水里溺死，黄金被洗劫一空。',
+        relations: {
+          parents: ['aureliano_second', 'fernanda'],
+          partners: [],
+          children: [],
+          others: ['aureliano_babilonia', 'amaranta_ursula', 'ursula']
+        }
+      },
+      'amaranta_ursula': {
+        id: 'amaranta_ursula',
+        name: '阿玛兰妲·乌尔苏拉',
+        spanish: 'Amaranta Úrsula',
+        gen: 5,
+        genLabel: '第五代 · 乱伦终局的女主角',
+        lifespan: '留学布鲁塞尔归来 → 产下猪尾巴男婴后大出血身亡',
+        symbol: '🎀 丝绸项圈与红蚂蚁废墟中的玫瑰',
+        tags: ['现代活力', '禁忌狂恋', '难产献祭'],
+        quote: '“他们在摇摇欲坠、红蚂蚁横行的老宅里，用疯狂的爱欲对抗着整个世界的毁灭。”',
+        bio: '从布鲁塞尔留学归来的第五代小女儿。在不知彼此真实血缘关系的情况下，与外甥奥雷里亚诺·巴比伦陷入狂恋，生下第七代长着猪尾巴的男婴后大出血身亡。',
+        relations: {
+          parents: ['aureliano_second', 'fernanda'],
+          partners: ['aureliano_babilonia'],
+          children: ['last_aureliano'],
+          others: ['ursula', 'meme']
+        }
+      },
+      'aureliano_babilonia': {
+        id: 'aureliano_babilonia',
+        name: '奥雷里亚诺·巴比伦',
+        spanish: 'Aureliano Babilonia',
+        gen: 6,
+        genLabel: '第六代 · 羊皮卷的终极破译者',
+        lifespan: '私生子锁于深宅 → 破译最后一行预言时随飓风消亡',
+        symbol: '📜 梅尔基亚德斯的梵文羊皮卷',
+        tags: ['博学孤寂', '乱伦孽恋', '破译羊皮卷'],
+        quote: '“在读到羊皮卷最后一页之前，他已经明白自己永远走不出这间房间了。”',
+        bio: '梅梅与马乌里肖的私生子，被外婆费尔南达锁在深宅长大，精通梵文。与小姨阿玛兰妲·乌尔苏拉陷入乱伦狂恋后，亲眼目睹爱人难产死去、长猪尾巴的儿子被红蚂蚁吃掉，瞬间破译了羊皮卷最后的预言，随飓风一同消亡。',
+        relations: {
+          parents: ['meme', 'mauricio'],
+          partners: ['amaranta_ursula'],
+          children: ['last_aureliano'],
+          others: ['melquiades', 'ja_segundo', 'pilar']
+        }
+      },
+      'last_aureliano': {
+        id: 'last_aureliano',
+        name: '长猪尾巴的奥雷里亚诺 (末代婴儿)',
+        spanish: 'Aureliano (El último de la estirpe)',
+        gen: 7,
+        genLabel: '第七代 · 百年诅咒的应验者',
+        lifespan: '因爱而生的唯一传人 → 出生次日被红蚂蚁吞噬',
+        symbol: '🐜 卷曲的猪尾巴与红蚂蚁洪流',
+        tags: ['因爱而生', '猪尾巴诅咒', '家族终结'],
+        quote: '“他是百年里唯一一个由于爱情而非傲慢或怨恨受孕诞生的布恩迪亚，却注定终结整个家族。”',
+        bio: '布恩迪亚家族第七代唯一后裔。尾椎长出了一条卷曲的软骨猪尾巴，母亲难产死后，婴儿被攻占老宅的红蚂蚁啃食殆尽，应验了羊皮卷扉页的预言。',
+        relations: {
+          parents: ['aureliano_babilonia', 'amaranta_ursula'],
+          partners: [],
+          children: [],
+          others: ['ursula', 'jab1']
+        }
+      }
+    };
+
+    // ============================================================================
+    // 4. APPLICATION GLOBAL STATE
+    // ============================================================================
+    const state = {
+      trackFilter: 'all',        // 'all' | 0 | 1 | 2 | 3
+      onlyConvergence: false,    // Highlight only multi-track intersecting nodes
+      hoveredNodeId: null,       // Currently hovered node ID
+      pinnedNodeId: null,        // Currently clicked/pinned node ID
+      trajectoryCharId: '',      // Character ID for vertical life-trajectory dashed line
+      zoom: 1.0,                 // Canvas zoom scale (0.65 .. 1.25)
+      drawerOpen: false,         // Right-hand character roster drawer open state
+      drawerGenFilter: 'all'     // Generation filter inside the character drawer
+    };
+
+    // ============================================================================
+    // 5. CORE RENDERING ENGINE: STICKY TOP TRACK HEADERS, LEFT RULER, VERTICAL S-CURVES & NODES
+    // ============================================================================
+
+    // 5.1 Render Top Sticky Track Column Headers
+    function renderTopTrackHeaders() {
+      const container = document.getElementById('top-track-column-headers');
+
+      container.innerHTML = TRACKS.map(t => {
+        const leftPos = t.x - 80;
+        const isDimmed = state.trackFilter !== 'all' && state.trackFilter !== t.id;
+        return `
+          <div onclick="setTrackFilter(${state.trackFilter === t.id ? "'all'" : t.id})"
+               style="left: ${leftPos}px;"
+               class="absolute top-2 bottom-2 w-[160px] rounded-xl px-3 border transition cursor-pointer flex items-center justify-center gap-2 ${
+                 isDimmed
+                   ? 'opacity-30 bg-canvas-bg/40 border-canvas-border'
+                   : 'bg-canvas-card/90 border-slate-700/80 hover:border-amber-400/60'
+               }">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${t.color}; box-shadow: 0 0 8px ${t.color};"></span>
+            <span class="font-serif font-bold text-xs sm:text-sm text-parchment truncate">${t.name}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 5.2 Render Left-Side Vertical Time & Chapter Ruler (| · | · |)
+    function renderLeftVerticalRuler() {
+      const ruler = document.getElementById('timeline-left-ruler');
+      if (!ruler) return;
+
+      // 5 Vertical Era Blocks along the far-left column (X = 16..158)
+      const erasHtml = ERAS.map(era => {
+        const top = getRowY(era.startRow) - 44;
+        const height = (era.endRow - era.startRow + 1) * ROW_GAP - 22;
+        return `
+          <div style="top: ${top}px; height: ${height}px;"
+               class="absolute left-3 w-[136px] rounded-2xl border ${era.color} p-3 flex flex-col justify-between backdrop-blur-sm shadow-md">
+            <div>
+              <div class="font-cinzel font-bold text-xs tracking-widest opacity-80">ERA ${era.roman}</div>
+              <div class="font-serif font-bold text-sm leading-snug mt-1">${era.name}</div>
+              <div class="font-mono text-[10px] opacity-75 mt-1">${era.sub}</div>
+            </div>
+            <div class="text-[10px] font-mono opacity-60 border-t border-current/20 pt-1.5">
+              节点 #${era.startRow + 1} - #${era.endRow + 1}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Vertical Tick Marks (| · | · |)
+      let ticksHtml = '';
+      for (let row = 0; row < TOTAL_ROWS; row++) {
+        const y = getRowY(row);
+        const node = TIMELINE_NODES[row];
+        const chapShort = node ? node.chapter.split(' · ')[0] : `节点 ${row + 1}`;
+        ticksHtml += `
+          <div style="top: ${y}px;" class="absolute left-[156px] w-[54px] -translate-y-1/2 flex items-center justify-end gap-1.5 pr-1">
+            <span class="text-[10px] font-mono text-slate-400 whitespace-nowrap">${chapShort}</span>
+            <div class="w-[3px] h-3.5 rounded-full bg-amber-400/90 shadow-[0_0_6px_#d4a853]"></div>
+          </div>
+        `;
+        if (row < TOTAL_ROWS - 1) {
+          const midY = y + ROW_GAP / 2;
+          ticksHtml += `
+            <div style="top: ${midY}px;" class="absolute left-[204.5px] -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-slate-500/70"></div>
+          `;
+        }
+      }
+
+      ruler.innerHTML = erasHtml + ticksHtml;
+    }
+
+    // 5.3 Generate Smooth Vertical S-Curve Cubic Bezier SVG Paths for the 4 Tracks
+    function buildVerticalTrackSVGPath(trackId) {
+      const baseX = TRACKS[trackId].x;
+
+      const rowPoints = [];
+      for (let row = 0; row < TOTAL_ROWS; row++) {
+        const node = TIMELINE_NODES[row];
+        const y = getRowY(row);
+        if (node && node.tracks.includes(trackId)) {
+          rowPoints.push({ x: TRACKS[node.hostTrack].x, y });
+        } else {
+          rowPoints.push({ x: baseX, y });
+        }
+      }
+
+      // Start path above the first row at Y = 36
+      let d = `M ${baseX} 36`;
+
+      for (let i = 0; i < rowPoints.length; i++) {
+        const curr = rowPoints[i];
+        const prevX = i === 0 ? baseX : rowPoints[i - 1].x;
+        const prevY = i === 0 ? 36 : rowPoints[i - 1].y;
+
+        if (prevX === curr.x) {
+          d += ` L ${curr.x} ${curr.y}`;
+        } else {
+          const startCurveY = prevY + (curr.y - prevY) * 0.16;
+          const endCurveY = curr.y - 14;
+          const cp1y = startCurveY + (endCurveY - startCurveY) * 0.52;
+          const cp2y = endCurveY - (endCurveY - startCurveY) * 0.48;
+
+          d += ` L ${prevX} ${startCurveY}`;
+          d += ` C ${prevX} ${cp1y}, ${curr.x} ${cp2y}, ${curr.x} ${endCurveY}`;
+          d += ` L ${curr.x} ${curr.y}`;
+        }
+
+        if (i === rowPoints.length - 1) {
+          d += ` L ${curr.x} ${curr.y + 55}`;
+        }
+      }
+
+      return d;
+    }
+
+    // 5.4 Render Base Grid, Glow & Main SVG Tracks
+    function renderSVGTracksAndGuides() {
+      const guidesGroup = document.getElementById('svg-grid-guides');
+      const glowsGroup = document.getElementById('svg-track-glows');
+      const pathsGroup = document.getElementById('svg-track-paths');
+
+      if (!guidesGroup || !glowsGroup || !pathsGroup) return;
+
+      // 1. Horizontal Row Connector Guides & Vertical Track Baselines
+      let guidesHtml = '';
+      for (let row = 0; row < TOTAL_ROWS; row++) {
+        const y = getRowY(row);
+        const node = TIMELINE_NODES[row];
+        const targetX = node ? TRACKS[node.hostTrack].x : STAGE_WIDTH - 80;
+        guidesHtml += `<line x1="208" y1="${y}" x2="${targetX}" y2="${y}" stroke="rgba(212, 168, 83, 0.14)" stroke-width="1" stroke-dasharray="3 6" />`;
+        guidesHtml += `<line x1="${targetX}" y1="${y}" x2="${STAGE_WIDTH - 40}" y2="${y}" stroke="rgba(148, 163, 184, 0.04)" stroke-width="1" />`;
+      }
+
+      TRACKS.forEach(t => {
+        guidesHtml += `<line x1="${t.x}" y1="36" x2="${t.x}" y2="${STAGE_HEIGHT - 40}" stroke="${t.color}" stroke-opacity="0.13" stroke-width="1" stroke-dasharray="2 8" />`;
+      });
+      guidesGroup.innerHTML = guidesHtml;
+
+      // 2. Track SVG Paths with explicit IDs for performant in-place updating
+      let glowsHtml = '';
+      let pathsHtml = '';
+
+      TRACKS.forEach(t => {
+        const pathData = buildVerticalTrackSVGPath(t.id);
+        glowsHtml += `<path id="track-glow-${t.id}" d="${pathData}" stroke="${t.color}" stroke-width="8.5" stroke-opacity="0.36" class="track-path-glow" />`;
+        pathsHtml += `<path id="track-main-${t.id}" d="${pathData}" stroke="${t.color}" stroke-width="3.6" stroke-opacity="0.88" class="track-path-main" />`;
+      });
+
+      glowsGroup.innerHTML = glowsHtml;
+      pathsGroup.innerHTML = pathsHtml;
+
+      // 3. Update opacities and trajectory
+      updateActiveVisuals();
+    }
+
+    // 5.5 Render Interactive Circular Nodes & Single/Double Rings
+    function renderTimelineNodes() {
+      const container = document.getElementById('timeline-nodes-layer');
+      if (!container) return;
+
+      container.innerHTML = TIMELINE_NODES.map(node => {
+        const x = TRACKS[node.hostTrack].x;
+        const y = getRowY(node.row);
+        const primaryTrack = TRACKS[node.hostTrack];
+        const isConvergence = node.tracks.length > 1;
+
+        const secondaryColor = isConvergence
+          ? TRACKS[node.tracks.find(t => t !== node.hostTrack) ?? node.hostTrack].color
+          : primaryTrack.color;
+
+        const ringSize = isConvergence ? 28 : 22;
+
+        const placeLeft = node.hostTrack === 3 || (node.hostTrack === 2 && node.labelSide === 'left');
+        const labelPositionStyle = placeLeft
+          ? 'right: 24px; text-align: right; align-items: flex-end;'
+          : 'left: 24px; text-align: left; align-items: flex-start;';
+
+        return `
+          <div id="node-el-${node.id}"
+               style="left: ${x}px; top: ${y}px;"
+               onmouseenter="handleNodeHover('${node.id}', event)"
+               onmouseleave="handleNodeLeave('${node.id}')"
+               onclick="handleNodeClick('${node.id}', event)"
+               class="timeline-node-group absolute -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center">
+
+            <!-- Pulse Halo for Convergence or Trajectory Hit -->
+            <div id="node-halo-${node.id}"
+                 style="width: ${ringSize + 14}px; height: ${ringSize + 14}px; border-color: ${primaryTrack.color};"
+                 class="absolute rounded-full border-2 node-pulse-halo pointer-events-none ${isConvergence ? '' : 'hidden'}"></div>
+
+            <!-- Circular Node Ring (Hollow ring with inner core) -->
+            <div style="width: ${ringSize}px; height: ${ringSize}px; border-color: ${primaryTrack.color}; box-shadow: 0 0 15px ${primaryTrack.color}88;"
+                 class="timeline-node-ring relative rounded-full bg-canvas-bg border-[3px] flex items-center justify-center shrink-0">
+              ${isConvergence ? `
+                <div style="border-color: ${secondaryColor};" class="w-3.5 h-3.5 rounded-full border-2 bg-slate-950 flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+                </div>
+              ` : `
+                <div style="background-color: ${primaryTrack.color};" class="w-2 h-2 rounded-full"></div>
+              `}
+            </div>
+
+            <!-- Concise Side Title Pill with explicit ID -->
+            <div style="${labelPositionStyle}" class="absolute top-1/2 -translate-y-1/2 w-[210px] sm:w-[235px] flex flex-col pointer-events-auto">
+              <div id="node-pill-${node.id}"
+                   class="timeline-node-pill px-2.5 py-1 rounded-lg bg-canvas-bg/92 border border-slate-800/90 text-slate-300 text-xs font-medium leading-snug backdrop-blur-sm transition-all shadow-md">
+                ${node.title}
+              </div>
+              <div class="flex items-center gap-1.5 mt-1 px-1">
+                <span class="text-[10px] font-mono text-slate-400">${node.chapter.split(' · ')[0]}</span>
+                <span class="text-[10px] text-slate-500">·</span>
+                <span class="text-[10px] font-mono text-amber-400/90">👤 ${node.characters.length}人</span>
+                ${isConvergence ? `
+                  <span class="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-amber-500/15 border border-amber-500/30 text-[9px] font-mono text-amber-300">
+                    🔀 ${node.tracks.length}线交汇
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateActiveVisuals();
+    }
+
+    // 5.6 Performant In-Place Visual State Updater (Zero DOM Destruction during hover)
+    function updateActiveVisuals() {
+      const activeNodeId = state.pinnedNodeId || state.hoveredNodeId;
+      const activeNode = activeNodeId ? TIMELINE_NODES.find(n => n.id === activeNodeId) : null;
+
+      // Update SVG Track opacities & widths in-place
+      TRACKS.forEach(t => {
+        const glowEl = document.getElementById(`track-glow-${t.id}`);
+        const mainEl = document.getElementById(`track-main-${t.id}`);
+        if (!glowEl || !mainEl) return;
+
+        let opacity = 0.88;
+        let strokeWidth = 3.6;
+
+        if (state.trackFilter !== 'all') {
+          opacity = state.trackFilter === t.id ? 1 : 0.12;
+          strokeWidth = state.trackFilter === t.id ? 4.8 : 2.2;
+        } else if (activeNode) {
+          const isParticipating = activeNode.tracks.includes(t.id);
+          opacity = isParticipating ? 1 : 0.16;
+          strokeWidth = isParticipating ? 4.8 : 2.2;
+        } else if (state.trajectoryCharId) {
+          opacity = 0.18;
+        }
+
+        mainEl.setAttribute('stroke-opacity', opacity);
+        mainEl.setAttribute('stroke-width', strokeWidth);
+        glowEl.setAttribute('stroke-opacity', opacity * 0.42);
+        glowEl.setAttribute('stroke-width', strokeWidth * 2.4);
+      });
+
+      // Update Character Trajectory Line
+      const trajGroup = document.getElementById('svg-char-trajectory');
+      if (trajGroup) {
+        if (state.trajectoryCharId) {
+          const charNodes = TIMELINE_NODES
+            .filter(n => n.characters.includes(state.trajectoryCharId))
+            .sort((a, b) => a.row - b.row);
+
+          if (charNodes.length > 1) {
+            let trajD = '';
+            charNodes.forEach((n, idx) => {
+              const x = TRACKS[n.hostTrack].x;
+              const y = getRowY(n.row);
+              if (idx === 0) {
+                trajD += `M ${x} ${y}`;
+              } else {
+                const prev = charNodes[idx - 1];
+                const px = TRACKS[prev.hostTrack].x;
+                const py = getRowY(prev.row);
+                const midY = (py + y) / 2;
+                trajD += ` C ${px} ${midY}, ${x} ${midY}, ${x} ${y}`;
+              }
+            });
+            trajGroup.innerHTML = `<path d="${trajD}" class="char-trajectory-line" />`;
+          } else {
+            trajGroup.innerHTML = '';
+          }
+        } else {
+          trajGroup.innerHTML = '';
+        }
+      }
+
+      // Update Node DOM Elements in-place without rebuilding DOM
+      TIMELINE_NODES.forEach(node => {
+        const el = document.getElementById(`node-el-${node.id}`);
+        const pill = document.getElementById(`node-pill-${node.id}`);
+        const halo = document.getElementById(`node-halo-${node.id}`);
+        if (!el || !pill) return;
+
+        const isConvergence = node.tracks.length > 1;
+        const isActive = activeNodeId === node.id;
+        const isPinned = state.pinnedNodeId === node.id;
+        const isTrajectoryHit = state.trajectoryCharId && node.characters.includes(state.trajectoryCharId);
+
+        let isDimmed = false;
+        if (state.trackFilter !== 'all' && !node.tracks.includes(state.trackFilter)) {
+          isDimmed = true;
+        }
+        if (state.onlyConvergence && !isConvergence) {
+          isDimmed = true;
+        }
+        if (state.trajectoryCharId && !node.characters.includes(state.trajectoryCharId)) {
+          isDimmed = true;
+        }
+
+        el.classList.toggle('opacity-20', isDimmed);
+        el.classList.toggle('opacity-100', !isDimmed);
+        el.classList.toggle('node-active', isActive);
+        el.classList.toggle('z-20', isActive);
+
+        if (halo) {
+          const showHalo = (isConvergence || isTrajectoryHit || isActive) && !isDimmed;
+          halo.classList.toggle('hidden', !showHalo);
+          if (isTrajectoryHit) {
+            halo.style.borderColor = '#fde047';
+          } else {
+            halo.style.borderColor = TRACKS[node.hostTrack].color;
+          }
+        }
+
+        pill.textContent = (isPinned ? '📌 ' : '') + node.title;
+        pill.classList.toggle('border-amber-400', isActive || isPinned);
+        pill.classList.toggle('text-amber-200', isActive || isPinned);
+        pill.classList.toggle('scale-[1.03]', isActive || isPinned);
+      });
+    }
+
+    function renderAll() {
+      renderTopTrackHeaders();
+      renderSVGTracksAndGuides();
+      renderTimelineNodes();
+    }
+
+    // ============================================================================
+    // 6. NODE HOVER & CLICK POPOVER INTERACTION (Desktop Float + Mobile Bottom Sheet)
+    // ============================================================================
+    function handleNodeHover(nodeId, event) {
+      // Touch screens do not need hover popovers
+      if (window.innerWidth < 640) return;
+      if (state.pinnedNodeId) return;
+
+      state.hoveredNodeId = nodeId;
+      updateActiveVisuals();
+      showNodePopover(nodeId);
+    }
+
+    function handleNodeLeave(nodeId) {
+      if (state.pinnedNodeId) return;
+      if (state.hoveredNodeId === nodeId) {
+        state.hoveredNodeId = null;
+        updateActiveVisuals();
+        hideNodePopover();
+      }
+    }
+
+    function handleNodeClick(nodeId, event) {
+      if (event) event.stopPropagation();
+      if (state.pinnedNodeId === nodeId) {
+        unpinNodePopover();
+      } else {
+        state.pinnedNodeId = nodeId;
+        state.hoveredNodeId = nodeId;
+        updateActiveVisuals();
+        showNodePopover(nodeId);
+      }
+    }
+
+    function unpinNodePopover() {
+      state.pinnedNodeId = null;
+      state.hoveredNodeId = null;
+      updateActiveVisuals();
+      hideNodePopover();
+    }
+
+    function showNodePopover(nodeId) {
+      const node = TIMELINE_NODES.find(n => n.id === nodeId);
+      if (!node) return;
+
+      const popover = document.getElementById('node-popover');
+      if (!popover) return;
+      const isPinned = state.pinnedNodeId === nodeId;
+      const isMobile = window.innerWidth < 640;
+
+      const pinBadge = document.getElementById('pop-pin-badge');
+      if (pinBadge) pinBadge.classList.toggle('hidden', !isPinned);
+
+      const hoverHint = document.getElementById('pop-hover-hint');
+      if (hoverHint) hoverHint.classList.toggle('hidden', isPinned);
+
+      const closeBtn = document.getElementById('pop-close-btn');
+      if (closeBtn) closeBtn.classList.toggle('hidden', !isPinned && !isMobile);
+
+      const chapEl = document.getElementById('pop-chapter');
+      if (chapEl) chapEl.textContent = node.chapter;
+
+      const tracksEl = document.getElementById('pop-tracks');
+      if (tracksEl) {
+        tracksEl.innerHTML = node.tracks.map(tId => {
+          const t = TRACKS[tId];
+          return `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium border ${t.badgeClass}">
+              <span>${t.icon}</span><span>${t.name}</span>
+            </span>
+          `;
+        }).join('') + (node.tracks.length > 1
+          ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">🔀 ${node.tracks.length}轨交汇</span>`
+          : '');
+      }
+
+      const titleEl = document.getElementById('pop-title');
+      if (titleEl) titleEl.textContent = node.title;
+
+      const totemEl = document.getElementById('pop-totem');
+      if (totemEl) totemEl.innerHTML = `<span>✨ 魔幻信物：</span><span class="text-amber-200 font-medium">${node.totem}</span>`;
+
+      const summaryEl = document.getElementById('pop-summary');
+      if (summaryEl) summaryEl.textContent = node.summary;
+
+      const quoteEl = document.getElementById('pop-quote');
+      if (quoteEl) quoteEl.textContent = node.quote;
+
+      const charEl = document.getElementById('pop-characters');
+      if (charEl) {
+        charEl.innerHTML = node.characters.map(cId => {
+          const c = CHARACTERS[cId];
+          if (!c) return '';
+          return `
+            <button onclick="openCharacterModal('${cId}')"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-800 hover:bg-amber-500/25 border border-slate-700 hover:border-amber-400 text-xs text-slate-200 hover:text-amber-300 transition cursor-pointer">
+              <span>👤</span><span>${c.name}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const backdrop = document.getElementById('popover-backdrop');
+
+      if (isMobile) {
+        // Mobile Bottom Sheet Mode
+        popover.style.left = '0';
+        popover.style.right = '0';
+        popover.style.bottom = '0';
+        popover.style.top = 'auto';
+        popover.style.width = '100%';
+        popover.classList.remove('pointer-events-none');
+        popover.classList.add('pointer-events-auto');
+        if (backdrop) backdrop.classList.remove('hidden');
+      } else {
+        // Desktop Floating Card Mode
+        if (backdrop) backdrop.classList.add('hidden');
+        popover.style.width = '';
+        popover.style.bottom = 'auto';
+        popover.style.right = 'auto';
+
+        popover.classList.toggle('pointer-events-auto', isPinned);
+        popover.classList.toggle('pointer-events-none', !isPinned);
+
+        const nodeEl = document.getElementById(`node-el-${nodeId}`);
+        if (nodeEl) {
+          const rect = nodeEl.getBoundingClientRect();
+          const popW = popover.offsetWidth || 390;
+          const popH = popover.offsetHeight || 320;
+
+          let left = rect.right + 24;
+          if (left + popW > window.innerWidth - 20) {
+            left = rect.left - popW - 24;
+          }
+          left = Math.max(16, Math.min(left, window.innerWidth - popW - 16));
+
+          let top = rect.top - popH / 2 + 12;
+          top = Math.max(70, Math.min(top, window.innerHeight - popH - 24));
+
+          popover.style.left = `${left}px`;
+          popover.style.top = `${top}px`;
+        }
+      }
+
+      popover.classList.remove('hidden');
+    }
+
+    function hideNodePopover() {
+      const popover = document.getElementById('node-popover');
+      if (popover) {
+        popover.classList.add('hidden');
+        popover.classList.remove('pointer-events-auto');
+        popover.classList.add('pointer-events-none');
+      }
+      const backdrop = document.getElementById('popover-backdrop');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    // ============================================================================
+    // 7. CHARACTER CARD MODAL & TRAJECTORY TRACKING
+    // ============================================================================
+    function openCharacterModal(charId) {
+      const c = CHARACTERS[charId];
+      if (!c) return;
+
+      document.getElementById('modal-char-gen').textContent = c.genLabel;
+      document.getElementById('modal-char-lifespan').textContent = c.lifespan;
+      document.getElementById('modal-char-name').textContent = c.name;
+      document.getElementById('modal-char-spanish').textContent = c.spanish;
+      document.getElementById('modal-char-symbol').textContent = c.symbol;
+      document.getElementById('modal-char-quote').textContent = c.quote;
+      document.getElementById('modal-char-bio').textContent = c.bio;
+
+      document.getElementById('modal-char-tags').innerHTML = c.tags.map(t => `
+        <span class="px-2.5 py-0.5 rounded-full text-xs bg-amber-500/15 border border-amber-500/40 text-amber-300 font-medium">${t}</span>
+      `).join('');
+
+      // Family Relations Builder
+      const renderRelGroup = (label, ids) => {
+        if (!ids || ids.length === 0) {
+          return `
+            <div class="bg-canvas-bg/80 border border-canvas-border rounded-xl p-3">
+              <div class="text-[11px] text-slate-400 mb-1">${label}</div>
+              <div class="text-xs text-slate-600 italic">无记录 / 家族始祖</div>
+            </div>
+          `;
+        }
+        return `
+          <div class="bg-canvas-bg/80 border border-canvas-border rounded-xl p-3">
+            <div class="text-[11px] text-amber-400/90 font-medium mb-2">${label}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${ids.map(id => {
+                const rel = CHARACTERS[id];
+                if (!rel) return '';
+                const isExt = ['melquiades', 'prudencio', 'pilar', 'remedios_moscote', 'pietro', 'santa_sofia', 'fernanda', 'petra', 'mauricio'].includes(id);
+                return `
+                  <button onclick="openCharacterModal('${id}')"
+                          class="px-2.5 py-1 rounded-lg ${
+                            isExt
+                              ? 'bg-purple-950/35 border-purple-500/40 text-purple-200 hover:border-purple-300'
+                              : 'bg-canvas-card border-slate-700 hover:border-amber-400 text-slate-200 hover:text-amber-300'
+                          } border text-xs transition cursor-pointer flex items-center gap-1">
+                    <span>${isExt ? '🌿' : '🏛️'}</span>
+                    <span>${rel.name}</span>
+                    <span class="text-[10px] opacity-75">(${isExt ? '外姓引入' : (rel.gen === 0 ? '先知' : `第${rel.gen}代`)})</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('modal-char-relations').innerHTML =
+        renderRelGroup('父母 / 养父母', c.relations.parents) +
+        renderRelGroup('伴侣 / 情劫对象', c.relations.partners) +
+        renderRelGroup('子女与深刻羁绊', [...(c.relations.children || []), ...(c.relations.others || [])]);
+
+      // Associated Timeline Plot Nodes
+      const charNodes = TIMELINE_NODES.filter(n => n.characters.includes(charId));
+      document.getElementById('modal-char-events').innerHTML = charNodes.map(n => {
+        const primaryTrack = TRACKS[n.hostTrack];
+        return `
+          <div onclick="locateAndPinNode('${n.id}')"
+               class="p-2.5 rounded-xl bg-canvas-bg/90 hover:bg-amber-500/15 border border-canvas-border hover:border-amber-400 transition cursor-pointer flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+                <span class="w-2 h-2 rounded-full" style="background-color:${primaryTrack.color}"></span>
+                <span>${n.chapter}</span>
+              </div>
+              <div class="font-serif font-bold text-xs sm:text-sm text-slate-100 truncate mt-0.5">${n.title}</div>
+            </div>
+            <span class="text-xs text-amber-400 shrink-0 font-mono">定位 →</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('modal-btn-trace').onclick = () => {
+        setCharacterTrajectory(charId);
+        closeCharacterModal();
+      };
+
+      const modal = document.getElementById('character-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCharacterModal() {
+      const modal = document.getElementById('character-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function locateAndPinNode(nodeId) {
+      closeCharacterModal();
+      closeHomonymModal();
+      closeGenealogyModal();
+      closeMobileNavModal();
+      closeMobileEraSheet();
+      if (state.drawerOpen) toggleCharacterDrawer();
+
+      const node = TIMELINE_NODES.find(n => n.id === nodeId);
+      if (!node) return;
+
+      // Reset track filter if excluded
+      if (state.trackFilter !== 'all' && !node.tracks.includes(state.trackFilter)) {
+        setTrackFilter('all');
+      }
+
+      const viewport = document.getElementById('timeline-viewport');
+      const targetX = TRACKS[node.hostTrack].x * state.zoom - viewport.clientWidth / 2;
+      const targetY = getRowY(node.row) * state.zoom - viewport.clientHeight / 2 + 60;
+      viewport.scrollTo({
+        left: Math.max(0, targetX),
+        top: Math.max(0, targetY),
+        behavior: 'smooth'
+      });
+
+      setTimeout(() => {
+        state.pinnedNodeId = nodeId;
+        state.hoveredNodeId = nodeId;
+        updateActiveVisuals();
+        showNodePopover(nodeId);
+      }, 420);
+    }
+
+    function setCharacterTrajectory(charId) {
+      state.trajectoryCharId = charId;
+      const selDesktop = document.getElementById('char-trajectory-select');
+      if (selDesktop) selDesktop.value = charId;
+      const selMobile = document.getElementById('m-char-trajectory-select');
+      if (selMobile) selMobile.value = charId;
+      const banner = document.getElementById('trajectory-banner');
+
+      if (charId && CHARACTERS[charId]) {
+        const c = CHARACTERS[charId];
+        const charNodes = TIMELINE_NODES.filter(n => n.characters.includes(charId));
+        document.getElementById('traj-char-name').textContent = `${c.name} (${c.genLabel})`;
+        document.getElementById('traj-char-name').onclick = () => openCharacterModal(charId);
+        document.getElementById('traj-node-count').textContent = charNodes.length;
+        document.getElementById('traj-open-card-btn').onclick = () => openCharacterModal(charId);
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+
+        if (charNodes.length > 0) {
+          scrollToRow(charNodes[0].row);
+        }
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+
+      renderAll();
+      renderCharacterDrawerList();
+    }
+
+    // ============================================================================
+    // 8. FILTERING, ZOOMING, DRAG-TO-SCROLL & VERTICAL NAVIGATION
+    // ============================================================================
+    function setTrackFilter(filterVal) {
+      state.trackFilter = filterVal;
+      ['all', 0, 1, 2, 3].forEach(k => {
+        const btn = document.getElementById(`btn-track-${k}`);
+        const mBtn = document.getElementById(`m-btn-track-${k}`);
+        const isActive = k === filterVal;
+        if (btn) {
+          btn.classList.toggle('bg-slate-700', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('ring-1', isActive);
+          btn.classList.toggle('ring-amber-400/60', isActive);
+        }
+        if (mBtn) {
+          mBtn.classList.toggle('bg-slate-700', isActive);
+          mBtn.classList.toggle('text-white', isActive);
+          mBtn.classList.toggle('ring-1', isActive);
+          mBtn.classList.toggle('ring-amber-400/60', isActive);
+        }
+      });
+      renderAll();
+    }
+
+    function centerTrackOnMobile(trackId) {
+      if (trackId === 'all') {
+        scrollToRow(0);
+        return;
+      }
+      const viewport = document.getElementById('timeline-viewport');
+      if (!viewport || !TRACKS[trackId]) return;
+      const targetX = TRACKS[trackId].x * state.zoom - viewport.clientWidth / 2;
+      viewport.scrollTo({ left: Math.max(0, targetX), behavior: 'smooth' });
+    }
+
+    function toggleOnlyConvergence() {
+      state.onlyConvergence = !state.onlyConvergence;
+      const btn = document.getElementById('btn-only-convergence');
+      const mBtn = document.getElementById('m-btn-only-convergence');
+      [btn, mBtn].forEach(b => {
+        if (!b) return;
+        b.classList.toggle('bg-amber-500/20', state.onlyConvergence);
+        b.classList.toggle('text-amber-300', state.onlyConvergence);
+        b.classList.toggle('border', state.onlyConvergence);
+        b.classList.toggle('border-amber-500/50', state.onlyConvergence);
+      });
+      renderAll();
+    }
+
+    function changeZoom(delta) {
+      state.zoom = Math.max(0.65, Math.min(1.25, +(state.zoom + delta).toFixed(2)));
+      applyZoom();
+    }
+
+    function resetZoom() {
+      state.zoom = 1.0;
+      applyZoom();
+    }
+
+    function applyZoom() {
+      const stage = document.getElementById('timeline-stage');
+      const headerStage = document.getElementById('sticky-header-stage');
+      stage.style.transform = `scale(${state.zoom})`;
+      if (headerStage) {
+        headerStage.style.transform = `scale(${state.zoom})`;
+      }
+      document.getElementById('zoom-label').textContent = `${Math.round(state.zoom * 100)}%`;
+      if (state.pinnedNodeId) {
+        showNodePopover(state.pinnedNodeId);
+      }
+    }
+
+    function scrollToRow(rowIndex, callback) {
+      const viewport = document.getElementById('timeline-viewport');
+      if (!viewport) return;
+      const node = TIMELINE_NODES[rowIndex];
+      const targetY = getRowY(rowIndex) * state.zoom - viewport.clientHeight / 2 + 60;
+      const targetX = node ? Math.max(0, TRACKS[node.hostTrack].x * state.zoom - viewport.clientWidth / 2) : viewport.scrollLeft;
+      viewport.scrollTo({ left: targetX, top: Math.max(0, targetY), behavior: 'smooth' });
+      if (callback) {
+        setTimeout(callback, 420);
+      }
+    }
+
+    // Initialize Mouse Drag-to-Scroll & Touch Gestures (Pinch-to-Zoom)
+    function initViewportInteractions() {
+      const viewport = document.getElementById('timeline-viewport');
+      if (!viewport) return;
+      let isDown = false;
+      let startX = 0;
+      let startY = 0;
+      let scrollLeft = 0;
+      let scrollTop = 0;
+      let dragged = false;
+
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.timeline-node-group') || e.target.closest('#node-popover') || e.target.closest('#sticky-header-stage')) return;
+        isDown = true;
+        dragged = false;
+        viewport.classList.add('grabbing');
+        startX = e.pageX - viewport.offsetLeft;
+        startY = e.pageY - viewport.offsetTop;
+        scrollLeft = viewport.scrollLeft;
+        scrollTop = viewport.scrollTop;
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (isDown && !dragged && state.pinnedNodeId) {
+          unpinNodePopover();
+        }
+        isDown = false;
+        viewport.classList.remove('grabbing');
+      });
+
+      viewport.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - viewport.offsetLeft;
+        const y = e.pageY - viewport.offsetTop;
+        const walkX = (x - startX) * 1.1;
+        const walkY = (y - startY) * 1.25;
+        if (Math.abs(walkX) > 5 || Math.abs(walkY) > 5) dragged = true;
+        viewport.scrollLeft = scrollLeft - walkX;
+        viewport.scrollTop = scrollTop - walkY;
+      });
+
+      // Mobile Touch Gestures: Smooth Pinch-to-Zoom
+      let initialPinchDistance = null;
+      let initialZoom = 1.0;
+
+      viewport.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          initialPinchDistance = Math.hypot(dx, dy);
+          initialZoom = state.zoom;
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && initialPinchDistance) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const currentDistance = Math.hypot(dx, dy);
+          const factor = currentDistance / initialPinchDistance;
+          const newZoom = Math.max(0.55, Math.min(1.25, +(initialZoom * factor).toFixed(2)));
+          if (Math.abs(newZoom - state.zoom) >= 0.02) {
+            state.zoom = newZoom;
+            applyZoom();
+          }
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', (e) => {
+        if (e.touches.length < 2) {
+          initialPinchDistance = null;
+        }
+      }, { passive: true });
+
+      // Automatically dismiss hover popover when mouse leaves viewport or window loses focus
+      viewport.addEventListener('mouseleave', () => {
+        if (!state.pinnedNodeId && state.hoveredNodeId) {
+          state.hoveredNodeId = null;
+          updateActiveVisuals();
+          hideNodePopover();
+        }
+      });
+
+      window.addEventListener('blur', () => {
+        if (!state.pinnedNodeId && state.hoveredNodeId) {
+          state.hoveredNodeId = null;
+          updateActiveVisuals();
+          hideNodePopover();
+        }
+      });
+
+      // Reposition pinned popover or dismiss hover popover on scroll
+      viewport.addEventListener('scroll', () => {
+        if (state.pinnedNodeId) {
+          showNodePopover(state.pinnedNodeId);
+        } else if (state.hoveredNodeId) {
+          state.hoveredNodeId = null;
+          updateActiveVisuals();
+          hideNodePopover();
+        }
+      });
+    }
+
+    // ============================================================================
+    // 9. CHARACTER DRAWER, HOMONYM MODAL & GENEALOGY TREE MODAL
+    // ============================================================================
+    function initCharacterRosterAndSelect() {
+      const select = document.getElementById('char-trajectory-select');
+      const mSelect = document.getElementById('m-char-trajectory-select');
+      const opts = ['<option value="">🕯️ 人物轨迹</option>'];
+      const mOpts = ['<option value="">选择人物追踪生平轨迹...</option>'];
+      Object.values(CHARACTERS).forEach(c => {
+        const gLabel = c.gen === 0 ? '先知' : `第${c.gen}代`;
+        opts.push(`<option value="${c.id}">[${gLabel}] ${c.name}</option>`);
+        mOpts.push(`<option value="${c.id}">[${gLabel}] ${c.name} · ${c.symbol}</option>`);
+      });
+      if (select) select.innerHTML = opts.join('');
+      if (mSelect) mSelect.innerHTML = mOpts.join('');
+
+      renderCharacterDrawerTabs();
+      renderCharacterDrawerList();
+    }
+
+    // Mobile Navigation & Era Modal Toggles
+    function toggleMobileNavModal() {
+      const m = document.getElementById('mobile-nav-modal');
+      if (!m) return;
+      m.classList.toggle('hidden');
+      m.classList.toggle('flex');
+    }
+
+    function closeMobileNavModal() {
+      const m = document.getElementById('mobile-nav-modal');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleMobileEraSheet() {
+      const m = document.getElementById('mobile-era-sheet');
+      if (!m) return;
+      m.classList.toggle('hidden');
+      m.classList.toggle('flex');
+    }
+
+    function closeMobileEraSheet() {
+      const m = document.getElementById('mobile-era-sheet');
+      if (!m) return;
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function toggleCharacterDrawer() {
+      state.drawerOpen = !state.drawerOpen;
+      const drawer = document.getElementById('character-drawer');
+      if (state.drawerOpen) {
+        drawer.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function renderCharacterDrawerTabs() {
+      const tabs = [
+        { k: 'all', label: '全部 (22)' },
+        { k: '1', label: '第一代' },
+        { k: '2', label: '第二代' },
+        { k: '3', label: '第三代' },
+        { k: '4', label: '第四代' },
+        { k: '5', label: '第五代' },
+        { k: '6', label: '第六/七代' },
+        { k: '0', label: '先知/外姓' }
+      ];
+      document.getElementById('drawer-gen-tabs').innerHTML = tabs.map(t => `
+        <button onclick="state.drawerGenFilter='${t.k}'; renderCharacterDrawerTabs(); renderCharacterDrawerList();"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer ${
+                  state.drawerGenFilter === t.k
+                    ? 'bg-amber-400 text-slate-950 font-bold'
+                    : 'bg-canvas-card text-slate-300 hover:text-white border border-canvas-border'
+                }">
+          ${t.label}
+        </button>
+      `).join('');
+    }
+
+    function renderCharacterDrawerList() {
+      const list = Object.values(CHARACTERS).filter(c => {
+        if (state.drawerGenFilter === 'all') return true;
+        if (state.drawerGenFilter === '6') return c.gen === 6 || c.gen === 7;
+        return String(c.gen) === state.drawerGenFilter;
+      });
+
+      document.getElementById('drawer-char-list').innerHTML = list.map(c => {
+        const isTracing = state.trajectoryCharId === c.id;
+        return `
+          <div class="p-3 rounded-xl bg-canvas-card border ${isTracing ? 'border-amber-400 ring-1 ring-amber-400/50' : 'border-canvas-border hover:border-slate-600'} flex items-center justify-between gap-3 transition">
+            <div onclick="openCharacterModal('${c.id}')" class="flex-1 min-w-0 cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="font-serif font-bold text-sm text-amber-300 truncate">${c.name}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 shrink-0">${c.gen === 0 ? '传奇' : `第${c.gen}代`}</span>
+              </div>
+              <div class="text-xs text-slate-400 truncate mt-0.5">${c.symbol}</div>
+            </div>
+            <button onclick="setCharacterTrajectory('${isTracing ? '' : c.id}')"
+                    class="px-2.5 py-1 rounded-lg text-xs font-medium border transition shrink-0 cursor-pointer ${
+                      isTracing
+                        ? 'bg-amber-400 text-slate-950 border-amber-300 font-bold'
+                        : 'bg-canvas-bg hover:bg-amber-500/20 text-amber-300 border-amber-500/30'
+                    }">
+              🕯️
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Homonym Guide Modal
+    function openHomonymModal() {
+      const aurelianos = [
+        { id: 'aureliano_col', badge: '第2代', name: '奥雷里亚诺·布恩迪亚上校', desc: '发动32场起义的最高统帅，晚年制作并熔毁小金鱼，死于栗子树下。' },
+        { id: 'aureliano_jose', badge: '第3代', name: '奥雷里亚诺·何塞', desc: '上校与庇拉尔的长子，迷恋姑妈阿玛兰妲，在剧院门口被枪杀。' },
+        { id: 'seventeen_aurelianos', badge: '第3代', name: '十七个奥雷里亚诺', desc: '上校与17名女子所生的私生子，额头印有洗不掉的灰烬十字，一夜惨遭暗杀。' },
+        { id: 'aureliano_second', badge: '第4代', name: '奥雷里亚诺第二', desc: '双胞胎之一，脾气却像阿尔卡蒂奥派系！拉手风琴、钞票糊墙，娶费尔南达，爱佩特拉。' },
+        { id: 'aureliano_babilonia', badge: '第6代', name: '奥雷里亚诺·巴比伦', desc: '梅梅与马乌里肖的私生子，与小姨阿玛兰妲·乌尔苏拉相恋，最终破译梵文羊皮卷。' },
+        { id: 'last_aureliano', badge: '第7代', name: '长猪尾巴的奥雷里亚诺', desc: '百年诅咒应验的末代婴儿，出生次日被红蚂蚁吞噬。' }
+      ];
+      const arcadios = [
+        { id: 'jab1', badge: '第1代', name: '何塞·阿尔卡蒂奥·布恩迪亚', desc: '家族始祖与马孔多建立者，沉迷炼金术与冰块，发疯后被捆在栗子树下。' },
+        { id: 'ja2', badge: '第2代', name: '何塞·阿尔卡蒂奥 (长子)', desc: '满身刺青归来的巨人，娶养妹丽贝卡，死于离奇枪声，鲜血穿过街道寻母。' },
+        { id: 'arcadio', badge: '第3代', name: '阿尔卡蒂奥', desc: '长子与庇拉尔的私生子，马孔多残暴的年轻独裁者，在墓地墙边被行刑队枪决。' },
+        { id: 'ja_segundo', badge: '第4代', name: '何塞·阿尔卡蒂奥第二', desc: '双胞胎之一，性格像奥雷里亚诺派系！领导香蕉工人大罢工，三千人屠杀唯一见证者。' },
+        { id: 'ja_papal', badge: '第5代', name: '何塞·阿尔卡蒂奥 (五代长子)', desc: '被送往罗马培养做教皇，挖出乌尔苏拉金币后被四个村童溺死在浴池。' }
+      ];
+      const women = [
+        { id: 'remedios_moscote', badge: '第2代配偶', name: '蕾梅黛丝·摩斯科特', desc: '上校14岁的小新娘，怀双胞胎时误食鸦片毒咖啡早夭。' },
+        { id: 'remedios_bella', badge: '第4代', name: '俏姑娘蕾梅黛丝', desc: '绝世美貌令四个男人暴毙，叠白色床单时随风白日飞升。' },
+        { id: 'meme', badge: '第5代', name: '蕾娜塔·蕾梅黛丝 (梅梅)', desc: '与黄蝴蝶青年马乌里肖相恋，爱人中枪瘫痪后终生失语。' },
+        { id: 'amaranta', badge: '第2代', name: '阿玛兰妲', desc: '拒绝克雷斯皮致其自杀，灼伤右手终生缠黑纱绷带，织完寿衣如期死去。' },
+        { id: 'amaranta_ursula', badge: '第5代', name: '阿玛兰妲·乌尔苏拉', desc: '留学布鲁塞尔归来，与外甥奥雷里亚诺·巴比伦乱伦狂恋，产下猪尾巴婴儿后大出血身亡。' }
+      ];
+
+      const itemHTML = (it) => `
+        <div onclick="closeHomonymModal(); openCharacterModal('${it.id}')" class="p-2.5 rounded-lg bg-canvas-card hover:bg-amber-500/15 border border-canvas-border hover:border-amber-400 transition cursor-pointer">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-serif font-bold text-sm text-slate-100">${it.name}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">${it.badge} · 人物卡</span>
+          </div>
+          <p class="text-xs text-slate-400">${it.desc}</p>
+        </div>
+      `;
+
+      document.getElementById('homonym-aurelianos').innerHTML = aurelianos.map(itemHTML).join('');
+      document.getElementById('homonym-arcadios').innerHTML = arcadios.map(itemHTML).join('');
+      document.getElementById('homonym-women').innerHTML = women.map(itemHTML).join('');
+
+      const modal = document.getElementById('homonym-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHomonymModal() {
+      const modal = document.getElementById('homonym-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ============================================================================
+    // 10. TRUE FAMILY TREE DIAGRAM ENGINE (真·布恩迪亚全景家庭树状图 - 无重叠布局)
+    // ============================================================================
+
+    const EXTERNAL_INTRO_MAP = {
+      'melquiades': {
+        badge: '先知引入',
+        type: '📜 智者先知引入',
+        role: '吉普赛预言家 · 炼金启蒙导师',
+        desc: '首章随大篷车入镇，带来磁铁与放大镜搭建炼金实验室；后死而复生驻守小黑屋，用古梵文写就预言家族百年历程的羊皮卷。',
+        impact: '启蒙初代族长 -> 陪伴四代何塞·阿尔卡蒂奥第二 -> 指引六代奥雷里亚诺·巴比伦终极破译'
+      },
+      'prudencio': {
+        badge: '亡魂引入',
+        type: '⚔️ 决斗仇怨引入',
+        role: '宿命引路亡魂 · 栗子树下挚友',
+        desc: '斗鸡争端中讥讽初代族长无能，被族长用长矛刺中咽喉；其亡魂夜夜在宅中清洗伤口，迫使夫妇俩翻山越岭迁徙建立马孔多。',
+        impact: '建城直接诱因，晚年成为陪伴栗子树下发疯族长的唯一鬼友'
+      },
+      'pilar': {
+        badge: '情缘引入',
+        type: '🔥 纸牌情缘引入',
+        role: '家族暗影地母 · 两代血脉之母',
+        desc: '纸牌占卜女，两兄弟最初的情人。以丰饶野性启蒙长子与次子，分别诞下三代独裁者阿尔卡蒂奥与三代军官奥雷里亚诺·何塞。',
+        impact: '承接二代并孕育第三代直系血脉，活过145岁见证家族走向毁灭'
+      },
+      'remedios_moscote': {
+        badge: '正妻引入',
+        type: '💍 政治联姻引入',
+        role: '纯真幼年正妻 · 保守党千金',
+        desc: '保守党镇长的小女儿，9岁相识14岁嫁予上校。天真纯善化解两家政治血仇与上校冰冷暴戾，怀双胞胎时不幸误食鸦片毒咖啡早逝。',
+        impact: '上校一生唯一动过真情的合法妻子，其早逝促使上校决绝投身32场内战'
+      },
+      'pietro': {
+        badge: '求婚引入',
+        type: '🎶 艺术求婚引入',
+        role: '意大利自鸣琴师 · 殉情乐士',
+        desc: '受邀来宅安装自鸣琴的优雅乐师，先后与丽贝卡、阿玛兰妲定亲。丽贝卡移情长子后，他转求阿玛兰妲却惨遭冷酷拒绝，悲愤割腕自戕。',
+        impact: '阿玛兰妲悔恨自灼右手终生缠黑纱，自织寿衣从容赴死，终身未嫁'
+      },
+      'santa_sofia': {
+        badge: '伴侣引入',
+        type: '💍 隐忍伴侣引入',
+        role: '无声奉献地母 · 第四代生母',
+        desc: '庇拉尔为其子阿尔卡蒂奥安排的伴侣，终生默默无闻操持深宅家务，几乎被所有人视作透明人，年迈时自取随身布包悄然离家。',
+        impact: '孕育第四代核心：俏姑娘蕾梅黛丝、何塞·阿尔卡蒂奥第二、奥雷里亚诺第二'
+      },
+      'fernanda': {
+        badge: '王后引入',
+        type: '💍 高原王后联姻引入',
+        role: '没落高原贵族 · 严苛宗法王后',
+        desc: '按王后标准培养的冷酷高原贵族，将金马桶与严苛天主教戒律带入马孔多；残酷棒打梅梅与黄蝴蝶青年，将私生外孙幽禁小黑屋。',
+        impact: '正室联姻诞育第五代：假教皇何塞·阿尔卡蒂奥、梅梅、阿玛兰妲·乌尔苏拉'
+      },
+      'petra': {
+        badge: '情妇引入',
+        type: '🔥 丰饶情妇引入',
+        role: '狂欢繁殖情妇 · 晚年忠诚相守',
+        desc: '生命力旺盛的混血情妇，与奥雷里亚诺第二相恋催生牲畜发疯般繁殖疯长；家族败落后仍以德报怨，卖彩票接济费尔南达与深宅。',
+        impact: '与奥雷里亚诺第二相伴一生，缔造马孔多黄金享乐狂欢年代'
+      },
+      'mauricio': {
+        badge: '狂恋引入',
+        type: '🔥 黄蝴蝶狂恋引入',
+        role: '吉普赛机械师 · 黄蝴蝶伴身青年',
+        desc: '香蕉公司汽车修理工，吉普赛人后裔，无论行至何处均有漫天黄蝴蝶萦绕；翻墙与梅梅幽会时遭费尔南达设伏卫兵射中脊椎，终生瘫痪。',
+        impact: '与梅梅诞下第六代破译学者奥雷里亚诺·巴比伦，梅梅终生失语'
+      }
+    };
+
+    // Collision-free coordinates on expanded 1760 x 1920 canvas
+    const TREE_COORDINATES = {
+      // Gen 0: Transcendental & External (y = 80)
+      'melquiades': { x: 760, y: 80, label: '梅尔基亚德斯' },
+      'prudencio': { x: 1160, y: 80, label: '普鲁邓希奥·阿基拉尔' },
+
+      // Gen 1: Founders (y = 220)
+      'jab1': { x: 810, y: 220, label: '何塞·阿尔卡蒂奥·布恩迪亚' },
+      'ursula': { x: 1110, y: 220, label: '乌尔苏拉·伊瓜兰' },
+
+      // Gen 2: Three Main Branches (y = 460)
+      'pilar': { x: 230, y: 460, label: '庇拉尔·特尔内拉' },
+      'ja2': { x: 440, y: 460, label: '何塞·阿尔卡蒂奥' },
+      'rebeca': { x: 610, y: 460, label: '丽贝卡' },
+      'remedios_moscote': { x: 770, y: 380, label: '蕾梅黛丝·摩斯柯忒' },
+      'aureliano_col': { x: 980, y: 460, label: '奥雷里亚诺·布恩迪亚上校' },
+      'amaranta': { x: 1350, y: 460, label: '阿玛兰妲' },
+      'pietro': { x: 1580, y: 460, label: '皮埃特罗·克雷斯皮' },
+
+      // Gen 3: Dictator & Sons (y = 700)
+      'arcadio': { x: 350, y: 700, label: '阿尔卡蒂奥' },
+      'santa_sofia': { x: 590, y: 700, label: '桑塔索菲亚·德拉·彼达' },
+      'aureliano_jose': { x: 880, y: 700, label: '奥雷里亚诺·何塞' },
+      'seventeen_aurelianos': { x: 1170, y: 700, label: '十七个奥雷里亚诺' },
+
+      // Gen 4: Twins & Ascension (y = 950)
+      'remedios_bella': { x: 270, y: 950, label: '俏姑娘蕾梅黛丝' },
+      'ja_segundo': { x: 540, y: 950, label: '何塞·阿尔卡蒂奥第二' },
+      'petra': { x: 740, y: 1010, label: '佩特拉·科特斯' },
+      'aureliano_second': { x: 940, y: 950, label: '奥雷里亚诺第二' },
+      'fernanda': { x: 1240, y: 950, label: '费尔南达·德尔·卡皮奥' },
+
+      // Gen 5: Decadence & Yellow Butterflies (y = 1210)
+      'ja_papal': { x: 720, y: 1210, label: '何塞·阿尔卡蒂奥' },
+      'meme': { x: 1060, y: 1210, label: '雷纳塔·蕾梅黛丝（梅梅）' },
+      'mauricio': { x: 1290, y: 1210, label: '毛里西奥·巴比伦' },
+      'amaranta_ursula': { x: 1520, y: 1210, label: '阿玛兰妲·乌尔苏拉' },
+
+      // Gen 6: Decipherer Scholar (y = 1480)
+      'aureliano_babilonia': { x: 1175, y: 1480, label: '奥雷里亚诺·巴比伦' },
+
+      // Gen 7: The Last Aureliano (y = 1730)
+      'last_aureliano': { x: 1175, y: 1730, label: '奥雷里亚诺' }
+    };
+
+    let treeActiveFilter = 'all'; // 'all' | 'core' | 'external'
+    let treePinnedCharId = null;
+    let treeZoom = 0.9; // Default slightly zoomed out so it fits gracefully
+
+    function setTreeZoom(delta) {
+      treeZoom = Math.max(0.45, Math.min(1.5, treeZoom + delta));
+      applyTreeZoom();
+    }
+
+    function resetTreeZoom() {
+      treeZoom = 0.9;
+      applyTreeZoom();
+    }
+
+    function applyTreeZoom() {
+      const canvas = document.getElementById('tree-canvas');
+      const text = document.getElementById('tree-zoom-text');
+      if (canvas) {
+        canvas.style.transform = `scale(${treeZoom})`;
+      }
+      if (text) {
+        text.textContent = `${Math.round(treeZoom * 100)}%`;
+      }
+    }
+
+    function setTreeFilter(filterVal) {
+      treeActiveFilter = filterVal;
+      ['all', 'core', 'external'].forEach(k => {
+        const btn = document.getElementById(`tree-filter-${k}`);
+        if (!btn) return;
+        const isActive = k === filterVal;
+        btn.classList.toggle('bg-slate-700', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('ring-1', isActive);
+        btn.classList.toggle('ring-amber-400/60', isActive);
+      });
+
+      // Filter tree node buttons
+      const allNodes = document.querySelectorAll('.tree-node');
+      allNodes.forEach(node => {
+        const isExternal = node.dataset.external === 'true';
+        let show = true;
+        if (filterVal === 'core' && isExternal) show = false;
+        if (filterVal === 'external' && !isExternal) show = false;
+
+        node.classList.toggle('opacity-20', !show);
+        node.classList.toggle('scale-95', !show);
+        node.classList.toggle('pointer-events-none', !show);
+        node.classList.toggle('opacity-100', show);
+      });
+
+      // Also filter external SVG branch paths if external is hidden
+      const extPaths = document.querySelectorAll('.tree-svg-ext, .tree-path-label-ext');
+      extPaths.forEach(p => {
+        p.style.opacity = filterVal === 'core' ? '0.15' : '1';
+      });
+    }
+
+    function jumpToTreeGen(targetY) {
+      const viewport = document.getElementById('tree-viewport');
+      if (!viewport) return;
+      const scaledY = targetY * treeZoom - 80;
+      viewport.scrollTo({ top: Math.max(0, scaledY), behavior: 'smooth' });
+    }
+
+    // Render tree node button: STRICTLY ONLY DISPLAYS PERSON NAME
+    function renderTreeNode(charId) {
+      const c = CHARACTERS[charId];
+      if (!c) return '';
+      const coord = TREE_COORDINATES[charId];
+      if (!coord) return '';
+
+      const extInfo = EXTERNAL_INTRO_MAP[charId];
+      const isExternal = Boolean(extInfo);
+
+      return `
+        <button type="button"
+                data-char-id="${c.id}"
+                data-external="${isExternal}"
+                style="left: ${coord.x}px; top: ${coord.y}px; transform: translate(-50%, -50%);"
+                onmouseenter="showTreeHoverCard('${c.id}', this, event)"
+                onmouseleave="hideTreeHoverCard()"
+                onclick="handleTreeNodeClick('${c.id}', this, event)"
+                class="tree-node ${isExternal ? 'tree-node-ext' : 'tree-node-core'} inline-flex items-center justify-center px-4 py-1.5 rounded-full font-serif text-xs sm:text-sm font-bold shadow-lg"
+                title="${c.name} (${c.lifespan}) - 点击或悬停查看卡片">
+          <span class="truncate">${c.name}</span>
+        </button>
+      `;
+    }
+
+    // Show hover card near node
+    function showTreeHoverCard(charId, el, event) {
+      if (treePinnedCharId && treePinnedCharId !== charId) return;
+
+      const c = CHARACTERS[charId];
+      if (!c) return;
+
+      const card = document.getElementById('tree-hover-card');
+      if (!card) return;
+
+      const extInfo = EXTERNAL_INTRO_MAP[charId];
+      const isExternal = Boolean(extInfo);
+      const isPinned = treePinnedCharId === charId;
+
+      // Update pinned class on nodes
+      document.querySelectorAll('.tree-node').forEach(btn => {
+        btn.classList.toggle('node-pinned', btn.dataset.charId === treePinnedCharId);
+      });
+
+      // Header badges
+      const badgeEl = document.getElementById('th-badge');
+      if (badgeEl) {
+        badgeEl.textContent = isExternal ? (extInfo.type || '🌿 外姓引入') : `🏛️ 布恩迪亚直系 · ${c.genLabel ? c.genLabel.split(' · ')[0] : `第${c.gen}代`}`;
+        badgeEl.className = `px-2 py-0.5 rounded-full text-[10px] font-bold font-mono ${
+          isExternal
+            ? 'bg-purple-500/20 text-purple-300 border border-purple-500/50'
+            : 'bg-amber-500/20 text-amber-300 border border-amber-500/50'
+        }`;
+      }
+
+      const lifespanEl = document.getElementById('th-lifespan');
+      if (lifespanEl) lifespanEl.textContent = c.lifespan;
+
+      const closeBtn = document.getElementById('th-close-btn');
+      if (closeBtn) {
+        closeBtn.classList.toggle('hidden', !isPinned);
+        closeBtn.classList.toggle('flex', isPinned);
+      }
+
+      // Name & Spanish
+      const nameEl = document.getElementById('th-name');
+      if (nameEl) nameEl.textContent = c.name;
+
+      const spanishEl = document.getElementById('th-spanish');
+      if (spanishEl) spanishEl.textContent = c.spanish;
+
+      // Intro box for external characters
+      const introBox = document.getElementById('th-intro-box');
+      const introDesc = document.getElementById('th-intro-desc');
+      if (introBox && introDesc) {
+        if (isExternal && extInfo) {
+          introDesc.innerHTML = `<span class="text-purple-300 font-bold">【引入渊源】</span>${extInfo.desc}<br><span class="text-purple-300 font-bold mt-1 inline-block">【深远影响】</span>${extInfo.impact}`;
+          introBox.classList.remove('hidden');
+        } else {
+          introBox.classList.add('hidden');
+        }
+      }
+
+      // Symbol, bio, quote
+      const symbolEl = document.getElementById('th-symbol');
+      if (symbolEl) symbolEl.textContent = `✨ 魔幻意象：${c.symbol}`;
+
+      const bioEl = document.getElementById('th-bio');
+      if (bioEl) bioEl.textContent = c.bio;
+
+      const quoteEl = document.getElementById('th-quote');
+      if (quoteEl) quoteEl.textContent = c.quote;
+
+      // Relations preview
+      const relsEl = document.getElementById('th-relations');
+      if (relsEl) {
+        const allRelIds = [...(c.relations.parents || []), ...(c.relations.partners || []), ...(c.relations.children || [])];
+        if (allRelIds.length === 0) {
+          relsEl.innerHTML = '<span class="text-slate-500 italic">家族始祖 / 孤身启蒙</span>';
+        } else {
+          relsEl.innerHTML = allRelIds.map(rid => {
+            const rc = CHARACTERS[rid];
+            if (!rc) return '';
+            const rIsExt = Boolean(EXTERNAL_INTRO_MAP[rid]);
+            return `
+              <button type="button"
+                      onclick="showTreeHoverCard('${rid}', null, event); openCharacterModal('${rid}');"
+                      class="px-2 py-0.5 rounded text-[10px] ${rIsExt ? 'bg-purple-950/50 text-purple-300 border border-purple-500/40' : 'bg-slate-800 text-slate-300 border border-slate-700'} hover:border-amber-400 transition cursor-pointer">
+                ${rc.name}
+              </button>
+            `;
+          }).join('');
+        }
+      }
+
+      // Action buttons
+      const btnModal = document.getElementById('th-btn-modal');
+      if (btnModal) {
+        btnModal.onclick = () => {
+          openCharacterModal(charId);
+        };
+      }
+
+      const btnTraj = document.getElementById('th-btn-traj');
+      if (btnTraj) {
+        btnTraj.onclick = () => {
+          hideTreeHoverCard(true);
+          closeGenealogyModal();
+          setCharacterTrajectory(charId);
+        };
+      }
+
+      // Pointer events: allow interaction when pinned
+      card.classList.toggle('pointer-events-auto', isPinned);
+      card.classList.toggle('pointer-events-none', !isPinned);
+
+      // Display card
+      card.classList.remove('hidden');
+
+      // Adaptive Positioning
+      if (window.innerWidth < 640) {
+        // Mobile layout: position as bottom sheet or center card
+        card.style.left = '16px';
+        card.style.right = '16px';
+        card.style.width = 'auto';
+        card.style.maxWidth = 'calc(100vw - 32px)';
+        card.style.bottom = '20px';
+        card.style.top = 'auto';
+      } else if (el) {
+        card.style.right = 'auto';
+        card.style.bottom = 'auto';
+        card.style.width = '380px';
+        const rect = el.getBoundingClientRect();
+        const cardW = 380;
+        const cardH = card.offsetHeight || 320;
+
+        let left = rect.right + 14;
+        if (left + cardW > window.innerWidth - 16) {
+          left = rect.left - cardW - 14;
+        }
+        left = Math.max(16, Math.min(left, window.innerWidth - cardW - 16));
+
+        let top = rect.top - cardH / 2 + 10;
+        top = Math.max(70, Math.min(top, window.innerHeight - cardH - 20));
+
+        card.style.left = `${left}px`;
+        card.style.top = `${top}px`;
+      }
+    }
+
+    function hideTreeHoverCard(force = false) {
+      if (treePinnedCharId && !force) return;
+      treePinnedCharId = null;
+      document.querySelectorAll('.tree-node').forEach(btn => btn.classList.remove('node-pinned'));
+      const card = document.getElementById('tree-hover-card');
+      if (card) {
+        card.classList.add('hidden');
+        card.classList.remove('pointer-events-auto');
+        card.classList.add('pointer-events-none');
+      }
+    }
+
+    function handleTreeNodeClick(charId, el, event) {
+      if (event) event.stopPropagation();
+      if (treePinnedCharId === charId) {
+        hideTreeHoverCard(true);
+      } else {
+        treePinnedCharId = charId;
+        showTreeHoverCard(charId, el, event);
+      }
+    }
+
+    // Master Generator for True Family Tree Diagram
+    function openGenealogyModal() {
+      // 1. Build Left Generation Axis & Guidelines Layer
+      const axisLayer = document.getElementById('tree-axis-layer');
+      if (axisLayer) {
+        axisLayer.innerHTML = `
+          <!-- Vertical Divider between Generation Legend and Tree -->
+          <div class="absolute left-[195px] top-4 bottom-4 w-[1px] bg-canvas-border/80"></div>
+
+          <!-- Generation Milestone Labels on Left Axis -->
+          <div class="absolute left-3 top-[60px] w-[180px] text-left">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">✦ 超越代际</span>
+            <div class="font-serif font-bold text-xs text-parchment mt-1">先知与引路亡魂</div>
+            <div class="text-[10px] text-slate-500 font-mono mt-0.5">贯穿百年宿命</div>
+          </div>
+
+          <div class="absolute left-3 top-[200px] w-[180px] text-left">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">ERA Ⅰ 创世</span>
+            <div class="font-serif font-bold text-xs text-parchment mt-1">第一代 · 始祖夫妇</div>
+            <div class="text-[10px] text-amber-400/80 font-mono mt-0.5">建立马孔多</div>
+          </div>
+
+          <div class="absolute left-3 top-[440px] w-[180px] text-left">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-red-500/20 text-red-300 border border-red-500/40">ERA Ⅱ 内战</span>
+            <div class="font-serif font-bold text-xs text-parchment mt-1">第二代 · 三大支系</div>
+            <div class="text-[10px] text-red-400/80 font-mono mt-0.5">二代兄妹 + 4位引入</div>
+          </div>
+
+          <div class="absolute left-3 top-[680px] w-[180px] text-left">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">ERA Ⅲ 独裁</span>
+            <div class="font-serif font-bold text-xs text-parchment mt-1">第三代 · 独裁与悲剧</div>
+            <div class="text-[10px] text-purple-400/80 font-mono mt-0.5">延续直系 + 灭门惨剧</div>
+          </div>
+
+          <div class="absolute left-3 top-[930px] w-[180px] text-left">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">ERA Ⅳ 飞升</span>
+            <div class="font-serif font-bold text-xs text-parchment mt-1">第四代 · 黄金鼎盛</div>
+            <div class="text-[10px] text-emerald-400/80 font-mono mt-0.5">绝色飞升 + 双生巨商</div>
+          </div>
+
+          <div class="absolute left-3 top-[1190px] w-[180px] text-left">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-violet-500/20 text-violet-300 border border-violet-500/40">ERA Ⅴ 蝴蝶</span>
+            <div class="font-serif font-bold text-xs text-parchment mt-1">第五代 · 衰亡与狂恋</div>
+            <div class="text-[10px] text-violet-400/80 font-mono mt-0.5">假教皇 + 黄蝴蝶绝恋</div>
+          </div>
+
+          <div class="absolute left-3 top-[1460px] w-[180px] text-left">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">ERA Ⅵ 破译</span>
+            <div class="font-serif font-bold text-xs text-parchment mt-1">第六代 · 破译乱伦</div>
+            <div class="text-[10px] text-amber-400/80 font-mono mt-0.5">羊皮卷破译 + 姑甥恋</div>
+          </div>
+
+          <div class="absolute left-3 top-[1710px] w-[180px] text-left">
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">ERA Ⅶ 终局</span>
+            <div class="font-serif font-bold text-xs text-parchment mt-1">第七代 · 终局男婴</div>
+            <div class="text-[10px] text-rose-400/80 font-mono mt-0.5">长猪尾巴 · 飓风归无</div>
+          </div>
+
+          <!-- Subtle Horizontal Generation Guidelines Across Tree -->
+          <div class="absolute left-[195px] right-4 top-[150px] h-[1px] border-b border-dashed border-canvas-border/50"></div>
+          <div class="absolute left-[195px] right-4 top-[340px] h-[1px] border-b border-dashed border-canvas-border/50"></div>
+          <div class="absolute left-[195px] right-4 top-[590px] h-[1px] border-b border-dashed border-canvas-border/50"></div>
+          <div class="absolute left-[195px] right-4 top-[840px] h-[1px] border-b border-dashed border-canvas-border/50"></div>
+          <div class="absolute left-[195px] right-4 top-[1090px] h-[1px] border-b border-dashed border-canvas-border/50"></div>
+          <div class="absolute left-[195px] right-4 top-[1350px] h-[1px] border-b border-dashed border-canvas-border/50"></div>
+          <div class="absolute left-[195px] right-4 top-[1620px] h-[1px] border-b border-dashed border-canvas-border/50"></div>
+        `;
+      }
+
+      // 2. Build SVG Branch Paths Layer (Generous distances, zero collisions)
+      const svgPathsGroup = document.getElementById('tree-svg-paths');
+      if (svgPathsGroup) {
+        svgPathsGroup.innerHTML = `
+          <!-- Gen 0: Melquiades & Prudencio into Family Lineage -->
+          <path d="M 760 102 C 760 160, 810 160, 810 198" class="tree-svg-ext" marker-end="url(#tree-arrow-ext)"/>
+          <text x="730" y="150" class="tree-path-label tree-path-label-ext">📜 引入·炼金启蒙</text>
+
+          <path d="M 1160 102 C 1160 160, 1050 160, 990 198" class="tree-svg-ext" marker-end="url(#tree-arrow-ext)"/>
+          <text x="1140" y="150" class="tree-path-label tree-path-label-ext">⚔️ 引入·决斗仇怨</text>
+
+          <!-- Gen 1: Marriage Line (JAB1 at 810 == Ursula at 1110) -->
+          <line x1="810" y1="220" x2="1110" y2="220" class="tree-svg-marriage"/>
+          <text x="960" y="202" class="tree-path-label tree-path-label-marriage">══ 表兄妹近亲成婚 ══</text>
+
+          <!-- Gen 1 -> Gen 2: Descent Trunk & 3 Main Branches -->
+          <line x1="960" y1="220" x2="960" y2="310" class="tree-svg-branch"/>
+          <path d="M 440 310 H 1350" class="tree-svg-branch"/>
+          <text x="960" y="295" class="tree-path-label">↳ 繁衍诞生第二代直系三兄妹</text>
+
+          <!-- Gen 1 Down to Eldest Son (ja2 at 440, 460) -->
+          <line x1="440" y1="310" x2="440" y2="438" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+
+          <!-- Gen 1 Down to Colonel (aureliano_col at 980, 460) -->
+          <line x1="980" y1="310" x2="980" y2="438" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+
+          <!-- Gen 1 Down to Daughter (amaranta at 1350, 460) -->
+          <line x1="1350" y1="310" x2="1350" y2="438" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+
+          <!-- Gen 1 Adoption to Rebeca (at 610, 460) -->
+          <path d="M 960 310 H 610 V 438" class="tree-svg-ext" stroke-dasharray="4,4" marker-end="url(#tree-arrow-ext)"/>
+          <text x="610" y="370" class="tree-path-label tree-path-label-ext">✉️ 收养义女</text>
+
+          <!-- Gen 2 Branch A: ja2 (440) with Pilar (230) & Rebeca (610) -->
+          <path d="M 305 460 H 362" class="tree-svg-ext" marker-end="url(#tree-arrow-ext)"/>
+          <text x="335" y="440" class="tree-path-label tree-path-label-ext">🌿 引入·情缘</text>
+
+          <line x1="515" y1="460" x2="562" y2="460" class="tree-svg-marriage"/>
+          <text x="540" y="440" class="tree-path-label tree-path-label-marriage">💍 成婚</text>
+
+          <!-- Gen 2 Branch B: aureliano_col (980) with Remedios Moscote (770, 380) -->
+          <path d="M 860 380 C 910 380, 940 405, 955 436" class="tree-svg-ext" marker-end="url(#tree-arrow-ext)"/>
+          <text x="895" y="400" class="tree-path-label tree-path-label-ext">💍 引入·正妻(早逝)</text>
+
+          <!-- Gen 2 Branch C: amaranta (1350) with Pietro (1580) -->
+          <path d="M 1490 460 H 1405" class="tree-svg-ext" marker-end="url(#tree-arrow-ext)"/>
+          <text x="1450" y="440" class="tree-path-label tree-path-label-ext">🎶 引入·求婚</text>
+
+          <!-- Gen 2 -> Gen 3: ja2 & Pilar -> Arcadio (350, 700) -->
+          <path d="M 335 460 V 580 H 350 V 678" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+          <text x="340" y="565" class="tree-path-label">↳ 诞生三代长子(私生)</text>
+
+          <!-- Gen 2 -> Gen 3: aureliano_col -> aureliano_jose (880, 700) -->
+          <path d="M 940 480 V 580 H 880 V 678" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+          <text x="880" y="565" class="tree-path-label">↳ 战前私生次子</text>
+
+          <!-- Gen 2 -> Gen 3: aureliano_col -> seventeen_aurelianos (1170, 700) -->
+          <path d="M 1020 480 V 580 H 1170 V 678" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+          <text x="1170" y="565" class="tree-path-label">↳ 17游击女子留种</text>
+
+          <!-- Gen 3 Core: Arcadio (350) & Santa Sofia (590) union -->
+          <line x1="410" y1="700" x2="490" y2="700" class="tree-svg-marriage"/>
+          <text x="450" y="682" class="tree-path-label tree-path-label-marriage">══ 伴侣结合 ══</text>
+
+          <!-- Gen 3 -> Gen 4: Trunk from Arcadio & Santa Sofia (470) to 3 Children (y=950) -->
+          <line x1="470" y1="700" x2="470" y2="800" class="tree-svg-branch"/>
+          <path d="M 270 800 H 940" class="tree-svg-branch"/>
+          <text x="470" y="785" class="tree-path-label">↳ 诞育第四代三兄妹</text>
+
+          <!-- Down to Remedios la Bella (270, 950) -->
+          <line x1="270" y1="800" x2="270" y2="928" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+
+          <!-- Down to Jose Arcadio Segundo (540, 950) -->
+          <line x1="540" y1="800" x2="540" y2="928" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+
+          <!-- Down to Aureliano Segundo (940, 950) -->
+          <line x1="940" y1="800" x2="940" y2="928" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+
+          <!-- Gen 4: Aureliano Segundo (940) with Fernanda (1240) -->
+          <line x1="1020" y1="950" x2="1140" y2="950" class="tree-svg-marriage"/>
+          <text x="1080" y="932" class="tree-path-label tree-path-label-marriage">══ 引入·高原正妻联姻 ══</text>
+
+          <!-- Gen 4: Petra Cotes (740, 1010) into Aureliano Segundo (940, 950) -->
+          <path d="M 810 1010 C 850 1010, 890 985, 915 962" class="tree-svg-ext" marker-end="url(#tree-arrow-ext)"/>
+          <text x="840" y="990" class="tree-path-label tree-path-label-ext">🔥 引入·狂欢情妇</text>
+
+          <!-- Gen 4 -> Gen 5: Aureliano Segundo & Fernanda (1090) to 3 Children (y=1210) -->
+          <line x1="1090" y1="950" x2="1090" y2="1080" class="tree-svg-branch"/>
+          <path d="M 720 1080 H 1520" class="tree-svg-branch"/>
+          <text x="1090" y="1065" class="tree-path-label">↳ 诞生第五代三兄妹</text>
+
+          <!-- Down to ja_papal (720, 1210) -->
+          <line x1="720" y1="1080" x2="720" y2="1188" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+
+          <!-- Down to meme (1060, 1210) -->
+          <line x1="1060" y1="1080" x2="1060" y2="1188" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+
+          <!-- Down to amaranta_ursula (1520, 1210) -->
+          <line x1="1520" y1="1080" x2="1520" y2="1188" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+
+          <!-- Gen 5: Meme (1060) with Mauricio (1290) -->
+          <path d="M 1215 1210 H 1160" class="tree-svg-ext" marker-end="url(#tree-arrow-ext)"/>
+          <text x="1190" y="1192" class="tree-path-label tree-path-label-ext">🔥 引入·黄蝴蝶狂恋</text>
+
+          <!-- Gen 5 -> Gen 6: Meme & Mauricio union (1175) to Aureliano Babilonia (1175, 1480) -->
+          <path d="M 1175 1210 V 1458" class="tree-svg-branch" marker-end="url(#tree-arrow-gold)"/>
+          <text x="1175" y="1335" class="tree-path-label">↳ 私生第六代破译学者</text>
+
+          <!-- Gen 6 Incestuous Loop: Amaranta Ursula (1520, 1230) to Aureliano Babilonia (1175, 1480) -->
+          <path d="M 1520 1230 C 1520 1390, 1360 1440, 1270 1475" class="tree-svg-incest" marker-end="url(#tree-arrow-red)"/>
+          <text x="1420" y="1390" class="tree-path-label tree-path-label-incest">⚠️ 姑甥禁忌乱伦狂恋 (不知身世热恋)</text>
+
+          <!-- Gen 6 -> Gen 7: Incestuous union drops down to Last Aureliano (1175, 1730) -->
+          <line x1="1175" y1="1500" x2="1175" y2="1708" class="tree-svg-branch" stroke="#f43f5e" stroke-width="2.6" marker-end="url(#tree-arrow-red)"/>
+          <text x="1175" y="1605" class="tree-path-label tree-path-label-incest">↳ 诞生末代婴儿</text>
+        `;
+      }
+
+      // 3. Build HTML Nodes Layer (STRICTLY ONLY PERSON NAMES, ZERO OVERLAP)
+      const nodesLayer = document.getElementById('tree-nodes-layer');
+      if (nodesLayer) {
+        let nodesHtml = '';
+        Object.keys(TREE_COORDINATES).forEach(charId => {
+          nodesHtml += renderTreeNode(charId);
+        });
+
+        // Add contextual destiny subtexts under terminal nodes (Clean positioning)
+        nodesHtml += `
+          <div class="tree-subtext" style="left: 1350px; top: 485px;">终生缠黑纱 · 自织寿衣无后</div>
+          <div class="tree-subtext" style="left: 880px; top: 725px;">中弹横死 · 无后</div>
+          <div class="tree-subtext" style="left: 1170px; top: 725px;">额头灰烬十字 · 全遭特务灭门</div>
+          <div class="tree-subtext" style="left: 270px; top: 975px;">✨ 裹白床单飞升 · 超脱无后</div>
+          <div class="tree-subtext" style="left: 540px; top: 975px;">📖 车站大屠杀孤证 · 参透羊皮卷</div>
+          <div class="tree-subtext" style="left: 720px; top: 1235px;">沉沦罗马神学院 · 溺亡无后</div>
+          <div class="tree-subtext" style="left: 1520px; top: 1235px;">留欧归来 · 现代活力</div>
+          <div class="tree-subtext text-rose-300 font-bold" style="left: 1175px; top: 1758px;">
+            长猪尾巴 · 母亲大出血而亡 · 红蚂蚁撕咬吞噬 · 飓风从地面彻底抹去马孔多
+          </div>
+        `;
+
+        nodesLayer.innerHTML = nodesHtml;
+      }
+
+      const modal = document.getElementById('genealogy-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      setTreeFilter(treeActiveFilter);
+      applyTreeZoom();
+
+      // Automatically center viewport on Generation 1 founders (x = 960)
+      setTimeout(() => {
+        const viewport = document.getElementById('tree-viewport');
+        if (viewport) {
+          const targetX = 960 * treeZoom - viewport.clientWidth / 2;
+          viewport.scrollLeft = Math.max(0, targetX);
+          viewport.scrollTop = 0;
+        }
+      }, 50);
+    }
+
+    function closeGenealogyModal() {
+      hideTreeHoverCard(true);
+      const modal = document.getElementById('genealogy-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // Keyboard ESC handler
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        unpinNodePopover();
+        closeCharacterModal();
+        closeHomonymModal();
+        closeGenealogyModal();
+        if (state.drawerOpen) toggleCharacterDrawer();
+        closeMobileNavModal();
+        closeMobileEraSheet();
+      }
+    });
+
+    // Boot Application with Responsive Initialization
+    window.onload = function () {
+      // Auto-fit initial zoom on mobile screens
+      if (window.innerWidth < 768) {
+        state.zoom = 0.75;
+      }
+      renderLeftVerticalRuler();
+      initCharacterRosterAndSelect();
+      renderAll();
+      applyZoom();
+      initViewportInteractions();
+
+      // On mobile, slightly center horizontally so Track 0 & 1 are comfortably visible
+      if (window.innerWidth < 768) {
+        setTimeout(() => {
+          centerTrackOnMobile(0);
+        }, 120);
+      }
+    };
+  </script>
+</body>
+</html>
