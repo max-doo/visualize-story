@@ -5,6 +5,7 @@ __pycache__/
 
 # Test outputs and test generation scripts
 test_outputs/
+visual_reports/
 
 # Packaged distribution artifacts
 *.skill
