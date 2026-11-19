@@ -133,8 +133,9 @@ export interface NarrativeNode {
 
   shortTitle: string;   // 单行胶囊短标题（严格 6~10 个汉字）
   title: string;        // 浮窗中显示的完整标题（12~35 个字符）
-  valueCharge: string;  // 麦基价值负荷极性翻转（如 '+ -> -'、'-- -> ++'）
+  valueCharge: string;  // 可选价值极性变化（如 '+ -> -'、'-- -> ++'）；无明确翻转时用 '0 -> 0'
   totem?: string;       // 视觉信物或麦高芬（MacGuffin）
+  totemIcon?: string;   // 可选内置图标名（如 key/gem/scroll/flame/sword/clock）
   summary: string;      // 因果剧情概述（60~150 字）
   quote?: string;       // 原著对白或金句的逐字摘录
   characters: string[]; // 参与人物 ID 列表
@@ -151,8 +152,9 @@ export interface CharacterDossier {
   name: string;         // 标准全名
   en?: string;          // 原名、罗马音或别名
   faction: string;      // 阵营 / 身份归属（如 '探寻者 / 主线'）
-  arc: string;          // 麦基弧光公式：'起点 (+) -> 转折 (--) -> 终点 (++)'
+  arc: string;          // 角色弧光或状态变化；可使用 '起点 (+) -> 转折 (--) -> 终点 (++)'
   totem: string;        // 象征性信物
+  totemIcon?: string;   // 可选内置图标名；优先于按信物文字推断
   tags: string[];       // 2~4 个命运标签
   quote?: string;       // 代表性金句
   bio: string;          // 生平概述及其对故事的因果作用
@@ -185,11 +187,11 @@ export interface NarrativeChapter {
 
   /**
    * 连续的微缩叙事散文（200~350 个汉字）
-   * 自然的三幕因果流，不含显式条目化标签
+   * 连贯的叙事流，贴合文本自身结构，不含显式条目化标签
    */
   proseStory: string;
 
-  /** 麦基价值负荷极性翻转（如 "+ -> -"、"-- -> ++"） */
+  /** 可选价值极性变化（如 "+ -> -"、"-- -> ++"）；无明确翻转时用 "0 -> 0" */
   valueChargeShift: string;
 
   /** 本章激活的规范母题（参见 bookDossier.dialecticalThemes） */
@@ -238,6 +240,7 @@ export interface BookInterpretationDossier {
     perspectiveAndVoice: string; // 叙述者聚焦与可靠性
     symbolicNetwork: Array<{
       totem: string;             // 信物 / 麦高芬名称
+      totemIcon?: string;        // 可选内置图标名
       literalMeaning: string;    // 情节层面的字面呈现
       symbolicMeaning: string;   // 深层隐喻指向
     }>;
@@ -268,7 +271,7 @@ export interface BookInterpretationDossier {
 4. **双时间轴索引**：`fabulaOrder` 与 `syuzhetOrder` 都必须是正整数。
 5. **LOD 分层**：
    - `LOD 1`：影响整个故事格局的幕高潮或全局转折点。
-   - `LOD 2`：发生不可逆冲突变化的序列核事件。
+   - `LOD 2`：产生持久状态变化的序列核事件。
    - `LOD 3`：场景细节节拍、人物高光或麦高芬发现。
 6. **章节完整性（SOP V3.1）**：
    - `chapter.nodeIds` 中的每个 ID 都必须存在于 `nodes`。

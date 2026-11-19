@@ -163,6 +163,7 @@ def parse_plot_ledger_markdown(markdown_text, base=None, topology_override=None)
             val_charge = "+ ➔ -"
             beat_chars = []
             totem = ""
+            totem_icon = ""
             quote = ""
             lod = 2
 
@@ -189,7 +190,7 @@ def parse_plot_ledger_markdown(markdown_text, base=None, topology_override=None)
             if time_m:
                 time_label = clean_val(time_m.group(1))
 
-            act_m = re.search(r'核心动作与不可逆转折[*`\s]*[：:]\s*([^\n\r]+)', b_text)
+            act_m = re.search(r'核心动作[^*`\n\r：:]*[*`\s]*[：:]\s*([^\n\r]+)', b_text)
             if act_m:
                 action_desc = clean_val(act_m.group(1))
 
@@ -205,6 +206,10 @@ def parse_plot_ledger_markdown(markdown_text, base=None, topology_override=None)
             totem_m = re.search(r'视觉信物[*`\s]*[：:]\s*([^\n\r]+)', b_text)
             if totem_m:
                 totem = clean_val(totem_m.group(1))
+
+            totem_icon_m = re.search(r'视觉图标[*`\s]*[：:]\s*([a-z0-9-]+)', b_text, re.I)
+            if totem_icon_m:
+                totem_icon = clean_val(totem_icon_m.group(1)).lower()
 
             quote_m = re.search(r'原著金句[*`\s]*[：:]\s*["“\'「]?([^"”\'」\n\r]+)["”\'」]?', b_text)
             if quote_m:
@@ -304,6 +309,8 @@ def parse_plot_ledger_markdown(markdown_text, base=None, topology_override=None)
                 'quote': quote,
                 'characters': beat_chars
             }
+            if totem_icon:
+                node_data['totemIcon'] = totem_icon
             if hooks:
                 node_data['hooks'] = hooks
 

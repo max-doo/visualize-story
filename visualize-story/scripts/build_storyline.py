@@ -27,6 +27,7 @@ from background_presets import (
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_TEMPLATE_PATH = SCRIPT_DIR.parent / 'assets' / 'template.html'
+OFFLINE_TAILWIND_PATH = SCRIPT_DIR.parent / 'assets' / 'tailwind.offline.css'
 
 TRACK_ICON_KEYS = {
     '🏛️': 'landmark', '🏛': 'landmark',
@@ -144,6 +145,8 @@ def build_storyline_html(
     update_dashboard_flag=True,
     strict=False,
     background_preset=None,
+    link_genealogy=False,
+    quiet=False,
 ):
     """
     Compiles dataset into standalone HTML file conforming to SOP V3.1.
@@ -190,6 +193,13 @@ def build_storyline_html(
         template_content = f.read()
     template_content = template_content.replace('\r\n', '\u000a').replace('\r', '\u000a')
 
+    tailwind_css = OFFLINE_TAILWIND_PATH.read_text(encoding='utf-8')
+    tailwind_css = re.sub(r'/\*! tailwindcss[^*]*\*/', '', tailwind_css, count=1)
+    css_placeholder = '/* __TAILWIND_CSS__ */'
+    if css_placeholder not in template_content:
+        raise ValueError('Template is missing the offline Tailwind CSS placeholder')
+    template_content = template_content.replace(css_placeholder, tailwind_css, 1)
+
     # 5. Inject Background Presets
     presets_json = json.dumps(runtime_preset_payload(), ensure_ascii=False, indent=2)
     presets_placeholder = '/* __BACKGROUND_PRESETS_PLACEHOLDER__ */'
@@ -202,6 +212,18 @@ def build_storyline_html(
         )
 
     # 6. Inject Dataset
+    genealogy_link = None
+    genealogy_ns = dataset.get("genealogy") if isinstance(dataset.get("genealogy"), dict) else {}
+    explicit_genealogy = genealogy_ns.get("workbenchUrl")
+    if isinstance(explicit_genealogy, str) and explicit_genealogy.strip():
+        genealogy_link = explicit_genealogy.strip()
+    else:
+        sibling = out_path.parent / f"{story_slug}_genealogy.html"
+        if sibling.exists() or link_genealogy:
+            genealogy_link = sibling.name
+    if genealogy_link:
+        dataset["genealogyWorkbench"] = genealogy_link
+
     json_str = json.dumps(dataset, ensure_ascii=False, indent=2)
 
     placeholder = '/* __STORY_DATA_PLACEHOLDER__ */'
@@ -226,22 +248,31 @@ def build_storyline_html(
         f'<title id="page-title">{title} | 竖向多轨交叉故事线与叙事图鉴</title>'
     )
 
+    remote_resource = re.search(
+        r'<(?:script|link|img)\b[^>]*(?:src|href)\s*=\s*["\']https?://',
+        injected_content,
+        flags=re.IGNORECASE,
+    )
+    if remote_resource:
+        raise ValueError('Built storyline still references a remote runtime resource')
+
     # 8. Write Output File
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(injected_content)
 
-    print("Build SUCCESS!")
-    print(f"   Output File: {out_path}")
-    print(f"   File Size:   {out_path.stat().st_size:,} bytes")
     narr_info = f"{len(dataset.get('nodes', []))} nodes | {len(dataset.get('tracks', []))} tracks | {len(dataset.get('characters', {}))} characters"
     if dataset.get('chapters'):
         narr_info += f" | {len(dataset['chapters'])} chapters"
     if dataset.get('bookDossier'):
         narr_info += " | DIMENSION-5 Dossier"
     preset_key = resolve_background_preset(dataset)
-    print(f"   Background:  {preset_key}")
-    print(f"   Narrative:   {narr_info}")
+    if not quiet:
+        print("Build SUCCESS!")
+        print(f"   Output File: {out_path}")
+        print(f"   File Size:   {out_path.stat().st_size:,} bytes")
+        print(f"   Background:  {preset_key}")
+        print(f"   Narrative:   {narr_info}")
 
     # 9. Synchronize Dashboard if output is inside storylines/
     if update_dashboard_flag:

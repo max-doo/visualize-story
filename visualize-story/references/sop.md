@@ -85,7 +85,7 @@ $$
 
 | 时间轴工程问题 | 叙事学 / 剧作论理论来源 | 核心概念定义 | 转化为 Skill 的工程判定标准 |
 | :--- | :--- | :--- | :--- |
-| **1. 节点去留**<br>*(选什么事件上主轴)* | **罗兰·巴特 (Roland Barthes)**<br>《叙事结构分析导论》<br>**查特曼 (Seymour Chatman)** | **核事件 (Kernels)**<br>vs.<br>**卫星事件 (Satellites)** | **因果断裂测试**：如果删掉该事件，后续主线剧情是否无法成立？<br>• **核事件 (Kernels)**：开启或关闭叙事分支的抉择/转折点 $\rightarrow$ **入选为主轴节点（L1/L2）**。<br>• **卫星事件 (Satellites)**：渲染气氛、丰满人设的细节 $\rightarrow$ **折叠为 L3 微距节点或收入人物卡**。 |
+| **1. 节点去留**<br>*(选什么事件上主轴)* | **罗兰·巴特 (Roland Barthes)**<br>《叙事结构分析导论》<br>**查特曼 (Seymour Chatman)** | **核事件 (Kernels)**<br>vs.<br>**卫星事件 (Satellites)** | **持久改变测试**：如果删掉该事件，后续中的人物处境、认知、关系或叙述信息是否失去关键依据？<br>• **核事件 (Kernels)**：开启、关闭或持久改变叙事状态的节点 $\rightarrow$ **入选为主轴节点（L1/L2）**。<br>• **卫星事件 (Satellites)**：渲染气氛、丰满人设的细节 $\rightarrow$ **折叠为 L3 微距节点或收入人物卡**。 |
 | **2. 节点权重**<br>*(哪些是重大转折)* | **罗伯特·麦基 (Robert McKee)**<br>《故事》(Story) | **价值负荷正负转换**<br>*(Value Charge Reversal)*<br>**不可逆点** | **价值极性翻转测试**：事件前后，人物或阵营的核心处境是否发生正负颠倒（如：生$\leftrightarrow$死、自由$\leftrightarrow$奴役、信任$\leftrightarrow$背叛）且无法撤回？幅度越大，节点层级越高。 |
 | **3. 轨道划分**<br>*(怎么分故事线)* | **好莱坞剧作 A/B/C Plot 理论**<br>**巴赫金 (Mikhail Bakhtin)**<br>《陀思妥耶夫斯基诗学问题》 | **主副线正交结构**<br>vs.<br>**复调群像 (Polyphony)** | • **单核主角作品**：按 **A线（外显任务）+ B线（内在主题/情感）+ C线（社会环境/副线）** 划分。<br>• **复调群像作品**：按独立运作的**视角人物群（POV）或权力阵营**划分，并赋予轨道动态生灭周期。 |
 | **4. 时空双轴**<br>*(如何处理倒叙/插叙)* | **俄国形式主义 (托马舍夫斯基)**<br>**热奈特 (Gérard Genette)**<br>《叙事话语》 | **本事/故事时序 (Fabula)**<br>vs.<br>**情节/叙事时序 (Syuzhet)** | 每个节点同时携带两个排序索引：`fabulaOrder`（物理时间的先后顺序）与 `syuzhetOrder`（原著章节/镜头出场的先后顺序），支持前端一键切换。 |
@@ -101,8 +101,8 @@ $$
 $$
 \text{Controlling Idea} = \text{终极价值极性 (Value Charge)} + \text{主导实现因果 (Dominant Cause)}
 $$
-* **核心价值对**：明确全书最终胜出的一方与沦陷的一方（如 `自由意志与精神希望 vs 极权官僚与体制化冷漠`）；
-* **因果驱动机制**：说明最终导致该价值胜出的核心动力（如 `通过二十年如一日的地质锤隐忍挖掘与精神超越`）。
+* **核心价值对**：明确全书持续拉扯的价值张力；若存在胜负，再说明最终胜出与沦陷的一方；
+* **因果驱动机制**：说明推动该价值关系变化的核心动力。作品不以单一胜负收束时，按实际变化机制表述，不得虚构对抗或结局。
 
 ### 1.2 固化 3~5 个标准二元对抗母题字典（Canonical Dialectical Theme Registry）
 为避免各章节 Worker 主题标签词汇发散、各说各话，主控 Agent 预先固化全书母题字典：
@@ -141,7 +141,7 @@ $$
 #### Step 2：Map 阶段——双轨 Chain-of-Density 抽取
 * **Stage A（客观事实提炼 · Prompt 1-A）**：仅提取时空锚标（`chronotopes`）、核节拍（`kernel_beats`）、信物转移与跨章伏笔契约（`hooks`）。
 * **Stage B（文学散文润色 · Prompt 1-B）**：基于 Stage A 事实，生成 200~350 汉字的自然叙事散文（`proseStory`），严禁破坏语流的显式标签。
-* **写入磁盘**：输出保存至 `scratch/chunks/chunk_{chunk_id}.json`。
+* **写入磁盘**：输出保存至 `{scratch_root}/chunks/chunk_{chunk_id}.json`。
 
 #### Step 3：Reduce 阶段——Reducer Agent 全局对齐与审计（Prompt 1-C）
 1. **全局实体对齐（Entity Alias Resolution）**：统一映射角色 ID，消除同人异名。
@@ -157,7 +157,7 @@ $$
 > [!WARNING]
 > **主会话行为硬性禁令 (Negative Constraint)**：
 > 当执行多轮全网检索、维基百科查证及分集梗概核验时，**严禁在主会话中直接进行大几十次连续搜索和网页抓取**！
-> 主控 Agent **必须**派发独立的 `research` 角色子代理（加载 [Prompt 3](prompts.md)），在独立沙箱中完成事实核验并将考据成果写入磁盘（`scratch/grounding_dossier.md`）交付，避免主会话被海量搜索抓取噪音污染。
+> 主控 Agent **必须**派发独立的 `research` 角色子代理（加载 [Prompt 3](prompts.md)），在独立沙箱中完成事实核验并将考据成果写入磁盘（`{scratch_root}/grounding_dossier.md`）交付，避免主会话被海量搜索抓取噪音污染。
 
 1. **第一轮：宏观骨架与分集/分章梗概检索**：搜索作品完整章节目录、分集剧情与百科词条。
 2. **第二轮：客观故事线与多线交织考据检索**：专门搜索考证过的“故事内部客观年表（Chronological Storyline）”，区分 Fabula 与 Syuzhet。
@@ -188,7 +188,7 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 | 层级 | 剧作理论对应 | 判定标准 | 数量规模 | 视觉渲染策略 |
 | :--- | :--- | :--- | :--- | :--- |
 | **L1：奇点级**<br>*(Act Climax)* | **幕高潮 / 全局奇点** | 彻底改写全书格局、引发轨道分叉或覆灭的全局转折点。 | 每个纪元 $2 \sim 4$ 个<br>（全书 $6 \sim 15$ 个） | 大号双层高亮圆环 + 脉冲光晕；永久置顶显示。 |
-| **L2：核事件级**<br>*(Sequence Kernel)* | **序列转折点** | 单条或两条轨道上不可逆的因果转折点，构成主干骨架。 | 单卷/单季 $15 \sim 30$ 个 | 标准发光圆环；标准视图（L1+L2）下默认展开。 |
+| **L2：核事件级**<br>*(Sequence Kernel)* | **序列关键点** | 单条或两条轨道上产生持久状态变化的核事件，构成主干骨架。 | 单卷/单季 $15 \sim 30$ 个 | 标准发光圆环；标准视图（L1+L2）下默认展开。 |
 | **L3：卫星级**<br>*(Scene Beat)* | **场景名场面 / 伏笔细节** | 人物高光时刻、关键信物登场、草蛇灰线伏笔细节。 | 按需扩展，不设硬上限 | 小号精致圆点；仅在全景模式或单人轨迹追踪时浮现。 |
 
 > **分卷切片协议（Sub-Canvas Pagination）**：若数据集中包含超过 $45$ 个 L1+L2 节点，应用顶栏必须生成「纪元/卷切换器（Era Tabs）」，支持全书宏观鸟瞰与分卷高密子画布无缝切换。
@@ -233,7 +233,7 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 
 ## 九、 剧作学波形与伏笔张力仪表盘 (SOP V3.1)
 
-* **麦基全书价值振荡波形 (Value Curve)**：将各章节 `valueChargeShift` 量化为曲线（$+2$ 极乐/大胜, $+1$ 进展, $0$ 平台, $-1$ 挫折, $-2$ 绝望/灾难），动态绘制高潮与低谷律动；
+* **麦基全书价值振荡波形 (Value Curve)**：将各章节 `valueChargeShift` 量化为曲线（$+2$ 极乐/大胜, $+1$ 进展, $0$ 平台或非极性变化, $-1$ 挫折, $-2$ 绝望/灾难），动态绘制高潮与低谷律动；无明确正负翻转的作品可使用 `0 ➔ 0`，不得为了填满波形虚构冲突。
 * **跨章节伏笔张力弦 (Setup-Payoff Chords)**：以半透明贝塞尔弧线跨章连接 `setup.hookId` 与 `payoff.relatedHookId`，直观透析悬念跨度。
 
 ---
@@ -256,6 +256,14 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 3. **Hover 预览与 Click 锁定无闪烁交互**：禁止在交互时通过 `innerHTML` 全量刷新 DOM，必须通过原地更新 CSS Class 与 SVG 属性保持平滑。
 4. **单人/信物生命轨迹追踪**：高亮金色流动虚线（Animated Dashed Bezier Curve），无关节点半透明暗化。
 5. **100% 离线自包含**：单 HTML 文件零外部 CDN 依赖，必须能在完全离线状态下正常交互与渲染。
+   - 故事线和大厅的 Tailwind 样式由构建期写入 `assets/tailwind.offline.css` 后内联；修改模板类名或 `build_dashboard.py` 后，先重新生成该文件：
+
+     ```bash
+     npx -y tailwindcss@3.4.17 \
+       -c visualize-story/assets/tailwind.config.js \
+       -i visualize-story/assets/tailwind.input.css \
+       -o visualize-story/assets/tailwind.offline.css --minify
+     ```
 
 ---
 
@@ -302,14 +310,15 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 ```
 [Main Session / Controller]
        │
-       ├─► 派发 Phase 0 Worker 1 ──► 写入磁盘: scratch/chunks/chunk_01.json
-       ├─► 派发 Phase 0 Worker 2 ──► 写入磁盘: scratch/chunks/chunk_02.json
-       ├─► 派发 Phase 0 Worker N ──► 写入磁盘: scratch/chunks/chunk_0N.json
+       ├─► 建立本次运行目录: scratch/<project_id>/<run_id>/
+       ├─► 派发 Phase 0 Worker 1 ──► 写入磁盘: <scratch_root>/chunks/chunk_01.json
+       ├─► 派发 Phase 0 Worker 2 ──► 写入磁盘: <scratch_root>/chunks/chunk_02.json
+       ├─► 派发 Phase 0 Worker N ──► 写入磁盘: <scratch_root>/chunks/chunk_0N.json
        │
        ▼ (等待所有后台子任务就绪)
 [Reducer / Controller]
        │
-       ├─► 仅读取 scratch/chunks/*.json
+       ├─► 仅读取本次 <scratch_root>/chunks/*.json
        ├─► 整合生成: story_data.json & plot_ledger.md
        │
        ▼
@@ -319,10 +328,11 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 ```
 
 1. **子代理只写盘、不贴长文**：子代理完成切片提取或调研后，通过文件读写工具将数据持久化到本地路径，返回给主会话的消息仅包含摘要、状态与写入文件的绝对路径。
-2. **输出目录与归档规范**：
+2. **本次运行命名空间**：Phase -1 开始前，主会话以作品 id 和唯一运行 id 建立 `scratch/<project_id>/<run_id>/`，后续消息统一传递该目录的绝对路径 `<scratch_root>`。新任务、重跑或换作品必须使用新的 `<run_id>`；Reducer 只读取该目录中的文件，不得用 `scratch/chunks/*.json` 等跨任务通配路径。旧运行目录由用户确认后再清理，构建器不自动删除。
+3. **输出目录与归档规范**：
    - 统一输出根目录：`storylines/`
    - 各故事独立故事线应用：`storylines/<storyname>/<storyname>_storyline.html`
    - 故事线全局首页大盘：`storylines/index.html` (全景图谱卡片与速览详情抽屉)
-   - 提取切片：`scratch/chunks/chunk_{id}.json`
-   - 考据底座：`scratch/grounding_dossier.md`
+   - 提取切片：`<scratch_root>/chunks/chunk_{id}.json`
+   - 考据底座：`<scratch_root>/grounding_dossier.md`
    - 审计报告：`storylines/{project}/audit_report.md`
