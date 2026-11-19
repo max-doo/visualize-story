@@ -70,7 +70,7 @@ export interface NarrativeStorylineDatasetV3 {
 export interface NarrativeTrack {
   id: number;           // 从 0 开始的唯一整数标识
   name: string;         // 简洁轨道名（严格 4~6 个汉字）
-  icon: string;         // 可视化表情图标（如 '🏛️'、'⚔️'、'🌹'）
+  icon: string;         // SVG 图标标识，如 'landmark'、'sword'；构建时兼容旧版 emoji 并自动转换
   color: string;        // 轨道主色的十六进制值（如 '#e5a93c'）
   badge?: string;       // Tailwind CSS 类名
   x?: number;           // 画布水平像素坐标（省略时自动计算）
@@ -114,7 +114,7 @@ export interface NarrativeNode {
 
   shortTitle: string;   // 单行胶囊短标题（严格 6~10 个汉字）
   title: string;        // 浮窗中显示的完整标题（12~35 个字符）
-  valueCharge: string;  // 麦基价值负荷极性翻转（如 '+ ➔ -'、'-- ➔ ++'）
+  valueCharge: string;  // 麦基价值负荷极性翻转（如 '+ -> -'、'-- -> ++'）
   totem?: string;       // 视觉信物或麦高芬（MacGuffin）
   summary: string;      // 因果剧情概述（60~150 字）
   quote?: string;       // 原著对白或金句的逐字摘录
@@ -132,12 +132,12 @@ export interface CharacterDossier {
   name: string;         // 标准全名
   en?: string;          // 原名、罗马音或别名
   faction: string;      // 阵营 / 身份归属（如 '探寻者 / 主线'）
-  arc: string;          // 麦基弧光公式：'起点 (+) ➔ 转折 (--) ➔ 终点 (++)'
+  arc: string;          // 麦基弧光公式：'起点 (+) -> 转折 (--) -> 终点 (++)'
   totem: string;        // 象征性信物
   tags: string[];       // 2~4 个命运标签
   quote?: string;       // 代表性金句
   bio: string;          // 生平概述及其对故事的因果作用
-  relations?: string[]; // 相关人物 ID 数组
+  relations?: Record<'parents'|'partners'|'children'|'others'|string, string[]>; // 关系类别到人物 ID 数组的映射；界面统一显示中文关系名称
 }
 ```
 
@@ -170,7 +170,7 @@ export interface NarrativeChapter {
    */
   proseStory: string;
 
-  /** 麦基价值负荷极性翻转（如 "+ ➔ -"、"-- ➔ ++"） */
+  /** 麦基价值负荷极性翻转（如 "+ -> -"、"-- -> ++"） */
   valueChargeShift: string;
 
   /** 本章激活的规范母题（参见 bookDossier.dialecticalThemes） */

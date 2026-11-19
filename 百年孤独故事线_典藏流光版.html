@@ -64,13 +64,32 @@
       font-family: "Noto Sans SC", system-ui, sans-serif;
     }
 
+    .font-serif {
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", ui-serif, Georgia, serif;
+    }
+
     /* Ambient Cosmic Vignette Background */
     .cosmic-atmosphere {
-      background: 
-        radial-gradient(circle at 18% 22%, rgba(212, 168, 83, 0.07) 0%, transparent 45%),
-        radial-gradient(circle at 82% 62%, rgba(167, 139, 250, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 50% 92%, rgba(52, 211, 153, 0.05) 0%, transparent 60%),
-        radial-gradient(ellipse at 50% 0%, rgba(16, 22, 38, 0.95) 0%, #06070b 100%);
+      background-color: #060509;
+    }
+
+    /* GPU WebGL Fluid Shader Canvas */
+    #epic-shader-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Cinematic Vignette */
+    .cinematic-vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(3, 3, 6, 0.82) 100%);
+      pointer-events: none;
+      z-index: 1;
     }
 
     /* Static Planet Ring Arc (Fixed on viewport background - NEVER SCROLLS) */
@@ -84,17 +103,17 @@
       border: 1px solid rgba(255, 255, 255, 0.035);
       box-shadow: inset 0 0 70px rgba(167, 139, 250, 0.03), 0 0 90px rgba(56, 189, 248, 0.02);
       pointer-events: none;
-      z-index: 0;
+      z-index: 2;
     }
 
-    /* Static Stardust & Particle Canvas (Fixed on viewport - NEVER SCROLLS) */
+    /* Static Stardust & Ascending Particle Canvas (Fixed on viewport - NEVER SCROLLS) */
     #stardust-canvas {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 0;
+      z-index: 3;
     }
 
     /* Static Mountain Wilderness Silhouette (Fixed on viewport bottom - NEVER SCROLLS) */
@@ -408,11 +427,13 @@
 <body class="flex flex-col h-screen w-screen overflow-hidden cosmic-atmosphere select-none">
 
   <!-- ==========================================================================
-       FIXED BACKGROUND SCENERY (100% STATIC, NEVER ROLLS ON SCROLL!)
+       FIXED BACKGROUND SCENERY (GPU WEBGL FLUID + ASCENDING PETALS & GOD-RAYS)
        ========================================================================== -->
-  <div class="planet-arc"></div>
+  <canvas id="epic-shader-canvas"></canvas>
+  <div class="cinematic-vignette"></div>
+  <div class="planet-arc" id="planet-arc-ring"></div>
   <canvas id="stardust-canvas"></canvas>
-  <div class="macondo-scenery-layer">
+  <div class="macondo-scenery-layer" style="z-index: 2;">
     <div class="mountain-fog-flow"></div>
     <svg viewBox="0 0 1600 300" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-[220px] opacity-75">
       <path d="M0 240 Q 150 140, 320 180 T 680 150 T 1050 170 T 1380 130 T 1600 170 L 1600 300 L 0 300 Z" fill="#121624" opacity="0.6"/>
@@ -474,6 +495,45 @@
         <span class="w-4 h-4 text-purple-300 flex items-center justify-center shrink-0" id="icon-compass-btn"></span>
         <span class="font-serif">深度辨析</span>
       </button>
+
+      <!-- World Atmosphere Selector Button (NEW 3A Background Realism) -->
+      <button id="btn-world-atmosphere" onclick="toggleAtmosphereDock()" title="世界观背景氛围切换 (5大题材专属)"
+              class="action-dock-btn border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20">
+        <span class="w-4 h-4 text-amber-400 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="w-3.5 h-3.5"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+        </span>
+        <span class="font-serif">背景氛围</span>
+      </button>
+    </div>
+
+    <!-- Atmosphere Selector Floating Modal -->
+    <div id="atmosphere-modal" class="pointer-events-auto fixed left-52 top-20 z-[60] bg-black/92 border border-amber-500/40 rounded-2xl p-3 shadow-2xl backdrop-blur-xl w-64 hidden flex-col gap-2">
+      <div class="flex items-center justify-between pb-2 border-b border-white/10 text-xs font-serif text-amber-300 font-bold">
+        <span>世界观专属背景</span>
+        <button onclick="toggleAtmosphereDock()" class="text-slate-400 hover:text-white text-xs">✕</button>
+      </div>
+      <div class="flex flex-col gap-1.5 text-xs">
+        <button onclick="switchStorylineTheme('macondo')" class="p-2 rounded-lg text-left bg-amber-500/20 text-amber-200 border border-amber-500/40 hover:bg-amber-500/30 transition-all flex flex-col">
+          <span class="font-bold">1. 《百年孤独》流金宿命</span>
+          <span class="text-[10px] text-amber-300/80">神圣天光光柱 + 升空黄花雨</span>
+        </button>
+        <button onclick="switchStorylineTheme('cosmic')" class="p-2 rounded-lg text-left bg-slate-800/80 text-slate-300 border border-white/10 hover:border-cyan-500/40 hover:text-cyan-200 transition-all flex flex-col">
+          <span class="font-bold">2. 《三体》深空星云</span>
+          <span class="text-[10px] text-slate-400">紫绀流体星云 + 量子星尘</span>
+        </button>
+        <button onclick="switchStorylineTheme('noir')" class="p-2 rounded-lg text-left bg-slate-800/80 text-slate-300 border border-white/10 hover:border-sky-500/40 hover:text-sky-200 transition-all flex flex-col">
+          <span class="font-bold">3. 《漫长的季节》碎雪烟尘</span>
+          <span class="text-[10px] text-slate-400">工业钢青暮色 + 升腾碎雪</span>
+        </button>
+        <button onclick="switchStorylineTheme('redemption')" class="p-2 rounded-lg text-left bg-slate-800/80 text-slate-300 border border-white/10 hover:border-purple-500/40 hover:text-purple-200 transition-all flex flex-col">
+          <span class="font-bold">4. 《肖申克》破晓雨汽</span>
+          <span class="text-[10px] text-slate-400">风暴暗蓝 + 破晓逆流雨汽</span>
+        </button>
+        <button onclick="switchStorylineTheme('legend')" class="p-2 rounded-lg text-left bg-slate-800/80 text-slate-300 border border-white/10 hover:border-rose-500/40 hover:text-rose-200 transition-all flex flex-col">
+          <span class="font-bold">5. 英雄史诗·残阳烽烟</span>
+          <span class="text-[10px] text-slate-400">残阳如血 + 升空青铜战尘</span>
+        </button>
+      </div>
     </div>
 
     <!-- 2. Left Quick Chapter Navigation Directory (原右下角导航目录) -->
@@ -782,11 +842,11 @@
           <div id="companion-mode-toggle" class="flex items-center gap-1 bg-black/40 p-0.5 rounded-lg border border-white/10 text-[10px] sm:text-[11px] shrink-0">
             <button id="mode-btn-prose" onclick="setCompanionMode('prose')"
                     class="px-2 py-0.5 rounded bg-gold/20 text-gold font-serif transition">
-              📖 散文
+              ${getIcon('book', 'w-3 h-3')} 散文
             </button>
             <button id="mode-btn-beat" onclick="setCompanionMode('beat')"
                     class="px-2 py-0.5 rounded text-slate-400 hover:text-slate-200 font-serif transition">
-              🔬 透析
+              ${getIcon('search', 'w-3 h-3')} 透析
             </button>
           </div>
         </div>
@@ -814,19 +874,19 @@
         <!-- Dimension Tabs (5 Dims) -->
         <div class="flex border-b border-white/10 overflow-x-auto bg-black/30 px-2 py-1 gap-1 text-[11px] font-serif shrink-0 no-scrollbar">
           <button onclick="switchDossierTab('dim1')" id="tab-btn-dim1" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>🏛️ 场域</span>
+            <span class="flex items-center gap-1">${getIcon('tree-chestnut', 'w-3 h-3 text-current')} 场域</span>
           </button>
           <button onclick="switchDossierTab('dim2')" id="tab-btn-dim2" class="px-2.5 py-1 rounded bg-gold/20 text-gold font-bold border border-gold/40 shadow-sm transition flex items-center gap-1 shrink-0">
-            <span>⚖️ 母题</span>
+            <span class="flex items-center gap-1">${getIcon('layers', 'w-3 h-3 text-current')} 母题</span>
           </button>
           <button onclick="switchDossierTab('dim3')" id="tab-btn-dim3" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>📐 诗学</span>
+            <span class="flex items-center gap-1">${getIcon('compass', 'w-3 h-3 text-current')} 诗学</span>
           </button>
           <button onclick="switchDossierTab('dim4')" id="tab-btn-dim4" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>🌌 星系</span>
+            <span class="flex items-center gap-1">${getIcon('users', 'w-3 h-3 text-current')} 星系</span>
           </button>
           <button onclick="switchDossierTab('dim5')" id="tab-btn-dim5" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>🧭 指南</span>
+            <span class="flex items-center gap-1">${getIcon('map-pin', 'w-3 h-3 text-current')} 指南</span>
           </button>
         </div>
 
@@ -884,7 +944,7 @@
               class="w-full py-1.5 px-3 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-xs font-serif flex items-center justify-between transition shadow-sm">
         <span class="flex items-center gap-1.5">
           <span class="w-3.5 h-3.5 block" id="icon-pop-jump-book"></span>
-          <span id="pop-jump-chapter-label">📖 查看所属章节散文伴读</span>
+            <span id="pop-jump-chapter-label">查看所属章节散文伴读</span>
         </span>
         <span class="font-mono text-gold/80 text-[11px]">→</span>
       </button>
@@ -1056,7 +1116,7 @@
       "id": 0,
       "key": "macondo",
       "name": "马孔多兴衰",
-      "icon": "🏛️",
+      "icon": "landmark",
       "color": "#f59e0b",
       "glowColor": "rgba(245, 158, 11, 0.75)",
       "glowSoft": "rgba(245, 158, 11, 0.15)",
@@ -1068,7 +1128,7 @@
       "id": 1,
       "key": "prophecy",
       "name": "家族宿命",
-      "icon": "📜",
+      "icon": "scroll",
       "color": "#a855f7",
       "glowColor": "rgba(168, 85, 247, 0.75)",
       "glowSoft": "rgba(168, 85, 247, 0.15)",
@@ -1080,7 +1140,7 @@
       "id": 2,
       "key": "war",
       "name": "战争抗争",
-      "icon": "⚔️",
+      "icon": "sword",
       "color": "#ef4444",
       "glowColor": "rgba(239, 68, 68, 0.75)",
       "glowSoft": "rgba(239, 68, 68, 0.15)",
@@ -1092,7 +1152,7 @@
       "id": 3,
       "key": "love",
       "name": "情欲与孤独",
-      "icon": "🌹",
+      "icon": "flame",
       "color": "#10b981",
       "glowColor": "rgba(16, 185, 129, 0.75)",
       "glowSoft": "rgba(16, 185, 129, 0.15)",
@@ -3497,6 +3557,19 @@
     // 0. NOBLE VECTOR SVG ICON REGISTRY (100% PURE SVG, ZERO EMOJI)
     // ============================================================================
     const SVG_ICONS = {
+      'microscope': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M9 14v-2a6 6 0 0 1 12 0"/><path d="m14 14 2.5 2.5"/><path d="M7 3h4"/><path d="M9 3v5"/></svg>`,
+      'landmark': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M5 10 12 4l7 6"/><path d="M6 10v8"/><path d="M10 10v8"/><path d="M14 10v8"/><path d="M18 10v8"/></svg>`,
+      'balance': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 6h6L5 7Z"/><path d="m19 7-3 6h6l-3-6Z"/><path d="M8 21h8"/></svg>`,
+      'ruler': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m3 16 13-13 5 5L8 21l-5-5Z"/><path d="m9 10 2 2"/><path d="m12 7 2 2"/><path d="m6 13 2 2"/></svg>`,
+      'galaxy': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="3"/><path d="M12 2c5.5 2.5 8 6 8 10s-2.5 7.5-8 10c-5.5-2.5-8-6-8-10s2.5-7.5 8-10Z"/><path d="M2 12h20"/></svg>`,
+      'rocket': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2-.7-3-.2Z"/><path d="m12 15-3-3c1-4 4-7 9-8 1 5-2 9-6 11l-3-3Z"/><circle cx="15" cy="9" r="1.5"/><path d="m9 15-2 2"/><path d="m6 18 2-2"/></svg>`,
+      'dove': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 5c-2 0-3.5 1-4.5 2.5C14 10 11 11 8 11c-2 0-3.5-.6-5-1.5 1 3 3.5 5 7 5.5l-2 4"/><path d="M8 11c0-4 3-7 7-7 2 0 3.5 1 5 1-1 1.5-1 3 0 4-1.5 4-5 6-9 6"/></svg>`,
+      'leaf': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 4C10 4 4 8 4 15c0 3 2 5 5 5 7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/></svg>`,
+      'pickaxe': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 20 14 10"/><path d="M13 4c5 0 8 2 9 5-4-2-7-2-11-1-3 1-5 1-7 0 2-2 5-3 9-4Z"/></svg>`,
+      'lock': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`,
+      'parent': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="9" cy="6" r="3"/><circle cx="17" cy="8" r="2"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="m16 14 4-3 2 3"/></svg>`,
+      'partner': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M14 19a5 5 0 0 1 5-5h1a5 5 0 0 1 2 5v2"/><path d="m10 14 2-2 2 2"/></svg>`,
+      'child': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="6" r="3"/><path d="M6 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M12 14v4"/><path d="M9 16h6"/></svg>`,
       'companion': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 2v20"/><path d="M10 7h6"/><path d="M10 11h6"/></svg>`,
       'dossier': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/><path d="M4 20h16"/></svg>`,
       'analytics': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
@@ -3544,6 +3617,47 @@
       return `<span class="inline-flex items-center justify-center shrink-0 ${extraClass}" style="${extraStyle}">${svg}</span>`;
     }
 
+    function getRelationLabel(relType) {
+      const labels = {
+        parents: '父母',
+        parent: '父母',
+        partners: '伴侣',
+        partner: '伴侣',
+        spouse: '伴侣',
+        children: '子女',
+        child: '子女',
+        others: '其他关联',
+        other: '其他关联',
+        siblings: '兄弟姐妹',
+        sibling: '兄弟姐妹'
+      };
+      return labels[String(relType || '').toLowerCase()] || '相关人物';
+    }
+
+    function getRelationIcon(relType) {
+      const key = String(relType || '').toLowerCase();
+      if (key === 'parents' || key === 'parent') return 'parent';
+      if (key === 'partners' || key === 'partner' || key === 'spouse') return 'partner';
+      if (key === 'children' || key === 'child') return 'child';
+      if (key === 'siblings' || key === 'sibling') return 'users';
+      return 'info';
+    }
+
+    function renderBilingualTitle(title, subtitle) {
+      const cleanTitle = String(title || '').trim();
+      const cleanSubtitle = String(subtitle || '').trim().replace(/^[（(]|[）)]$/g, '').trim();
+      const hasLatin = /[A-Za-z]/.test(cleanSubtitle);
+      if (!cleanSubtitle || !hasLatin) {
+        return `<span class="block">${cleanTitle}</span>`;
+      }
+      return `
+        <span class="block">
+          <span class="block">${cleanTitle}</span>
+          <span class="block text-xs font-cinzel font-normal text-gold/80 leading-snug mt-1">${cleanSubtitle}</span>
+        </span>
+      `;
+    }
+
     function parseTotemOrSymbol(rawStr) {
       if (!rawStr) return { key: 'info', text: '' };
       let key = 'info';
@@ -3559,11 +3673,18 @@
       else if (rawStr.includes('火') || rawStr.includes('炎') || rawStr.includes('枪')) key = 'flame';
       else if (rawStr.includes('王') || rawStr.includes('皇') || rawStr.includes('冠')) key = 'crown';
       else if (rawStr.includes('血') || rawStr.includes('亡魂') || rawStr.includes('鬼魂') || rawStr.includes('死')) key = 'blood';
+      else if (rawStr.includes('防护') || rawStr.includes('盾')) key = 'shield';
+      else if (rawStr.includes('观察') || rawStr.includes('凝视')) key = 'eye';
+      else if (rawStr.includes('远征') || rawStr.includes('宇宙') || rawStr.includes('星空')) key = 'galaxy';
+      else if (rawStr.includes('飞升') || rawStr.includes('飞船') || rawStr.includes('火箭')) key = 'rocket';
+      else if (rawStr.includes('希望') || rawStr.includes('鸽')) key = 'dove';
+      else if (rawStr.includes('落叶') || rawStr.includes('秋天')) key = 'leaf';
+      else if (rawStr.includes('挖掘') || rawStr.includes('矿') || rawStr.includes('镐')) key = 'pickaxe';
       else if (rawStr.includes('星') || rawStr.includes('光') || rawStr.includes('眼')) key = 'sparkles';
       else if (rawStr.includes('十字') || rawStr.includes('圣')) key = 'cross';
       else if (rawStr.includes('时间') || rawStr.includes('表') || rawStr.includes('钟')) key = 'clock';
 
-      const cleanText = rawStr.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]/g, '').trim();
+      const cleanText = rawStr.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]|\uFE0F/g, '').trim();
       return { key, text: cleanText };
     }
 
@@ -3984,7 +4105,7 @@
             <div class="p-4 rounded-xl bg-gold/10 border border-gold/30">
               <div class="text-[10px] font-mono text-gold uppercase tracking-wider mb-1 flex items-center justify-between">
                 <span>麦基核心控制观念</span>
-                ${isDossierMasked ? '<span class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px]">🛡️ 防剧透保护中</span>' : ''}
+                ${isDossierMasked ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px]">${getIcon('shield', 'w-3 h-3')} 防剧透保护中</span>` : ''}
               </div>
               <p class="font-serif text-sm text-parchment leading-relaxed mb-2 font-bold ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
                 “${dossier.controllingIdea.statement}”
@@ -3992,7 +4113,7 @@
               ${isDossierMasked ? `
                 <div class="p-2 mb-2 rounded bg-black/40 border border-gold/30 text-center">
                   <button onclick="unlockDossierSpoiler()" class="px-3 py-1 rounded-lg bg-gold/25 hover:bg-gold/35 text-gold text-xs font-serif transition">
-                    👁️ 解除终局遮罩查看控制观念
+                    ${getIcon('eye', 'w-3.5 h-3.5')} 解除终局遮罩查看控制观念
                   </button>
                 </div>
               ` : ''}
@@ -4011,12 +4132,12 @@
                 <span>全书宏观高层梗概 (Summary LOD 1 · 2分钟速览)</span>
                 <span class="text-gold">500字总览</span>
               </div>
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6 whitespace-pre-line ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed whitespace-pre-line ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
                 ${dossier.masterSynopsis}
               </p>
               ${isDossierMasked ? `
                 <div class="absolute inset-0 z-10 backdrop-blur-sm bg-obsidian-deep/75 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
-                  <span class="text-gold text-base mb-1">🛡️ 全书大纲防剧透保护</span>
+                  <span class="flex items-center justify-center gap-1.5 text-gold text-base mb-1">${getIcon('shield', 'w-4 h-4')} 全书大纲防剧透保护</span>
                   <p class="text-[10px] font-mono text-slate-300 mb-2">当前设定进度为第 ${state.spoilerChapter} 章，全书大纲已折叠终局转折</p>
                   <button onclick="unlockDossierSpoiler()" class="px-3 py-1 rounded-lg bg-gold/25 hover:bg-gold/35 text-gold text-xs font-serif border border-gold/40 transition">
                     解除剧透保护查看梗概
@@ -4077,7 +4198,7 @@
                 <div class="relative p-4 rounded-xl bg-obsidian-surface/90 border border-white/10 hover:border-gold/30 transition shadow-sm space-y-3">
                   ${isVolMasked ? `
                     <div class="absolute inset-0 z-20 backdrop-blur-md bg-obsidian-deep/85 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
-                      <span class="text-gold text-base mb-1">🛡️</span>
+                      <span class="text-gold text-base mb-1">${getIcon('shield', 'w-5 h-5')}</span>
                       <p class="font-serif text-xs text-amber-200 font-bold mb-1">${volName} · 篇章剧透防护</p>
                       <p class="text-[10px] font-mono text-slate-400 mb-2">包含第 ${volChaps[0]?.chapterIndex} 至 ${volChaps[volChaps.length - 1]?.chapterIndex} 章剧情</p>
                       <button onclick="unlockDossierSpoiler()"
@@ -4109,12 +4230,12 @@
                     <div class="flex items-center gap-1.5">
                       <button onclick="setCompanionLOD(3); openChapterCompanionAndFocus('${firstChapId}')"
                               class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-serif transition">
-                        📖 展开本卷
+                        ${getIcon('book', 'w-3 h-3')} 展开本卷
                       </button>
                       ${allNodeIds.length > 0 ? `
                         <button onclick="focusAndPulseNode('${allNodeIds[0]}')"
                                 class="px-2 py-1 rounded bg-gold/15 hover:bg-gold/25 text-gold text-xs font-serif transition flex items-center gap-1">
-                          <span>✨ 飞渡首节点</span>
+                          <span class="flex items-center gap-1">${getIcon('sparkles', 'w-3 h-3')} 飞渡首节点</span>
                         </button>
                       ` : ''}
                     </div>
@@ -4140,7 +4261,7 @@
                 <div id="companion-chap-${ch.id}" class="relative p-4 rounded-xl bg-obsidian-surface/90 border border-white/10 hover:border-gold/30 transition-all space-y-3">
                   ${isMasked ? `
                     <div class="absolute inset-0 z-20 backdrop-blur-md bg-obsidian-deep/85 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
-                      <span class="text-gold text-base mb-1">🛡️</span>
+                      <span class="text-gold text-base mb-1">${getIcon('shield', 'w-5 h-5')}</span>
                       <p class="font-serif text-xs text-amber-200 font-bold mb-1">第 ${ch.chapterIndex} 章 · 剧情剧透防护</p>
                       <p class="text-[10px] font-mono text-slate-400 mb-2">当前设定阅读进度为第 ${state.spoilerChapter} 章</p>
                       <button onclick="unlockSingleChapter('${ch.id}')"
@@ -4170,13 +4291,13 @@
                     <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
                       ${ch.chronotopes.map(ct => `
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
-                          <span class="text-gold">🕒</span> ${ct.timeSpan}
+                          <span class="text-gold">${getIcon('clock', 'w-3 h-3')}</span> ${ct.timeSpan}
                         </span>
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
-                          <span class="text-emerald-400">📍</span> ${ct.spatialAnchor}
+                          <span class="text-emerald-400">${getIcon('map-pin', 'w-3 h-3')}</span> ${ct.spatialAnchor}
                         </span>
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
-                          <span class="text-purple-400">👁️</span> ${ct.focalization}
+                          <span class="text-purple-400">${getIcon('eye', 'w-3 h-3')}</span> ${ct.focalization}
                         </span>
                       `).join('')}
                     </div>
@@ -4185,7 +4306,7 @@
                   <!-- Content: Prose or Beat Mode -->
                   ${state.companionMode === 'prose' ? `
                     <div class="space-y-2">
-                      <p class="font-serif text-xs md:text-sm text-parchment/95 leading-relaxed indent-6 whitespace-pre-line">
+                      <p class="font-serif text-xs md:text-sm text-parchment/95 leading-relaxed whitespace-pre-line">
                         ${ch.proseStory}
                       </p>
                       ${ch.keyQuote ? `
@@ -4234,7 +4355,7 @@
                     ${ch.nodeIds && ch.nodeIds.length > 0 ? `
                       <button onclick="focusAndPulseNode('${ch.nodeIds[0]}')"
                               class="px-2 py-1 rounded bg-gold/15 hover:bg-gold/25 text-gold text-xs font-serif transition flex items-center gap-1 shrink-0">
-                        <span>✨ 飞渡聚焦节点</span>
+                        <span class="flex items-center gap-1">${getIcon('sparkles', 'w-3 h-3')} 飞渡聚焦节点</span>
                       </button>
                     ` : ''}
                   </div>
@@ -4301,7 +4422,7 @@
           statementEl.innerHTML = `
             <span class="filter blur-sm select-none opacity-50">“${dossier.controllingIdea.statement}”</span>
             <button onclick="unlockDossierSpoiler()" class="ml-2 text-xs px-2.5 py-0.5 rounded bg-gold/25 text-gold border border-gold/40 hover:bg-gold/35 font-serif font-normal">
-              👁️ 解除终局遮罩
+              ${getIcon('eye', 'w-3.5 h-3.5')} 解除终局遮罩
             </button>
           `;
         } else {
@@ -4313,7 +4434,7 @@
           <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/30 text-xs font-mono">
             ${dossier.controllingIdea.coreValue}
           </span>
-          ${isSpoilerProtected ? '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono">🛡️ 终局解析折叠中</span>' : ''}
+          ${isSpoilerProtected ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono">${getIcon('shield', 'w-3 h-3')} 终局解析折叠中</span>` : ''}
         `;
       }
 
@@ -4324,10 +4445,9 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10">
               <h4 class="font-serif font-black text-base text-parchment mb-2 flex items-center gap-2">
-                <span>🏛️ 时代场域与创作前构</span>
-                <span class="text-xs font-mono text-gold/80">(Paul Ricoeur Mimesis 1 & Historical Context)</span>
+                ${renderBilingualTitle('时代场域与创作前构', 'Paul Ricoeur Mimesis 1 & Historical Context')}
               </h4>
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed">
                 ${dossier.historicalContext}
               </p>
             </div>
@@ -4338,12 +4458,11 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10">
               <h4 class="font-serif font-black text-base text-parchment mb-2 flex items-center gap-2">
-                <span>⚖️ 终极冲突与罗伯特·麦基控制观念</span>
-                <span class="text-xs font-mono text-gold/80">(Controlling Idea & Dialectical Matrix)</span>
+                ${renderBilingualTitle('终极冲突与罗伯特·麦基控制观念', 'Controlling Idea & Dialectical Matrix')}
               </h4>
               ${isSpoilerProtected ? `
                 <div class="p-2.5 mb-3 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between">
-                  <span>🛡️ 防剧透保护中：已折叠涉及后文大结局与终极控制观念的推导细节</span>
+                  <span class="flex items-center gap-1.5">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中：已折叠涉及后文大结局与终极控制观念的推导细节</span>
                   <button onclick="unlockDossierSpoiler()" class="px-2.5 py-0.5 rounded bg-gold/25 hover:bg-gold/35 text-gold font-bold">解除遮罩</button>
                 </div>
               ` : ''}
@@ -4382,8 +4501,7 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10 space-y-3">
               <h4 class="font-serif font-black text-base text-parchment flex items-center gap-2">
-                <span>📐 叙事构形与形式诗学</span>
-                <span class="text-xs font-mono text-gold/80">(Poetics, Structure & Barthes S/Z Codes)</span>
+                ${renderBilingualTitle('叙事构形与形式诗学', 'Poetics, Structure & Barthes S/Z Codes')}
               </h4>
               <div class="text-xs md:text-sm text-parchment/90 space-y-2">
                 <div><strong>时空拓扑架构原由：</strong> ${poetics.structureRationale || 'N/A'}</div>
@@ -4408,16 +4526,15 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10">
               <h4 class="font-serif font-black text-base text-parchment mb-2 flex items-center gap-2">
-                <span>🌌 人物星系与心理深渊</span>
-                <span class="text-xs font-mono text-gold/80">(Character Constellations & Frye Archetypes)</span>
+                ${renderBilingualTitle('人物星系与心理深渊', 'Character Constellations & Frye Archetypes')}
               </h4>
               ${isSpoilerProtected ? `
                 <div class="p-2.5 mb-3 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between">
-                  <span>🛡️ 防剧透保护中：包含核心人物的终局命运与弧光归宿分析</span>
+                  <span class="flex items-center gap-1.5">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中：包含核心人物的终局命运与弧光归宿分析</span>
                   <button onclick="unlockDossierSpoiler()" class="px-2.5 py-0.5 rounded bg-gold/25 hover:bg-gold/35 text-gold font-bold">解除遮罩</button>
                 </div>
               ` : ''}
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed">
                 ${dossier.archetypalConstellation}
               </p>
             </div>
@@ -4430,16 +4547,15 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10 space-y-3">
               <h4 class="font-serif font-black text-base text-parchment flex items-center gap-2">
-                <span>🧭 当代回响与读者导引指南</span>
-                <span class="text-xs font-mono text-gold/80">(Refiguration, Mimesis 3 & Field Guide)</span>
+                ${renderBilingualTitle('当代回响与读者导引指南', 'Refiguration, Mimesis 3 & Field Guide')}
               </h4>
               ${isSpoilerProtected ? `
                 <div class="p-2.5 mb-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between">
-                  <span>🛡️ 防剧透保护中：阅读避坑指南可能包含后文重大结局提示</span>
+                  <span class="flex items-center gap-1.5">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中：阅读避坑指南可能包含后文重大结局提示</span>
                   <button onclick="unlockDossierSpoiler()" class="px-2.5 py-0.5 rounded bg-gold/25 hover:bg-gold/35 text-gold font-bold">解除遮罩</button>
                 </div>
               ` : ''}
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed">
                 ${dossier.contemporaryValue}
               </p>
 
@@ -5449,7 +5565,7 @@
         chapJumpContainer.style.display = 'block';
         const label = document.getElementById('pop-jump-chapter-label');
         if (label) {
-          label.innerText = targetChapId ? `📖 查看所属章节散文伴读 (${targetChapId})` : '📖 打开章节流光伴读';
+          label.innerText = targetChapId ? `查看所属章节散文伴读 (${targetChapId})` : '打开章节流光伴读';
         }
       }
       
@@ -5490,7 +5606,7 @@
         if (isThisNodeMasked) {
           sumEl.innerHTML = `
             <div class="p-2 mb-2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-200 text-[11px] font-mono flex items-center gap-1.5">
-              <span>🛡️ 防剧透保护中 (第 ${state.spoilerChapter} 章后节点)</span>
+              <span class="flex items-center gap-1">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中 (第 ${state.spoilerChapter} 章后节点)</span>
             </div>
             <div class="text-slate-300">${node.summary}</div>
           `;
@@ -5676,10 +5792,11 @@
       if (c.relations && typeof c.relations === 'object') {
         relsContainer.innerHTML = Object.entries(c.relations).map(([relType, relTarget]) => {
           const targetName = Array.isArray(relTarget) ? relTarget.map(tid => CHARACTERS[tid]?.name || tid).join(', ') : (CHARACTERS[relTarget]?.name || relTarget);
+          const relLabel = getRelationLabel(relType);
           return `
             <div class="p-2 rounded bg-white/5 border border-white/5 flex items-center justify-between">
-              <span class="text-slate-400">${relType}</span>
-              <span class="text-parchment font-serif font-medium truncate max-w-[140px]">${targetName}</span>
+              <span class="flex items-center gap-1.5 text-slate-400">${getIcon(getRelationIcon(relType), 'w-3.5 h-3.5')} ${relLabel}</span>
+              <span class="text-parchment font-serif font-medium truncate max-w-[180px]">${targetName}</span>
             </div>
           `;
         }).join('');
@@ -5833,69 +5950,317 @@
     }
 
     // ============================================================================
-    // 11. STATIC AMBIENT PARTICLES (FIXED CANVAS LOOP)
+    // 11. 3A EPIC BACKGROUND SYSTEM (GPU WEBGL FLUID + PHYSICAL ASCENDING PETALS)
     // ============================================================================
-    function initSceneryEffects() {
-      const canvas = document.getElementById('stardust-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w = canvas.width = window.innerWidth;
-      let h = canvas.height = window.innerHeight;
+    let currentStorylineTheme = 'macondo';
+    const storylineThemes = {
+      macondo: {
+        id: 0,
+        cBase: [0.015, 0.012, 0.01],
+        cMid: [0.38, 0.18, 0.04],    // Warm liquid gold
+        cHigh: [0.96, 0.68, 0.18],   // Brilliant gold
+        cHaze: [0.22, 0.08, 0.18],   // Ancient violet
+        particleHue: 'gold'
+      },
+      cosmic: {
+        id: 1,
+        cBase: [0.012, 0.016, 0.026],
+        cMid: [0.04, 0.1, 0.26],     // Deep indigo
+        cHigh: [0.28, 0.12, 0.46],   // Mystic nebula violet
+        cHaze: [0.08, 0.38, 0.54],   // Cyan horizon
+        particleHue: 'cyan'
+      },
+      noir: {
+        id: 2,
+        cBase: [0.012, 0.015, 0.02],
+        cMid: [0.03, 0.08, 0.14],    // Cold steel cyan
+        cHigh: [0.65, 0.38, 0.12],   // Autumn rust rail gold
+        cHaze: [0.02, 0.04, 0.08],
+        particleHue: 'snow'
+      },
+      redemption: {
+        id: 3,
+        cBase: [0.01, 0.012, 0.018],
+        cMid: [0.04, 0.06, 0.18],    // Storm navy
+        cHigh: [0.22, 0.38, 0.75],   // Dawn azure
+        cHaze: [0.18, 0.12, 0.35],
+        particleHue: 'vapor'
+      },
+      legend: {
+        id: 4,
+        cBase: [0.02, 0.008, 0.01],
+        cMid: [0.35, 0.05, 0.1],     // Crimson blood
+        cHigh: [0.85, 0.45, 0.08],   // Bronze flame
+        cHaze: [0.12, 0.02, 0.06],
+        particleHue: 'bronze'
+      }
+    };
 
-      window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
+    function toggleAtmosphereDock() {
+      const modal = document.getElementById('atmosphere-modal');
+      if (modal) {
+        modal.classList.toggle('hidden');
+        modal.classList.toggle('flex');
+      }
+    }
+
+    function switchStorylineTheme(themeKey) {
+      if (!storylineThemes[themeKey]) return;
+      currentStorylineTheme = themeKey;
+      toggleAtmosphereDock();
+    }
+
+    function initSceneryEffects() {
+      const shaderCanvas = document.getElementById('epic-shader-canvas');
+      const particleCanvas = document.getElementById('stardust-canvas');
+      if (!particleCanvas) return;
+
+      const pCtx = particleCanvas.getContext('2d');
+      const gl = shaderCanvas ? shaderCanvas.getContext('webgl') : null;
+
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+
+      function resizeCanvases() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        particleCanvas.width = w;
+        particleCanvas.height = h;
+        if (shaderCanvas) {
+          shaderCanvas.width = w;
+          shaderCanvas.height = h;
+          if (gl) gl.viewport(0, 0, w, h);
+        }
+      }
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+
+      // Mouse tracking for atmosphere
+      let mouseX = w * 0.5, mouseY = h * 0.5;
+      let targetMouseX = w * 0.5, targetMouseY = h * 0.5;
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = e.clientX;
+        targetMouseY = e.clientY;
       });
 
+      // 1. WebGL Shader Setup
+      let program = null, posBuffer = null;
+      if (gl) {
+        const vs = gl.createShader(gl.VERTEX_SHADER);
+        gl.shaderSource(vs, `
+          attribute vec2 a_pos;
+          void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+        `);
+        gl.compileShader(vs);
+
+        const fs = gl.createShader(gl.FRAGMENT_SHADER);
+        gl.shaderSource(fs, `
+          precision highp float;
+          uniform vec2 u_res;
+          uniform vec2 u_mouse;
+          uniform float u_time;
+          uniform vec3 u_c_base;
+          uniform vec3 u_c_mid;
+          uniform vec3 u_c_high;
+          uniform vec3 u_c_haze;
+          uniform int u_theme_id;
+
+          float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+          float noise(vec2 p) {
+            vec2 i = floor(p); vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+                       mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+          }
+          float fbm(vec2 p) {
+            float v = 0.0; float a = 0.5;
+            for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.04; a *= 0.5; }
+            return v;
+          }
+
+          void main() {
+            vec2 st = gl_FragCoord.xy / u_res.xy;
+            st.x *= u_res.x / u_res.y;
+
+            vec2 q = vec2(fbm(st + 0.04 * u_time), fbm(st + vec2(1.0)));
+            vec2 r = vec2(fbm(st + 1.0 * q + vec2(1.7, 9.2) + 0.05 * u_time),
+                          fbm(st + 1.0 * q + vec2(8.3, 2.8) + 0.03 * u_time));
+            float f = fbm(st + r);
+
+            vec3 col = mix(u_c_base, u_c_mid, clamp(f * 1.6, 0.0, 1.0));
+            col = mix(col, u_c_high, clamp(length(q) * 0.9, 0.0, 1.0) * r.x * 1.5);
+            col = mix(col, u_c_haze, clamp(r.y * 0.9, 0.0, 1.0) * 0.55);
+
+            // Macondo Vertical God-Rays
+            if (u_theme_id == 0) {
+              float ray = smoothstep(0.4, 0.0, abs(st.x - 0.45 + sin(st.y * 2.0 + u_time * 0.3) * 0.15)) * (1.0 - st.y * 0.65);
+              col += u_c_high * ray * 0.14;
+            }
+
+            col = pow(col * 1.15, vec3(1.1));
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `);
+        gl.compileShader(fs);
+
+        program = gl.createProgram();
+        gl.attachShader(program, vs);
+        gl.attachShader(program, fs);
+        gl.linkProgram(program);
+
+        posBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+          -1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1
+        ]), gl.STATIC_DRAW);
+      }
+
+      // 2. Physical Ascending Particles (Petals & Golden Sparks)
       const particles = [];
-      for (let i = 0; i < 40; i++) {
+      const particleCount = 120;
+      for (let i = 0; i < particleCount; i++) {
         particles.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          radius: Math.random() * 1.5 + 0.6,
-          isButterfly: i % 4 === 0,
-          speedY: -(Math.random() * 0.35 + 0.1),
-          speedX: (Math.random() - 0.5) * 0.3,
-          opacity: Math.random() * 0.5 + 0.2,
-          pulse: Math.random() * Math.PI * 2
+          speedY: -(Math.random() * 1.4 + 0.45), // Continuous upward flow
+          speedX: (Math.random() - 0.5) * 0.35,
+          size: Math.random() * 3.2 + 1.2,
+          alpha: Math.random() * 0.8 + 0.2,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.04,
+          oscillationFreq: Math.random() * 0.02 + 0.01,
+          life: Math.random(),
+          maxLife: Math.random() * 0.006 + 0.0025,
+          isPetal: i % 3 === 0
         });
       }
 
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
+      let currBase = [...storylineThemes.macondo.cBase];
+      let currMid = [...storylineThemes.macondo.cMid];
+      let currHigh = [...storylineThemes.macondo.cHigh];
+      let currHaze = [...storylineThemes.macondo.cHaze];
+
+      let startTime = performance.now();
+
+      function drawLoop(now) {
+        requestAnimationFrame(drawLoop);
+        const t = (now - startTime) / 1000;
+
+        mouseX += (targetMouseX - mouseX) * 0.06;
+        mouseY += (targetMouseY - mouseY) * 0.06;
+
+        const theme = storylineThemes[currentStorylineTheme] || storylineThemes.macondo;
+
+        // Smooth color transition
+        for (let i = 0; i < 3; i++) {
+          currBase[i] += (theme.cBase[i] - currBase[i]) * 0.05;
+          currMid[i] += (theme.cMid[i] - currMid[i]) * 0.05;
+          currHigh[i] += (theme.cHigh[i] - currHigh[i]) * 0.05;
+          currHaze[i] += (theme.cHaze[i] - currHaze[i]) * 0.05;
+        }
+
+        // Render WebGL Fluid
+        if (gl && program) {
+          gl.useProgram(program);
+          gl.uniform2f(gl.getUniformLocation(program, "u_res"), w, h);
+          gl.uniform2f(gl.getUniformLocation(program, "u_mouse"), mouseX, h - mouseY);
+          gl.uniform1f(gl.getUniformLocation(program, "u_time"), t * 0.28);
+          gl.uniform1i(gl.getUniformLocation(program, "u_theme_id"), theme.id);
+
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_base"), currBase[0], currBase[1], currBase[2]);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_mid"), currMid[0], currMid[1], currMid[2]);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_high"), currHigh[0], currHigh[1], currHigh[2]);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_haze"), currHaze[0], currHaze[1], currHaze[2]);
+
+          const posLoc = gl.getAttribLocation(program, "a_pos");
+          gl.enableVertexAttribArray(posLoc);
+          gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+          gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+
+        // Render Physical Ascending Stream
+        pCtx.clearRect(0, 0, w, h);
+        pCtx.save();
+        pCtx.globalCompositeOperation = 'screen';
 
         particles.forEach(p => {
           p.y += p.speedY;
-          p.x += p.speedX;
-          p.pulse += 0.03;
-          if (p.y < -10) p.y = h + 10;
-          if (p.x < -10) p.x = w + 10;
-          if (p.x > w + 10) p.x = -10;
+          p.x += (p.speedX + Math.sin(t * 1.5 + p.y * p.oscillationFreq) * 0.7);
+          p.rotation += p.rotSpeed;
+          p.life += p.maxLife;
 
-          const currentOpacity = p.opacity * (0.6 + 0.4 * Math.sin(p.pulse));
-
-          if (p.isButterfly) {
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.fillStyle = `rgba(251, 191, 36, ${currentOpacity * 0.8})`;
-            ctx.beginPath();
-            const wingAngle = Math.sin(p.pulse * 3) * 3;
-            ctx.ellipse(-2, 0, 3, Math.abs(wingAngle) + 1, 0, 0, Math.PI * 2);
-            ctx.ellipse(2, 0, 3, Math.abs(wingAngle) + 1, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          } else {
-            ctx.fillStyle = `rgba(212, 168, 83, ${currentOpacity})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fill();
+          if (p.y < -30 || p.life > 1.0) {
+            p.y = h + Math.random() * 25;
+            p.x = Math.random() * w;
+            p.life = 0;
           }
+
+          // Gentle mouse thermal draft
+          const dx = mouseX - p.x;
+          const dy = mouseY - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 180) {
+            p.x -= (dx / dist) * 1.4;
+            p.y -= 1.2;
+          }
+
+          const alpha = Math.sin(p.life * Math.PI) * p.alpha;
+          if (alpha <= 0) return;
+
+          pCtx.save();
+          pCtx.translate(p.x, p.y);
+          pCtx.rotate(p.rotation);
+
+          if (theme.particleHue === 'gold') {
+            const rx = p.size * (p.isPetal ? 2.4 : 1.5);
+            const ry = p.size * (p.isPetal ? 1.0 : 1.5);
+            const grad = pCtx.createRadialGradient(0, 0, 0, 0, 0, rx);
+            grad.addColorStop(0, `rgba(254, 240, 138, ${alpha})`);
+            grad.addColorStop(0.45, `rgba(245, 158, 11, ${alpha * 0.65})`);
+            grad.addColorStop(1, 'transparent');
+            pCtx.fillStyle = grad;
+            pCtx.beginPath();
+            pCtx.scale(rx / ry, 1);
+            pCtx.arc(0, 0, ry, 0, Math.PI * 2);
+            pCtx.fill();
+          } else if (theme.particleHue === 'cyan') {
+            const grad = pCtx.createRadialGradient(0, 0, 0, 0, 0, p.size * 2.5);
+            grad.addColorStop(0, `rgba(224, 242, 254, ${alpha})`);
+            grad.addColorStop(0.45, `rgba(56, 189, 248, ${alpha * 0.5})`);
+            grad.addColorStop(1, 'transparent');
+            pCtx.fillStyle = grad;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, p.size * 2.5, 0, Math.PI * 2);
+            pCtx.fill();
+          } else if (theme.particleHue === 'snow') {
+            pCtx.fillStyle = p.isPetal ? `rgba(248, 250, 252, ${alpha * 0.8})` : `rgba(251, 191, 36, ${alpha * 0.55})`;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, p.size * 1.4, 0, Math.PI * 2);
+            pCtx.fill();
+          } else if (theme.particleHue === 'vapor') {
+            const grad = pCtx.createRadialGradient(0, 0, 0, 0, 0, p.size * 2.6);
+            grad.addColorStop(0, `rgba(243, 232, 255, ${alpha})`);
+            grad.addColorStop(0.5, `rgba(129, 140, 248, ${alpha * 0.45})`);
+            grad.addColorStop(1, 'transparent');
+            pCtx.fillStyle = grad;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, p.size * 2.6, 0, Math.PI * 2);
+            pCtx.fill();
+          } else {
+            pCtx.fillStyle = p.isPetal ? `rgba(245, 158, 11, ${alpha * 0.75})` : `rgba(244, 63, 94, ${alpha * 0.5})`;
+            pCtx.beginPath();
+            pCtx.arc(0, 0, p.size * 1.5, 0, Math.PI * 2);
+            pCtx.fill();
+          }
+
+          pCtx.restore();
         });
 
-        requestAnimationFrame(draw);
+        pCtx.restore();
       }
 
-      draw();
+      requestAnimationFrame(drawLoop);
     }
 
     // ============================================================================

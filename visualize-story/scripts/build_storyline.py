@@ -22,6 +22,53 @@ from validate_storyline import validate_dataset
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_TEMPLATE_PATH = SCRIPT_DIR.parent / 'assets' / 'template.html'
 
+TRACK_ICON_KEYS = {
+    '🏛️': 'landmark', '🏛': 'landmark',
+    '📜': 'scroll',
+    '⚔️': 'sword', '⚔': 'sword',
+    '🌹': 'flame',
+    '🛡️': 'shield', '🛡': 'shield',
+    '👁️': 'eye', '👁': 'eye',
+    '🚀': 'rocket',
+    '🌌': 'galaxy',
+    '⛏️': 'pickaxe', '⛏': 'pickaxe',
+    '🕊️': 'dove', '🕊': 'dove',
+    '🍂': 'leaf',
+    '🩸': 'blood',
+    '🔍': 'search',
+}
+
+EMOJI_PATTERN = re.compile(
+    '[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uE000-\uF8FF]\uFE0F?'
+)
+
+
+def strip_decorative_symbols(value):
+    """Remove emoji and decorative arrow glyphs from strings recursively."""
+    if isinstance(value, str):
+        cleaned = EMOJI_PATTERN.sub('', value)
+        cleaned = re.sub(r'\s*[\u2190-\u21FF\u2794-\u27BF]+\s*', ' -> ', cleaned)
+        return re.sub(r'\s{2,}', ' ', cleaned).strip()
+    if isinstance(value, list):
+        return [strip_decorative_symbols(item) for item in value]
+    if isinstance(value, dict):
+        return {key: strip_decorative_symbols(item) for key, item in value.items()}
+    return value
+
+
+def normalize_story_dataset(dataset):
+    """Normalize decorative icon fields before injecting data into the template."""
+    if not isinstance(dataset, dict):
+        return dataset
+
+    for track in dataset.get('tracks', []):
+        if isinstance(track, dict):
+            icon = str(track.get('icon') or '').strip()
+            if icon in TRACK_ICON_KEYS:
+                track['icon'] = TRACK_ICON_KEYS[icon]
+
+    return strip_decorative_symbols(dataset)
+
 def sanitize_story_name(name):
     """Sanitizes story name for file and folder naming."""
     if not name:
@@ -99,6 +146,8 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
     else:
         raise ValueError("data_or_path must be a file path or dict")
 
+    dataset = normalize_story_dataset(dataset)
+
     # 2. Validate
     if not skip_validation:
         is_valid, errors, warnings = validate_dataset(dataset, strict=strict)
@@ -106,7 +155,7 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
             error_msg = "\n".join([f"  - {e}" for e in errors])
             raise ValueError(f"Dataset validation failed against SOP V3.1:\n{error_msg}")
         if warnings:
-            print(f"⚠️  {len(warnings)} validation warnings during build:")
+            print(f"[WARN] {len(warnings)} validation warnings during build:")
             for w in warnings[:5]:
                 print(f"  - {w}")
             if len(warnings) > 5:
@@ -120,8 +169,9 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
     if not tpl_path.exists():
         raise FileNotFoundError(f"Template HTML not found at: {tpl_path}")
 
-    with open(tpl_path, 'r', encoding='utf-8') as f:
+    with open(tpl_path, 'r', encoding='utf-8', newline='') as f:
         template_content = f.read()
+    template_content = template_content.replace('\r\n', '\u000a').replace('\r', '\u000a')
 
     # 5. Inject Dataset
     json_str = json.dumps(dataset, ensure_ascii=False, indent=2)
@@ -150,10 +200,10 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
 
     # 7. Write Output File
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_path, 'w', encoding='utf-8') as f:
+    with open(out_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(injected_content)
 
-    print(f"🎉 Build SUCCESS!")
+    print("Build SUCCESS!")
     print(f"   Output File: {out_path}")
     print(f"   File Size:   {out_path.stat().st_size:,} bytes")
     narr_info = f"{len(dataset.get('nodes', []))} nodes | {len(dataset.get('tracks', []))} tracks | {len(dataset.get('characters', {}))} characters"
@@ -179,7 +229,7 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
                 from build_dashboard import update_dashboard
                 update_dashboard(storylines_root)
             except Exception as d_err:
-                print(f"⚠️  Could not auto-update dashboard: {d_err}", file=sys.stderr)
+                print(f"[WARN] Could not auto-update dashboard: {d_err}", file=sys.stderr)
 
     return out_path
 
@@ -204,7 +254,7 @@ def main():
             update_dashboard_flag=not args.no_dashboard
         )
     except Exception as e:
-        print(f"❌ Build failed: {e}", file=sys.stderr)
+        print(f"Build failed: {e}", file=sys.stderr)
         sys.exit(1)
 
 if __name__ == '__main__':

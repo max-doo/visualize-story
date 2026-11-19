@@ -64,6 +64,10 @@
       font-family: "Noto Sans SC", system-ui, sans-serif;
     }
 
+    .font-serif {
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", ui-serif, Georgia, serif;
+    }
+
     /* Ambient Cosmic Vignette Background */
     .cosmic-atmosphere {
       background: 
@@ -524,19 +528,23 @@
        ========================================================================== -->
   <header style="z-index: 45;" class="h-16 shrink-0 bg-obsidian-deep/95 border-b border-obsidian-border px-4 sm:px-6 flex items-center justify-between z-[45] relative backdrop-blur-md">
     
-    <!-- Left: Sleek Pill Back Button & Pure Title (Refined Plan B) -->
-    <div class="flex items-center gap-3 z-10 shrink-0 max-w-[360px]">
-      <a href="../index.html" title="返回故事大盘看板" class="hidden sm:flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-white/10 hover:border-amber-400/40 bg-white/[0.04] hover:bg-amber-500/10 text-slate-300 hover:text-amber-200 shadow-sm transition-all duration-200 shrink-0 text-xs font-serif group">
-        <svg class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5 text-slate-400 group-hover:text-amber-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 19l-7-7 7-7"/>
-        </svg>
-        <span>返回</span>
+    <!-- Left: Classical Gold Stamp & Book Title (Clean and compact) -->
+    <div class="flex items-center gap-2.5 z-10 shrink-0 max-w-[240px]">
+      <a href="../index.html" title="返回故事大盘看板" class="hidden sm:flex items-center justify-center w-8 h-8 rounded-lg border border-obsidian-border hover:border-amber-500/40 bg-obsidian-surface/80 hover:bg-obsidian-card text-slate-400 hover:text-amber-300 transition-all text-xs font-mono shrink-0">
+        ◂
       </a>
-      <div class="min-w-0 overflow-hidden flex flex-col justify-center">
-        <h1 id="header-title" class="font-serif font-black text-xl tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] truncate select-none">
-          多轨交叉故事线
-        </h1>
-        <p id="header-tagline" class="text-[11px] font-mono text-slate-400/80 tracking-wide truncate mt-0.5">
+      <div class="w-9 h-9 rounded-lg border border-gold/60 p-0.5 shadow-[0_0_14px_rgba(212,168,83,0.35)] bg-gradient-to-br from-gold/25 to-black/70 flex items-center justify-center shrink-0">
+        <div id="header-stamp-char" class="w-full h-full border border-gold/40 rounded flex items-center justify-center font-serif font-black text-gold text-lg">
+          史
+        </div>
+      </div>
+      <div class="min-w-0 overflow-hidden">
+        <div class="flex items-baseline gap-2">
+          <h1 id="header-title" class="font-serif font-black text-sm tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] truncate">
+            多轨交叉故事线
+          </h1>
+        </div>
+        <p id="header-tagline" class="text-[10px] font-mono text-slate-400/90 tracking-wide truncate">
           竖向多轨交叉叙事图谱 · 典藏流光版
         </p>
       </div>
@@ -778,11 +786,11 @@
           <div id="companion-mode-toggle" class="flex items-center gap-1 bg-black/40 p-0.5 rounded-lg border border-white/10 text-[10px] sm:text-[11px] shrink-0">
             <button id="mode-btn-prose" onclick="setCompanionMode('prose')"
                     class="px-2 py-0.5 rounded bg-gold/20 text-gold font-serif transition">
-              📖 散文
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center" id="icon-mode-prose"></span>散文</span>
             </button>
             <button id="mode-btn-beat" onclick="setCompanionMode('beat')"
                     class="px-2 py-0.5 rounded text-slate-400 hover:text-slate-200 font-serif transition">
-              🔬 透析
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center" id="icon-mode-beat"></span>透析</span>
             </button>
           </div>
         </div>
@@ -810,19 +818,19 @@
         <!-- Dimension Tabs (5 Dims) -->
         <div class="flex border-b border-white/10 overflow-x-auto bg-black/30 px-2 py-1 gap-1 text-[11px] font-serif shrink-0 no-scrollbar">
           <button onclick="switchDossierTab('dim1')" id="tab-btn-dim1" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>🏛️ 场域</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim1"></span>场域</span>
           </button>
           <button onclick="switchDossierTab('dim2')" id="tab-btn-dim2" class="px-2.5 py-1 rounded bg-gold/20 text-gold font-bold border border-gold/40 shadow-sm transition flex items-center gap-1 shrink-0">
-            <span>⚖️ 母题</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim2"></span>母题</span>
           </button>
           <button onclick="switchDossierTab('dim3')" id="tab-btn-dim3" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>📐 诗学</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim3"></span>诗学</span>
           </button>
           <button onclick="switchDossierTab('dim4')" id="tab-btn-dim4" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>🌌 星系</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim4"></span>星系</span>
           </button>
           <button onclick="switchDossierTab('dim5')" id="tab-btn-dim5" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>🧭 指南</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim5"></span>指南</span>
           </button>
         </div>
 
@@ -880,7 +888,7 @@
               class="w-full py-1.5 px-3 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-xs font-serif flex items-center justify-between transition shadow-sm">
         <span class="flex items-center gap-1.5">
           <span class="w-3.5 h-3.5 block" id="icon-pop-jump-book"></span>
-          <span id="pop-jump-chapter-label">📖 查看所属章节散文伴读</span>
+            <span id="pop-jump-chapter-label">查看所属章节散文伴读</span>
         </span>
         <span class="font-mono text-gold/80 text-[11px]">→</span>
       </button>
@@ -1051,6 +1059,19 @@
     // 0. NOBLE VECTOR SVG ICON REGISTRY (100% PURE SVG, ZERO EMOJI)
     // ============================================================================
     const SVG_ICONS = {
+      'microscope': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M9 14v-2a6 6 0 0 1 12 0"/><path d="m14 14 2.5 2.5"/><path d="M7 3h4"/><path d="M9 3v5"/></svg>`,
+      'landmark': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M5 10 12 4l7 6"/><path d="M6 10v8"/><path d="M10 10v8"/><path d="M14 10v8"/><path d="M18 10v8"/></svg>`,
+      'balance': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 6h6L5 7Z"/><path d="m19 7-3 6h6l-3-6Z"/><path d="M8 21h8"/></svg>`,
+      'ruler': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m3 16 13-13 5 5L8 21l-5-5Z"/><path d="m9 10 2 2"/><path d="m12 7 2 2"/><path d="m6 13 2 2"/></svg>`,
+      'galaxy': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="3"/><path d="M12 2c5.5 2.5 8 6 8 10s-2.5 7.5-8 10c-5.5-2.5-8-6-8-10s2.5-7.5 8-10Z"/><path d="M2 12h20"/></svg>`,
+      'rocket': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2-.7-3-.2Z"/><path d="m12 15-3-3c1-4 4-7 9-8 1 5-2 9-6 11l-3-3Z"/><circle cx="15" cy="9" r="1.5"/><path d="m9 15-2 2"/><path d="m6 18 2-2"/></svg>`,
+      'dove': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 5c-2 0-3.5 1-4.5 2.5C14 10 11 11 8 11c-2 0-3.5-.6-5-1.5 1 3 3.5 5 7 5.5l-2 4"/><path d="M8 11c0-4 3-7 7-7 2 0 3.5 1 5 1-1 1.5-1 3 0 4-1.5 4-5 6-9 6"/></svg>`,
+      'leaf': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 4C10 4 4 8 4 15c0 3 2 5 5 5 7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/></svg>`,
+      'pickaxe': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 20 14 10"/><path d="M13 4c5 0 8 2 9 5-4-2-7-2-11-1-3 1-5 1-7 0 2-2 5-3 9-4Z"/></svg>`,
+      'lock': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`,
+      'parent': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="9" cy="6" r="3"/><circle cx="17" cy="8" r="2"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="m16 14 4-3 2 3"/></svg>`,
+      'partner': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M14 19a5 5 0 0 1 5-5h1a5 5 0 0 1 2 5v2"/><path d="m10 14 2-2 2 2"/></svg>`,
+      'child': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="6" r="3"/><path d="M6 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M12 14v4"/><path d="M9 16h6"/></svg>`,
       'companion': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 2v20"/><path d="M10 7h6"/><path d="M10 11h6"/></svg>`,
       'dossier': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/><path d="M4 20h16"/></svg>`,
       'analytics': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
@@ -1098,6 +1119,47 @@
       return `<span class="inline-flex items-center justify-center shrink-0 ${extraClass}" style="${extraStyle}">${svg}</span>`;
     }
 
+    function getRelationLabel(relType) {
+      const labels = {
+        parents: '父母',
+        parent: '父母',
+        partners: '伴侣',
+        partner: '伴侣',
+        spouse: '伴侣',
+        children: '子女',
+        child: '子女',
+        others: '其他关联',
+        other: '其他关联',
+        siblings: '兄弟姐妹',
+        sibling: '兄弟姐妹'
+      };
+      return labels[String(relType || '').toLowerCase()] || '相关人物';
+    }
+
+    function getRelationIcon(relType) {
+      const key = String(relType || '').toLowerCase();
+      if (key === 'parents' || key === 'parent') return 'parent';
+      if (key === 'partners' || key === 'partner' || key === 'spouse') return 'partner';
+      if (key === 'children' || key === 'child') return 'child';
+      if (key === 'siblings' || key === 'sibling') return 'users';
+      return 'info';
+    }
+
+    function renderBilingualTitle(title, subtitle) {
+      const cleanTitle = String(title || '').trim();
+      const cleanSubtitle = String(subtitle || '').trim().replace(/^[（(]|[）)]$/g, '').trim();
+      const hasLatin = /[A-Za-z]/.test(cleanSubtitle);
+      if (!cleanSubtitle || !hasLatin) {
+        return `<span class="block">${cleanTitle}</span>`;
+      }
+      return `
+        <span class="block">
+          <span class="block">${cleanTitle}</span>
+          <span class="block text-xs font-cinzel font-normal text-gold/80 leading-snug mt-1">${cleanSubtitle}</span>
+        </span>
+      `;
+    }
+
     function parseTotemOrSymbol(rawStr) {
       if (!rawStr) return { key: 'info', text: '' };
       let key = 'info';
@@ -1113,11 +1175,18 @@
       else if (rawStr.includes('火') || rawStr.includes('炎') || rawStr.includes('枪')) key = 'flame';
       else if (rawStr.includes('王') || rawStr.includes('皇') || rawStr.includes('冠')) key = 'crown';
       else if (rawStr.includes('血') || rawStr.includes('亡魂') || rawStr.includes('鬼魂') || rawStr.includes('死')) key = 'blood';
+      else if (rawStr.includes('防护') || rawStr.includes('盾')) key = 'shield';
+      else if (rawStr.includes('观察') || rawStr.includes('凝视')) key = 'eye';
+      else if (rawStr.includes('远征') || rawStr.includes('宇宙') || rawStr.includes('星空')) key = 'galaxy';
+      else if (rawStr.includes('飞升') || rawStr.includes('飞船') || rawStr.includes('火箭')) key = 'rocket';
+      else if (rawStr.includes('希望') || rawStr.includes('鸽')) key = 'dove';
+      else if (rawStr.includes('落叶') || rawStr.includes('秋天')) key = 'leaf';
+      else if (rawStr.includes('挖掘') || rawStr.includes('矿') || rawStr.includes('镐')) key = 'pickaxe';
       else if (rawStr.includes('星') || rawStr.includes('光') || rawStr.includes('眼')) key = 'sparkles';
       else if (rawStr.includes('十字') || rawStr.includes('圣')) key = 'cross';
       else if (rawStr.includes('时间') || rawStr.includes('表') || rawStr.includes('钟')) key = 'clock';
 
-      const cleanText = rawStr.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]/g, '').trim();
+      const cleanText = rawStr.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]|\uFE0F/g, '').trim();
       return { key, text: cleanText };
     }
 
@@ -1191,11 +1260,12 @@
       const totalTracksSpan = Math.max(0, (N - 1) * trackGap);
       const center = Math.round(stageWidth / 2);
       let startTrackX = Math.round(center - totalTracksSpan / 2);
-      // Shifted Track 0 & Time Ruler to the right to grant generous breathing space for title & filters
-      startTrackX = Math.max(640, startTrackX);
+      // Ensure Track 0 never starts before 480px, guaranteeing ample space after [交汇点] (~365px)
+      startTrackX = Math.max(480, startTrackX);
 
       // Position Time Ruler in the golden pocket between Left Rail (ends at 192px) and Track 0
-      const rulerLeft = Math.max(380, Math.min(420, Math.round((192 + startTrackX - 160) / 2)));
+      // Left Rail ends at 192px. Ruler width is 160px. Leaves at least 58px on left, 70px on right.
+      const rulerLeft = Math.max(250, Math.min(300, Math.round((192 + startTrackX - 160) / 2)));
 
       return { stageWidth, trackGap, center, startTrackX, rulerLeft };
     }
@@ -1301,7 +1371,7 @@
               }
             ],
             proseStory: summaries.slice(0, 320) || '本卷汇聚了关键历史转折与人物命运激荡，不可逆的因果脉络在此深刻展开。',
-            valueChargeShift: firstNode.valueCharge || '+ ➔ -',
+            valueChargeShift: firstNode.valueCharge || '+ → -',
             activeThemes: ['theme_core'],
             keyQuote: firstNode.quote || '',
             hooks: [],
@@ -1346,7 +1416,7 @@
           perspectiveAndVoice: '多视点交错聚焦与全知叙述有机结合，既保持了局部场景的情感亲和力，又赋予整体史诗般的冷峻纵深。',
           symbolicNetwork: [
             {
-              totem: '📜 命运羊皮卷',
+                totem: '命运羊皮卷',
               literalMeaning: '贯穿事件的关键信物与记录',
               symbolicMeaning: '时间长河中不可磨灭的因果律动与历史见证'
             }
@@ -1537,7 +1607,7 @@
             <div class="p-4 rounded-xl bg-gold/10 border border-gold/30">
               <div class="text-[10px] font-mono text-gold uppercase tracking-wider mb-1 flex items-center justify-between">
                 <span>麦基核心控制观念</span>
-                ${isDossierMasked ? '<span class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px]">🛡️ 防剧透保护中</span>' : ''}
+                ${isDossierMasked ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px]">${getIcon('shield', 'w-3 h-3')} 防剧透保护中</span>` : ''}
               </div>
               <p class="font-serif text-sm text-parchment leading-relaxed mb-2 font-bold ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
                 “${dossier.controllingIdea.statement}”
@@ -1545,7 +1615,7 @@
               ${isDossierMasked ? `
                 <div class="p-2 mb-2 rounded bg-black/40 border border-gold/30 text-center">
                   <button onclick="unlockDossierSpoiler()" class="px-3 py-1 rounded-lg bg-gold/25 hover:bg-gold/35 text-gold text-xs font-serif transition">
-                    👁️ 解除终局遮罩查看控制观念
+                    ${getIcon('eye', 'w-3.5 h-3.5')} 解除终局遮罩查看控制观念
                   </button>
                 </div>
               ` : ''}
@@ -1564,12 +1634,12 @@
                 <span>全书宏观高层梗概 (Summary LOD 1 · 2分钟速览)</span>
                 <span class="text-gold">500字总览</span>
               </div>
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6 whitespace-pre-line ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed whitespace-pre-line ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
                 ${dossier.masterSynopsis}
               </p>
               ${isDossierMasked ? `
                 <div class="absolute inset-0 z-10 backdrop-blur-sm bg-obsidian-deep/75 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
-                  <span class="text-gold text-base mb-1">🛡️ 全书大纲防剧透保护</span>
+                  <span class="flex items-center justify-center gap-1.5 text-gold text-base mb-1">${getIcon('shield', 'w-4 h-4')} 全书大纲防剧透保护</span>
                   <p class="text-[10px] font-mono text-slate-300 mb-2">当前设定进度为第 ${state.spoilerChapter} 章，全书大纲已折叠终局转折</p>
                   <button onclick="unlockDossierSpoiler()" class="px-3 py-1 rounded-lg bg-gold/25 hover:bg-gold/35 text-gold text-xs font-serif border border-gold/40 transition">
                     解除剧透保护查看梗概
@@ -1613,17 +1683,6 @@
           if (!volumeMap.has(vol)) volumeMap.set(vol, []);
           volumeMap.get(vol).push(ch);
         });
-        const eraCandidates = STORY_DATA.eras || [];
-        const findVolumeSynopsis = (volName) => {
-          const era = eraCandidates.find(e => e && e.synopsis && (
-            (e.name && volName.includes(e.name)) ||
-            (e.roman && volName.includes(e.roman))
-          ));
-          if (era) return era.synopsis;
-          const volNo = /vol[.\s]*0*(\d+)/i.exec(volName);
-          const byOrder = volNo ? eraCandidates[parseInt(volNo[1], 10) - 1] : null;
-          return byOrder && byOrder.synopsis ? byOrder.synopsis : '';
-        };
 
         container.innerHTML = `
           <div class="space-y-4">
@@ -1632,17 +1691,16 @@
               <span>共 ${volumeMap.size} 个宏观叙事单元</span>
             </div>
             ${Array.from(volumeMap.entries()).map(([volName, volChaps], idx) => {
-              const startVal = volChaps[0]?.valueChargeShift?.split('➔')[0]?.trim() || '+';
-              const endVal = volChaps[volChaps.length - 1]?.valueChargeShift?.split('➔')[1]?.trim() || '-';
+              const startVal = volChaps[0]?.valueChargeShift?.split('->')[0]?.trim() || '+';
+              const endVal = volChaps[volChaps.length - 1]?.valueChargeShift?.split('->')[1]?.trim() || '-';
               const allNodeIds = volChaps.flatMap(c => c.nodeIds || []);
-              const volSynopsis = findVolumeSynopsis(volName);
               const isVolMasked = state.spoilerChapter !== null && !state.dossierSpoilerUnlocked && (volChaps[0]?.chapterIndex || 0) > state.spoilerChapter;
               const firstChapId = volChaps[0]?.id;
               return `
                 <div class="relative p-4 rounded-xl bg-obsidian-surface/90 border border-white/10 hover:border-gold/30 transition shadow-sm space-y-3">
                   ${isVolMasked ? `
                     <div class="absolute inset-0 z-20 backdrop-blur-md bg-obsidian-deep/85 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
-                      <span class="text-gold text-base mb-1">🛡️</span>
+                      <span class="text-gold text-base mb-1">${getIcon('shield', 'w-5 h-5')}</span>
                       <p class="font-serif text-xs text-amber-200 font-bold mb-1">${volName} · 篇章剧透防护</p>
                       <p class="text-[10px] font-mono text-slate-400 mb-2">包含第 ${volChaps[0]?.chapterIndex} 至 ${volChaps[volChaps.length - 1]?.chapterIndex} 章剧情</p>
                       <button onclick="unlockDossierSpoiler()"
@@ -1659,33 +1717,27 @@
                       <h4 class="font-serif font-black text-sm text-parchment mt-1">${volName}</h4>
                     </div>
                     <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30 text-[11px] font-mono">
-                      极性流变: ${startVal} ➔ ${endVal}
+                      极性流变: ${startVal} -> ${endVal}
                     </span>
                   </div>
 
-                  ${volSynopsis ? `
-                    <p class="font-serif text-xs text-parchment/85 leading-relaxed">
-                      ${volSynopsis}
-                    </p>
-                  ` : `
-                    <p class="font-serif text-xs text-parchment/85 leading-relaxed">
-                      本卷涵盖第 ${volChaps[0]?.chapterIndex} 至第 ${volChaps[volChaps.length - 1]?.chapterIndex} 章，
-                      记录了 ${volChaps.map(c => `《${c.title}》`).join('、')} 等关键叙事节点。
-                      ${volChaps[0]?.proseStory?.slice(0, 110)}...
-                    </p>
-                  `}
+                  <p class="font-serif text-xs text-parchment/85 leading-relaxed">
+                    本卷涵盖第 ${volChaps[0]?.chapterIndex} 至第 ${volChaps[volChaps.length - 1]?.chapterIndex} 章，
+                    记录了 ${volChaps.map(c => `《${c.title}》`).join('、')} 等关键叙事节点。
+                    ${volChaps[0]?.proseStory?.slice(0, 110)}...
+                  </p>
 
                   <div class="pt-2 border-t border-white/5 flex items-center justify-between text-xs gap-2">
                     <span class="text-slate-400 font-mono text-[11px]">${volChaps.length} 个章节 · ${allNodeIds.length} 处事件</span>
                     <div class="flex items-center gap-1.5">
                       <button onclick="setCompanionLOD(3); openChapterCompanionAndFocus('${firstChapId}')"
                               class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-serif transition">
-                        📖 展开本卷
+                        ${getIcon('book', 'w-3 h-3')} 展开本卷
                       </button>
                       ${allNodeIds.length > 0 ? `
                         <button onclick="focusAndPulseNode('${allNodeIds[0]}')"
                                 class="px-2 py-1 rounded bg-gold/15 hover:bg-gold/25 text-gold text-xs font-serif transition flex items-center gap-1">
-                          <span>✨ 飞渡首节点</span>
+                          <span class="flex items-center gap-1">${getIcon('sparkles', 'w-3 h-3')} 飞渡首节点</span>
                         </button>
                       ` : ''}
                     </div>
@@ -1711,7 +1763,7 @@
                 <div id="companion-chap-${ch.id}" class="relative p-4 rounded-xl bg-obsidian-surface/90 border border-white/10 hover:border-gold/30 transition-all space-y-3">
                   ${isMasked ? `
                     <div class="absolute inset-0 z-20 backdrop-blur-md bg-obsidian-deep/85 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
-                      <span class="text-gold text-base mb-1">🛡️</span>
+                      <span class="text-gold text-base mb-1">${getIcon('shield', 'w-5 h-5')}</span>
                       <p class="font-serif text-xs text-amber-200 font-bold mb-1">第 ${ch.chapterIndex} 章 · 剧情剧透防护</p>
                       <p class="text-[10px] font-mono text-slate-400 mb-2">当前设定阅读进度为第 ${state.spoilerChapter} 章</p>
                       <button onclick="unlockSingleChapter('${ch.id}')"
@@ -1741,13 +1793,13 @@
                     <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
                       ${ch.chronotopes.map(ct => `
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
-                          <span class="text-gold">🕒</span> ${ct.timeSpan}
+                          <span class="text-gold">${getIcon('clock', 'w-3 h-3')}</span> ${ct.timeSpan}
                         </span>
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
-                          <span class="text-emerald-400">📍</span> ${ct.spatialAnchor}
+                          <span class="text-emerald-400">${getIcon('map-pin', 'w-3 h-3')}</span> ${ct.spatialAnchor}
                         </span>
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
-                          <span class="text-purple-400">👁️</span> ${ct.focalization}
+                          <span class="text-purple-400">${getIcon('eye', 'w-3 h-3')}</span> ${ct.focalization}
                         </span>
                       `).join('')}
                     </div>
@@ -1756,7 +1808,7 @@
                   <!-- Content: Prose or Beat Mode -->
                   ${state.companionMode === 'prose' ? `
                     <div class="space-y-2">
-                      <p class="font-serif text-xs md:text-sm text-parchment/95 leading-relaxed indent-6 whitespace-pre-line">
+                      <p class="font-serif text-xs md:text-sm text-parchment/95 leading-relaxed whitespace-pre-line">
                         ${ch.proseStory}
                       </p>
                       ${ch.keyQuote ? `
@@ -1805,7 +1857,7 @@
                     ${ch.nodeIds && ch.nodeIds.length > 0 ? `
                       <button onclick="focusAndPulseNode('${ch.nodeIds[0]}')"
                               class="px-2 py-1 rounded bg-gold/15 hover:bg-gold/25 text-gold text-xs font-serif transition flex items-center gap-1 shrink-0">
-                        <span>✨ 飞渡聚焦节点</span>
+                        <span class="flex items-center gap-1">${getIcon('sparkles', 'w-3 h-3')} 飞渡聚焦节点</span>
                       </button>
                     ` : ''}
                   </div>
@@ -1872,7 +1924,7 @@
           statementEl.innerHTML = `
             <span class="filter blur-sm select-none opacity-50">“${dossier.controllingIdea.statement}”</span>
             <button onclick="unlockDossierSpoiler()" class="ml-2 text-xs px-2.5 py-0.5 rounded bg-gold/25 text-gold border border-gold/40 hover:bg-gold/35 font-serif font-normal">
-              👁️ 解除终局遮罩
+              ${getIcon('eye', 'w-3.5 h-3.5')} 解除终局遮罩
             </button>
           `;
         } else {
@@ -1884,7 +1936,7 @@
           <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/30 text-xs font-mono">
             ${dossier.controllingIdea.coreValue}
           </span>
-          ${isSpoilerProtected ? '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono">🛡️ 终局解析折叠中</span>' : ''}
+          ${isSpoilerProtected ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono">${getIcon('shield', 'w-3 h-3')} 终局解析折叠中</span>` : ''}
         `;
       }
 
@@ -1895,10 +1947,9 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10">
               <h4 class="font-serif font-black text-base text-parchment mb-2 flex items-center gap-2">
-                <span>🏛️ 时代场域与创作前构</span>
-                <span class="text-xs font-mono text-gold/80">(Paul Ricoeur Mimesis 1 & Historical Context)</span>
+                ${renderBilingualTitle('时代场域与创作前构', 'Paul Ricoeur Mimesis 1 & Historical Context')}
               </h4>
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed">
                 ${dossier.historicalContext}
               </p>
             </div>
@@ -1909,12 +1960,11 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10">
               <h4 class="font-serif font-black text-base text-parchment mb-2 flex items-center gap-2">
-                <span>⚖️ 终极冲突与罗伯特·麦基控制观念</span>
-                <span class="text-xs font-mono text-gold/80">(Controlling Idea & Dialectical Matrix)</span>
+                ${renderBilingualTitle('终极冲突与罗伯特·麦基控制观念', 'Controlling Idea & Dialectical Matrix')}
               </h4>
               ${isSpoilerProtected ? `
                 <div class="p-2.5 mb-3 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between">
-                  <span>🛡️ 防剧透保护中：已折叠涉及后文大结局与终极控制观念的推导细节</span>
+                  <span class="flex items-center gap-1.5">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中：已折叠涉及后文大结局与终极控制观念的推导细节</span>
                   <button onclick="unlockDossierSpoiler()" class="px-2.5 py-0.5 rounded bg-gold/25 hover:bg-gold/35 text-gold font-bold">解除遮罩</button>
                 </div>
               ` : ''}
@@ -1953,8 +2003,7 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10 space-y-3">
               <h4 class="font-serif font-black text-base text-parchment flex items-center gap-2">
-                <span>📐 叙事构形与形式诗学</span>
-                <span class="text-xs font-mono text-gold/80">(Poetics, Structure & Barthes S/Z Codes)</span>
+                ${renderBilingualTitle('叙事构形与形式诗学', 'Poetics, Structure & Barthes S/Z Codes')}
               </h4>
               <div class="text-xs md:text-sm text-parchment/90 space-y-2">
                 <div><strong>时空拓扑架构原由：</strong> ${poetics.structureRationale || 'N/A'}</div>
@@ -1965,7 +2014,10 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 ${(poetics.symbolicNetwork || []).map(sym => `
                   <div class="p-3 rounded-lg bg-black/40 border border-white/5 space-y-1">
-                    <div class="font-serif font-bold text-xs text-gold">${sym.totem}</div>
+                    <div class="flex items-center gap-1.5 font-serif font-bold text-xs text-gold">
+                      ${getIcon(parseTotemOrSymbol(sym.totem).key, 'w-3.5 h-3.5')}
+                      <span>${parseTotemOrSymbol(sym.totem).text || '象征信物'}</span>
+                    </div>
                     <div class="text-[11px] text-slate-300"><strong>表层指代：</strong>${sym.literalMeaning}</div>
                     <div class="text-[11px] text-amber-200/90"><strong>深层隐喻：</strong>${sym.symbolicMeaning}</div>
                   </div>
@@ -1979,16 +2031,15 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10">
               <h4 class="font-serif font-black text-base text-parchment mb-2 flex items-center gap-2">
-                <span>🌌 人物星系与心理深渊</span>
-                <span class="text-xs font-mono text-gold/80">(Character Constellations & Frye Archetypes)</span>
+                ${renderBilingualTitle('人物星系与心理深渊', 'Character Constellations & Frye Archetypes')}
               </h4>
               ${isSpoilerProtected ? `
                 <div class="p-2.5 mb-3 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between">
-                  <span>🛡️ 防剧透保护中：包含核心人物的终局命运与弧光归宿分析</span>
+                  <span class="flex items-center gap-1.5">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中：包含核心人物的终局命运与弧光归宿分析</span>
                   <button onclick="unlockDossierSpoiler()" class="px-2.5 py-0.5 rounded bg-gold/25 hover:bg-gold/35 text-gold font-bold">解除遮罩</button>
                 </div>
               ` : ''}
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed">
                 ${dossier.archetypalConstellation}
               </p>
             </div>
@@ -2001,16 +2052,15 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10 space-y-3">
               <h4 class="font-serif font-black text-base text-parchment flex items-center gap-2">
-                <span>🧭 当代回响与读者导引指南</span>
-                <span class="text-xs font-mono text-gold/80">(Refiguration, Mimesis 3 & Field Guide)</span>
+                ${renderBilingualTitle('当代回响与读者导引指南', 'Refiguration, Mimesis 3 & Field Guide')}
               </h4>
               ${isSpoilerProtected ? `
                 <div class="p-2.5 mb-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between">
-                  <span>🛡️ 防剧透保护中：阅读避坑指南可能包含后文重大结局提示</span>
+                  <span class="flex items-center gap-1.5">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中：阅读避坑指南可能包含后文重大结局提示</span>
                   <button onclick="unlockDossierSpoiler()" class="px-2.5 py-0.5 rounded bg-gold/25 hover:bg-gold/35 text-gold font-bold">解除遮罩</button>
                 </div>
               ` : ''}
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed">
                 ${dossier.contemporaryValue}
               </p>
 
@@ -2065,8 +2115,8 @@
       const tooltip = document.getElementById('analytics-tooltip');
       if (!tooltip) return;
       tooltip.innerHTML = `
-        <div class="font-bold text-purple-200">🔗 跨章伏笔张力弦</div>
-        <div class="text-[10px] text-slate-300 mt-0.5"><span class="text-amber-400">埋下:</span> ${setupTitle} ➔ <span class="text-emerald-400">回收:</span> ${payoffTitle}</div>
+        <div class="flex items-center gap-1.5 font-bold text-purple-200">${getIcon('convergence', 'w-3.5 h-3.5')}<span>跨章伏笔张力弦</span></div>
+        <div class="text-[10px] text-slate-300 mt-0.5"><span class="text-amber-400">埋下:</span> ${setupTitle} -> <span class="text-emerald-400">回收:</span> ${payoffTitle}</div>
         <div class="text-[10px] text-slate-400 mt-0.5">${desc}</div>
       `;
       tooltip.classList.remove('hidden');
@@ -2113,8 +2163,8 @@
 
       const parseValueScore = (vStr) => {
         if (!vStr) return 0;
-        if (vStr.includes('➔')) {
-          const parts = vStr.split('➔');
+        if (vStr.includes('->')) {
+          const parts = vStr.split('->');
           return parseSingleVal(parts[parts.length - 1].trim());
         }
         if (vStr.includes('->')) {
@@ -2382,7 +2432,6 @@
           roman: era.roman || ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ'][idx] || `${idx + 1}`,
           name: era.name,
           sub: era.sub || '',
-          synopsis: era.synopsis || '',
           startRow: era.startRow !== undefined ? era.startRow : startRow,
           endRow: era.endRow !== undefined ? era.endRow : endRow,
           color: era.color || 'border-amber-500/40 text-amber-300 bg-amber-500/5'
@@ -3021,7 +3070,7 @@
         chapJumpContainer.style.display = 'block';
         const label = document.getElementById('pop-jump-chapter-label');
         if (label) {
-          label.innerText = targetChapId ? `📖 查看所属章节散文伴读 (${targetChapId})` : '📖 打开章节流光伴读';
+          label.innerText = targetChapId ? `查看所属章节散文伴读 (${targetChapId})` : '打开章节流光伴读';
         }
       }
       
@@ -3062,7 +3111,7 @@
         if (isThisNodeMasked) {
           sumEl.innerHTML = `
             <div class="p-2 mb-2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-200 text-[11px] font-mono flex items-center gap-1.5">
-              <span>🛡️ 防剧透保护中 (第 ${state.spoilerChapter} 章后节点)</span>
+              <span class="flex items-center gap-1">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中 (第 ${state.spoilerChapter} 章后节点)</span>
             </div>
             <div class="text-slate-300">${node.summary}</div>
           `;
@@ -3248,10 +3297,11 @@
       if (c.relations && typeof c.relations === 'object') {
         relsContainer.innerHTML = Object.entries(c.relations).map(([relType, relTarget]) => {
           const targetName = Array.isArray(relTarget) ? relTarget.map(tid => CHARACTERS[tid]?.name || tid).join(', ') : (CHARACTERS[relTarget]?.name || relTarget);
+          const relLabel = getRelationLabel(relType);
           return `
             <div class="p-2 rounded bg-white/5 border border-white/5 flex items-center justify-between">
-              <span class="text-slate-400">${relType}</span>
-              <span class="text-parchment font-serif font-medium truncate max-w-[140px]">${targetName}</span>
+              <span class="flex items-center gap-1.5 text-slate-400">${getIcon(getRelationIcon(relType), 'w-3.5 h-3.5')} ${relLabel}</span>
+              <span class="text-parchment font-serif font-medium truncate max-w-[180px]">${targetName}</span>
             </div>
           `;
         }).join('');
@@ -3622,6 +3672,13 @@
       setIcon('icon-side-tab-companion', 'companion');
       setIcon('icon-side-tab-dossier', 'dossier');
       setIcon('icon-side-tab-character', 'users');
+      setIcon('icon-mode-prose', 'book');
+      setIcon('icon-mode-beat', 'search');
+      setIcon('icon-tab-dim1', 'tree-chestnut');
+      setIcon('icon-tab-dim2', 'layers');
+      setIcon('icon-tab-dim3', 'compass');
+      setIcon('icon-tab-dim4', 'users');
+      setIcon('icon-tab-dim5', 'map-pin');
       setIcon('icon-right-sidebar-close', 'close');
       setIcon('icon-shield-btn', 'shield');
       setIcon('icon-analytics-title', 'analytics');

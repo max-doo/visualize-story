@@ -64,6 +64,10 @@
       font-family: "Noto Sans SC", system-ui, sans-serif;
     }
 
+    .font-serif {
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", ui-serif, Georgia, serif;
+    }
+
     /* Ambient Cosmic Vignette Background */
     .cosmic-atmosphere {
       background: 
@@ -782,11 +786,11 @@
           <div id="companion-mode-toggle" class="flex items-center gap-1 bg-black/40 p-0.5 rounded-lg border border-white/10 text-[10px] sm:text-[11px] shrink-0">
             <button id="mode-btn-prose" onclick="setCompanionMode('prose')"
                     class="px-2 py-0.5 rounded bg-gold/20 text-gold font-serif transition">
-              📖 散文
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center" id="icon-mode-prose"></span>散文</span>
             </button>
             <button id="mode-btn-beat" onclick="setCompanionMode('beat')"
                     class="px-2 py-0.5 rounded text-slate-400 hover:text-slate-200 font-serif transition">
-              🔬 透析
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center" id="icon-mode-beat"></span>透析</span>
             </button>
           </div>
         </div>
@@ -814,19 +818,19 @@
         <!-- Dimension Tabs (5 Dims) -->
         <div class="flex border-b border-white/10 overflow-x-auto bg-black/30 px-2 py-1 gap-1 text-[11px] font-serif shrink-0 no-scrollbar">
           <button onclick="switchDossierTab('dim1')" id="tab-btn-dim1" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>🏛️ 场域</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim1"></span>场域</span>
           </button>
           <button onclick="switchDossierTab('dim2')" id="tab-btn-dim2" class="px-2.5 py-1 rounded bg-gold/20 text-gold font-bold border border-gold/40 shadow-sm transition flex items-center gap-1 shrink-0">
-            <span>⚖️ 母题</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim2"></span>母题</span>
           </button>
           <button onclick="switchDossierTab('dim3')" id="tab-btn-dim3" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>📐 诗学</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim3"></span>诗学</span>
           </button>
           <button onclick="switchDossierTab('dim4')" id="tab-btn-dim4" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>🌌 星系</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim4"></span>星系</span>
           </button>
           <button onclick="switchDossierTab('dim5')" id="tab-btn-dim5" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
-            <span>🧭 指南</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim5"></span>指南</span>
           </button>
         </div>
 
@@ -884,7 +888,7 @@
               class="w-full py-1.5 px-3 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-xs font-serif flex items-center justify-between transition shadow-sm">
         <span class="flex items-center gap-1.5">
           <span class="w-3.5 h-3.5 block" id="icon-pop-jump-book"></span>
-          <span id="pop-jump-chapter-label">📖 查看所属章节散文伴读</span>
+            <span id="pop-jump-chapter-label">查看所属章节散文伴读</span>
         </span>
         <span class="font-mono text-gold/80 text-[11px]">→</span>
       </button>
@@ -1055,21 +1059,21 @@
     {
       "id": 0,
       "name": "1997·桦钢秋季余晖",
-      "icon": "🍂",
+      "icon": "leaf",
       "color": "#f59e0b",
       "badge": "bg-amber-500/15 text-amber-300 border-amber-500/35"
     },
     {
       "id": 1,
       "name": "1998·碎尸惨案沉沦",
-      "icon": "🩸",
+      "icon": "blood",
       "color": "#ef4444",
       "badge": "bg-red-500/15 text-red-300 border-red-500/35"
     },
     {
       "id": 2,
       "name": "2016·老年追凶破茧",
-      "icon": "🔍",
+      "icon": "search",
       "color": "#38bdf8",
       "badge": "bg-sky-500/15 text-sky-300 border-sky-500/35"
     }
@@ -1105,7 +1109,7 @@
       ],
       "shortTitle": "沈墨初到桦林入医大",
       "title": "沈墨考入桦林医学院，维多利亚夜总会弹琴谋生",
-      "valueCharge": "- ➔ +",
+      "valueCharge": "- +",
       "totem": "钢琴曲谱",
       "summary": "孤女沈墨考入桦林医学院，为筹措高昂学费与求得人格独立，在维多利亚娱乐城兼职弹奏钢琴。打工青年王阳对其一见倾心，开始频繁出入夜总会展开笨拙而热烈的追求。",
       "quote": "“你弹的那首曲子叫什么名字？真好听。”",
@@ -1127,7 +1131,7 @@
       ],
       "shortTitle": "养父阴魂不散窥视缠",
       "title": "养父沈栋梁尾随至桦林，暗黑梦魇再度笼罩沈墨",
-      "valueCharge": "+ ➔ -",
+      "valueCharge": "+ -",
       "totem": "剪指甲刀",
       "summary": "变态养父沈栋梁追至桦林，以探视为名持续对沈墨实施病态的心理控制与人身纠缠；聋哑弟弟傅卫军在街头录像厅以拳头保护姐姐，埋下反抗血腥暴力的伏笔。",
       "quote": "“墨墨，大爷供你念书，大爷所做的一切都是为了你好。”",
@@ -1150,7 +1154,7 @@
       ],
       "shortTitle": "桦钢落日余晖下岗潮",
       "title": "桦钢效益滑坡下岗风声紧，劳模王响执着捍卫工厂",
-      "valueCharge": "+ ➔ -",
+      "valueCharge": "+ -",
       "totem": "桦钢劳模勋章",
       "summary": "桦钢第一炼钢厂陷入严重亏损，第一批下岗名单即将公布。火车司机王响身为全国劳模，坚信体制与工厂，斥责落榜在家写诗的王阳不务正业，父子代沟深重。",
       "quote": "“你爹这辈子行得端走得正，只要桦钢在一天，就有咱家的饭碗！”",
@@ -1173,7 +1177,7 @@
       ],
       "shortTitle": "巡厂撞破盗窃反遭诬",
       "title": "王响撞破邢三私盗厂资，保卫科长栽赃构陷王阳",
-      "valueCharge": "+ ➔ -",
+      "valueCharge": "+ -",
       "totem": "假枪套",
       "summary": "王响夜巡厂区撞破保卫科长邢三偷运钢材配件，秉公揭发却遭邢三倒打一耙；邢三诬告王阳偷盗厂内物品，王阳愤而离家出走前往维多利亚当服务员。",
       "quote": "“王响，你别给脸不要脸，这桦钢还轮不到你说了算！”",
@@ -1196,7 +1200,7 @@
       ],
       "shortTitle": "龚彪意气风发入桦钢",
       "title": "大学生龚彪分入总务科，追求厂长情人黄丽茹",
-      "valueCharge": "+ ➔ +",
+      "valueCharge": "+ +",
       "totem": "绿油漆保温杯",
       "summary": "统招大学生龚彪意气风发分配到桦钢总务科，拜王响为师。为追求厂花护士黄丽茹，龚彪鞍前马后，不知自己正步入厂长宋玉坤的情感陷阱。",
       "quote": "“姐夫，我是国家统招大学生，前途一片光明，你就瞧好吧！”",
@@ -1219,7 +1223,7 @@
       ],
       "shortTitle": "铁轨相约红毛衣传情",
       "title": "王阳铁轨朗诵现代诗，红毛衣见证二人纯洁相恋",
-      "valueCharge": "- ➔ +",
+      "valueCharge": "- +",
       "totem": "红色毛线衣",
       "summary": "母亲罗美素通宵为王阳织成鲜艳的红色毛线衣，王阳将毛衣转借给沈墨驱寒。二人在铁轨上漫步，王阳为沈墨朗诵诗歌《打个响指吧》，两颗孤独的心紧紧贴在一起。",
       "quote": "“打个响指吧，他说。我们打个共鸣的响指。”",
@@ -1243,7 +1247,7 @@
       ],
       "shortTitle": "港商诈骗暗度陈仓计",
       "title": "假港商卢文仲勾结宋玉坤，殷红夜总会初涉迷局",
-      "valueCharge": "+ ➔ -",
+      "valueCharge": "+ -",
       "totem": "假名片",
       "summary": "假港商卢文仲以投资考察为名勾结厂长宋玉坤侵吞桦钢巨资，在维多利亚夜总会纸醉金迷。陪酒女殷红攀附卢总，同时与沈墨结为闺蜜，暗潮汹涌。",
       "quote": "“在这个世界上，有钱就是大爷，没钱连条狗都不如。”",
@@ -1267,7 +1271,7 @@
       ],
       "shortTitle": "恶念爆发谣言毁名誉",
       "title": "沈栋梁大闹夜总会散布传单，斩断沈墨全部退路",
-      "valueCharge": "+ ➔ --",
+      "valueCharge": "+ --",
       "totem": "诽谤传单",
       "summary": "见沈墨试图挣脱掌控，沈栋梁在夜总会和医学院恶意散播传单毁其清白，逼迫老板解雇沈墨。沈墨的尊严与人生被彻底撕碎，陷入绝境深渊。",
       "quote": "“你以为跑出松城我就找不到你了？你这辈子都休想摆脱我！”",
@@ -1289,7 +1293,7 @@
       ],
       "shortTitle": "闺蜜背叛下药遭凌辱",
       "title": "殷红利欲熏心下药背叛，港商卢文仲施暴摧残沈墨",
-      "valueCharge": "- ➔ ---",
+      "valueCharge": "- ---",
       "totem": "迷药水",
       "summary": "殷红贪图卢文仲许诺的重金与虚幻前途，假借倾诉之名将沈墨骗至宿舍，在啤酒中下迷药。沈墨失去意识后惨遭卢文仲残酷强暴，心灵彻底毁灭。",
       "quote": "“沈墨，别怪我，要怪就怪你命不好，谁让你长得这么干净！”",
@@ -1311,7 +1315,7 @@
       ],
       "shortTitle": "诱杀港商血色绝地击",
       "title": "沈墨诱捕港商手刃仇人，傅卫军王阳协力掩盖",
-      "valueCharge": "-- ➔ +",
+      "valueCharge": "-- +",
       "totem": "录像厅电线",
       "summary": "遭受非人摧残的沈墨伪装顺从将卢文仲诱至出租屋，傅卫军王阳将其制服。卢文仲出言羞辱激怒沈墨，沈墨亲手勒毙卢文仲，三人走上不归路。",
       "quote": "“算了吧？怎么算啊！你告诉我到底该怎么算？！”",
@@ -1334,7 +1338,7 @@
       ],
       "shortTitle": "殷红敲诈反遭杀分尸",
       "title": "殷红贪得无厌勒索巨款，沈墨反杀冷酷分尸肢解",
-      "valueCharge": "+ ➔ --",
+      "valueCharge": "+ --",
       "totem": "手术解剖刀",
       "summary": "殷红察觉卢文仲失踪，上门索要封口费。沈墨对背叛闺蜜彻底绝望，趁其不备挥刀反杀，并在医学院实验室和出租屋卫生间冷酷将其肢解碎尸。",
       "quote": "“你不是喜欢我的钱、我的衣服、我的一切吗？现在全给你。”",
@@ -1358,7 +1362,7 @@
       ],
       "shortTitle": "挥刀断指狸猫换太子",
       "title": "沈墨自断小指伪造假死，顶替殷红身份隐姓埋名",
-      "valueCharge": "-- ➔ +",
+      "valueCharge": "-- +",
       "totem": "残缺断指",
       "summary": "为逃避警方追捕并斩断沈栋梁追索，沈墨在出租屋生生剁下自己带有胎记的第四截小指混入尸块，完成“沈墨已被碎尸”的移花接木，顶替殷红身份证远逃。",
       "quote": "“从今天起，世上再也没有沈墨了，只有殷红。”",
@@ -1381,7 +1385,7 @@
       ],
       "shortTitle": "垃圾碎尸现惊动桦林",
       "title": "桦钢管道惊现碎尸包裹，马德胜立案王响协助",
-      "valueCharge": "+ ➔ -",
+      "valueCharge": "+ -",
       "totem": "碎肢包",
       "summary": "桦钢清洁工在垃圾堆与下水道捞出散碎尸块，全城震恐。刑警队长马德胜挂帅破案，王响为保住下岗名额积极提供线索，两人结成办案搭档。",
       "quote": "“这案子要是破不了，我马德胜对不起这身警服！”",
@@ -1403,7 +1407,7 @@
       ],
       "shortTitle": "权贵施压怒脱刑警服",
       "title": "追查受阻局长勒令封口，马德胜痛殴沈栋梁辞职",
-      "valueCharge": "+ ➔ --",
+      "valueCharge": "+ --",
       "totem": "刑警警徽",
       "summary": "马德胜发现沈栋梁虐待嫌疑并怀疑港商行贿，却遭警局高层严厉弹压要求息事宁人。马德胜暴怒之下当众痛殴沈栋梁，愤然脱掉警服撕碎档案辞职。",
       "quote": "“这警服老子不穿了！但你们记着，天理昭昭，报应不爽！”",
@@ -1425,7 +1429,7 @@
       ],
       "shortTitle": "顶罪被捕守护假死谜",
       "title": "傅卫军故露破绽银行被捕，替姐抗罪无怨无悔",
-      "valueCharge": "-- ➔ -",
+      "valueCharge": "-- -",
       "totem": "助听器",
       "summary": "为掩护沈墨顺利外逃并坐实殷红杀害沈墨的假象，傅卫军故意携带卢文仲存折前往银行取款引来警察，束手就擒替姐姐背负全部杀人分尸罪行。",
       "quote": "（手语）：【快走，姐！永远别回桦林！】",
@@ -1449,7 +1453,7 @@
       ],
       "shortTitle": "凉河投水舍命救爱人",
       "title": "桥头暴雨决裂沈墨跳河，王阳舍命救人不幸溺亡",
-      "valueCharge": "+ ➔ ---",
+      "valueCharge": "+ ---",
       "totem": "小凉河桥",
       "summary": "暴雨夜铁桥头，王阳因不忍抛弃年迈父母而在私奔关头犹豫。沈墨心碎跳下滚滚小凉河，王阳毫不犹豫纵身入水将沈墨推向岸边，自己却力竭沉入河底。",
       "quote": "“王阳！你上来啊！你为什么不抓住我？！”",
@@ -1473,7 +1477,7 @@
       ],
       "shortTitle": "妻子悬梁弃婴挽残生",
       "title": "罗美素自缢王响欲卧轨，铁轨婴儿啼哭重燃生机",
-      "valueCharge": "--- ➔ +",
+      "valueCharge": "--- +",
       "totem": "玉米地弃婴",
       "summary": "罗美素得知王阳溺亡崩溃悬梁自尽，家破人亡的王响绝望卧轨等待火车碾轧。铁轨旁弃婴的微弱啼哭惊醒王响，王响收养孩子起名王北，相依为命苟活。",
       "quote": "“老天爷，你这是给王家留了一条根啊……”",
@@ -1496,7 +1500,7 @@
       ],
       "shortTitle": "套牌旧影重现惊迷雾",
       "title": "龚彪新车被套牌惹大祸，王响惊见十八年前旧影",
-      "valueCharge": "- ➔ +",
+      "valueCharge": "- +",
       "totem": "绿化出租车",
       "summary": "龚彪用私房钱买下的出租车因涉及套牌肇事逃逸被扣押，拉王响帮忙查车。王响在调看监控录像时，震惊发现套牌司机的身形步态竟与当年悬案嫌疑人如出一辙。",
       "quote": "“彪子，这个人不是一般人，我见过他，十八年前我见过他！”",
@@ -1518,7 +1522,7 @@
       ],
       "shortTitle": "医院蹲守车祸漏药瓶",
       "title": "桦林医院围堵套牌司机，搏斗逃逸遗留降糖药瓶",
-      "valueCharge": "+ ➔ -",
+      "valueCharge": "+ -",
       "totem": "异地药瓶",
       "summary": "王响与龚彪顺藤摸瓜在桦林医院蹲守套牌司机，追捕中司机驾驶车辆撞人逃窜。王响在现场搏斗遗落物中寻获一只罕见的处方药瓶，案情锁定就医患者。",
       "quote": "“别跑！你给我站住！你当年到底对王阳做了什么？！”",
@@ -1541,7 +1545,7 @@
       ],
       "shortTitle": "老年探案铁三角结盟",
       "title": "舞厅重聚退休老刑警，老年铁三角重组查悬案",
-      "valueCharge": "- ➔ ++",
+      "valueCharge": "- ++",
       "totem": "拉丁舞服",
       "summary": "王响与龚彪前往老年活动中心找到正沉迷跳拉丁舞的前刑警队长马德胜。沉睡的刑警血脉被旧案重新点燃，三个白发苍苍的老人组成“老年破案团”。",
       "quote": "“十八年了，这口气在我胸口堵了十八年，今天必须把它咽下去！”",
@@ -1565,7 +1569,7 @@
       ],
       "shortTitle": "破落旧街擒获病邢三",
       "title": "顺藤摸瓜围堵套牌黑市，身挂尿袋邢三吐露实情",
-      "valueCharge": "+ ➔ -",
+      "valueCharge": "+ -",
       "totem": "医用透析尿袋",
       "summary": "铁三角查至假车牌黑市源头，将倒卖车牌的前保卫科长邢三按倒在地。昔日横行霸道的邢三如今挂着透析尿袋凄凉苟延，哀求下交代出买车牌女子的形迹。",
       "quote": "“王响，你看看我现在这人不人鬼不鬼的样……车牌是个女的买走的！”",
@@ -1590,7 +1594,7 @@
       ],
       "shortTitle": "病榻推针终结恶罪魁",
       "title": "沈墨潜入病房注射空气，手刃瘫痪养父大仇得报",
-      "valueCharge": "-- ➔ +",
+      "valueCharge": "-- +",
       "totem": "空气注射器",
       "summary": "沈墨潜回桦林，乔装护士潜入医院特护病房。面对中风瘫痪在床的恶魔沈栋梁，沈墨神色冷峻地将注满空气的注射器推入其静脉，彻底终结半生梦魇。",
       "quote": "“大爷，你看，天亮了，我们该算账了。”",
@@ -1612,7 +1616,7 @@
       ],
       "shortTitle": "喜中巨奖车坠河身亡",
       "title": "龚彪和平离婚彩票中奖，狂喜中车祸坠河留微笑",
-      "valueCharge": "++ ➔ ---",
+      "valueCharge": "++ ---",
       "totem": "中奖彩票",
       "summary": "龚彪成全黄丽茹净身出户和平离婚，随手买的彩票竟惊天命中头奖。狂喜兴奋的龚彪在车内大笑时失控撞破护栏坠入冰冷大河，在死亡瞬间释怀微笑。",
       "quote": "“彪子这辈子，该爱的爱了，该乐的乐了，不亏！”",
@@ -1634,7 +1638,7 @@
       ],
       "shortTitle": "脑梗神智归位破天机",
       "title": "老马突发脑梗神志恍惚，奇迹破译断指身份天机",
-      "valueCharge": "-- ➔ +++",
+      "valueCharge": "-- +++",
       "totem": "案情线索板",
       "summary": "马德胜突发大面积脑梗神志模糊，却在病榻前被刑警本能唤醒，抓起粉笔在黑板上疯狂画出关系图：当年被碎尸的绝不是沈墨，而是殷红，沈墨还活着！",
       "quote": "“碎尸……是殷红！沈墨没死！当年那个小指是沈墨自己剁的！”",
@@ -1657,7 +1661,7 @@
       ],
       "shortTitle": "出租密闭真相大白处",
       "title": "沈墨现身对峙老年王响，坦白王阳舍命救人始末",
-      "valueCharge": "-- ➔ ++",
+      "valueCharge": "-- ++",
       "totem": "红色毛线衣碎布",
       "summary": "沈墨劫持王响的出租车驶向郊野，王响捧出王阳的红色毛衣。沈墨泪流满面，亲口讲出当年小凉河上王阳不是杀人犯、而是为了救她而溺亡的全部真相。",
       "quote": "“王叔，王阳不是自杀，也不是杀人犯……他是为了救我才沉下去的。”",
@@ -1680,7 +1684,7 @@
       ],
       "shortTitle": "玉米地呼喊别回头看",
       "title": "初雪降临桦林罪愆终结，王响穿透时空呼喊别回头",
-      "valueCharge": "+ ➔ +++",
+      "valueCharge": "+ +++",
       "totem": "玉米地蒸汽火车",
       "summary": "沈墨伏法，漫长如严冬的秋季终于迎来初雪。老年王响在金色的玉米地边缘，目送1997年意气风发开着火车的年轻王响，跨越二十年时空高喊“往前看，别回头！”",
       "quote": "“往前看！别回头！往前看啊——！”",
@@ -1695,7 +1699,7 @@
       "name": "王响",
       "en": "Wang Xiang",
       "faction": "桦钢老劳模 / 执念追凶者",
-      "arc": "劳模荣光 (+) ➔ 痛失爱子与家破人亡 (--) ➔ 执念十八载 ➔ 破茧释怀向前看 (++)",
+      "arc": "劳模荣光 (+) 痛失爱子与家破人亡 (--) 执念十八载 破茧释怀向前看 (++)",
       "totem": "玉米地蒸汽火车 / 红色毛线衣",
       "tags": [
         "全国劳模",
@@ -1718,7 +1722,7 @@
       "name": "龚彪",
       "en": "Gong Biao",
       "faction": "九十年代大学生 / 倒霉乐天派",
-      "arc": "天之骄子意气风发 (+) ➔ 背锅下岗与婚姻蹉跎 (-) ➔ 彩票中奖车坠河释怀大笑 (++)",
+      "arc": "天之骄子意气风发 (+) 背锅下岗与婚姻蹉跎 (-) 彩票中奖车坠河释怀大笑 (++)",
       "totem": "绿化出租车 / 保温杯",
       "tags": [
         "统招大学生",
@@ -1738,7 +1742,7 @@
       "name": "马德胜",
       "en": "Ma Desheng",
       "faction": "前刑警队长 / 执着神探",
-      "arc": "铁面神探风光正盛 (+) ➔ 办案受阻怒脱警服 (--) ➔ 脑梗爆发神智归位破悬案 (++)",
+      "arc": "铁面神探风光正盛 (+) 办案受阻怒脱警服 (--) 脑梗爆发神智归位破悬案 (++)",
       "totem": "刑警警徽 / 拉丁舞服",
       "tags": [
         "桦林神探",
@@ -1760,7 +1764,7 @@
       "name": "王阳",
       "en": "Wang Yang",
       "faction": "桦钢子弟 / 青年诗人",
-      "arc": "迷茫叛逆文艺青年 (+) ➔ 卷入罪恶深渊绝望挣扎 (-) ➔ 舍命跳河救赎沈墨溺亡 (++)",
+      "arc": "迷茫叛逆文艺青年 (+) 卷入罪恶深渊绝望挣扎 (-) 舍命跳河救赎沈墨溺亡 (++)",
       "totem": "录音机 / 红色毛线衣 / 诗集《漫长的》",
       "tags": [
         "纯情诗人",
@@ -1782,7 +1786,7 @@
       "name": "沈墨",
       "en": "Shen Mo",
       "faction": "医学生 / 喋血复仇者 / 幸存幽灵",
-      "arc": "清冷孤女渴望阳光 (+) ➔ 屡遭摧残化身血色修罗 (---) ➔ 隐匿廿载手刃宿怨终局伏法 (++)",
+      "arc": "清冷孤女渴望阳光 (+) 屡遭摧残化身血色修罗 (---) 隐匿廿载手刃宿怨终局伏法 (++)",
       "totem": "残缺断指 / 钢琴 / 红色毛线衣",
       "tags": [
         "复仇夜叉",
@@ -1805,7 +1809,7 @@
       "name": "傅卫军",
       "en": "Fu Weijun",
       "faction": "聋哑混混 / 录像厅老板",
-      "arc": "草莽狠戾护姐狂魔 (+) ➔ 协助姐姐分尸灭迹 (-) ➔ 顶包入狱病死囹圄守护秘密 (++)",
+      "arc": "草莽狠戾护姐狂魔 (+) 协助姐姐分尸灭迹 (-) 顶包入狱病死囹圄守护秘密 (++)",
       "totem": "助听器 / 录音带 / 灭火器",
       "tags": [
         "无声守护",
@@ -1826,7 +1830,7 @@
       "name": "殷红",
       "en": "Yin Hong",
       "faction": "夜总会陪酒女 / 背叛牺牲者",
-      "arc": "风尘求存渴望上岸 (+) ➔ 嫉妒作祟下药背叛 (--) ➔ 贪婪索贿反遭肢解碎尸 (---)",
+      "arc": "风尘求存渴望上岸 (+) 嫉妒作祟下药背叛 (--) 贪婪索贿反遭肢解碎尸 (---)",
       "totem": "迷药水 / 廉价发卡",
       "tags": [
         "风尘堕落",
@@ -1846,7 +1850,7 @@
       "name": "邢三",
       "en": "Xing San",
       "faction": "原保卫科长 / 倒卖黑市假牌者",
-      "arc": "狐假虎威作威作福 (+) ➔ 贼喊捉贼陷害王阳 (-) ➔ 身挂尿袋重病苟延残喘 (--) ",
+      "arc": "狐假虎威作威作福 (+) 贼喊捉贼陷害王阳 (-) 身挂尿袋重病苟延残喘 (--)",
       "totem": "假枪套 / 医用透析尿袋",
       "tags": [
         "厂区恶霸",
@@ -1867,7 +1871,7 @@
       "name": "沈栋梁",
       "en": "Shen Dongliang",
       "faction": "禽兽养父 / 桦钢职工 / 恶之源头",
-      "arc": "道貌岸然变态恶魔 (--) ➔ 阴魂不散毁人一生 (---) ➔ 病榻瘫痪被推空气针暴毙 (---)",
+      "arc": "道貌岸然变态恶魔 (--) 阴魂不散毁人一生 (---) 病榻瘫痪被推空气针暴毙 (---)",
       "totem": "剪指甲刀 / 轮椅 / 镇静剂",
       "tags": [
         "禽兽养父",
@@ -1887,7 +1891,7 @@
       "name": "罗美素",
       "en": "Luo Meisu",
       "faction": "传统母亲 / 桦钢家属",
-      "arc": "慈祥操劳传统母亲 (+) ➔ 忧心儿子前途 (-) ➔ 闻讯丧子绝望上吊自尽 (---)",
+      "arc": "慈祥操劳传统母亲 (+) 忧心儿子前途 (-) 闻讯丧子绝望上吊自尽 (---)",
       "totem": "红色毛线球 / 药罐子",
       "tags": [
         "慈爱母亲",
@@ -1915,6 +1919,19 @@
     // 0. NOBLE VECTOR SVG ICON REGISTRY (100% PURE SVG, ZERO EMOJI)
     // ============================================================================
     const SVG_ICONS = {
+      'microscope': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M9 14v-2a6 6 0 0 1 12 0"/><path d="m14 14 2.5 2.5"/><path d="M7 3h4"/><path d="M9 3v5"/></svg>`,
+      'landmark': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M3 21h18"/><path d="M4 10h16"/><path d="M5 10 12 4l7 6"/><path d="M6 10v8"/><path d="M10 10v8"/><path d="M14 10v8"/><path d="M18 10v8"/></svg>`,
+      'balance': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M12 3v18"/><path d="M5 7h14"/><path d="m5 7-3 6h6L5 7Z"/><path d="m19 7-3 6h6l-3-6Z"/><path d="M8 21h8"/></svg>`,
+      'ruler': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m3 16 13-13 5 5L8 21l-5-5Z"/><path d="m9 10 2 2"/><path d="m12 7 2 2"/><path d="m6 13 2 2"/></svg>`,
+      'galaxy': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="12" r="3"/><path d="M12 2c5.5 2.5 8 6 8 10s-2.5 7.5-8 10c-5.5-2.5-8-6-8-10s2.5-7.5 8-10Z"/><path d="M2 12h20"/></svg>`,
+      'rocket': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.7-2-.7-3-.2Z"/><path d="m12 15-3-3c1-4 4-7 9-8 1 5-2 9-6 11l-3-3Z"/><circle cx="15" cy="9" r="1.5"/><path d="m9 15-2 2"/><path d="m6 18 2-2"/></svg>`,
+      'dove': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 5c-2 0-3.5 1-4.5 2.5C14 10 11 11 8 11c-2 0-3.5-.6-5-1.5 1 3 3.5 5 7 5.5l-2 4"/><path d="M8 11c0-4 3-7 7-7 2 0 3.5 1 5 1-1 1.5-1 3 0 4-1.5 4-5 6-9 6"/></svg>`,
+      'leaf': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 4C10 4 4 8 4 15c0 3 2 5 5 5 7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/></svg>`,
+      'pickaxe': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 20 14 10"/><path d="M13 4c5 0 8 2 9 5-4-2-7-2-11-1-3 1-5 1-7 0 2-2 5-3 9-4Z"/></svg>`,
+      'lock': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`,
+      'parent': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="9" cy="6" r="3"/><circle cx="17" cy="8" r="2"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="m16 14 4-3 2 3"/></svg>`,
+      'partner': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M14 19a5 5 0 0 1 5-5h1a5 5 0 0 1 2 5v2"/><path d="m10 14 2-2 2 2"/></svg>`,
+      'child': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="12" cy="6" r="3"/><path d="M6 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M12 14v4"/><path d="M9 16h6"/></svg>`,
       'companion': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 2v20"/><path d="M10 7h6"/><path d="M10 11h6"/></svg>`,
       'dossier': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/><path d="M4 20h16"/></svg>`,
       'analytics': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
@@ -1962,6 +1979,47 @@
       return `<span class="inline-flex items-center justify-center shrink-0 ${extraClass}" style="${extraStyle}">${svg}</span>`;
     }
 
+    function getRelationLabel(relType) {
+      const labels = {
+        parents: '父母',
+        parent: '父母',
+        partners: '伴侣',
+        partner: '伴侣',
+        spouse: '伴侣',
+        children: '子女',
+        child: '子女',
+        others: '其他关联',
+        other: '其他关联',
+        siblings: '兄弟姐妹',
+        sibling: '兄弟姐妹'
+      };
+      return labels[String(relType || '').toLowerCase()] || '相关人物';
+    }
+
+    function getRelationIcon(relType) {
+      const key = String(relType || '').toLowerCase();
+      if (key === 'parents' || key === 'parent') return 'parent';
+      if (key === 'partners' || key === 'partner' || key === 'spouse') return 'partner';
+      if (key === 'children' || key === 'child') return 'child';
+      if (key === 'siblings' || key === 'sibling') return 'users';
+      return 'info';
+    }
+
+    function renderBilingualTitle(title, subtitle) {
+      const cleanTitle = String(title || '').trim();
+      const cleanSubtitle = String(subtitle || '').trim().replace(/^[（(]|[）)]$/g, '').trim();
+      const hasLatin = /[A-Za-z]/.test(cleanSubtitle);
+      if (!cleanSubtitle || !hasLatin) {
+        return `<span class="block">${cleanTitle}</span>`;
+      }
+      return `
+        <span class="block">
+          <span class="block">${cleanTitle}</span>
+          <span class="block text-xs font-cinzel font-normal text-gold/80 leading-snug mt-1">${cleanSubtitle}</span>
+        </span>
+      `;
+    }
+
     function parseTotemOrSymbol(rawStr) {
       if (!rawStr) return { key: 'info', text: '' };
       let key = 'info';
@@ -1977,11 +2035,18 @@
       else if (rawStr.includes('火') || rawStr.includes('炎') || rawStr.includes('枪')) key = 'flame';
       else if (rawStr.includes('王') || rawStr.includes('皇') || rawStr.includes('冠')) key = 'crown';
       else if (rawStr.includes('血') || rawStr.includes('亡魂') || rawStr.includes('鬼魂') || rawStr.includes('死')) key = 'blood';
+      else if (rawStr.includes('防护') || rawStr.includes('盾')) key = 'shield';
+      else if (rawStr.includes('观察') || rawStr.includes('凝视')) key = 'eye';
+      else if (rawStr.includes('远征') || rawStr.includes('宇宙') || rawStr.includes('星空')) key = 'galaxy';
+      else if (rawStr.includes('飞升') || rawStr.includes('飞船') || rawStr.includes('火箭')) key = 'rocket';
+      else if (rawStr.includes('希望') || rawStr.includes('鸽')) key = 'dove';
+      else if (rawStr.includes('落叶') || rawStr.includes('秋天')) key = 'leaf';
+      else if (rawStr.includes('挖掘') || rawStr.includes('矿') || rawStr.includes('镐')) key = 'pickaxe';
       else if (rawStr.includes('星') || rawStr.includes('光') || rawStr.includes('眼')) key = 'sparkles';
       else if (rawStr.includes('十字') || rawStr.includes('圣')) key = 'cross';
       else if (rawStr.includes('时间') || rawStr.includes('表') || rawStr.includes('钟')) key = 'clock';
 
-      const cleanText = rawStr.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]/g, '').trim();
+      const cleanText = rawStr.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]|\uFE0F/g, '').trim();
       return { key, text: cleanText };
     }
 
@@ -2166,7 +2231,7 @@
               }
             ],
             proseStory: summaries.slice(0, 320) || '本卷汇聚了关键历史转折与人物命运激荡，不可逆的因果脉络在此深刻展开。',
-            valueChargeShift: firstNode.valueCharge || '+ ➔ -',
+            valueChargeShift: firstNode.valueCharge || '+ → -',
             activeThemes: ['theme_core'],
             keyQuote: firstNode.quote || '',
             hooks: [],
@@ -2211,7 +2276,7 @@
           perspectiveAndVoice: '多视点交错聚焦与全知叙述有机结合，既保持了局部场景的情感亲和力，又赋予整体史诗般的冷峻纵深。',
           symbolicNetwork: [
             {
-              totem: '📜 命运羊皮卷',
+                totem: '命运羊皮卷',
               literalMeaning: '贯穿事件的关键信物与记录',
               symbolicMeaning: '时间长河中不可磨灭的因果律动与历史见证'
             }
@@ -2402,7 +2467,7 @@
             <div class="p-4 rounded-xl bg-gold/10 border border-gold/30">
               <div class="text-[10px] font-mono text-gold uppercase tracking-wider mb-1 flex items-center justify-between">
                 <span>麦基核心控制观念</span>
-                ${isDossierMasked ? '<span class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px]">🛡️ 防剧透保护中</span>' : ''}
+                ${isDossierMasked ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px]">${getIcon('shield', 'w-3 h-3')} 防剧透保护中</span>` : ''}
               </div>
               <p class="font-serif text-sm text-parchment leading-relaxed mb-2 font-bold ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
                 “${dossier.controllingIdea.statement}”
@@ -2410,7 +2475,7 @@
               ${isDossierMasked ? `
                 <div class="p-2 mb-2 rounded bg-black/40 border border-gold/30 text-center">
                   <button onclick="unlockDossierSpoiler()" class="px-3 py-1 rounded-lg bg-gold/25 hover:bg-gold/35 text-gold text-xs font-serif transition">
-                    👁️ 解除终局遮罩查看控制观念
+                    ${getIcon('eye', 'w-3.5 h-3.5')} 解除终局遮罩查看控制观念
                   </button>
                 </div>
               ` : ''}
@@ -2429,12 +2494,12 @@
                 <span>全书宏观高层梗概 (Summary LOD 1 · 2分钟速览)</span>
                 <span class="text-gold">500字总览</span>
               </div>
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6 whitespace-pre-line ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed whitespace-pre-line ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
                 ${dossier.masterSynopsis}
               </p>
               ${isDossierMasked ? `
                 <div class="absolute inset-0 z-10 backdrop-blur-sm bg-obsidian-deep/75 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
-                  <span class="text-gold text-base mb-1">🛡️ 全书大纲防剧透保护</span>
+                  <span class="flex items-center justify-center gap-1.5 text-gold text-base mb-1">${getIcon('shield', 'w-4 h-4')} 全书大纲防剧透保护</span>
                   <p class="text-[10px] font-mono text-slate-300 mb-2">当前设定进度为第 ${state.spoilerChapter} 章，全书大纲已折叠终局转折</p>
                   <button onclick="unlockDossierSpoiler()" class="px-3 py-1 rounded-lg bg-gold/25 hover:bg-gold/35 text-gold text-xs font-serif border border-gold/40 transition">
                     解除剧透保护查看梗概
@@ -2486,8 +2551,8 @@
               <span>共 ${volumeMap.size} 个宏观叙事单元</span>
             </div>
             ${Array.from(volumeMap.entries()).map(([volName, volChaps], idx) => {
-              const startVal = volChaps[0]?.valueChargeShift?.split('➔')[0]?.trim() || '+';
-              const endVal = volChaps[volChaps.length - 1]?.valueChargeShift?.split('➔')[1]?.trim() || '-';
+              const startVal = volChaps[0]?.valueChargeShift?.split('->')[0]?.trim() || '+';
+              const endVal = volChaps[volChaps.length - 1]?.valueChargeShift?.split('->')[1]?.trim() || '-';
               const allNodeIds = volChaps.flatMap(c => c.nodeIds || []);
               const isVolMasked = state.spoilerChapter !== null && !state.dossierSpoilerUnlocked && (volChaps[0]?.chapterIndex || 0) > state.spoilerChapter;
               const firstChapId = volChaps[0]?.id;
@@ -2495,7 +2560,7 @@
                 <div class="relative p-4 rounded-xl bg-obsidian-surface/90 border border-white/10 hover:border-gold/30 transition shadow-sm space-y-3">
                   ${isVolMasked ? `
                     <div class="absolute inset-0 z-20 backdrop-blur-md bg-obsidian-deep/85 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
-                      <span class="text-gold text-base mb-1">🛡️</span>
+                      <span class="text-gold text-base mb-1">${getIcon('shield', 'w-5 h-5')}</span>
                       <p class="font-serif text-xs text-amber-200 font-bold mb-1">${volName} · 篇章剧透防护</p>
                       <p class="text-[10px] font-mono text-slate-400 mb-2">包含第 ${volChaps[0]?.chapterIndex} 至 ${volChaps[volChaps.length - 1]?.chapterIndex} 章剧情</p>
                       <button onclick="unlockDossierSpoiler()"
@@ -2512,7 +2577,7 @@
                       <h4 class="font-serif font-black text-sm text-parchment mt-1">${volName}</h4>
                     </div>
                     <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30 text-[11px] font-mono">
-                      极性流变: ${startVal} ➔ ${endVal}
+                      极性流变: ${startVal} -> ${endVal}
                     </span>
                   </div>
 
@@ -2527,12 +2592,12 @@
                     <div class="flex items-center gap-1.5">
                       <button onclick="setCompanionLOD(3); openChapterCompanionAndFocus('${firstChapId}')"
                               class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-serif transition">
-                        📖 展开本卷
+                        ${getIcon('book', 'w-3 h-3')} 展开本卷
                       </button>
                       ${allNodeIds.length > 0 ? `
                         <button onclick="focusAndPulseNode('${allNodeIds[0]}')"
                                 class="px-2 py-1 rounded bg-gold/15 hover:bg-gold/25 text-gold text-xs font-serif transition flex items-center gap-1">
-                          <span>✨ 飞渡首节点</span>
+                          <span class="flex items-center gap-1">${getIcon('sparkles', 'w-3 h-3')} 飞渡首节点</span>
                         </button>
                       ` : ''}
                     </div>
@@ -2558,7 +2623,7 @@
                 <div id="companion-chap-${ch.id}" class="relative p-4 rounded-xl bg-obsidian-surface/90 border border-white/10 hover:border-gold/30 transition-all space-y-3">
                   ${isMasked ? `
                     <div class="absolute inset-0 z-20 backdrop-blur-md bg-obsidian-deep/85 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
-                      <span class="text-gold text-base mb-1">🛡️</span>
+                      <span class="text-gold text-base mb-1">${getIcon('shield', 'w-5 h-5')}</span>
                       <p class="font-serif text-xs text-amber-200 font-bold mb-1">第 ${ch.chapterIndex} 章 · 剧情剧透防护</p>
                       <p class="text-[10px] font-mono text-slate-400 mb-2">当前设定阅读进度为第 ${state.spoilerChapter} 章</p>
                       <button onclick="unlockSingleChapter('${ch.id}')"
@@ -2588,13 +2653,13 @@
                     <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
                       ${ch.chronotopes.map(ct => `
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
-                          <span class="text-gold">🕒</span> ${ct.timeSpan}
+                          <span class="text-gold">${getIcon('clock', 'w-3 h-3')}</span> ${ct.timeSpan}
                         </span>
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
-                          <span class="text-emerald-400">📍</span> ${ct.spatialAnchor}
+                          <span class="text-emerald-400">${getIcon('map-pin', 'w-3 h-3')}</span> ${ct.spatialAnchor}
                         </span>
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
-                          <span class="text-purple-400">👁️</span> ${ct.focalization}
+                          <span class="text-purple-400">${getIcon('eye', 'w-3 h-3')}</span> ${ct.focalization}
                         </span>
                       `).join('')}
                     </div>
@@ -2603,7 +2668,7 @@
                   <!-- Content: Prose or Beat Mode -->
                   ${state.companionMode === 'prose' ? `
                     <div class="space-y-2">
-                      <p class="font-serif text-xs md:text-sm text-parchment/95 leading-relaxed indent-6 whitespace-pre-line">
+                      <p class="font-serif text-xs md:text-sm text-parchment/95 leading-relaxed whitespace-pre-line">
                         ${ch.proseStory}
                       </p>
                       ${ch.keyQuote ? `
@@ -2652,7 +2717,7 @@
                     ${ch.nodeIds && ch.nodeIds.length > 0 ? `
                       <button onclick="focusAndPulseNode('${ch.nodeIds[0]}')"
                               class="px-2 py-1 rounded bg-gold/15 hover:bg-gold/25 text-gold text-xs font-serif transition flex items-center gap-1 shrink-0">
-                        <span>✨ 飞渡聚焦节点</span>
+                        <span class="flex items-center gap-1">${getIcon('sparkles', 'w-3 h-3')} 飞渡聚焦节点</span>
                       </button>
                     ` : ''}
                   </div>
@@ -2719,7 +2784,7 @@
           statementEl.innerHTML = `
             <span class="filter blur-sm select-none opacity-50">“${dossier.controllingIdea.statement}”</span>
             <button onclick="unlockDossierSpoiler()" class="ml-2 text-xs px-2.5 py-0.5 rounded bg-gold/25 text-gold border border-gold/40 hover:bg-gold/35 font-serif font-normal">
-              👁️ 解除终局遮罩
+              ${getIcon('eye', 'w-3.5 h-3.5')} 解除终局遮罩
             </button>
           `;
         } else {
@@ -2731,7 +2796,7 @@
           <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/30 text-xs font-mono">
             ${dossier.controllingIdea.coreValue}
           </span>
-          ${isSpoilerProtected ? '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono">🛡️ 终局解析折叠中</span>' : ''}
+          ${isSpoilerProtected ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono">${getIcon('shield', 'w-3 h-3')} 终局解析折叠中</span>` : ''}
         `;
       }
 
@@ -2742,10 +2807,9 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10">
               <h4 class="font-serif font-black text-base text-parchment mb-2 flex items-center gap-2">
-                <span>🏛️ 时代场域与创作前构</span>
-                <span class="text-xs font-mono text-gold/80">(Paul Ricoeur Mimesis 1 & Historical Context)</span>
+                ${renderBilingualTitle('时代场域与创作前构', 'Paul Ricoeur Mimesis 1 & Historical Context')}
               </h4>
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed">
                 ${dossier.historicalContext}
               </p>
             </div>
@@ -2756,12 +2820,11 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10">
               <h4 class="font-serif font-black text-base text-parchment mb-2 flex items-center gap-2">
-                <span>⚖️ 终极冲突与罗伯特·麦基控制观念</span>
-                <span class="text-xs font-mono text-gold/80">(Controlling Idea & Dialectical Matrix)</span>
+                ${renderBilingualTitle('终极冲突与罗伯特·麦基控制观念', 'Controlling Idea & Dialectical Matrix')}
               </h4>
               ${isSpoilerProtected ? `
                 <div class="p-2.5 mb-3 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between">
-                  <span>🛡️ 防剧透保护中：已折叠涉及后文大结局与终极控制观念的推导细节</span>
+                  <span class="flex items-center gap-1.5">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中：已折叠涉及后文大结局与终极控制观念的推导细节</span>
                   <button onclick="unlockDossierSpoiler()" class="px-2.5 py-0.5 rounded bg-gold/25 hover:bg-gold/35 text-gold font-bold">解除遮罩</button>
                 </div>
               ` : ''}
@@ -2800,8 +2863,7 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10 space-y-3">
               <h4 class="font-serif font-black text-base text-parchment flex items-center gap-2">
-                <span>📐 叙事构形与形式诗学</span>
-                <span class="text-xs font-mono text-gold/80">(Poetics, Structure & Barthes S/Z Codes)</span>
+                ${renderBilingualTitle('叙事构形与形式诗学', 'Poetics, Structure & Barthes S/Z Codes')}
               </h4>
               <div class="text-xs md:text-sm text-parchment/90 space-y-2">
                 <div><strong>时空拓扑架构原由：</strong> ${poetics.structureRationale || 'N/A'}</div>
@@ -2812,7 +2874,10 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 ${(poetics.symbolicNetwork || []).map(sym => `
                   <div class="p-3 rounded-lg bg-black/40 border border-white/5 space-y-1">
-                    <div class="font-serif font-bold text-xs text-gold">${sym.totem}</div>
+                    <div class="flex items-center gap-1.5 font-serif font-bold text-xs text-gold">
+                      ${getIcon(parseTotemOrSymbol(sym.totem).key, 'w-3.5 h-3.5')}
+                      <span>${parseTotemOrSymbol(sym.totem).text || '象征信物'}</span>
+                    </div>
                     <div class="text-[11px] text-slate-300"><strong>表层指代：</strong>${sym.literalMeaning}</div>
                     <div class="text-[11px] text-amber-200/90"><strong>深层隐喻：</strong>${sym.symbolicMeaning}</div>
                   </div>
@@ -2826,16 +2891,15 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10">
               <h4 class="font-serif font-black text-base text-parchment mb-2 flex items-center gap-2">
-                <span>🌌 人物星系与心理深渊</span>
-                <span class="text-xs font-mono text-gold/80">(Character Constellations & Frye Archetypes)</span>
+                ${renderBilingualTitle('人物星系与心理深渊', 'Character Constellations & Frye Archetypes')}
               </h4>
               ${isSpoilerProtected ? `
                 <div class="p-2.5 mb-3 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between">
-                  <span>🛡️ 防剧透保护中：包含核心人物的终局命运与弧光归宿分析</span>
+                  <span class="flex items-center gap-1.5">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中：包含核心人物的终局命运与弧光归宿分析</span>
                   <button onclick="unlockDossierSpoiler()" class="px-2.5 py-0.5 rounded bg-gold/25 hover:bg-gold/35 text-gold font-bold">解除遮罩</button>
                 </div>
               ` : ''}
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed">
                 ${dossier.archetypalConstellation}
               </p>
             </div>
@@ -2848,16 +2912,15 @@
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-obsidian-card border border-white/10 space-y-3">
               <h4 class="font-serif font-black text-base text-parchment flex items-center gap-2">
-                <span>🧭 当代回响与读者导引指南</span>
-                <span class="text-xs font-mono text-gold/80">(Refiguration, Mimesis 3 & Field Guide)</span>
+                ${renderBilingualTitle('当代回响与读者导引指南', 'Refiguration, Mimesis 3 & Field Guide')}
               </h4>
               ${isSpoilerProtected ? `
                 <div class="p-2.5 mb-1 rounded-lg bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs flex items-center justify-between">
-                  <span>🛡️ 防剧透保护中：阅读避坑指南可能包含后文重大结局提示</span>
+                  <span class="flex items-center gap-1.5">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中：阅读避坑指南可能包含后文重大结局提示</span>
                   <button onclick="unlockDossierSpoiler()" class="px-2.5 py-0.5 rounded bg-gold/25 hover:bg-gold/35 text-gold font-bold">解除遮罩</button>
                 </div>
               ` : ''}
-              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed indent-6">
+              <p class="font-serif text-xs md:text-sm text-parchment/90 leading-relaxed">
                 ${dossier.contemporaryValue}
               </p>
 
@@ -2912,8 +2975,8 @@
       const tooltip = document.getElementById('analytics-tooltip');
       if (!tooltip) return;
       tooltip.innerHTML = `
-        <div class="font-bold text-purple-200">🔗 跨章伏笔张力弦</div>
-        <div class="text-[10px] text-slate-300 mt-0.5"><span class="text-amber-400">埋下:</span> ${setupTitle} ➔ <span class="text-emerald-400">回收:</span> ${payoffTitle}</div>
+        <div class="flex items-center gap-1.5 font-bold text-purple-200">${getIcon('convergence', 'w-3.5 h-3.5')}<span>跨章伏笔张力弦</span></div>
+        <div class="text-[10px] text-slate-300 mt-0.5"><span class="text-amber-400">埋下:</span> ${setupTitle} -> <span class="text-emerald-400">回收:</span> ${payoffTitle}</div>
         <div class="text-[10px] text-slate-400 mt-0.5">${desc}</div>
       `;
       tooltip.classList.remove('hidden');
@@ -2960,8 +3023,8 @@
 
       const parseValueScore = (vStr) => {
         if (!vStr) return 0;
-        if (vStr.includes('➔')) {
-          const parts = vStr.split('➔');
+        if (vStr.includes('->')) {
+          const parts = vStr.split('->');
           return parseSingleVal(parts[parts.length - 1].trim());
         }
         if (vStr.includes('->')) {
@@ -3867,7 +3930,7 @@
         chapJumpContainer.style.display = 'block';
         const label = document.getElementById('pop-jump-chapter-label');
         if (label) {
-          label.innerText = targetChapId ? `📖 查看所属章节散文伴读 (${targetChapId})` : '📖 打开章节流光伴读';
+          label.innerText = targetChapId ? `查看所属章节散文伴读 (${targetChapId})` : '打开章节流光伴读';
         }
       }
       
@@ -3908,7 +3971,7 @@
         if (isThisNodeMasked) {
           sumEl.innerHTML = `
             <div class="p-2 mb-2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-200 text-[11px] font-mono flex items-center gap-1.5">
-              <span>🛡️ 防剧透保护中 (第 ${state.spoilerChapter} 章后节点)</span>
+              <span class="flex items-center gap-1">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中 (第 ${state.spoilerChapter} 章后节点)</span>
             </div>
             <div class="text-slate-300">${node.summary}</div>
           `;
@@ -4094,10 +4157,11 @@
       if (c.relations && typeof c.relations === 'object') {
         relsContainer.innerHTML = Object.entries(c.relations).map(([relType, relTarget]) => {
           const targetName = Array.isArray(relTarget) ? relTarget.map(tid => CHARACTERS[tid]?.name || tid).join(', ') : (CHARACTERS[relTarget]?.name || relTarget);
+          const relLabel = getRelationLabel(relType);
           return `
             <div class="p-2 rounded bg-white/5 border border-white/5 flex items-center justify-between">
-              <span class="text-slate-400">${relType}</span>
-              <span class="text-parchment font-serif font-medium truncate max-w-[140px]">${targetName}</span>
+              <span class="flex items-center gap-1.5 text-slate-400">${getIcon(getRelationIcon(relType), 'w-3.5 h-3.5')} ${relLabel}</span>
+              <span class="text-parchment font-serif font-medium truncate max-w-[180px]">${targetName}</span>
             </div>
           `;
         }).join('');
@@ -4468,6 +4532,13 @@
       setIcon('icon-side-tab-companion', 'companion');
       setIcon('icon-side-tab-dossier', 'dossier');
       setIcon('icon-side-tab-character', 'users');
+      setIcon('icon-mode-prose', 'book');
+      setIcon('icon-mode-beat', 'search');
+      setIcon('icon-tab-dim1', 'tree-chestnut');
+      setIcon('icon-tab-dim2', 'layers');
+      setIcon('icon-tab-dim3', 'compass');
+      setIcon('icon-tab-dim4', 'users');
+      setIcon('icon-tab-dim5', 'map-pin');
       setIcon('icon-right-sidebar-close', 'close');
       setIcon('icon-shield-btn', 'shield');
       setIcon('icon-analytics-title', 'analytics');
