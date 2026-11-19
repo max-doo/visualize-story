@@ -19,6 +19,7 @@ for _stream in (sys.stdout, sys.stderr):
 from validate_storyline import validate_dataset, validate_file
 from build_storyline import build_storyline_html
 from parse_ledger import parse_plot_ledger_markdown
+from background_presets import DEFAULT_BACKGROUND_PRESET, VALID_BACKGROUND_PRESETS
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 
@@ -66,6 +67,7 @@ def cmd_init(args):
         "subtitle": args.subtitle or "竖向多轨交叉叙事图鉴",
         "topologyType": topology,
         "defaultChronology": "fabula",
+        "background": {"preset": getattr(args, "background", None) or DEFAULT_BACKGROUND_PRESET},
         "tracks": tracks,
         "eras": [
             {"roman": "Ⅰ", "name": "初章纪元", "sub": "幕起篇"},
@@ -452,7 +454,7 @@ def cmd_import_ledger(args):
     print(f"✅ Successfully converted ledger '{ledger_path}' to JSON '{out_path}'!")
     print(f"   Parsed {len(dataset['nodes'])} nodes, {len(dataset['characters'])} characters, {len(dataset['eras'])} eras.")
     if base:
-        kept = [k for k in ('id', 'topologyType', 'subtitle', 'chapters', 'bookDossier') if k in dataset]
+        kept = [k for k in ('id', 'topologyType', 'subtitle', 'background', 'chapters', 'bookDossier') if k in dataset]
         print(f"   Preserved from existing dataset: {', '.join(kept)}")
 
 def cmd_validate(args):
@@ -480,7 +482,8 @@ def cmd_build(args):
             skip_validation=args.skip_validation,
             story_name=getattr(args, 'story_name', None),
             update_dashboard_flag=not getattr(args, 'no_dashboard', False),
-            strict=getattr(args, 'strict', False)
+            strict=getattr(args, 'strict', False),
+            background_preset=getattr(args, 'background', None),
         )
     except (ValueError, FileNotFoundError) as exc:
         print(f"❌ Build failed: {exc}")
@@ -504,6 +507,7 @@ def main():
     p_init.add_argument("--subtitle", "-s", default="", help="Subtitle")
     p_init.add_argument("--id", default="story_01", help="Unique project id")
     p_init.add_argument("--topology", choices=["dual-helix", "orthogonal", "git-polyphony", "layered-spacetime"], default="orthogonal", help="Narrative topology model")
+    p_init.add_argument("--background", choices=VALID_BACKGROUND_PRESETS, default=DEFAULT_BACKGROUND_PRESET, help="Page background preset")
 
     # add-track
     p_track = subparsers.add_parser("add-track", help="Add or update a track in story dataset")
@@ -609,6 +613,7 @@ def main():
     p_bld.add_argument("--skip-validation", action="store_true", help="Skip schema validation")
     p_bld.add_argument("--strict", action="store_true", help="Enforce strict SOP V3.1 presence of chapters and bookDossier")
     p_bld.add_argument("--no-dashboard", action="store_true", help="Skip auto-updating storylines/index.html dashboard")
+    p_bld.add_argument("--background", choices=VALID_BACKGROUND_PRESETS, default=None, help="Override the story background preset")
 
     # dashboard
     p_dash = subparsers.add_parser("dashboard", help="Generate or refresh storylines homepage dashboard (index.html)")

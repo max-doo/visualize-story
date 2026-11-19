@@ -2,6 +2,9 @@
   "id": "shawshank",
   "title": "《肖申克的救赎》",
   "subtitle": "双螺旋叙事图鉴：高墙牢狱求生与永恒精神希望救赎 (1947–1966)",
+  "background": {
+    "preset": "redemption"
+  },
   "topologyType": "dual-helix",
   "defaultChronology": "fabula",
   "tracks": [

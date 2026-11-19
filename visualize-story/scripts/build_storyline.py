@@ -18,6 +18,12 @@ import json
 import argparse
 from pathlib import Path
 from validate_storyline import validate_dataset
+from background_presets import (
+    DEFAULT_BACKGROUND_PRESET,
+    VALID_BACKGROUND_PRESETS,
+    resolve_background_preset,
+    runtime_preset_payload,
+)
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_TEMPLATE_PATH = SCRIPT_DIR.parent / 'assets' / 'template.html'
@@ -129,7 +135,16 @@ def resolve_output_path(data_or_path, dataset, output_path=None, story_name=None
 
     return final_path.resolve(), story_name
 
-def build_storyline_html(data_or_path, output_path=None, template_path=None, skip_validation=False, story_name=None, update_dashboard_flag=True, strict=False):
+def build_storyline_html(
+    data_or_path,
+    output_path=None,
+    template_path=None,
+    skip_validation=False,
+    story_name=None,
+    update_dashboard_flag=True,
+    strict=False,
+    background_preset=None,
+):
     """
     Compiles dataset into standalone HTML file conforming to SOP V3.1.
     """
@@ -147,6 +162,8 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
         raise ValueError("data_or_path must be a file path or dict")
 
     dataset = normalize_story_dataset(dataset)
+    if background_preset:
+        dataset['background'] = {'preset': background_preset}
 
     # 2. Validate
     if not skip_validation:
@@ -173,7 +190,18 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
         template_content = f.read()
     template_content = template_content.replace('\r\n', '\u000a').replace('\r', '\u000a')
 
-    # 5. Inject Dataset
+    # 5. Inject Background Presets
+    presets_json = json.dumps(runtime_preset_payload(), ensure_ascii=False, indent=2)
+    presets_placeholder = '/* __BACKGROUND_PRESETS_PLACEHOLDER__ */'
+    if presets_placeholder in template_content:
+        template_content = template_content.replace(presets_placeholder, f"\n{presets_json}\n")
+    else:
+        template_content = template_content.replace(
+            '</head>',
+            f'<script id="background-presets" type="application/json">\n{presets_json}\n</script>\n</head>'
+        )
+
+    # 6. Inject Dataset
     json_str = json.dumps(dataset, ensure_ascii=False, indent=2)
 
     placeholder = '/* __STORY_DATA_PLACEHOLDER__ */'
@@ -188,7 +216,7 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
             f'<script id="story-data" type="application/json">\n{json_str}\n</script>\n</head>'
         )
 
-    # 6. Update HTML Title
+    # 7. Update HTML Title
     title = dataset.get('title', '多轨交叉故事线')
     injected_content = injected_content.replace(
         '<title id="page-title">多轨交叉时间轴与叙事拓扑图鉴</title>',
@@ -198,7 +226,7 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
         f'<title id="page-title">{title} | 竖向多轨交叉故事线与叙事图鉴</title>'
     )
 
-    # 7. Write Output File
+    # 8. Write Output File
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write(injected_content)
@@ -211,9 +239,11 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
         narr_info += f" | {len(dataset['chapters'])} chapters"
     if dataset.get('bookDossier'):
         narr_info += " | DIMENSION-5 Dossier"
+    preset_key = resolve_background_preset(dataset)
+    print(f"   Background:  {preset_key}")
     print(f"   Narrative:   {narr_info}")
 
-    # 8. Synchronize Dashboard if output is inside storylines/
+    # 9. Synchronize Dashboard if output is inside storylines/
     if update_dashboard_flag:
         storylines_root = None
         for parent in [out_path.parent, out_path.parent.parent]:
@@ -241,6 +271,12 @@ def main():
     parser.add_argument('--template', '-t', default=None, help="Optional path to custom template.html.")
     parser.add_argument('--skip-validation', action='store_true', help="Skip SOP V3.1 schema validation.")
     parser.add_argument('--no-dashboard', action='store_true', help="Skip auto-updating storylines/index.html dashboard.")
+    parser.add_argument(
+        '--background',
+        choices=VALID_BACKGROUND_PRESETS,
+        default=None,
+        help=f"Override the story background preset (default from dataset: {DEFAULT_BACKGROUND_PRESET}).",
+    )
 
     args = parser.parse_args()
 
@@ -251,7 +287,8 @@ def main():
             template_path=args.template,
             skip_validation=args.skip_validation,
             story_name=args.story_name,
-            update_dashboard_flag=not args.no_dashboard
+            update_dashboard_flag=not args.no_dashboard,
+            background_preset=args.background,
         )
     except Exception as e:
         print(f"Build failed: {e}", file=sys.stderr)

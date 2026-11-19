@@ -2,6 +2,9 @@
   "id": "long_season",
   "title": "《漫长的季节》",
   "subtitle": "多层时空交叉叙事时间轴与人物命运图鉴",
+  "background": {
+    "preset": "noir"
+  },
   "topologyType": "layered-spacetime",
   "defaultChronology": "fabula",
   "tracks": [

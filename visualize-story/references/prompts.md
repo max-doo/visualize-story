@@ -292,6 +292,7 @@
 1. **拓扑建模**：按题材选 `dual-helix` / `orthogonal` / `git-polyphony` / `layered-spacetime`，写入账本头部 `> **拓扑判定**`，由 `import-ledger` 读取；需要覆盖时用 `import-ledger --topology`。`init --topology` 仅给脚手架账本写初始值。对外称谓按 `SKILL.md` 「输出红线」表翻译（`git-polyphony`→复调群像分流拓扑 等），严禁出现 Git/spawn/merge/LOD 等字样。
 2. **三级 LOD 分级**：`lod: 1`=幕高潮奇点、`lod: 2`=序列核事件、`lod: 3`=细节卫星。
 3. **多轨交汇与 `hostTrack` 归属**：按 `topology_guide.md` 第 3 节优先级判定——**生命周期（spawn/terminate）> 最大不可逆后果 > 主线基准（低序号主角轨）**。
+4. **背景预设**：按题材在 `story_data.json` 写入 `background.preset`，只能从 `cosmic`（科幻深空）、`noir`（时代碎雪）、`redemption`（破晓雨汽）、`legend`（史诗烽烟）中选择；不得手写故事专属氛围键、色板或着色器参数。
 
 ### 执行序列（严格按序）：
 ```bash
@@ -326,7 +327,7 @@
 
 你需要对产出的时间轴作品进行全方位独立审计。**先跑机械校验，再做语义复核**：
 
-**步骤 0 · 机械校验**：执行 `storyline_cli.py validate --data story_data.json --strict`，收集 hook 闭环、双向索引、LOD、字数、字段存在性的全部 error/warning 作为审计基线。
+**步骤 0 · 机械校验**：执行 `storyline_cli.py validate --data story_data.json --strict`，收集背景预设、hook 闭环、双向索引、LOD、字数、字段存在性的全部 error/warning 作为审计基线。背景只允许 `cosmic` / `noir` / `redemption` / `legend`，页面内不得出现故事专属氛围键。
 **步骤 1 · 红线 grep**：只在**面向读者文本**中检索 `Git|git|spawn|merge|terminate|LOD|JSON|算法|代码|hostTrack|fabulaOrder` 等工程词——即产出 HTML 的可见文案、`proseStory`、`masterSynopsis`、`structureRationale`、节点 `title`/`shortTitle` 等**字段值**。`story_data.json` 的**键名**（`hostTrack`/`fabulaOrder`/`spawnTracks`/`lod` 等）本就合法存在，不在 grep 范围，命中键名不算违规。
 
 **步骤 2 · 语义逐项复核**：

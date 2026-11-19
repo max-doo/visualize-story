@@ -2,6 +2,9 @@
   "id": "three_body_epic",
   "title": "《三体》全三部：地球往事·黑暗森林·死神永生",
   "subtitle": "刘慈欣著 · 跨越一千八百九十万年的宇宙文明多轨史诗图鉴",
+  "background": {
+    "preset": "cosmic"
+  },
   "topologyType": "git-polyphony",
   "defaultChronology": "fabula",
   "tracks": [

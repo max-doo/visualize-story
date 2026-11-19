@@ -34,6 +34,9 @@ export interface NarrativeStorylineDatasetV3 {
   /** 可选副标题或译名 */
   subtitle?: string;
 
+  /** 页面背景预设；省略时使用 cosmic */
+  background?: NarrativeBackground;
+
   /** 叙事拓扑架构分类 */
   topologyType: 'dual-helix' | 'orthogonal' | 'git-polyphony' | 'layered-spacetime';
 
@@ -63,6 +66,22 @@ export interface NarrativeStorylineDatasetV3 {
   bookDossier?: BookInterpretationDossier;
 }
 ```
+
+背景预设由构建层统一提供，故事数据只选择预设键，不承载颜色、着色器或粒子参数：
+
+```typescript
+export interface NarrativeBackground {
+  /** 预设键：cosmic | noir | redemption | legend */
+  preset: 'cosmic' | 'noir' | 'redemption' | 'legend';
+}
+```
+
+| 预设键 | 视觉语言 | 适用故事类型 |
+| :--- | :--- | :--- |
+| `cosmic` | 冷黑深空、冰蓝流体星云、升腾量子星尘 | 科幻、宇宙、科技危机 |
+| `noir` | 钢青暮色、铁轨暗金余辉、碎雪烟尘 | 时代悬疑、工业城镇、旧案追索 |
+| `redemption` | 风暴暗蓝、破晓蔚蓝、逆流雨汽 | 监狱、逆境、救赎与重生 |
+| `legend` | 深赤残阳、青铜熔金、古战尘埃 | 英雄史诗、神话、家族传奇 |
 
 ### 1.2 轨道与纪元（`NarrativeTrack`、`NarrativeEra`）
 
@@ -263,6 +282,9 @@ export interface BookInterpretationDossier {
    - `controllingIdea` 必须提供 `statement`、`coreValue`、`causeMechanism` 三个子字段。
    - `masterSynopsis` 提供约 500 字的全书梗概，供 Summary LOD 1 使用。
    - `dialecticalThemes` 至少包含 2 组正题 / 反题对偶，且颜色为合法的十六进制值。
+8. **背景预设**：
+   - `background` 可省略；省略时构建使用 `cosmic`。
+   - 若提供 `background`，必须包含合法的 `preset` 键，不接受任意自定义颜色或故事专属主题名。
 
 ---
 

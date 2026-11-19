@@ -8,6 +8,7 @@ Validates dataset JSON files against structural and narratological constraints.
 import sys
 import json
 from pathlib import Path
+from background_presets import VALID_BACKGROUND_PRESETS
 
 VALID_TOPOLOGIES = {'dual-helix', 'orthogonal', 'git-polyphony', 'layered-spacetime'}
 VALID_CHRONOLOGIES = {'fabula', 'syuzhet'}
@@ -38,6 +39,19 @@ def validate_dataset(data, strict=False):
     chronology = data.get('defaultChronology', 'fabula')
     if chronology not in VALID_CHRONOLOGIES:
         errors.append(f"Invalid defaultChronology: '{chronology}'. Allowed: {VALID_CHRONOLOGIES}")
+
+    background = data.get('background')
+    if background is not None:
+        if not isinstance(background, dict):
+            errors.append("'background' must be an object with a 'preset' field.")
+        else:
+            preset = background.get('preset')
+            if not preset:
+                errors.append("'background.preset' is required when 'background' is present.")
+            elif preset not in VALID_BACKGROUND_PRESETS:
+                errors.append(
+                    f"Invalid background preset: '{preset}'. Allowed: {list(VALID_BACKGROUND_PRESETS)}"
+                )
 
     # 2. Tracks Validation
     tracks = data.get('tracks', [])

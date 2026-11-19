@@ -62,6 +62,8 @@ python <skill-dir>/scripts/storyline_cli.py build --strict --data storylines/my_
 
 `import-ledger` 重建轨道、人物与节点；拓扑取 `--topology` > 账本头部「拓扑判定/叙事拓扑分类」> 既有 JSON，项目 `id`、副标题、章节与智库在 `--out` 已存在时保留，纪元以账本为准。账本的纪元「分卷梗概」与 Beat「因果钩子」分别落入 `era.synopsis` 与节点 `hooks`，`add-chapter --nodes` 以所传节点钩子重建章节钩子（不传 `--nodes` 保留原值，显式 `--hooks` 全量覆盖）。章节与智库首次用 `add-chapter`、`set-dossier` 补齐，重复 `import-ledger` 自动保留。`add-chapter` 更新已有章节时，省略的可选参数保留原值，显式传空（如 `--nodes ""`）才清空。`validate --strict` 是交付门槛：缺章节或智库、引用不存在的人物或主题都会判失败；构建阶段用 `build --strict` 执行同一套校验。增量修改轨道、纪元、人物、节点用 `add-track`、`add-era`、`add-character`、`add-node`；完整参数见 `<子命令> --help`。`dashboard` 可单独重建总览页。
 
+页面背景由 `story_data.json` 的 `background.preset` 选择，可用值固定为 `cosmic`（科幻深空）、`noir`（时代碎雪）、`redemption`（破晓雨汽）、`legend`（史诗烽烟）；省略时使用 `cosmic`。新建时可用 `init --background noir` 写入预设，构建时也可用 `build --background noir` 临时覆盖输出页面，不修改数据文件。四套预设的色板与粒子参数集中在 `scripts/background_presets.py`，所有故事页共用同一套运行时。
+
 ## 参考路由
 
 | 文件 | 何时读 |

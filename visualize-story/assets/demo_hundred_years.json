@@ -2,6 +2,9 @@
   "id": "hundred_years_solitude",
   "title": "《百年孤独》",
   "subtitle": "加西亚·马尔克斯著 · 竖向多轨交叉时间轴与家族宿命图鉴",
+  "background": {
+    "preset": "legend"
+  },
   "topologyType": "orthogonal",
   "defaultChronology": "fabula",
   "tracks": [
