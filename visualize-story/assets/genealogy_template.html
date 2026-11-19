@@ -3353,6 +3353,16 @@
   fitView(false);
   render();
   showHint();
+
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialFocus = urlParams.get('focus');
+    if (initialFocus && (NODES[initialFocus] || CHARACTERS[initialFocus])) {
+      setTimeout(() => {
+        focusCharacter(initialFocus, true);
+      }, 100);
+    }
+  } catch (_) {}
 })();
 </script>
 </body>

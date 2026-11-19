@@ -53,8 +53,8 @@ EMOJI_PATTERN = re.compile(
 def strip_decorative_symbols(value):
     """Remove emoji and decorative arrow glyphs from strings recursively."""
     if isinstance(value, str):
-        cleaned = EMOJI_PATTERN.sub('', value)
-        cleaned = re.sub(r'\s*[\u2190-\u21FF\u2794-\u27BF]+\s*', ' -> ', cleaned)
+        cleaned = re.sub(r'\s*[\u2190-\u21FF\u2794-\u27BF]+\s*', ' -> ', value)
+        cleaned = EMOJI_PATTERN.sub('', cleaned)
         return re.sub(r'\s{2,}', ' ', cleaned).strip()
     if isinstance(value, list):
         return [strip_decorative_symbols(item) for item in value]
@@ -163,6 +163,12 @@ def build_storyline_html(
         dataset = data_or_path
     else:
         raise ValueError("data_or_path must be a file path or dict")
+
+    # Hydrate characters & relations (SOP V3.3 SSOT)
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    from data_hydrator import hydrate_and_normalize_characters
+    dataset = hydrate_and_normalize_characters(dataset)
 
     dataset = normalize_story_dataset(dataset)
     if background_preset:

@@ -299,40 +299,58 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 | **Phase -1: 宏观蓝图提取** | **主会话** | Token 消耗小，提炼控制观念与 3~5 个母题，作为全局根约束常驻。 |
 | **Phase 0 (路径 A): 分章事实抽取与微缩散文** | **独立 Worker**<br>*(强制派发)* | **严禁在主会话处理！** 按每 $5 \sim 8$ 章切片派发给独立 Worker 并行提取，结果持久化为磁盘 JSON 文件。 |
 | **Phase 0 (路径 B): 外部深度考据与调研** | **独立 Research**<br>*(强制派发)* | **严禁在主会话连续搜索！** 将数十次 Web Search、分集剧情抓取与网页解析隔离在子代理，输出精炼账本至磁盘。 |
-| **Phase 0-C: Reducer 全局对齐** | **主会话 或 独立 Reducer** | 仅读取磁盘中提取完成的结构化片段，执行实体映射、伏笔闭环校验与反向索引补全。 |
-| **Phase 1~3: 建模与构建** | **主会话** | 直接调用 Python CLI，确定性生成单文件 HTML，不耗费 LLM 生成 Token。 |
+| **Phase 0-C: Reducer 全局对齐与事实底座封印** | **主会话 或 独立 Reducer** | 仅读取磁盘中提取完成的结构化片段，执行实体映射、伏笔闭环校验与反向索引补全；封印 `plot_ledger.md` 与基础 `story_data.json`。 |
+| **Phase 0-G: 叙事谱系与人际拓扑建模** | **独立 Genealogy Worker**<br>*(模式 B/C 派发，Prompt 2-G)* | **前置为 Phase 0-C 事实账本封印，与 Phase 1~3 叙事拓扑师呈 Fork-Join 双流并行**。仅消费 `plot_ledger.md` 与 `macro_blueprint.json`，专职推演 `unions`、`characterOverrides`、`metanarrativeEdges` 与同名消歧，落盘 `kinship_ledger.md`。 |
+| **Phase 1~3: 叙事建模与伴读回挂** | **主会话 或 叙事拓扑 Worker** | 负责物理画布轨道、LOD 节点筛选、贝塞尔交汇、伴读散文与五维智库挂载。 |
 | **Phase 4: 规范与全量质量审计** | **独立 Auditor**<br>*(推荐派发)* | 用 Prompt 5 对产物盲审，输出合规性报告，杜绝“自产自评”。 |
 
-### 14.2 物理落盘交付协议 (File-based Handover Protocol)
+### 14.2 物理落盘交付协议与 Fork-Join 双流并行架构 (File-based Handover & Fork-Join Pipeline)
 
-各代理之间传递中间态数据必须**基于本地文件系统（File-based Handover）**，禁止在会话消息通道内搬运大规模原始文本：
+各代理之间传递中间态数据必须**基于本地文件系统（File-based Handover）**，禁止在会话消息通道内搬运大规模原始文本。在包含叙事谱系的任务中（模式 B/C），确立以 Phase 0-C 事实账本封印为分水岭的 **Fork-Join 双流并行**架构与构建期统一水合机制：
 
 ```
 [Main Session / Controller]
        │
        ├─► 建立本次运行目录: scratch/<project_id>/<run_id>/
-       ├─► 派发 Phase 0 Worker 1 ──► 写入磁盘: <scratch_root>/chunks/chunk_01.json
-       ├─► 派发 Phase 0 Worker 2 ──► 写入磁盘: <scratch_root>/chunks/chunk_02.json
-       ├─► 派发 Phase 0 Worker N ──► 写入磁盘: <scratch_root>/chunks/chunk_0N.json
+       ├─► 派发 Phase 0 Worker 1..N 并行抽取 ──► 写入磁盘: <scratch_root>/chunks/*.json
        │
-       ▼ (等待所有后台子任务就绪)
-[Reducer / Controller]
+       ▼ (等待抽取就绪)
+[Reducer / Phase 0-C]
        │
-       ├─► 仅读取本次 <scratch_root>/chunks/*.json
-       ├─► 整合生成: story_data.json & plot_ledger.md
+       ├─► 事实底座封印: 生成 plot_ledger.md & story_data.json (骨架态)
        │
-       ▼
-[CLI Builder Engine]
-       ├─► 编译产出: storylines/<storyname>/<storyname>_storyline.html
-       └─► 自动同步大盘: storylines/index.html
+       ├─────────────────────────────────┬─────────────────────────────────┐
+       ▼ (FORK 并行分支 A)                 ▼ (FORK 并行分支 B，模式 B/C)      │
+[Phase 1~3: 故事线拓扑与伴读]       [Phase 0-G: Genealogy Worker]         │
+  • 物理轨道、LOD 节点排布            • 摄入 plot_ledger & macro_blueprint  │
+  • 伴读散文与五维智库挂接            • 推演 unions/代际/墓志铭/超验羁绊     │
+  • set-dossier / add-chapter        • 产出 kinship_ledger.md 机器快照     │
+       │                                 │                                 │
+       └─────────────────────────────────┴─────────────────────────────────┘
+                                         ▼ (JOIN 聚合构建期水合)
+                              [Build Hydrator Engine: data_hydrator.py]
+                                 1. 关系衍生: 从 unions 自动计算并覆盖写入 characters[id].relations
+                                 2. 字段对齐: 抹平 totemSymbol/signatureQuote/epitaph 命名差异
+                                 3. 谱系离线编译: genealogy-compile 运行 Sugiyama 布局算法
+                                 4. 严格一致性校验: validate --strict & genealogy-validate --strict
+                                         │
+                                         ├─► 编译故事线: storylines/<id>/<id>_storyline.html
+                                         ├─► 编译谱系图: storylines/<id>/<id>_genealogy.html
+                                         └─► 自动同步根大厅: storylines/index.html
 ```
 
 1. **子代理只写盘、不贴长文**：子代理完成切片提取或调研后，通过文件读写工具将数据持久化到本地路径，返回给主会话的消息仅包含摘要、状态与写入文件的绝对路径。
 2. **本次运行命名空间**：Phase -1 开始前，主会话以作品 id 和唯一运行 id 建立 `scratch/<project_id>/<run_id>/`，后续消息统一传递该目录的绝对路径 `<scratch_root>`。新任务、重跑或换作品必须使用新的 `<run_id>`；Reducer 只读取该目录中的文件，不得用 `scratch/chunks/*.json` 等跨任务通配路径。旧运行目录由用户确认后再清理，构建器不自动删除。
-3. **输出目录与归档规范**：
+3. **构建期统一水合引擎（Build Hydrator Engine）**：
+   - 关系唯一真理：以 `genealogy.unions` 为唯一合法关系事实源，构建期由 `data_hydrator.py` 自动计算并写回 `characters[id].relations`（包含 `parents`、`partners`、`children`、`siblings`），彻底消除故事线与谱系卡片在前端渲染上的关系网割裂；
+   - 字段对齐：自动规范化合并 `totemSymbol` / `totem` / `symbol`、`signatureQuote` / `quote` 以及 `epitaph` / `lifespan` / `arc`，确保两端无论读取哪个别名均能展示统一内容；
+   - 双端联动：故事线卡片底部渲染 `⚡ 在人物关系谱系中查看`，支持带 `?focus=<char_id>` 直达谱系焦点。
+4. **输出目录与归档规范**：
    - 统一输出根目录：`storylines/`
    - 各故事独立故事线应用：`storylines/<storyname>/<storyname>_storyline.html`
-   - 故事线全局首页大盘：`storylines/index.html` (全景图谱卡片与速览详情抽屉)
+   - 各故事独立谱系工作台：`storylines/<storyname>/<storyname>_genealogy.html`
+   - 故事线全局首页大厅：`storylines/index.html` (全景图谱双子卡片与速览详情抽屉)
    - 提取切片：`<scratch_root>/chunks/chunk_{id}.json`
+   - 亲族账本：`storylines/<storyname>/kinship_ledger.md`
    - 考据底座：`<scratch_root>/grounding_dossier.md`
    - 审计报告：`storylines/{project}/audit_report.md`

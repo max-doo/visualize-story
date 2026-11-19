@@ -5,46 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title id="page-title">多轨交叉故事线与叙事拓扑图鉴</title>
   
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Cinzel, Noto Serif SC, Noto Sans SC, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
-            sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
-            cinzel: ['"Cinzel"', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
-          },
-          colors: {
-            obsidian: {
-              deep: '#06070b',
-              bg: '#090b12',
-              surface: '#10131d',
-              card: '#151926',
-              border: 'rgba(255, 255, 255, 0.08)',
-              borderGold: 'rgba(212, 168, 83, 0.4)'
-            },
-            parchment: '#f4ede0',
-            gold: {
-              light: '#fef08a',
-              glow: '#fbbf24',
-              DEFAULT: '#d4a853',
-              dark: '#855b1a'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Build-time Tailwind CSS; no runtime CDN or remote fonts. -->
+  <style id="tailwind-offline">/* __TAILWIND_CSS__ */</style>
 
   <style>
     /* ==========================================================================
@@ -414,18 +376,12 @@
       </button>
 
       <!-- Complete Genealogy / Relationship Matrix Modal Button -->
-      <button id="btn-genealogy" onclick="openGenealogyModal()" title="世系谱系与人物关系全景图"
-              class="action-dock-btn">
+      <a id="btn-genealogy" href="#" target="_blank" onclick="handleGenealogyClick(event)" title="世系谱系与人物关系全景工作台"
+         class="action-dock-btn">
         <span class="w-4 h-4 text-gold flex items-center justify-center shrink-0" id="icon-tree-btn"></span>
-        <span class="font-serif">关系谱系</span>
-      </button>
+        <span class="font-serif" id="btn-genealogy-label">关系谱系</span>
+      </a>
 
-      <!-- Thematic Analysis / Homonym Matrix Modal Button -->
-      <button id="btn-homonym" onclick="openHomonymModal()" title="深度辨析与叙事脉络"
-              class="action-dock-btn">
-        <span class="w-4 h-4 text-purple-300 flex items-center justify-center shrink-0" id="icon-compass-btn"></span>
-        <span class="font-serif">深度辨析</span>
-      </button>
     </div>
 
     <!-- 2. Left Quick Chapter Navigation Directory (原右下角导航目录) -->
@@ -883,112 +839,26 @@
           <div id="modal-char-relations" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
         </div>
 
-        <div class="pt-2 flex items-center justify-between border-t border-white/10">
-          <button id="modal-btn-trace" onclick=""
-                  class="px-4 py-2 rounded-lg bg-gold text-slate-950 font-serif font-bold text-xs hover:bg-amber-300 transition shadow-[0_0_15px_rgba(251,191,36,0.4)] flex items-center gap-2">
-            <span class="w-4 h-4 block" id="icon-modal-trace"></span>
-            <span>在故事线上高亮此人一生轨迹</span>
-          </button>
+        <div class="pt-2 flex items-center justify-between border-t border-white/10 gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="modal-btn-trace" onclick=""
+                    class="px-4 py-2 rounded-lg bg-gold text-slate-950 font-serif font-bold text-xs hover:bg-amber-300 transition shadow-[0_0_15px_rgba(251,191,36,0.4)] flex items-center gap-2">
+              <span class="w-4 h-4 block" id="icon-modal-trace"></span>
+              <span>在故事线上高亮此人一生轨迹</span>
+            </button>
+            <a id="modal-btn-genealogy" href="#"
+               class="hidden px-3 py-2 rounded-lg border border-gold/40 text-gold hover:bg-gold/15 transition text-xs font-serif flex items-center gap-1.5 shadow-[0_0_10px_rgba(251,191,36,0.15)]"
+               title="在人物关系谱系中查看此人族谱与羁绊">
+              <span>⚡ 在人物关系谱系中查看</span>
+            </a>
+          </div>
           <span class="text-[11px] text-slate-400 font-mono">共参与 <span id="modal-char-events-count" class="text-gold font-bold"></span> 处节点</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       HOMONYM & THEMATIC ANALYSIS MODAL
-       ========================================================================== -->
-  <div id="homonym-modal"
-       class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="relative w-full max-w-4xl max-h-[85vh] obsidian-glass-gold rounded-2xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex flex-col border border-purple-500/40">
-      
-      <div class="p-5 border-b border-white/10 flex items-center justify-between bg-black/30">
-        <div class="flex items-center gap-3">
-          <span class="w-5 h-5 text-purple-400 flex items-center justify-center" id="icon-homonym-compass"></span>
-          <h3 id="homonym-modal-title" class="font-serif font-black text-base text-parchment">叙事全景 · 核心阵营与人物宿命辨析</h3>
-        </div>
-        <button onclick="closeHomonymModal()" class="text-slate-400 hover:text-white transition p-1">
-          <span class="w-4 h-4 block" id="icon-homonym-close"></span>
-        </button>
-      </div>
 
-      <div class="overflow-y-auto p-6 space-y-6">
-        <div>
-          <h4 id="homonym-col1-title" class="font-serif font-bold text-sm text-sky-400 mb-3 flex items-center gap-1.5">
-            <span class="w-4 h-4 flex items-center justify-center" id="icon-hn-fish"></span> 核心主角与驱动者 — 命运探寻与关键抉择
-          </h4>
-          <div id="homonym-aurelianos" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-        </div>
-
-        <div>
-          <h4 id="homonym-col2-title" class="font-serif font-bold text-sm text-amber-400 mb-3 flex items-center gap-1.5">
-            <span class="w-4 h-4 flex items-center justify-center" id="icon-hn-compass"></span> 宿命对抗与催化者 — 时代狂潮与激进力量
-          </h4>
-          <div id="homonym-arcadios" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-        </div>
-
-        <div>
-          <h4 id="homonym-col3-title" class="font-serif font-bold text-sm text-purple-400 mb-3 flex items-center gap-1.5">
-            <span class="w-4 h-4 flex items-center justify-center" id="icon-hn-butterfly"></span> 守护者、见证人与宿命纽带
-          </h4>
-          <div id="homonym-women" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       GENEALOGY COMPLETE TREE / RELATIONSHIP MATRIX MODAL
-       ========================================================================== -->
-  <div id="genealogy-modal"
-       class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-    <div id="genealogy-modal-dialog"
-         class="relative w-full h-[92vh] max-w-6xl obsidian-glass-gold rounded-2xl overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.95)] flex flex-col border border-gold/40">
-      
-      <div class="p-4 px-6 border-b border-white/10 flex items-center justify-between bg-black/40">
-        <div class="flex items-center gap-3">
-          <span class="w-5 h-5 text-gold flex items-center justify-center" id="icon-tree-modal"></span>
-          <h3 id="tree-modal-title" class="font-serif font-black text-base text-parchment">人物关系世系谱图 · 全景矩阵</h3>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <div class="flex items-center rounded-lg bg-black/40 border border-white/10 p-0.5">
-            <button onclick="setTreeZoom(-0.15)" class="p-1 px-2 text-slate-300 hover:text-white text-xs font-mono">-</button>
-            <span id="tree-zoom-text" class="px-1 text-[11px] font-mono text-gold">100%</span>
-            <button onclick="setTreeZoom(0.15)" class="p-1 px-2 text-slate-300 hover:text-white text-xs font-mono">+</button>
-            <button onclick="resetTreeZoom()" class="p-1 px-2 text-slate-400 hover:text-white text-xs font-mono">重置</button>
-          </div>
-          <button onclick="closeGenealogyModal()" class="text-slate-400 hover:text-white transition p-1">
-            <span class="w-5 h-5 block" id="icon-tree-close"></span>
-          </button>
-        </div>
-      </div>
-
-      <div id="tree-viewport" class="flex-1 relative overflow-hidden bg-obsidian-deep cursor-grab active:cursor-grabbing">
-        <div id="tree-canvas" class="absolute origin-top-left transition-transform duration-75" style="width: 1400px; height: 1100px;">
-          <div id="tree-axis-layer" class="absolute inset-0 pointer-events-none"></div>
-          <svg id="tree-svg-layer" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
-          <div id="tree-nodes-layer" class="absolute inset-0 pointer-events-auto"></div>
-        </div>
-
-        <div id="tree-hover-card" class="hidden absolute z-30 w-80 obsidian-glass rounded-xl p-4 border border-gold/40 shadow-2xl pointer-events-none">
-          <div class="flex items-center justify-between mb-1">
-            <span id="th-badge" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-gold border border-gold/30"></span>
-            <span id="th-lifespan" class="text-[10px] font-mono text-slate-400"></span>
-          </div>
-          <h4 id="th-name" class="font-serif font-black text-base text-parchment mb-0.5"></h4>
-          <div id="th-spanish" class="font-cinzel text-[10px] text-gold/80 mb-2"></div>
-          <div id="th-symbol" class="mb-2"></div>
-          <p id="th-bio" class="text-[11px] text-slate-300 font-sans leading-relaxed mb-3 line-clamp-3"></p>
-          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-gold font-serif">
-            <span>点击查看完整档案</span>
-            <span class="text-slate-400 font-mono">→</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
 
   <!-- EMBEDDED DATASET SCRIPT (Injected by builder or custom loaded) -->
   <script id="story-data" type="application/json">
@@ -2130,6 +2000,8 @@
       // Robust McKee value score parser evaluating destination/end state of polarity turn
       const parseSingleVal = (part) => {
         if (!part) return 0;
+        if (part.includes('+++')) return 3;
+        if (part.includes('---')) return -3;
         if (part.includes('++') || part.includes('+2') || part.includes('大胜') || part.includes('极乐') || part.includes('救赎')) return 2;
         if (part.includes('--') || part.includes('-2') || part.includes('绝望') || part.includes('灾难') || part.includes('覆灭')) return -2;
         if (part.includes('+')) return 1;
@@ -3214,7 +3086,7 @@
       });
 
       list.innerHTML = chars.map(c => {
-        const symbolStr = c.symbol || c.totem || '';
+        const symbolStr = c.symbol || c.totem || c.totemSymbol || '';
         const { key: symbolKey, text: symbolText } = parseTotemOrSymbol(symbolStr);
         return `
           <div onclick="openCharacterModal('${c.id}')"
@@ -3223,7 +3095,7 @@
               <span class="text-[10px] font-mono text-gold px-1.5 py-0.5 rounded bg-gold/10 border border-gold/30">
                 ${c.faction || c.genLabel || '人物档案'}
               </span>
-              <span class="text-[10px] font-mono text-slate-400">${c.lifespan || c.arc || ''}</span>
+              <span class="text-[10px] font-mono text-slate-400">${c.lifespan || c.arc || c.epitaph || ''}</span>
             </div>
             <h4 class="font-serif font-black text-sm text-parchment">${c.name}</h4>
             <div class="text-[10px] font-cinzel text-gold/70 mb-2">${c.spanish || c.en || ''}</div>
@@ -3231,7 +3103,7 @@
               <span class="text-gold">${getIcon(symbolKey, 'w-3.5 h-3.5')}</span>
               <span class="truncate">${symbolText || '标志信物'}</span>
             </div>
-            <p class="text-xs text-slate-400 line-clamp-2 italic font-serif">“${c.quote || c.bio || ''}”</p>
+            <p class="text-xs text-slate-400 line-clamp-2 italic font-serif">“${c.quote || c.signatureQuote || c.bio || ''}”</p>
           </div>
         `;
       }).join('');
@@ -3243,15 +3115,25 @@
 
       const modal = document.getElementById('character-modal');
       document.getElementById('modal-char-gen').innerText = c.faction || c.genLabel || '人物阵营';
-      document.getElementById('modal-char-lifespan').innerText = c.lifespan || c.arc || '';
+      document.getElementById('modal-char-lifespan').innerText = c.lifespan || c.arc || c.epitaph || '';
       document.getElementById('modal-char-name').innerText = c.name;
       document.getElementById('modal-char-spanish').innerText = c.spanish || c.en || '';
-      document.getElementById('modal-char-symbol').innerHTML = renderTotemBadge(c.symbol || c.totem || '');
+
+      const totemRaw = (c.symbol || c.totem || c.totemSymbol || '').trim();
+      const symbolEl = document.getElementById('modal-char-symbol');
+      if (totemRaw) {
+        symbolEl.innerHTML = renderTotemBadge(totemRaw);
+        symbolEl.classList.remove('hidden');
+      } else {
+        symbolEl.innerHTML = '';
+        symbolEl.classList.add('hidden');
+      }
       
       const quoteBox = document.getElementById('modal-quote-box');
       const quoteEl = document.getElementById('modal-char-quote');
-      if (c.quote && c.quote.trim()) {
-        quoteEl.innerText = `“${c.quote}”`;
+      const quoteStr = (c.quote || c.signatureQuote || '').trim();
+      if (quoteStr) {
+        quoteEl.innerText = (quoteStr.startsWith('“') && quoteStr.endsWith('”')) ? quoteStr : `“${quoteStr}”`;
         quoteBox?.classList.remove('hidden');
       } else {
         quoteBox?.classList.add('hidden');
@@ -3271,18 +3153,42 @@
 
       const relsContainer = document.getElementById('modal-char-relations');
       if (c.relations && typeof c.relations === 'object') {
-        relsContainer.innerHTML = Object.entries(c.relations).map(([relType, relTarget]) => {
-          const targetName = Array.isArray(relTarget) ? relTarget.map(tid => CHARACTERS[tid]?.name || tid).join(', ') : (CHARACTERS[relTarget]?.name || relTarget);
-          const relLabel = getRelationLabel(relType);
-          return `
-            <div class="p-2 rounded bg-white/5 border border-white/5 flex items-center justify-between">
-              <span class="flex items-center gap-1.5 text-slate-400">${getIcon(getRelationIcon(relType), 'w-3.5 h-3.5')} ${relLabel}</span>
-              <span class="text-parchment font-serif font-medium truncate max-w-[180px]">${targetName}</span>
-            </div>
-          `;
-        }).join('');
+        const entries = Object.entries(c.relations).filter(([_, relTarget]) => {
+          if (Array.isArray(relTarget)) return relTarget.length > 0;
+          return Boolean(relTarget);
+        });
+        if (entries.length > 0) {
+          relsContainer.innerHTML = entries.map(([relType, relTarget]) => {
+            const targetName = Array.isArray(relTarget)
+              ? relTarget.map(tid => CHARACTERS[tid]?.name || tid).join(', ')
+              : (CHARACTERS[relTarget]?.name || relTarget);
+            const relLabel = getRelationLabel(relType);
+            return `
+              <div class="p-2 rounded bg-white/5 border border-white/5 flex items-center justify-between">
+                <span class="flex items-center gap-1.5 text-slate-400">${getIcon(getRelationIcon(relType), 'w-3.5 h-3.5')} ${relLabel}</span>
+                <span class="text-parchment font-serif font-medium truncate max-w-[180px]">${targetName}</span>
+              </div>
+            `;
+          }).join('');
+        } else {
+          relsContainer.innerHTML = '<span class="text-slate-500 col-span-2">无特殊关联记载</span>';
+        }
       } else {
-        relsContainer.innerHTML = '<span class="text-slate-500">无特殊关联记载</span>';
+        relsContainer.innerHTML = '<span class="text-slate-500 col-span-2">无特殊关联记载</span>';
+      }
+
+      const genealogyBtn = document.getElementById('modal-btn-genealogy');
+      if (genealogyBtn) {
+        const storyDataObj = (typeof STORY_DATA !== 'undefined' && STORY_DATA) ? STORY_DATA : (window.__STORY_DATA__ || {});
+        const hasGenealogy = Boolean(storyDataObj.genealogyWorkbench || storyDataObj.genealogy);
+        if (hasGenealogy) {
+          const storyId = storyDataObj.id || 'story';
+          const baseUrl = storyDataObj.genealogyWorkbench || `./${storyId}_genealogy.html`;
+          genealogyBtn.href = `${baseUrl}?focus=${encodeURIComponent(charId)}`;
+          genealogyBtn.classList.remove('hidden');
+        } else {
+          genealogyBtn.classList.add('hidden');
+        }
       }
 
       modal.classList.remove('hidden');
@@ -3293,141 +3199,20 @@
     }
 
     // ============================================================================
-    // 9. HOMONYM & THEMATIC ANALYSIS MODAL
+    // 10. GENEALOGY / RELATIONSHIP WORKBENCH NAVIGATION
     // ============================================================================
-    function openHomonymModal() {
-      const modal = document.getElementById('homonym-modal');
-      const chars = Object.values(CHARACTERS);
-
-      // Distribute characters or thematic groups into 3 columns
-      const col1 = chars.slice(0, Math.ceil(chars.length / 3));
-      const col2 = chars.slice(Math.ceil(chars.length / 3), Math.ceil((chars.length * 2) / 3));
-      const col3 = chars.slice(Math.ceil((chars.length * 2) / 3));
-
-      const renderItems = (items) => items.map(item => `
-        <div onclick="openCharacterModal('${item.id}')" class="p-3 rounded-xl obsidian-glass border border-white/5 hover:border-gold/40 cursor-pointer transition">
-          <div class="text-[10px] font-mono text-gold mb-1">${item.faction || item.genLabel || '核心角色'}</div>
-          <div class="font-serif font-black text-xs text-parchment mb-1">${item.name}</div>
-          <p class="text-[11px] text-slate-400 font-sans leading-relaxed line-clamp-2">${item.lifespan || item.arc || item.bio || ''}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('homonym-aurelianos').innerHTML = renderItems(col1);
-      document.getElementById('homonym-arcadios').innerHTML = renderItems(col2);
-      document.getElementById('homonym-women').innerHTML = renderItems(col3);
-
-      modal.classList.remove('hidden');
-    }
-
-    function closeHomonymModal() {
-      document.getElementById('homonym-modal')?.classList.add('hidden');
-    }
-
-    // ============================================================================
-    // 10. GENEALOGY / RELATIONSHIP COMPLETE TREE MODAL (PAN & ZOOM)
-    // ============================================================================
-    let treeState = { zoom: 1.0, panX: 40, panY: 40 };
-
-    function openGenealogyModal() {
-      const modal = document.getElementById('genealogy-modal');
-      modal.classList.remove('hidden');
-      renderGenealogyCanvas();
-      applyTreeTransform();
-    }
-
-    function closeGenealogyModal() {
-      document.getElementById('genealogy-modal')?.classList.add('hidden');
-    }
-
-    function setTreeZoom(delta) {
-      treeState.zoom = Math.max(0.4, Math.min(2.0, treeState.zoom + delta));
-      applyTreeTransform();
-    }
-
-    function resetTreeZoom() {
-      treeState.zoom = 1.0;
-      treeState.panX = 40;
-      treeState.panY = 40;
-      applyTreeTransform();
-    }
-
-    function applyTreeTransform() {
-      const canvas = document.getElementById('tree-canvas');
-      const text = document.getElementById('tree-zoom-text');
-      if (!canvas || !text) return;
-      canvas.style.transform = `translate(${treeState.panX}px, ${treeState.panY}px) scale(${treeState.zoom})`;
-      text.innerText = `${Math.round(treeState.zoom * 100)}%`;
-    }
-
-    function renderGenealogyCanvas() {
-      const axisLayer = document.getElementById('tree-axis-layer');
-      const svgLayer = document.getElementById('tree-svg-layer');
-      const nodesLayer = document.getElementById('tree-nodes-layer');
-      if (!axisLayer || !svgLayer || !nodesLayer) return;
-
-      const chars = Object.values(CHARACTERS);
-      if (chars.length === 0) return;
-
-      const cols = 4;
-      const colWidth = 240;
-      const rowHeight = 140;
-      const startX = 80;
-      const startY = 80;
-
-      const treeNodes = chars.map((c, idx) => {
-        const col = idx % cols;
-        const row = Math.floor(idx / cols);
-        const x = startX + col * colWidth;
-        const y = startY + row * rowHeight;
-        return { ...c, x, y };
-      });
-
-      const numRows = Math.ceil(chars.length / cols);
-      let axisHtml = '';
-      for (let r = 0; r < numRows; r++) {
-        const y = startY + r * rowHeight;
-        axisHtml += `
-          <div style="top: ${y}px;" class="absolute left-6 right-6 border-b border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-500">
-            <span>人物梯队 #${r + 1}</span>
-          </div>
-        `;
-      }
-      axisLayer.innerHTML = axisHtml;
-
-      // Build relationship links
-      const links = [];
-      treeNodes.forEach(src => {
-        if (src.relations && typeof src.relations === 'object') {
-          Object.values(src.relations).forEach(target => {
-            const targets = Array.isArray(target) ? target : [target];
-            targets.forEach(tgtId => {
-              const dst = treeNodes.find(n => n.id === tgtId);
-              if (dst && src.id !== dst.id) {
-                links.push([src, dst]);
-              }
-            });
-          });
+    function handleGenealogyClick(event) {
+      const storyDataObj = (typeof STORY_DATA !== 'undefined' && STORY_DATA) ? STORY_DATA : (window.__STORY_DATA__ || {});
+      const workbenchUrl = storyDataObj.genealogyWorkbench || (storyDataObj.id ? `./${storyDataObj.id}_genealogy.html` : null);
+      if (workbenchUrl) {
+        window.open(workbenchUrl, '_blank');
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
         }
-      });
-
-      let svgHtml = '';
-      links.forEach(([s, d]) => {
-        const midY = (s.y + d.y) / 2;
-        svgHtml += `
-          <path d="M ${s.x + 80} ${s.y + 24} C ${s.x + 80} ${midY}, ${d.x + 80} ${midY}, ${d.x + 80} ${d.y + 24}"
-                fill="none" stroke="rgba(212, 168, 83, 0.4)" stroke-width="1.8" />
-        `;
-      });
-      svgLayer.innerHTML = svgHtml;
-
-      nodesLayer.innerHTML = treeNodes.map(n => `
-        <div onclick="openCharacterModal('${n.id}')"
-             style="left: ${n.x}px; top: ${n.y}px;"
-             class="absolute w-44 p-2.5 rounded-xl obsidian-glass border border-gold/40 text-parchment hover:border-gold hover:scale-105 transition cursor-pointer text-center shadow-lg">
-          <div class="text-[9px] font-mono text-gold/70 mb-0.5 truncate">${n.faction || n.genLabel || '人物档案'}</div>
-          <div class="font-serif font-bold text-xs truncate">${n.name}</div>
-        </div>
-      `).join('');
+        return false;
+      }
+      return false;
     }
 
     // ============================================================================
@@ -3839,7 +3624,6 @@
       setIcon('icon-chrono-btn', 'chrono');
       setIcon('icon-users-btn', 'users');
       setIcon('icon-tree-btn', 'tree');
-      setIcon('icon-compass-btn', 'compass');
       setIcon('icon-zoomin-btn', 'zoom-in');
       setIcon('icon-zoomout-btn', 'zoom-out');
       setIcon('icon-traj-flame', 'trajectory');
@@ -3851,13 +3635,7 @@
       setIcon('icon-drawer-close', 'close');
       setIcon('icon-modal-close', 'close');
       setIcon('icon-modal-trace', 'trajectory');
-      setIcon('icon-homonym-compass', 'compass');
-      setIcon('icon-homonym-close', 'close');
-      setIcon('icon-hn-fish', 'fish');
-      setIcon('icon-hn-compass', 'compass');
-      setIcon('icon-hn-butterfly', 'butterfly');
-      setIcon('icon-tree-modal', 'tree');
-      setIcon('icon-tree-close', 'close');
+
       setIcon('icon-traj-card-flame', 'trajectory');
       setIcon('icon-companion-btn', 'companion');
       setIcon('icon-dossier-btn', 'dossier');
@@ -3915,6 +3693,34 @@
         if (romanEl) romanEl.innerText = eras[0].roman;
         if (nameEl) nameEl.innerText = eras[0].name;
         if (subEl) subEl.innerText = eras[0].sub;
+      }
+
+      initGenealogyEntrance();
+    }
+
+    function initGenealogyEntrance() {
+      const btn = document.getElementById('btn-genealogy');
+      if (!btn) return;
+      const storyDataObj = (typeof STORY_DATA !== 'undefined' && STORY_DATA) ? STORY_DATA : (window.__STORY_DATA__ || {});
+      const hasGenealogy = Boolean(storyDataObj.genealogyWorkbench || storyDataObj.genealogy);
+      if (!hasGenealogy) {
+        btn.classList.add('hidden');
+        return;
+      }
+      btn.classList.remove('hidden');
+      const genealogyNs = (typeof storyDataObj.genealogy === 'object' && storyDataObj.genealogy) ? storyDataObj.genealogy : {};
+      const uiLabels = genealogyNs.uiLabels || {};
+      const isNetwork = genealogyNs.mode === 'network';
+      
+      const labelEl = document.getElementById('btn-genealogy-label') || btn.querySelector('.font-serif');
+      if (labelEl) {
+        labelEl.innerText = uiLabels.navLabel || (isNetwork ? '关系图谱' : '关系谱系');
+      }
+      btn.title = uiLabels.entryTitle || (isNetwork ? '打开人物关系图谱全景工作台' : '打开人物关系谱系全景工作台');
+
+      const workbenchUrl = storyDataObj.genealogyWorkbench || (storyDataObj.id ? `./${storyDataObj.id}_genealogy.html` : null);
+      if (workbenchUrl) {
+        btn.href = workbenchUrl;
       }
     }
 

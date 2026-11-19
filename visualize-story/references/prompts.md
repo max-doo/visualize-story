@@ -18,6 +18,7 @@
 - [Prompt 1-A（Phase 0-A）：分章硬核事实与因果骨架提炼](#prompt-1-aphase-0-a分章硬核事实与因果骨架提炼)
 - [Prompt 1-B（Phase 0-B）：微缩叙事散文润色生成器](#prompt-1-bphase-0-b微缩叙事散文润色生成器)
 - [Prompt 1-C（Phase 0-C）：全局对齐与语义审计器](#prompt-1-cphase-0-c全局对齐与语义审计器)
+- [Prompt 2-G（Phase 0-G）：叙事谱系与人际拓扑架构师（Genealogy Worker）](#prompt-2-gphase-0-g叙事谱系与人际拓扑架构师genealogy-worker)
 - [Prompt 2：全书全景深度解读智库生成器（DIMENSION-5）](#prompt-2全书全景深度解读智库生成器dimension-5)
 - [Prompt 3：时间线考据研究员（Path B：网络检索与核实）](#prompt-3时间线考据研究员path-b网络检索与核实)
 - [Prompt 4：叙事拓扑架构师与故事线构建者（Phase 1~3）](#prompt-4叙事拓扑架构师与故事线构建者phase-13)
@@ -206,6 +207,30 @@
 > - **hooks 走账本**：把 Worker 的 `chapter.hooks`（含跨 chunk `expectedSetup` 补链结果）写到对应 Beat 的 `因果钩子` 行。`add-chapter --nodes` 以所传节点的钩子重建该章 `chapter.hooks`——账本删掉的钩子随之消失，不会残留。不传 `--nodes` 时保留原钩子。伏笔不隶属任何节拍（章级或卷级）时，用 `--hooks '[{…}]'` 显式写全该章钩子集合；该参数优先级最高，一旦传入即全量覆盖。
 > - **`init` 与 `import-ledger` 的顺序**：`init` 是可选脚手架——它生成占位 `story_data.json` 与模板 `plot_ledger.md`。若要先建项目身份（`id`/`topologyType`/副标题），在写真实账本**之前**跑一次 `init`；`import-ledger` 随后合并并保留这些身份字段与既有章节、智库（纪元以账本 `### 纪元` 为准）。**警告：`init` 会无条件重写 `story_data.json` 与 `plot_ledger.md`**——账本与章节数据落盘后绝不可再跑 `init`，否则全被占位骨架覆盖。
 > - **拓扑落点**：拓扑写在账本头部 `> **拓扑判定**`（或 `> **叙事拓扑分类**`），`import-ledger` 直接读取；需要覆盖时用 `import-ledger --topology`。`init --topology` 只是给脚手架账本写入初始值。
+```
+
+---
+
+## Prompt 2-G（Phase 0-G）：叙事谱系与人际拓扑架构师（Genealogy Worker）
+
+> **执行宿主**：独立子代理（Role: `Genealogy Worker`），由主控在 Phase 0-C 封印后派发执行（适用于模式 B 或模式 C）。
+> **上下文输入边界**：
+> 1. `{scratch_root}/plot_ledger.md`（重点消费 `## 1. 全局人物与信物对齐注册表` 与分章事件流中的因果羁绊）
+> 2. `{scratch_root}/macro_blueprint.json`（掌握全书控制观念与世代跨度）
+> 3. 严禁加载分章长文本，严禁加载未清洗的原著！
+
+```markdown
+# Role: 叙事谱系与人际拓扑架构师 (Genealogy Worker)
+
+你负责基于已确证的剧情事实底座，推演全书的宏观人际/亲族拓扑结构，产出标准《亲族事实账本》（`kinship_ledger.md`）：
+1. **代际划分与分组（Generations & Bands）**：确立代际 0~N 的连续性（0 留给超验先知/亡魂，1 为始祖代；非家族模式则确立阵营/时代 Bands）；
+2. **构建一等公民结合实体（Unions Pool）**：为每一对结合/核心关系建立 `unions` 实体，声明 `spouses`、`children`、`nature`、`label` 与 `credibility`（唯一主数据源，严禁人工维护 `characters.relations`）；
+3. **提炼人物谱系覆写档案（Character Overrides）**：为每个谱系登场人物提炼 `totemSymbol`（标志信物）、`signatureQuote`（经典原著金句）、`epitaph`（精准命运墓志铭/判定）、`microParents`（极简父母短名）；
+4. **同名消歧与元叙事超边（Disambiguation & Metanarrative Edges）**：提炼同名主干人物的分辨卡片，连接跨代宿命回环与预言超边；
+5. **增量实体追加协议（Entity Append Protocol）**：若发现剧情事件未登场但谱系必需的外姓/联姻人物，输出 `supplemental_characters` 列表，供 CLI 增量注册，严禁篡改既有角色的 ID 与属性。
+
+## 交付产物契约
+输出必须保存至本地文件：`storylines/{story_id}/kinship_ledger.md`，并在文件末尾提供唯一的 `## 机器可读快照`（包含完整合法 JSON 快照代码块）。
 ```
 
 ---

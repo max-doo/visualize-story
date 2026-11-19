@@ -71,4 +71,5 @@ python <skill-dir>/scripts/storyline_cli.py build --strict --data storylines/my_
 | `references/sop.md` | 每次拆解必读，判定规则的唯一来源。先看文首目录，按「主流程」第 0 步取对应章节 |
 | `references/schema.md` | 手写或修改 JSON 字段、排查校验报错时 |
 | `references/topology_guide.md` | 选型拿不准，或需要动态轨道生灭规则、交集判定与坐标算法时 |
-| `references/prompts.md` | 执行对应阶段时取用：蓝图→0，分章抽取→1-A/1-B，汇总→1-C，智库→2，考据→3，建模构建→4，审计→5 |
+| `references/prompts.md` | 执行对应阶段时取用：蓝图→0，分章抽取→1-A/1-B，汇总→1-C，谱系建模→2-G，智库→2，考据→3，建模构建→4，审计→5 |
+| `references/genealogy_sop.md` | 人物谱系子工作流（模式 B/C），Fork-Join 双流并行与亲族事实账本 |

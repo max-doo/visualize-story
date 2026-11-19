@@ -695,6 +695,9 @@ def cmd_genealogy_compile(args):
         print("Dataset has no genealogy namespace; run genealogy-init first.")
         sys.exit(1)
 
+    from data_hydrator import hydrate_and_normalize_characters
+    dataset = hydrate_and_normalize_characters(dataset)
+
     try:
         layout = _compile_genealogy_dataset(dataset)
     except (ValueError, ImportError) as exc:
@@ -737,6 +740,9 @@ def cmd_genealogy_build(args):
     if not dataset.get("genealogy"):
         print("Dataset has no genealogy namespace; run genealogy-init first.")
         sys.exit(1)
+
+    from data_hydrator import hydrate_and_normalize_characters
+    dataset = hydrate_and_normalize_characters(dataset)
 
     if not args.skip_validation:
         ok, errors, warnings = validate_genealogy_dataset(dataset, strict=False)
@@ -872,6 +878,9 @@ def cmd_build(args):
         if not dataset.get("genealogy"):
             print("❌ --with-genealogy requires a genealogy namespace; run genealogy-init first.")
             sys.exit(1)
+
+        from data_hydrator import hydrate_and_normalize_characters
+        dataset = hydrate_and_normalize_characters(dataset)
 
         story_out, slug = resolve_output_path(
             data_path, dataset, args.output, getattr(args, "story_name", None)

@@ -41,16 +41,23 @@ def sanitize_story_name(name):
 
 def load_dataset(data_or_path):
     if isinstance(data_or_path, dict):
-        return copy.deepcopy(data_or_path), None
-    if not isinstance(data_or_path, (str, Path)):
+        dataset = copy.deepcopy(data_or_path)
+        data_path = None
+    elif not isinstance(data_or_path, (str, Path)):
         raise ValueError("data_or_path must be a JSON file path or a dict")
-    data_path = Path(data_or_path).resolve()
-    if not data_path.exists():
-        raise FileNotFoundError(f"Dataset file not found: {data_path}")
-    with open(data_path, "r", encoding="utf-8") as handle:
-        dataset = json.load(handle)
-    if not isinstance(dataset, dict):
-        raise ValueError(f"Dataset root must be an object: {data_path}")
+    else:
+        data_path = Path(data_or_path).resolve()
+        if not data_path.exists():
+            raise FileNotFoundError(f"Dataset file not found: {data_path}")
+        with open(data_path, "r", encoding="utf-8") as handle:
+            dataset = json.load(handle)
+        if not isinstance(dataset, dict):
+            raise ValueError(f"Dataset root must be an object: {data_path}")
+
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    from data_hydrator import hydrate_and_normalize_characters
+    dataset = hydrate_and_normalize_characters(dataset)
     return dataset, data_path
 
 

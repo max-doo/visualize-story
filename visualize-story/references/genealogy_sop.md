@@ -1,8 +1,17 @@
-# 人物谱系子工作流 SOP（V3.2）
+# 人物谱系子工作流 SOP（V3.3）
 
-本 SOP 说明 `visualize-story` 内部的人物谱系子工作流如何分流、准备数据、导入账本、编译布局、构建工作台并完成验收。验收依据是 `narrative_genealogy_design_spec.md`（V3.2），数据字段以 `genealogy_schema.md` 为准。谱系数据统一放在 `storylines/<story_id>/story_data.json` 的 `genealogy` 命名空间，人物基础资料仍由同文件的 `characters` 花名册提供。
+本 SOP 说明 `visualize-story` 内部的人物谱系子工作流如何调度派发、分流、准备数据、导入账本、编译布局、构建工作台并完成验收。验收依据是 `narrative_genealogy_design_spec.md`（V3.2）与 `genealogy_pipeline_and_hydration_spec.md`（V3.3），数据字段以 `genealogy_schema.md` 为准。谱系数据统一放在 `storylines/<story_id>/story_data.json` 的 `genealogy` 命名空间，人物基础资料仍由同文件的 `characters` 花名册提供。
 
-当前 V3.2 的人物原型、元叙事边类型与双轨语义来自《百年孤独》的验证样例，属于专用实验模块。模式 B/C 只适用于这些原型能够对应目标作品的场景；目标作品需要不同的人物分类或关系类型时，先评估并修改数据契约与校验器，不得把现有六类原型硬套到其他家族。
+## 〇、调度架构与 Fork-Join 双流并行 (Fork-Join Pipeline)
+
+在模式 B 与模式 C 中，废除原“故事线编译完成后串行生成谱系”的时序死锁，确立以 **Phase 0-C（Reducer 事实账本封印）** 为分水岭的 **Fork-Join 双流并行**架构：
+
+1. **调度时机与输入边界**：
+   - 主控在 Phase 0-C 封印 `plot_ledger.md` 后，立即派发独立子代理 **Genealogy Worker（Role: `Genealogy Worker`，采用 Prompt 2-G）**；
+   - 输入仅限 `{scratch_root}/plot_ledger.md` 与 `{scratch_root}/macro_blueprint.json`，严禁加载长文本原文。
+2. **Fork-Join 并行与构建期统一水合**：
+   - **Fork 分支**：分支 A（Phase 1~3 叙事拓扑师）负责物理画布、LOD 节点与伴读散文；分支 B（Phase 0-G Genealogy Worker）专职推演代际、结合实体 `unions`、信物与墓志铭，产出 `kinship_ledger.md`；
+   - **Join 聚合与统一水合**：构建期统一调用 `data_hydrator.py`（`hydrate_and_normalize_characters`），将 `genealogy.unions` 作为唯一主数据源，自动衍生并覆盖写入 `characters[id].relations`（包含 `parents`、`partners`、`children`、`siblings`），并自动抹平 `totemSymbol` / `signatureQuote` / `epitaph` 命名差异，从根本上杜绝故事线（`template.html`）与谱系（`genealogy_template.html`）的人物卡片数据割裂。
 
 ## 一、模式分流：A / B / C
 

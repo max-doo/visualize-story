@@ -93,13 +93,6 @@ def run_visual_tests():
         page.evaluate("closeGenealogyModal()")
         page.wait_for_timeout(300)
 
-        # 6.6 Test Thematic Analysis Modal
-        page.click("button[title='深度辨析与叙事脉络']")
-        page.wait_for_timeout(500)
-        page.screenshot(path="visual_reports/11_three_body_thematic_modal.png")
-        page.evaluate("closeHomonymModal()")
-        page.wait_for_timeout(300)
-
         # 6.7 Test Dual-Chronology Toggle
         page.click("#btn-chrono-toggle")
         page.wait_for_timeout(600)

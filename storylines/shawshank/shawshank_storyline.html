@@ -23,7 +23,7 @@
       overflow: hidden;
       height: 100vh;
       width: 100vw;
-      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      font-family: "Noto Sans SC", system-ui, sans-serif;
     }
 
     .font-serif {
@@ -242,12 +242,6 @@
       border-color: rgba(212, 168, 83, 0.45);
       transform: translateX(2px);
     }
-    .action-dock-btn:focus-visible {
-      outline: 2px solid #d4a853;
-      outline-offset: 2px;
-      color: #fdf6e7;
-      background: rgba(212, 168, 83, 0.15);
-    }
     .action-dock-btn.active {
       color: #fbbf24;
       background: rgba(212, 168, 83, 0.22);
@@ -382,18 +376,12 @@
       </button>
 
       <!-- Complete Genealogy / Relationship Matrix Modal Button -->
-      <button id="btn-genealogy" onclick="openGenealogyModal()" title="人物关系全景图"
-              class="action-dock-btn">
+      <a id="btn-genealogy" href="#" target="_blank" onclick="handleGenealogyClick(event)" title="世系谱系与人物关系全景工作台"
+         class="action-dock-btn">
         <span class="w-4 h-4 text-gold flex items-center justify-center shrink-0" id="icon-tree-btn"></span>
-        <span class="font-serif">人物关系</span>
-      </button>
+        <span class="font-serif" id="btn-genealogy-label">关系谱系</span>
+      </a>
 
-      <!-- Homonym Disambiguation Modal Button (shown only when grouped data exists) -->
-      <button id="btn-homonym" onclick="openHomonymModal()" title="同名人物辨析"
-              class="action-dock-btn hidden">
-        <span class="w-4 h-4 text-purple-300 flex items-center justify-center shrink-0" id="icon-compass-btn"></span>
-        <span class="font-serif">同名辨析</span>
-      </button>
     </div>
 
     <!-- 2. Left Quick Chapter Navigation Directory (原右下角导航目录) -->
@@ -486,15 +474,6 @@
 
     <!-- Right: Minimal Essential Storyline Controls ONLY (No Collision!) -->
     <div class="flex items-center gap-2 z-20 shrink-0">
-      <!-- Canvas Scope (shown for large L1+L2 datasets only) -->
-      <div id="canvas-scope-control" class="hidden items-center bg-obsidian-surface/90 border border-obsidian-border rounded-lg px-2 py-1 text-xs text-slate-300">
-        <select id="canvas-scope-select" onchange="setCanvasScope(this.value)" aria-label="故事线显示范围"
-                class="bg-transparent text-xs text-parchment focus:outline-none cursor-pointer">
-          <option value="all" class="bg-obsidian-deep text-parchment">全书</option>
-          <option value="era" class="bg-obsidian-deep text-parchment">本卷</option>
-        </select>
-      </div>
-
       <!-- Chronology Toggle Button (Fabula vs Syuzhet) -->
       <button id="btn-chrono-toggle" onclick="toggleChronology()" title="切换物理时序 / 叙事呈现次序"
               class="px-2.5 py-1.5 rounded-lg bg-obsidian-surface/90 border border-obsidian-border text-xs text-slate-300 hover:text-parchment hover:border-gold/40 hover:bg-gold/10 transition flex items-center gap-1.5 shadow-sm">
@@ -860,91 +839,26 @@
           <div id="modal-char-relations" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs"></div>
         </div>
 
-        <div class="pt-2 flex items-center justify-between border-t border-white/10">
-          <button id="modal-btn-trace" onclick=""
-                  class="px-4 py-2 rounded-lg bg-gold text-slate-950 font-serif font-bold text-xs hover:bg-amber-300 transition shadow-[0_0_15px_rgba(251,191,36,0.4)] flex items-center gap-2">
-            <span class="w-4 h-4 block" id="icon-modal-trace"></span>
-            <span>在故事线上高亮此人一生轨迹</span>
-          </button>
+        <div class="pt-2 flex items-center justify-between border-t border-white/10 gap-2 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="modal-btn-trace" onclick=""
+                    class="px-4 py-2 rounded-lg bg-gold text-slate-950 font-serif font-bold text-xs hover:bg-amber-300 transition shadow-[0_0_15px_rgba(251,191,36,0.4)] flex items-center gap-2">
+              <span class="w-4 h-4 block" id="icon-modal-trace"></span>
+              <span>在故事线上高亮此人一生轨迹</span>
+            </button>
+            <a id="modal-btn-genealogy" href="#"
+               class="hidden px-3 py-2 rounded-lg border border-gold/40 text-gold hover:bg-gold/15 transition text-xs font-serif flex items-center gap-1.5 shadow-[0_0_10px_rgba(251,191,36,0.15)]"
+               title="在人物关系谱系中查看此人族谱与羁绊">
+              <span>⚡ 在人物关系谱系中查看</span>
+            </a>
+          </div>
           <span class="text-[11px] text-slate-400 font-mono">共参与 <span id="modal-char-events-count" class="text-gold font-bold"></span> 处节点</span>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==========================================================================
-       HOMONYM DISAMBIGUATION MODAL
-       ========================================================================== -->
-  <div id="homonym-modal"
-       class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="relative w-full max-w-4xl max-h-[85vh] obsidian-glass-gold rounded-2xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex flex-col border border-purple-500/40">
-      
-      <div class="p-5 border-b border-white/10 flex items-center justify-between bg-black/30">
-        <div class="flex items-center gap-3">
-          <span class="w-5 h-5 text-purple-400 flex items-center justify-center" id="icon-homonym-compass"></span>
-          <h3 id="homonym-modal-title" class="font-serif font-black text-base text-parchment">同名人物辨析</h3>
-        </div>
-        <button onclick="closeHomonymModal()" class="text-slate-400 hover:text-white transition p-1">
-          <span class="w-4 h-4 block" id="icon-homonym-close"></span>
-        </button>
-      </div>
 
-      <div id="homonym-groups" class="overflow-y-auto p-6 space-y-6"></div>
-    </div>
-  </div>
-
-  <!-- ==========================================================================
-       GENEALOGY COMPLETE TREE / RELATIONSHIP MATRIX MODAL
-       ========================================================================== -->
-  <div id="genealogy-modal"
-       class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-    <div id="genealogy-modal-dialog"
-         class="relative w-full h-[92vh] max-w-6xl obsidian-glass-gold rounded-2xl overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.95)] flex flex-col border border-gold/40">
-      
-      <div class="p-4 px-6 border-b border-white/10 flex items-center justify-between bg-black/40">
-        <div class="flex items-center gap-3">
-          <span class="w-5 h-5 text-gold flex items-center justify-center" id="icon-tree-modal"></span>
-          <h3 id="tree-modal-title" class="font-serif font-black text-base text-parchment">人物关系图谱 · 全景矩阵</h3>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <div class="flex items-center rounded-lg bg-black/40 border border-white/10 p-0.5">
-            <button onclick="setTreeZoom(-0.15)" class="p-1 px-2 text-slate-300 hover:text-white text-xs font-mono">-</button>
-            <span id="tree-zoom-text" class="px-1 text-[11px] font-mono text-gold">100%</span>
-            <button onclick="setTreeZoom(0.15)" class="p-1 px-2 text-slate-300 hover:text-white text-xs font-mono">+</button>
-            <button onclick="resetTreeZoom()" class="p-1 px-2 text-slate-400 hover:text-white text-xs font-mono">重置</button>
-          </div>
-          <button onclick="closeGenealogyModal()" class="text-slate-400 hover:text-white transition p-1">
-            <span class="w-5 h-5 block" id="icon-tree-close"></span>
-          </button>
-        </div>
-      </div>
-
-      <div id="tree-viewport" class="flex-1 relative overflow-hidden bg-obsidian-deep cursor-grab active:cursor-grabbing">
-        <div id="tree-canvas" class="absolute origin-top-left transition-transform duration-75" style="width: 1400px; height: 1100px;">
-          <div id="tree-axis-layer" class="absolute inset-0 pointer-events-none"></div>
-          <svg id="tree-svg-layer" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
-          <div id="tree-nodes-layer" class="absolute inset-0 pointer-events-auto"></div>
-        </div>
-
-        <div id="tree-hover-card" class="hidden absolute z-30 w-80 obsidian-glass rounded-xl p-4 border border-gold/40 shadow-2xl pointer-events-none">
-          <div class="flex items-center justify-between mb-1">
-            <span id="th-badge" class="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-gold border border-gold/30"></span>
-            <span id="th-lifespan" class="text-[10px] font-mono text-slate-400"></span>
-          </div>
-          <h4 id="th-name" class="font-serif font-black text-base text-parchment mb-0.5"></h4>
-          <div id="th-spanish" class="font-cinzel text-[10px] text-gold/80 mb-2"></div>
-          <div id="th-symbol" class="mb-2"></div>
-          <p id="th-bio" class="text-[11px] text-slate-300 font-sans leading-relaxed mb-3 line-clamp-3"></p>
-          <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-gold font-serif">
-            <span>点击查看完整档案</span>
-            <span class="text-slate-400 font-mono">→</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
 
   <!-- EMBEDDED DATASET SCRIPT (Injected by builder or custom loaded) -->
   <script id="story-data" type="application/json">
@@ -1007,7 +921,7 @@
       ],
       "shortTitle": "法庭蒙冤裁处终身",
       "title": "法庭审判蒙冤落槌，安迪被判终身监禁押赴肖申克",
-      "valueCharge": "+ --",
+      "valueCharge": "+ -> --",
       "totem": "法官法槌",
       "summary": "安迪因妻子与情夫被杀案蒙受不白之冤，遭控方严密推论定罪，法官裁处两项终身监禁连续执行。安迪失去社会地位与人身自由，被囚车押送至戒备森严的肖申克州立监狱。",
       "quote": "“我是无辜的，先生。但每个人在这里都说自己无辜。”",
@@ -1030,7 +944,7 @@
       ],
       "shortTitle": "操场初识交易石锤",
       "title": "操场结识走私元老瑞德，以打磨石子为名秘密订购小石锤",
-      "valueCharge": "- +",
+      "valueCharge": "- -> +",
       "totem": "地质小石锤",
       "summary": "安迪在放风操场主动接近‘能搞到任何东西’的瑞德，以十美元订购一把六英寸地质小石锤，借口雕刻国际象棋棋子，实则启动耗时十九年的秘密越狱通道掘凿大计。",
       "quote": "“地质学是关于时间和压力的学问，这也是肖申克所需要的。”",
@@ -1054,7 +968,7 @@
       ],
       "shortTitle": "牢狱受难坚忍不屈",
       "title": "屡遭姐妹花残暴凌辱，安迪头破血流誓死捍卫人格尊严",
-      "valueCharge": "- --",
+      "valueCharge": "- -> --",
       "totem": "洗衣房血迹",
       "summary": "入狱前两年，安迪成为以鲍格斯为首的‘姐妹花’狱霸长期觊觎与侵犯的对象。尽管数次被打得遍体鳞伤送入医务室，安迪每次都拼死抵抗，在绝望深渊中守住了内心的尊严底线。",
       "quote": "“在肖申克，你必须让自己习惯挨揍，但绝不能习惯屈服。”",
@@ -1077,7 +991,7 @@
       ],
       "shortTitle": "屋顶沥青冰镇啤酒",
       "title": "冒死献策免除遗产高税，为修顶工友赢来春日冰镇黑啤酒",
-      "valueCharge": "-- ++",
+      "valueCharge": "-- -> ++",
       "totem": "冰镇黑啤酒",
       "summary": "在工厂厂房屋顶刷沥青时，安迪偷听到哈德利警长抱怨继承遗产税负沉重，冒被推下屋顶的生命危险走上前去，提供设立配偶免税信托方案，为所有修顶工友赢来免费冰镇啤酒与瞬间的自由尊严。",
       "quote": "“阳光洒在肩膀上，我们喝着冰啤酒，感觉就像自由人一样在修整自家的屋顶。”",
@@ -1101,7 +1015,7 @@
       ],
       "shortTitle": "恶霸残废确立护甲",
       "title": "哈德利警长残暴重创鲍格斯，安迪正式获得狱警特权庇护",
-      "valueCharge": "- +",
+      "valueCharge": "- -> +",
       "totem": "残废拐杖",
       "summary": "鲍格斯再次在洗衣房将安迪打成重伤，警长哈德利为保住自己的‘免费财务顾问’，率狱警将鲍格斯打成高位截瘫终身坐轮椅。此后全狱无人敢犯安迪，安迪获得单独牢房与人身安全屏障。",
       "quote": "“鲍格斯在轮椅上度过了余生。自那之后，姐妹花再也没骚扰过安迪。”",
@@ -1125,7 +1039,7 @@
       ],
       "shortTitle": "女郎海报暗启地道",
       "title": "挂起丽塔巨幅性感海报，以石锤夜以继日开凿排污暗道",
-      "valueCharge": "+ ++",
+      "valueCharge": "+ -> ++",
       "totem": "丽塔海报",
       "summary": "安迪出资向瑞德订购丽塔·海华丝大幅海报，挂在牢房墙上。在海报隐蔽掩护下，安迪利用小石锤夜间剥落松软石灰石墙体，并将碎石藏于裤兜在白日操场漫步时神不知鬼不觉地抖落散播。",
       "quote": "“有时你只需要一幅海报，就能遮住整个世界。”",
@@ -1150,7 +1064,7 @@
       ],
       "shortTitle": "虚构身份代理洗钱",
       "title": "调任监狱图书管理员，凭空缔造兰德·史蒂文斯隐形巨富",
-      "valueCharge": "+ +",
+      "valueCharge": "+ -> +",
       "totem": "虚构身份社保卡",
       "summary": "安迪被调入老布鲁克斯掌管的图书馆，表面协助图书分类，实质成为典狱长诺顿及周边狱警的专职洗钱会计。安迪巧用邮局漏洞凭空创造出全套合法证件的虚构富豪‘兰德·史蒂文斯’代持黑金。",
       "quote": "“在外面我是个诚实的人，不得不进监狱来成为一个骗子。”",
@@ -1174,7 +1088,7 @@
       ],
       "shortTitle": "老布悲歌制度吞噬",
       "title": "五十年服刑老布假释难融世间，旅社横梁绝望刻字自缢",
-      "valueCharge": "+ --",
+      "valueCharge": "+ -> --",
       "totem": "刻字木梁",
       "summary": "老图书管理员布鲁克斯服刑五十年后获假释出狱。面对汽车呼啸的陌生物质世界，被彻底体制化剥夺生存意志的老人无法融入，在假释宿舍横梁刻下‘老布到此一游’后悬梁自尽，震撼全狱心灵。",
       "quote": "“刚入狱时你恨它，然后习惯它，最后你离不开它。这就是体制化。”",
@@ -1199,7 +1113,7 @@
       ],
       "shortTitle": "反锁广播莫扎特咏",
       "title": "反锁广播室公放莫扎特二重唱，自由音符冲破肖申克高墙",
-      "valueCharge": "- ++",
+      "valueCharge": "- -> ++",
       "totem": "莫扎特黑胶唱片",
       "summary": "安迪在整理捐赠图书时发现《费加罗的婚礼》唱片，毅然将警卫反锁在门外，通过广播喇叭向全监狱操场播送《微风轻拂》。全狱囚犯在圣咏中驻足仰望，体会到灵魂超越肉身高墙的无上自由。",
       "quote": "“这些声音飞得比任何鸟儿都高，打破了禁锢的牢笼，让高墙仿佛瞬间崩塌。”",
@@ -1223,7 +1137,7 @@
       ],
       "shortTitle": "禁闭归来希望之辩",
       "title": "两周严苛禁闭精神不灭，食堂辩论播撒希望与救赎火种",
-      "valueCharge": "neutral +",
+      "valueCharge": "neutral -> +",
       "totem": "手工国际象棋",
       "summary": "因广播事件遭受两周严酷黑牢禁闭后，安迪安然返回食堂。面对瑞德‘希望是危险剧毒、高墙内不应有希望’的悲观劝诫，安迪执着宣称希望是不可剥夺的心灵音乐，播下唤醒瑞德的第一枚火种。",
       "quote": "“希望是件好东西，也许是世上最好的东西，而美好的东西永不消逝。”",
@@ -1246,7 +1160,7 @@
       ],
       "shortTitle": "年轻囚徒揭露真凶",
       "title": "青年飞贼汤米顺利考取文凭，无意揭出当年灭门真凶狂言",
-      "valueCharge": "- ++",
+      "valueCharge": "- -> ++",
       "totem": "C级高中文凭成绩单",
       "summary": "年轻窃贼汤米进入肖申克，在安迪悉心教导下克服阅读障碍考取高中文凭。汤米偶然得知安迪案情，惊愕透露在另一所监狱时室友厄尔莫·布拉奇曾亲口炫耀枪杀高尔夫教练与银行家少妇的狂言。",
       "quote": "“他说那个倒霉的银行家替他顶了罪！安迪，你当年完全是被冤枉的！”",
@@ -1270,7 +1184,7 @@
       ],
       "shortTitle": "典狱残杀汤米灭口",
       "title": "诺顿典狱长拒不翻案，暗中授意哈德利警长残忍枪杀汤米",
-      "valueCharge": "++ --",
+      "valueCharge": "++ -> --",
       "totem": "灭口致命香烟",
       "summary": "安迪向诺顿申请翻案重审，触怒深恐贪腐洗钱账目曝光的典狱长。诺顿将安迪关入两个月极限禁闭，并在深夜伪造逃狱圈套，指使哈德利在操场连开四枪将汤米残忍灭口，彻底断绝安迪合法出狱之路。",
       "quote": "“休想离开这里！你再敢提一个字，我就把你扔进地狱！”",
@@ -1296,7 +1210,7 @@
       ],
       "shortTitle": "巴克斯顿橡树之约",
       "title": "解除禁闭托付太平洋梦想，定下巴克斯顿火山石墙锡盒之约",
-      "valueCharge": "-- +",
+      "valueCharge": "-- -> +",
       "totem": "黑色火山岩",
       "summary": "走出禁闭室的安迪神情异样，在操场与瑞德谈起墨西哥太平洋边陲小镇齐华塔尼欧，并恳请瑞德若有朝一日出狱，务必前往缅因州巴克斯顿橡树旁的黑色火山岩石墙下，挖出他埋藏的秘密信盒。",
       "quote": "“要么忙着生存，要么赶着去死。(Get busy living, or get busy dying.)”",
@@ -1321,7 +1235,7 @@
       ],
       "shortTitle": "雷雨破壁污管逃生",
       "title": "借惊雷掩护砸裂排污铁管，爬过五百码恶臭粪管终获自由",
-      "valueCharge": "-- ++",
+      "valueCharge": "-- -> ++",
       "totem": "暴风雨闪电",
       "summary": "十九年开凿通道终于贯通。安迪在电闪雷鸣之夜用石块砸穿排污主管道，忍受常人无法想象的恶臭与窒息爬行五百码粪水管道，最终跃入雨夜小溪，在漫天雷雨中撕碎囚衣迎来脱胎换骨的自由新生。",
       "quote": "“安迪爬过五百码恶臭不堪的污水管道，来到另一端时，他已脱胎换骨，洗净了一切污秽。”",
@@ -1344,7 +1258,7 @@
       ],
       "shortTitle": "晨检洞开圣经救赎",
       "title": "牢房空空惊现神秘墙洞，保险箱圣经留字‘救赎之道就在其中’",
-      "valueCharge": "+ --",
+      "valueCharge": "+ -> --",
       "totem": "镂空圣经",
       "summary": "晨检警铃大作，安迪人间蒸发。狂怒的诺顿将棋子掷向拉蔻儿·薇芝海报砸破暗道洞口，并在保险箱发现被调包的圣经：内页依石锤形状被掏空，首页留字‘亲爱的典狱长，你说得对，救赎之道就在其中’。",
       "quote": "“亲爱的典狱长，你说得对，救赎之道就在其中。(Dear Warden, you were right. Salvation lies within.)”",
@@ -1370,7 +1284,7 @@
       ],
       "shortTitle": "清空黑金典狱自裁",
       "title": "化名提走三十七万巨款寄出黑账，警长落网诺顿饮弹绝命",
-      "valueCharge": "+ ++",
+      "valueCharge": "+ -> ++",
       "totem": "自尽左轮手枪",
       "summary": "安迪西装革履走进十二家银行，以兰德·史蒂文斯身份提走诺顿洗钱所得三十七万美元，并将洗钱血账与谋杀汤米罪证邮寄给报社。警笛声中哈德利被捕痛哭，诺顿在办公室看着‘主的审判迅速降临’饮弹自尽。",
       "quote": "“惊雷滚滚，照亮了塞缪尔·诺顿伪善的末日。”",
@@ -1394,7 +1308,7 @@
       ],
       "shortTitle": "瑞德假释起获锡盒",
       "title": "四十载服刑获释抗拒自戕，依约起出橡树锡盒重拾生活希望",
-      "valueCharge": "- ++",
+      "valueCharge": "- -> ++",
       "totem": "太平洋锡盒",
       "summary": "瑞德服刑四十年终于获得假释。面对同样的制度化自杀诱惑，安迪的承诺拯救了他。他依约找到巴克斯顿橡树，在黑色火山石下掘出黑色锡盒，见到了美钞与安迪字字千钧的鼓励信，坚定了奔赴希望的信念。",
       "quote": "“记住，瑞德，希望是件好东西，也许是世上最好的东西。而美好的东西永不消逝。”",
@@ -1419,7 +1333,7 @@
       ],
       "shortTitle": "蔚蓝海岸挚友相拥",
       "title": "违反假释跨越美墨边境，太平洋碧波之下挚友相视欢拥",
-      "valueCharge": "+ ++",
+      "valueCharge": "+ -> ++",
       "totem": "齐华塔尼欧木船",
       "summary": "瑞德毅然违背假释规定坐上跨越南下的长途大巴，成功穿越美墨边境抵达齐华塔尼欧。在耀眼阳光与无垠碧海旁，安迪微笑着放下手中的修船砂纸走向瑞德，历经风雨的两位挚友在太平洋沙滩上紧紧相拥。",
       "quote": "“我希望能够跨越边界，我希望太平洋像我梦境中那样蔚蓝，我希望看见我的朋友，并和他握手。我希望。”",
@@ -1436,7 +1350,7 @@
       "name": "安迪·杜弗兰",
       "en": "Andy Dufresne",
       "faction": "肖申克囚徒 / 核心主角",
-      "arc": "蒙冤受难 (+) 牢狱沉潜 (--) 破壁重生 (++)",
+      "arc": "凿壁十九年，越狱后重获自由。",
       "totem": "地质小石锤",
       "tags": [
         "核心主角",
@@ -1445,23 +1359,34 @@
       ],
       "quote": "“希望是件好东西，也许是世上最好的东西，而美好的东西永不消逝。”",
       "bio": "前缅因州波特兰银行副总裁，遭诬陷杀害妻子与情夫入狱。历经19年坚忍潜伏与洗钱博弈，用小石锤挖穿高墙，最终实现自我救赎与正义清算。",
-      "relations": [
-        "red",
-        "norton",
-        "hadley",
-        "tommy",
-        "brooks",
-        "totem_rock_hammer",
-        "totem_poster",
-        "totem_bible"
-      ]
+      "relations": {
+        "parents": [],
+        "partners": [
+          "brooks",
+          "hadley",
+          "norton",
+          "red",
+          "tommy",
+          "totem_bible",
+          "totem_poster",
+          "totem_rock_hammer"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "地质小石锤",
+      "totemSymbol": "地质小石锤",
+      "signatureQuote": "“希望是件好东西，也许是世上最好的东西，而美好的东西永不消逝。”",
+      "lifespan": "凿壁十九年，越狱后重获自由。",
+      "epitaph": "凿壁十九年，越狱后重获自由。"
     },
     "red": {
       "id": "red",
       "name": "埃利斯·波德·“瑞德”·雷丁",
       "en": "Ellis Boyd 'Red' Redding",
       "faction": "肖申克囚徒 / 叙述者",
-      "arc": "制度同化 (-) 拒绝希望 (--) 精神苏醒 (++)",
+      "arc": "挣脱制度化，赴太平洋之约。",
       "totem": "太平洋锡盒",
       "tags": [
         "灵魂叙述者",
@@ -1470,19 +1395,30 @@
       ],
       "quote": "“我希望能够跨越边界，我希望太平洋像我梦境中那样蔚蓝，我希望看见我的朋友，并和他握手。我希望。”",
       "bio": "肖申克狱中元老，走私黑市掌门人，被数十年牢狱体制磨蚀灵魂。安迪的挚友与历史见证者，在安迪引导下破除制度化诅咒，跨越边境追寻希望。",
-      "relations": [
-        "andy",
-        "brooks",
-        "totem_tin_box",
-        "totem_rock_hammer"
-      ]
+      "relations": {
+        "parents": [],
+        "partners": [
+          "andy",
+          "brooks",
+          "totem_rock_hammer",
+          "totem_tin_box"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "太平洋锡盒",
+      "totemSymbol": "太平洋锡盒",
+      "signatureQuote": "“我希望能够跨越边界，我希望太平洋像我梦境中那样蔚蓝，我希望看见我的朋友，并和他握手。我希望。”",
+      "lifespan": "挣脱制度化，赴太平洋之约。",
+      "epitaph": "挣脱制度化，赴太平洋之约。"
     },
     "norton": {
       "id": "norton",
       "name": "塞缪尔·诺顿典狱长",
       "en": "Warden Samuel Norton",
       "faction": "狱政统治者 / 伪善独裁",
-      "arc": "伪善独裁 (--) 贪婪膨胀 (--) 罪恶崩塌 (--) | 最终饮弹自裁",
+      "arc": "伪善敛财，罪行败露饮弹。",
       "totem": "伪善圣经",
       "tags": [
         "狱政暴君",
@@ -1491,19 +1427,30 @@
       ],
       "quote": "“我是这所监狱的光明。把信仰交给上帝，把贱命交给我。”",
       "bio": "肖申克最高长官，表面虔诚手持圣经推行‘基督救赎’，实则压榨囚犯劳力、贪腐洗钱。为掩盖安迪冤案残杀汤米，最终在安迪揭发下畏罪饮弹自裁。",
-      "relations": [
-        "andy",
-        "hadley",
-        "tommy",
-        "totem_bible"
-      ]
+      "relations": {
+        "parents": [],
+        "partners": [
+          "andy",
+          "hadley",
+          "tommy",
+          "totem_bible"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "伪善圣经",
+      "totemSymbol": "伪善圣经",
+      "signatureQuote": "“我是这所监狱的光明。把信仰交给上帝，把贱命交给我。”",
+      "lifespan": "伪善敛财，罪行败露饮弹。",
+      "epitaph": "伪善敛财，罪行败露饮弹。"
     },
     "hadley": {
       "id": "hadley",
       "name": "拜伦·哈德利警长",
       "en": "Captain Byron Hadley",
       "faction": "狱政执法者 / 暴力打手",
-      "arc": "暴虐执法 (--) 利益合谋 (-) 镣铐伏法 (--) | 痛哭落网",
+      "arc": "暴力执法，终落法网痛哭。",
       "totem": "警用左轮",
       "tags": [
         "暴力鹰犬",
@@ -1512,18 +1459,29 @@
       ],
       "quote": "“如果你敢摔下来，我就在你落地前开枪打死你！”",
       "bio": "肖申克狱警警长，性格残暴嗜杀。在屋顶接受安迪避税建议后成为其特权保护伞，充当诺顿除掉汤米的刽子手，终局被州警逮捕落网痛哭。",
-      "relations": [
-        "norton",
-        "andy",
-        "tommy"
-      ]
+      "relations": {
+        "parents": [],
+        "partners": [
+          "andy",
+          "norton",
+          "tommy"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "警用左轮",
+      "totemSymbol": "警用左轮",
+      "signatureQuote": "“如果你敢摔下来，我就在你落地前开枪打死你！”",
+      "lifespan": "暴力执法，终落法网痛哭。",
+      "epitaph": "暴力执法，终落法网痛哭。"
     },
     "brooks": {
       "id": "brooks",
       "name": "布鲁克斯·哈特伦",
       "en": "Brooks Hatlen",
       "faction": "肖申克囚徒 / 制度化牺牲者",
-      "arc": "习惯高墙 (-) 恐惧自由 (--) 绝望自缢 (--) | 制度化悲剧",
+      "arc": "出狱恐惧自由，梁上自缢。",
       "totem": "刻字木梁",
       "tags": [
         "制度化悲剧",
@@ -1532,17 +1490,28 @@
       ],
       "quote": "“刚入狱时你恨它，然后习惯它，最后你离不开它。这就是体制化。”",
       "bio": "服刑五十年的老图书管理员，生命彻底融入监狱体制。假释后无法适应急剧变化的现代社会，在假释宿舍横梁留下‘老布到此一游’后悲凉自缢。",
-      "relations": [
-        "andy",
-        "red"
-      ]
+      "relations": {
+        "parents": [],
+        "partners": [
+          "andy",
+          "red"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "刻字木梁",
+      "totemSymbol": "刻字木梁",
+      "signatureQuote": "“刚入狱时你恨它，然后习惯它，最后你离不开它。这就是体制化。”",
+      "lifespan": "出狱恐惧自由，梁上自缢。",
+      "epitaph": "出狱恐惧自由，梁上自缢。"
     },
     "tommy": {
       "id": "tommy",
       "name": "汤米·威廉姆斯",
       "en": "Tommy Williams",
       "faction": "肖申克囚徒 / 关键证人",
-      "arc": "混迹市井 (-) 好学求进 (+) 惨遭灭口 (--) | 燃尽希望",
+      "arc": "握紧希望之际，被狱长灭口。",
       "totem": "C级文凭成绩单",
       "tags": [
         "翻案证人",
@@ -1551,18 +1520,29 @@
       ],
       "quote": "“他说那个倒霉的银行家替他顶了罪！安迪，你当年完全是被冤枉的！”",
       "bio": "年轻飞贼，在安迪悉心指导下考取高中文凭重燃生活希望。因知晓安迪案真凶真相并试图作证，遭到诺顿与哈德利残忍诱杀灭口，成为安迪决意越狱的直接导火索。",
-      "relations": [
-        "andy",
-        "norton",
-        "hadley"
-      ]
+      "relations": {
+        "parents": [],
+        "partners": [
+          "andy",
+          "hadley",
+          "norton"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "C级文凭成绩单",
+      "totemSymbol": "C级文凭成绩单",
+      "signatureQuote": "“他说那个倒霉的银行家替他顶了罪！安迪，你当年完全是被冤枉的！”",
+      "lifespan": "握紧希望之际，被狱长灭口。",
+      "epitaph": "握紧希望之际，被狱长灭口。"
     },
     "totem_rock_hammer": {
       "id": "totem_rock_hammer",
       "name": "地质小石锤",
       "en": "Geological Rock Hammer",
       "faction": "核心信物 / 救赎密钥",
-      "arc": "伪装工具 (+) 掘壁坚守 (++) 劈开自由 (++)",
+      "arc": "十九年凿穿高墙。",
       "totem": "地质小石锤",
       "tags": [
         "核心信物",
@@ -1571,20 +1551,32 @@
       ],
       "quote": "“地质学是关于时间和压力的学问，这也是肖申克所需要的。”",
       "bio": "安迪入狱次年向瑞德走私订购的小巧地质锤。原本需六百年方能凿穿的石灰石墙，在安迪整整十九年的坚持下被凿出通往自由的暗道。",
-      "relations": [
-        "andy",
-        "red",
-        "totem_bible",
-        "totem_poster"
-      ]
+      "relations": {
+        "parents": [],
+        "partners": [
+          "andy",
+          "red"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": [
+          "totem_bible",
+          "totem_poster"
+        ]
+      },
+      "symbol": "地质小石锤",
+      "totemSymbol": "地质小石锤",
+      "signatureQuote": "“地质学是关于时间和压力的学问，这也是肖申克所需要的。”",
+      "lifespan": "十九年凿穿高墙。",
+      "epitaph": "十九年凿穿高墙。"
     },
     "totem_poster": {
       "id": "totem_poster",
       "name": "丽塔·海华丝海报",
       "en": "Rita Hayworth Pin-up",
       "faction": "核心信物 / 视觉掩护",
-      "arc": "美丽屏障 (+) 岁月伪装 (++) 洞见真相 (++)",
-      "totem": "女郎海报",
+      "arc": "海报之后藏着自由通道。",
+      "totem": "丽塔·海华丝海报",
       "tags": [
         "核心信物",
         "绝妙掩护",
@@ -1592,18 +1584,30 @@
       ],
       "quote": "“有时你只需要一幅海报，就能遮住整个世界。”",
       "bio": "从丽塔·海华丝到玛丽莲·梦露再到拉蔻儿·薇芝，历经十九年四位性感女星更迭。这面海报不仅寄托着囚犯对外界美的向往，更是遮蔽十九年暗道泥石的完美屏障。",
-      "relations": [
-        "andy",
-        "red",
-        "totem_rock_hammer"
-      ]
+      "relations": {
+        "parents": [],
+        "partners": [
+          "andy"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": [
+          "red",
+          "totem_rock_hammer"
+        ]
+      },
+      "symbol": "丽塔·海华丝海报",
+      "totemSymbol": "丽塔·海华丝海报",
+      "signatureQuote": "“有时你只需要一幅海报，就能遮住整个世界。”",
+      "lifespan": "海报之后藏着自由通道。",
+      "epitaph": "海报之后藏着自由通道。"
     },
     "totem_bible": {
       "id": "totem_bible",
       "name": "精装圣经",
       "en": "The Holy Bible",
       "faction": "核心信物 / 讽刺符号",
-      "arc": "道德伪装 (--) 藏锤秘器 (++) 致命反讽 (++)",
+      "arc": "藏锤于经，反讽伪善。",
       "totem": "镂空圣经",
       "tags": [
         "核心信物",
@@ -1612,18 +1616,30 @@
       ],
       "quote": "“亲爱的典狱长，你说得对，救赎之道就在其中。”",
       "bio": "诺顿典狱长用于精神控制与伪装虔诚的道具，最终被安迪将内页掏空用来藏匿小石锤，临走留字‘救赎之道就在其中’，形成最具戏剧性的反讽。",
-      "relations": [
-        "norton",
-        "andy",
-        "totem_rock_hammer"
-      ]
+      "relations": {
+        "parents": [],
+        "partners": [
+          "andy",
+          "norton"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": [
+          "totem_rock_hammer"
+        ]
+      },
+      "symbol": "镂空圣经",
+      "totemSymbol": "镂空圣经",
+      "signatureQuote": "“亲爱的典狱长，你说得对，救赎之道就在其中。”",
+      "lifespan": "藏锤于经，反讽伪善。",
+      "epitaph": "藏锤于经，反讽伪善。"
     },
     "totem_tin_box": {
       "id": "totem_tin_box",
       "name": "太平洋锡盒",
       "en": "Buxton Tin Box",
       "faction": "核心信物 / 精神诺言",
-      "arc": "荒原埋藏 (+) 承诺指引 (++) 终极救赎 (++)",
+      "arc": "埋下承诺，引瑞德赴约。",
       "totem": "黑色锡盒",
       "tags": [
         "核心信物",
@@ -1632,10 +1648,22 @@
       ],
       "quote": "“记住，瑞德，希望是件好东西，也许是世上最好的东西。而美好的东西永不消逝。”",
       "bio": "安迪埋藏于缅因州巴克斯顿黑色火山岩石墙下的黑色茶叶锡盒，装有现金与亲笔信，是引导瑞德打破制度化恐惧、奔赴太平洋重获新生的希望之钥。",
-      "relations": [
-        "andy",
-        "red"
-      ]
+      "relations": {
+        "parents": [],
+        "partners": [
+          "red"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": [
+          "andy"
+        ]
+      },
+      "symbol": "黑色锡盒",
+      "totemSymbol": "黑色锡盒",
+      "signatureQuote": "“记住，瑞德，希望是件好东西，也许是世上最好的东西。而美好的东西永不消逝。”",
+      "lifespan": "埋下承诺，引瑞德赴约。",
+      "epitaph": "埋下承诺，引瑞德赴约。"
     }
   },
   "bookDossier": {
@@ -1733,7 +1761,7 @@
         }
       ],
       "proseStory": "年轻有为的缅因州波特兰银行副总裁安迪·杜弗伦因被指控杀害出轨妻子及其情夫，在法庭严密的间接证据推论下被判处两项终身监禁连续执行。囚车卷着漫天尘土驶入戒备森严的肖申克州立监狱，灰暗阴森的高墙瞬间吞噬了凡世的一切尊严。老囚徒瑞德在操场上下注押这个文弱书生熬不过第一夜，然而在狱警队长哈德利以致命暴虐立威的惨号声中，安迪始终保持着异乎寻常的沉静自若，在冰冷的石牢深处默默守护着属于自己灵魂的最后方寸。",
-      "valueChargeShift": "+ --",
+      "valueChargeShift": "+ -> --",
       "activeThemes": [
         "theme_freedom",
         "theme_institution"
@@ -1764,7 +1792,7 @@
         }
       ],
       "proseStory": "初入狱的安迪沦为洗衣房最低贱的苦力，遭遇以博格斯为首的姐妹花恶霸长达两年的持续围猎与残暴折磨。在一次次伤痕累累的反抗后，安迪主动在放风操场走向能够弄到一切违禁品的神通广大者瑞德，出人意料地仅求购一把不足六英寸长的微型地质雕刻小石锤。面对瑞德关于越狱需要耗费六百年的嘲弄，安迪淡然将小锤藏入掏空的圣经封皮之中，地质学时间维度的惊天耐心自此在石壁深处悄然生根。",
-      "valueChargeShift": "-- -",
+      "valueChargeShift": "-- -> -",
       "activeThemes": [
         "theme_time",
         "theme_friendship"
@@ -1795,7 +1823,7 @@
         }
       ],
       "proseStory": "1949年暮春，安迪在修葺汽车厂屋顶时无意听见队长哈德利对遗产继承税的暴怒咒骂，他不顾被推下高楼的致命凶险上前建言，以纯熟的金融法案为哈德利合法避税。安迪未为自己索取分毫酬劳，仅要求为同劳作的囚徒伙伴争取每人三瓶冰镇麦芽啤酒。金黄的落日余晖洒在粗粝的沥青屋顶，满头大汗的囚徒们端着啤酒品味着阔别已久的自由尊严。随后安迪购入丽塔·海华斯的巨幅性感海报贴在床头，既作为对凡间美好的憧憬，更成为掩盖石壁凿孔的永恒屏障。",
-      "valueChargeShift": "- +",
+      "valueChargeShift": "- -> +",
       "activeThemes": [
         "theme_freedom",
         "theme_institution",
@@ -1827,7 +1855,7 @@
         }
       ],
       "proseStory": "典狱长诺顿看中安迪的理财天才，将其调入年迈老布鲁克斯看守的图书馆，实则让其为全监狱官僚阶层代理报税与洗钱。安迪不计其烦地坚持每周致信州议会争取预算，历经数年终将破败的废库扩建为新英格兰最完备的监狱图书馆。在一批捐赠物资中，安迪偶然翻出莫扎特歌剧黑胶唱片，他悍然反锁播音室大门并将扩音旋钮拧至极限。《费加罗的婚礼》那超越尘世的天籁咏叹穿透铁丝网与枪楼，令全监狱所有麻木的灵魂在石化般的宁静中体会到神明般的飞扬自由，安迪为此在暗无天日的禁闭室独度数周却心满意足。",
-      "valueChargeShift": "+ ++",
+      "valueChargeShift": "+ -> ++",
       "activeThemes": [
         "theme_freedom",
         "theme_institution"
@@ -1859,7 +1887,7 @@
         }
       ],
       "proseStory": "服刑半个世纪的老布鲁克斯获释重返社会，却在汽车飞驰、世态炎凉的现代都市中陷入对高墙的极端思念，最终在一处收容公寓横梁上刻下绝笔自缢身亡。与此同时，典狱长诺顿推行臭名昭著的“以工代赈”项目大肆收受回扣，安迪沦为为其洗白巨额黑金的不可替代工具。深谋远虑的安迪并未束手就擒，他凭空伪造出名为兰道·史蒂芬斯的合法公民身份，将所有赃款逐步注入该户头。诺顿自以为掌控一切，殊不知自己早已将通往毁灭的账本命门全数交付给安迪。",
-      "valueChargeShift": "+ -",
+      "valueChargeShift": "+ -> -",
       "activeThemes": [
         "theme_institution",
         "theme_time"
@@ -1890,7 +1918,7 @@
         }
       ],
       "proseStory": "年轻囚徒汤米因盗窃入狱，在安迪悉心教导下考取高中文凭，却偶然透露自己在前劳教所的室友曾洋洋得意招认杀害了安迪妻子的真实血案。二十年冤狱真相大白，安迪激动地向典狱长申请重审翻案，然而贪婪冷酷的诺顿因畏惧黑金暴露，诱骗汤米至操场由哈德利乱枪射杀，并将安迪关入为期两个月的极刑禁闭。从深渊走出的安迪在操场向瑞德讲述墨西哥芝华塔尼欧的碧蓝海洋，并立下巴克斯顿橡树之约：要么忙着活，要么忙着死，决战的钟声已然敲响。",
-      "valueChargeShift": "-- -",
+      "valueChargeShift": "-- -> -",
       "activeThemes": [
         "theme_institution",
         "theme_friendship",
@@ -1928,7 +1956,7 @@
         }
       ],
       "proseStory": "1966年狂风暴雨之夜，安迪穿上诺顿的定制皮鞋与西装，利用滚滚雷鸣作掩护砸穿下水主管道，在五百码恶臭难忍的污秽管网中奋力爬行，终在暴雨倾盆的激流中撕碎囚衣迎来重生。次日清晨空无一人的牢房掀起轩然大波，诺顿砸穿海报赫然发现通往地狱外侧的幽深隧道。安迪以兰道·史蒂芬斯身份提空三十七万美元赃款，并将诺顿详实贪腐账本寄往报社。在警笛呼啸声中，绝望的诺顿在圣经批注前吞枪自尽，不可一世的肖申克利维坦官僚轰然瓦解。",
-      "valueChargeShift": "+ ++",
+      "valueChargeShift": "+ -> ++",
       "activeThemes": [
         "theme_freedom",
         "theme_institution",
@@ -1974,7 +2002,7 @@
         }
       ],
       "proseStory": "服刑四十载的瑞德终获假释，在老布曾经栖身绝望的同一间收容公寓里，对安迪的承诺使他毅然选择奔向生命。瑞德循着记忆找到巴克斯顿葱郁的大橡树，在黑色火山石墙下起出安迪留存的现钞与手写信件。他登上南下的长途客车跨越边境，在太平洋温暖清澈的蔚蓝海风中，奔向那座没有回忆的阳光小岛。沙滩上正在修缮旧船的安迪微笑着迎向老友，两个洗尽铅华的自由灵魂在海天一色间紧紧相拥，为整部救赎史诗画上永恒的希望休止符。",
-      "valueChargeShift": "+ ++",
+      "valueChargeShift": "+ -> ++",
       "activeThemes": [
         "theme_freedom",
         "theme_friendship"
@@ -2977,8 +3005,6 @@
       'dove': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 5c-2 0-3.5 1-4.5 2.5C14 10 11 11 8 11c-2 0-3.5-.6-5-1.5 1 3 3.5 5 7 5.5l-2 4"/><path d="M8 11c0-4 3-7 7-7 2 0 3.5 1 5 1-1 1.5-1 3 0 4-1.5 4-5 6-9 6"/></svg>`,
       'leaf': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 4C10 4 4 8 4 15c0 3 2 5 5 5 7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/></svg>`,
       'pickaxe': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 20 14 10"/><path d="M13 4c5 0 8 2 9 5-4-2-7-2-11-1-3 1-5 1-7 0 2-2 5-3 9-4Z"/></svg>`,
-      'key': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="7.5" cy="15.5" r="3.5"/><path d="m10 13 8-8"/><path d="m15 8 3 3"/><path d="m17 6 2 2"/></svg>`,
-      'gem': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m6 3-3 6 9 12 9-12-3-6H6Z"/><path d="M3 9h18"/><path d="m9 3 3 6 3-6"/><path d="m12 9 3 12"/><path d="m12 9-3 12"/></svg>`,
       'lock': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`,
       'parent': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="9" cy="6" r="3"/><circle cx="17" cy="8" r="2"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="m16 14 4-3 2 3"/></svg>`,
       'partner': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M14 19a5 5 0 0 1 5-5h1a5 5 0 0 1 2 5v2"/><path d="m10 14 2-2 2 2"/></svg>`,
@@ -3071,42 +3097,38 @@
       `;
     }
 
-    function parseTotemOrSymbol(rawStr, explicitIcon = '') {
-      if (!rawStr && !explicitIcon) return { key: 'info', text: '' };
-      if (explicitIcon && SVG_ICONS[explicitIcon]) {
-        return { key: explicitIcon, text: String(rawStr || '').trim() };
-      }
+    function parseTotemOrSymbol(rawStr) {
+      if (!rawStr) return { key: 'info', text: '' };
       let key = 'info';
-      const text = String(rawStr || '');
-      if (text.includes('冰块') || text.includes('冰晶') || text.includes('寒冰')) key = 'ice';
-      else if (text.includes('金鱼')) key = 'fish';
-      else if (text.includes('蝴蝶')) key = 'butterfly';
-      else if (text.includes('羊皮卷') || text.includes('卷轴') || text.includes('手稿') || text.includes('密信')) key = 'scroll';
-      else if (text.includes('暴雨') || text.includes('雨幕') || text.includes('冷雨')) key = 'rain';
-      else if (text.includes('风暴') || text.includes('飓风')) key = 'storm';
-      else if (text.includes('火车') || text.includes('列车')) key = 'train';
-      else if (text.includes('古树') || text.includes('栗树') || text.includes('家族树') || text.includes('密林')) key = 'tree-chestnut';
-      else if (text.includes('长剑') || text.includes('铁剑') || text.includes('佩剑') || text.includes('决斗')) key = 'sword';
-      else if (text.includes('火焰') || text.includes('烈火') || text.includes('枪火')) key = 'flame';
-      else if (text.includes('王冠') || text.includes('皇冠')) key = 'crown';
-      else if (text.includes('血迹') || text.includes('亡魂') || text.includes('鬼魂')) key = 'blood';
-      else if (text.includes('盾牌') || text.includes('护盾')) key = 'shield';
-      else if (text.includes('凝视') || text.includes('注视')) key = 'eye';
-      else if (text.includes('宇宙') || text.includes('星空') || text.includes('星图')) key = 'galaxy';
-      else if (text.includes('飞船') || text.includes('火箭') || text.includes('升空')) key = 'rocket';
-      else if (text.includes('白鸽') || text.includes('和平鸽')) key = 'dove';
-      else if (text.includes('落叶') || text.includes('秋天') || text.includes('秋叶')) key = 'leaf';
-      else if (text.includes('矿镐') || text.includes('鹤嘴锄') || text.includes('挖掘')) key = 'pickaxe';
-      else if (text.includes('星光') || text.includes('闪光') || text.includes('星屑')) key = 'sparkles';
-      else if (text.includes('十字架') || text.includes('圣物')) key = 'cross';
-      else if (text.includes('时钟') || text.includes('怀表') || text.includes('沙漏')) key = 'clock';
+      if (rawStr.includes('冰块') || rawStr.includes('冰')) key = 'ice';
+      else if (rawStr.includes('金鱼') || rawStr.includes('鱼')) key = 'fish';
+      else if (rawStr.includes('蝴蝶')) key = 'butterfly';
+      else if (rawStr.includes('羊皮卷') || rawStr.includes('信') || rawStr.includes('书') || rawStr.includes('卷')) key = 'scroll';
+      else if (rawStr.includes('暴雨') || rawStr.includes('雨')) key = 'rain';
+      else if (rawStr.includes('风暴') || rawStr.includes('飓风')) key = 'storm';
+      else if (rawStr.includes('火车') || rawStr.includes('列车')) key = 'train';
+      else if (rawStr.includes('树') || rawStr.includes('林')) key = 'tree-chestnut';
+      else if (rawStr.includes('剑') || rawStr.includes('刀') || rawStr.includes('决斗')) key = 'sword';
+      else if (rawStr.includes('火') || rawStr.includes('炎') || rawStr.includes('枪')) key = 'flame';
+      else if (rawStr.includes('王') || rawStr.includes('皇') || rawStr.includes('冠')) key = 'crown';
+      else if (rawStr.includes('血') || rawStr.includes('亡魂') || rawStr.includes('鬼魂') || rawStr.includes('死')) key = 'blood';
+      else if (rawStr.includes('防护') || rawStr.includes('盾')) key = 'shield';
+      else if (rawStr.includes('观察') || rawStr.includes('凝视')) key = 'eye';
+      else if (rawStr.includes('远征') || rawStr.includes('宇宙') || rawStr.includes('星空')) key = 'galaxy';
+      else if (rawStr.includes('飞升') || rawStr.includes('飞船') || rawStr.includes('火箭')) key = 'rocket';
+      else if (rawStr.includes('希望') || rawStr.includes('鸽')) key = 'dove';
+      else if (rawStr.includes('落叶') || rawStr.includes('秋天')) key = 'leaf';
+      else if (rawStr.includes('挖掘') || rawStr.includes('矿') || rawStr.includes('镐')) key = 'pickaxe';
+      else if (rawStr.includes('星') || rawStr.includes('光') || rawStr.includes('眼')) key = 'sparkles';
+      else if (rawStr.includes('十字') || rawStr.includes('圣')) key = 'cross';
+      else if (rawStr.includes('时间') || rawStr.includes('表') || rawStr.includes('钟')) key = 'clock';
 
-      const cleanText = text.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]|\uFE0F/g, '').trim();
+      const cleanText = rawStr.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]|\uFE0F/g, '').trim();
       return { key, text: cleanText };
     }
 
-    function renderTotemBadge(rawStr, badgeClass = 'bg-amber-500/10 text-amber-300 border-amber-500/30', explicitIcon = '') {
-      const { key, text } = parseTotemOrSymbol(rawStr, explicitIcon);
+    function renderTotemBadge(rawStr, badgeClass = 'bg-amber-500/10 text-amber-300 border-amber-500/30') {
+      const { key, text } = parseTotemOrSymbol(rawStr);
       return `
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-serif font-medium border ${badgeClass} shadow-sm">
           ${getIcon(key, 'w-3.5 h-3.5')}
@@ -3152,33 +3174,6 @@
         characters: {}
       };
     }
-
-    // Route the relationship-genealogy dock entry to the sibling workbench when present.
-    (function bindGenealogyEntry() {
-      const button = document.getElementById('btn-genealogy');
-      if (!button) return;
-      const genealogy = STORY_DATA.genealogy || {};
-      const labels = genealogy.uiLabels || {};
-      const mode = genealogy.mode === 'network' ? 'network' : 'kinship';
-      const navLabel = labels.navLabel || (mode === 'network' ? '关系图谱' : '关系谱系');
-      const entryTitle = labels.entryTitle || (mode === 'network' ? '打开人物关系图谱' : '打开人物谱系工作台');
-      const labelEl = button.querySelector('.font-serif');
-      if (labelEl) labelEl.textContent = navLabel;
-      button.title = entryTitle;
-      button.setAttribute('aria-label', entryTitle);
-      const modalTitle = document.getElementById('tree-modal-title');
-      if (modalTitle) {
-        modalTitle.textContent = labels.fallbackModalTitle || '人物关系图谱 · 全景矩阵';
-      }
-
-      const target = String(STORY_DATA.genealogyWorkbench || '');
-      if (!target || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(target)) return;
-      button.removeAttribute('onclick');
-      button.dataset.genealogyWorkbench = target;
-      button.addEventListener('click', () => {
-        window.location.assign(target);
-      });
-    })();
 
     // ============================================================================
     // BACKGROUND PRESET REGISTRY (BOUND AT BUILD TIME)
@@ -3297,8 +3292,6 @@
       pinnedNodeId: null,
       hoveredNodeId: null,
       currentEraId: 1,
-      canvasScope: 'all',
-      focusedEra: null,
       // SOP V3.1 State Extensions
       companionOpen: false,
       companionLOD: 3,       // 1 = Macro, 2 = Volume, 3 = Chapter
@@ -3987,8 +3980,8 @@
                 ${(poetics.symbolicNetwork || []).map(sym => `
                   <div class="p-3 rounded-lg bg-black/40 border border-white/5 space-y-1">
                     <div class="flex items-center gap-1.5 font-serif font-bold text-xs text-gold">
-                      ${getIcon(parseTotemOrSymbol(sym.totem, sym.totemIcon).key, 'w-3.5 h-3.5')}
-                      <span>${parseTotemOrSymbol(sym.totem, sym.totemIcon).text || '象征信物'}</span>
+                      ${getIcon(parseTotemOrSymbol(sym.totem).key, 'w-3.5 h-3.5')}
+                      <span>${parseTotemOrSymbol(sym.totem).text || '象征信物'}</span>
                     </div>
                     <div class="text-[11px] text-slate-300"><strong>表层指代：</strong>${sym.literalMeaning}</div>
                     <div class="text-[11px] text-amber-200/90"><strong>深层隐喻：</strong>${sym.symbolicMeaning}</div>
@@ -4126,6 +4119,8 @@
       // Robust McKee value score parser evaluating destination/end state of polarity turn
       const parseSingleVal = (part) => {
         if (!part) return 0;
+        if (part.includes('+++')) return 3;
+        if (part.includes('---')) return -3;
         if (part.includes('++') || part.includes('+2') || part.includes('大胜') || part.includes('极乐') || part.includes('救赎')) return 2;
         if (part.includes('--') || part.includes('-2') || part.includes('绝望') || part.includes('灾难') || part.includes('覆灭')) return -2;
         if (part.includes('+')) return 1;
@@ -4333,7 +4328,6 @@
         el.classList.toggle('spoiler-masked', isMasked);
       });
 
-      initHomonymEntry();
       if (state.companionOpen) {
         renderChapterCompanion();
       }
@@ -4376,14 +4370,6 @@
       }));
     }
 
-    function getCanvasNodes() {
-      const allNodes = getSortedNodes();
-      if (state.canvasScope !== 'era' || state.focusedEra === null) return allNodes;
-      return allNodes
-        .filter(node => node.eraIndex === state.focusedEra - 1)
-        .map((node, index) => ({ ...node, row: index }));
-    }
-
     function getNormalizedEras(sortedNodes) {
       if (!STORY_DATA.eras || STORY_DATA.eras.length === 0) {
         return [{
@@ -4418,20 +4404,6 @@
           color: era.color || 'border-amber-500/40 text-amber-300 bg-amber-500/5'
         };
       });
-    }
-
-    function getCanvasEras(sortedNodes) {
-      const allEras = getNormalizedEras(getSortedNodes());
-      if (state.canvasScope !== 'era' || state.focusedEra === null) {
-        return getNormalizedEras(sortedNodes);
-      }
-      const focused = allEras.find(era => era.id === state.focusedEra);
-      if (!focused) return getNormalizedEras(sortedNodes);
-      return [{
-        ...focused,
-        startRow: 0,
-        endRow: Math.max(0, sortedNodes.length - 1)
-      }];
     }
 
     function getRowY(row) {
@@ -4741,7 +4713,7 @@
         const pillLeftOffset = placeLeft ? -(cardWidth + rayWidth) : rayWidth;
         const rayLeft = placeLeft ? -rayWidth : 0;
 
-        const { key: totemKey, text: totemCleanText } = parseTotemOrSymbol(node.totem, node.totemIcon);
+        const { key: totemKey, text: totemCleanText } = parseTotemOrSymbol(node.totem);
         const chapters = getNormalizedChapters();
         const chapObj = chapters.find(c => c.id === node.chapterId || (c.nodeIds || []).includes(node.id));
         const chapIdx = chapObj ? chapObj.chapterIndex : (node.chapterIndex || (node.eraIndex + 1));
@@ -4817,7 +4789,7 @@
       ruler.style.width = "160px";
 
       const z = state.zoomLevel;
-      const eras = getCanvasEras(sortedNodes);
+      const eras = getNormalizedEras(sortedNodes);
       const erasHtml = eras.map(era => {
         const top = (getRowY(era.startRow) - 50) * z;
         const height = Math.max(80, ((era.endRow - era.startRow + 1) * ROW_GAP) * z);
@@ -4853,7 +4825,7 @@
     // ============================================================================
     // 6. VISUAL STATE & INTERACTIVITY UPDATES
     // ============================================================================
-    function updateActiveVisuals(sortedNodes = getCanvasNodes()) {
+    function updateActiveVisuals(sortedNodes = getSortedNodes()) {
       const { activeTrackFilter, onlyConvergence, activeCharTrajectory } = state;
 
       ['all', ...TRACKS.map(t => t.id)].forEach(id => {
@@ -4914,7 +4886,7 @@
       renderCharacterTrajectoryPath(sortedNodes);
     }
 
-    function renderCharacterTrajectoryPath(sortedNodes = getCanvasNodes()) {
+    function renderCharacterTrajectoryPath(sortedNodes = getSortedNodes()) {
       const trajGroup = document.getElementById('svg-char-trajectory');
       const banner = document.getElementById('trajectory-banner');
       if (!trajGroup) return;
@@ -5013,7 +4985,7 @@
       hideNodePopover();
 
       // Locate chapter and jump to chapter companion card
-      const sortedNodes = getCanvasNodes();
+      const sortedNodes = getSortedNodes();
       const node = sortedNodes.find(n => n.id === nodeId);
       if (!node) return;
 
@@ -5045,6 +5017,9 @@
       const node = sortedNodes.find(n => n.id === nodeId);
       if (!popover || !node) return;
 
+      const host = TRACKS.find(t => t.id === node.hostTrack) || TRACKS[0];
+      const { key: totemKey, text: totemCleanText } = parseTotemOrSymbol(node.totem);
+
       let targetChapId = node.chapterId;
       if (!targetChapId) {
         const chapters = getNormalizedChapters();
@@ -5052,21 +5027,14 @@
         if (found) targetChapId = found.id;
       }
 
-      const chaptersList = getNormalizedChapters();
-      const nodeChapObj = chaptersList.find(c => c.id === targetChapId || (c.nodeIds || []).includes(node.id));
-      const nodeChapIdx = nodeChapObj ? nodeChapObj.chapterIndex : (node.chapterIndex || (node.eraIndex + 1));
-      const isThisNodeMasked = state.spoilerChapter !== null && nodeChapIdx > state.spoilerChapter;
-
-      document.getElementById('pop-chapter').innerText = isThisNodeMasked
-        ? '后续章节'
-        : (node.chapCode || node.chapter || `Node #${node.id}`);
+      document.getElementById('pop-chapter').innerText = node.chapCode || node.chapter || `Node #${node.id}`;
       const chapJumpContainer = document.getElementById('pop-chapter-jump-container');
       const popChapterEl = document.getElementById('pop-chapter');
       if (popChapterEl) {
-        popChapterEl.dataset.chapterId = isThisNodeMasked ? '' : (targetChapId || '');
+        popChapterEl.dataset.chapterId = targetChapId || '';
       }
       if (chapJumpContainer) {
-        chapJumpContainer.style.display = isThisNodeMasked ? 'none' : 'block';
+        chapJumpContainer.style.display = 'block';
         const label = document.getElementById('pop-jump-chapter-label');
         if (label) {
           label.innerText = targetChapId ? `查看所属章节散文伴读 (${targetChapId})` : '打开章节流光伴读';
@@ -5074,7 +5042,7 @@
       }
       
       const tracksContainer = document.getElementById('pop-tracks');
-      tracksContainer.innerHTML = isThisNodeMasked ? '' : (node.tracks || [node.hostTrack]).map(tid => {
+      tracksContainer.innerHTML = (node.tracks || [node.hostTrack]).map(tid => {
         const t = TRACKS.find(tr => tr.id === tid);
         if (!t) return '';
         return `<span class="px-1.5 py-0.5 rounded text-[10px] font-serif border ${t.badgeClass}">${t.name}</span>`;
@@ -5089,24 +5057,30 @@
         backdrop?.classList.add('hidden');
       }
 
-      document.getElementById('pop-title').innerText = isThisNodeMasked ? '后续剧情尚未解锁' : node.title;
-      document.getElementById('pop-totem').innerHTML = isThisNodeMasked ? '' : renderTotemBadge(node.totem, undefined, node.totemIcon);
+      document.getElementById('pop-title').innerText = node.title;
+      document.getElementById('pop-totem').innerHTML = renderTotemBadge(node.totem);
       
       const chargeEl = document.getElementById('pop-charge');
-      if (chargeEl && node.valueCharge && !isThisNodeMasked) {
+      if (chargeEl && node.valueCharge) {
         chargeEl.innerText = node.valueCharge;
         chargeEl.classList.remove('hidden');
       } else if (chargeEl) {
         chargeEl.classList.add('hidden');
       }
 
+      const chaptersList = getNormalizedChapters();
+      const nodeChapObj = chaptersList.find(c => c.id === targetChapId || (c.nodeIds || []).includes(node.id));
+      const nodeChapIdx = nodeChapObj ? nodeChapObj.chapterIndex : (node.chapterIndex || (node.eraIndex + 1));
+      const isThisNodeMasked = state.spoilerChapter !== null && nodeChapIdx > state.spoilerChapter;
+
       const sumEl = document.getElementById('pop-summary');
       if (sumEl) {
         if (isThisNodeMasked) {
           sumEl.innerHTML = `
             <div class="p-2 mb-2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-200 text-[11px] font-mono flex items-center gap-1.5">
-              <span class="flex items-center gap-1">${getIcon('shield', 'w-3.5 h-3.5')} 当前阅读进度为第 ${state.spoilerChapter} 章，此节点尚未解锁</span>
+              <span class="flex items-center gap-1">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中 (第 ${state.spoilerChapter} 章后节点)</span>
             </div>
+            <div class="text-slate-300">${node.summary}</div>
           `;
         } else {
           sumEl.innerText = node.summary;
@@ -5115,7 +5089,7 @@
       
       const quoteContainer = document.getElementById('pop-quote-container');
       const quoteEl = document.getElementById('pop-quote');
-      if (!isThisNodeMasked && node.quote && node.quote.trim()) {
+      if (node.quote && node.quote.trim()) {
         quoteEl.innerText = `“${node.quote}”`;
         quoteContainer?.classList.remove('hidden');
       } else {
@@ -5123,7 +5097,7 @@
       }
 
       const charsContainer = document.getElementById('pop-characters');
-      charsContainer.innerHTML = isThisNodeMasked ? '' : (node.characters || []).map(cid => {
+      charsContainer.innerHTML = (node.characters || []).map(cid => {
         const c = CHARACTERS[cid];
         const name = c ? c.name : cid;
         return `
@@ -5231,8 +5205,8 @@
       });
 
       list.innerHTML = chars.map(c => {
-        const symbolStr = c.symbol || c.totem || '';
-        const { key: symbolKey, text: symbolText } = parseTotemOrSymbol(symbolStr, c.totemIcon);
+        const symbolStr = c.symbol || c.totem || c.totemSymbol || '';
+        const { key: symbolKey, text: symbolText } = parseTotemOrSymbol(symbolStr);
         return `
           <div onclick="openCharacterModal('${c.id}')"
                class="p-3.5 rounded-xl obsidian-glass hover:border-gold/50 cursor-pointer transition">
@@ -5240,7 +5214,7 @@
               <span class="text-[10px] font-mono text-gold px-1.5 py-0.5 rounded bg-gold/10 border border-gold/30">
                 ${c.faction || c.genLabel || '人物档案'}
               </span>
-              <span class="text-[10px] font-mono text-slate-400">${c.lifespan || c.arc || ''}</span>
+              <span class="text-[10px] font-mono text-slate-400">${c.lifespan || c.arc || c.epitaph || ''}</span>
             </div>
             <h4 class="font-serif font-black text-sm text-parchment">${c.name}</h4>
             <div class="text-[10px] font-cinzel text-gold/70 mb-2">${c.spanish || c.en || ''}</div>
@@ -5248,7 +5222,7 @@
               <span class="text-gold">${getIcon(symbolKey, 'w-3.5 h-3.5')}</span>
               <span class="truncate">${symbolText || '标志信物'}</span>
             </div>
-            <p class="text-xs text-slate-400 line-clamp-2 italic font-serif">“${c.quote || c.bio || ''}”</p>
+            <p class="text-xs text-slate-400 line-clamp-2 italic font-serif">“${c.quote || c.signatureQuote || c.bio || ''}”</p>
           </div>
         `;
       }).join('');
@@ -5260,15 +5234,25 @@
 
       const modal = document.getElementById('character-modal');
       document.getElementById('modal-char-gen').innerText = c.faction || c.genLabel || '人物阵营';
-      document.getElementById('modal-char-lifespan').innerText = c.lifespan || c.arc || '';
+      document.getElementById('modal-char-lifespan').innerText = c.lifespan || c.arc || c.epitaph || '';
       document.getElementById('modal-char-name').innerText = c.name;
       document.getElementById('modal-char-spanish').innerText = c.spanish || c.en || '';
-      document.getElementById('modal-char-symbol').innerHTML = renderTotemBadge(c.symbol || c.totem || '', undefined, c.totemIcon);
+
+      const totemRaw = (c.symbol || c.totem || c.totemSymbol || '').trim();
+      const symbolEl = document.getElementById('modal-char-symbol');
+      if (totemRaw) {
+        symbolEl.innerHTML = renderTotemBadge(totemRaw);
+        symbolEl.classList.remove('hidden');
+      } else {
+        symbolEl.innerHTML = '';
+        symbolEl.classList.add('hidden');
+      }
       
       const quoteBox = document.getElementById('modal-quote-box');
       const quoteEl = document.getElementById('modal-char-quote');
-      if (c.quote && c.quote.trim()) {
-        quoteEl.innerText = `“${c.quote}”`;
+      const quoteStr = (c.quote || c.signatureQuote || '').trim();
+      if (quoteStr) {
+        quoteEl.innerText = (quoteStr.startsWith('“') && quoteStr.endsWith('”')) ? quoteStr : `“${quoteStr}”`;
         quoteBox?.classList.remove('hidden');
       } else {
         quoteBox?.classList.add('hidden');
@@ -5288,18 +5272,42 @@
 
       const relsContainer = document.getElementById('modal-char-relations');
       if (c.relations && typeof c.relations === 'object') {
-        relsContainer.innerHTML = Object.entries(c.relations).map(([relType, relTarget]) => {
-          const targetName = Array.isArray(relTarget) ? relTarget.map(tid => CHARACTERS[tid]?.name || tid).join(', ') : (CHARACTERS[relTarget]?.name || relTarget);
-          const relLabel = getRelationLabel(relType);
-          return `
-            <div class="p-2 rounded bg-white/5 border border-white/5 flex items-center justify-between">
-              <span class="flex items-center gap-1.5 text-slate-400">${getIcon(getRelationIcon(relType), 'w-3.5 h-3.5')} ${relLabel}</span>
-              <span class="text-parchment font-serif font-medium truncate max-w-[180px]">${targetName}</span>
-            </div>
-          `;
-        }).join('');
+        const entries = Object.entries(c.relations).filter(([_, relTarget]) => {
+          if (Array.isArray(relTarget)) return relTarget.length > 0;
+          return Boolean(relTarget);
+        });
+        if (entries.length > 0) {
+          relsContainer.innerHTML = entries.map(([relType, relTarget]) => {
+            const targetName = Array.isArray(relTarget)
+              ? relTarget.map(tid => CHARACTERS[tid]?.name || tid).join(', ')
+              : (CHARACTERS[relTarget]?.name || relTarget);
+            const relLabel = getRelationLabel(relType);
+            return `
+              <div class="p-2 rounded bg-white/5 border border-white/5 flex items-center justify-between">
+                <span class="flex items-center gap-1.5 text-slate-400">${getIcon(getRelationIcon(relType), 'w-3.5 h-3.5')} ${relLabel}</span>
+                <span class="text-parchment font-serif font-medium truncate max-w-[180px]">${targetName}</span>
+              </div>
+            `;
+          }).join('');
+        } else {
+          relsContainer.innerHTML = '<span class="text-slate-500 col-span-2">无特殊关联记载</span>';
+        }
       } else {
-        relsContainer.innerHTML = '<span class="text-slate-500">无特殊关联记载</span>';
+        relsContainer.innerHTML = '<span class="text-slate-500 col-span-2">无特殊关联记载</span>';
+      }
+
+      const genealogyBtn = document.getElementById('modal-btn-genealogy');
+      if (genealogyBtn) {
+        const storyDataObj = (typeof STORY_DATA !== 'undefined' && STORY_DATA) ? STORY_DATA : (window.__STORY_DATA__ || {});
+        const hasGenealogy = Boolean(storyDataObj.genealogyWorkbench || storyDataObj.genealogy);
+        if (hasGenealogy) {
+          const storyId = storyDataObj.id || 'story';
+          const baseUrl = storyDataObj.genealogyWorkbench || `./${storyId}_genealogy.html`;
+          genealogyBtn.href = `${baseUrl}?focus=${encodeURIComponent(charId)}`;
+          genealogyBtn.classList.remove('hidden');
+        } else {
+          genealogyBtn.classList.add('hidden');
+        }
       }
 
       modal.classList.remove('hidden');
@@ -5310,159 +5318,20 @@
     }
 
     // ============================================================================
-    // 9. HOMONYM DISAMBIGUATION MODAL
+    // 10. GENEALOGY / RELATIONSHIP WORKBENCH NAVIGATION
     // ============================================================================
-    function getHomonymGroups() {
-      const groups = STORY_DATA.genealogy && STORY_DATA.genealogy.disambiguationHub;
-      if (!Array.isArray(groups)) return [];
-      return groups.filter(group => group && group.groupName && Array.isArray(group.members) && group.members.length >= 2);
-    }
-
-    function initHomonymEntry() {
-      const button = document.getElementById('btn-homonym');
-      if (!button) return;
-      const canReveal = state.spoilerChapter === null && getHomonymGroups().length > 0;
-      button.classList.toggle('hidden', !canReveal);
-    }
-
-    function openHomonymModal() {
-      const modal = document.getElementById('homonym-modal');
-      const groupsEl = document.getElementById('homonym-groups');
-      const groups = getHomonymGroups();
-      if (!modal || !groupsEl || groups.length === 0) return;
-
-      groupsEl.innerHTML = groups.map(group => {
-        const members = group.members.map(member => {
-          const character = CHARACTERS[member.id] || {};
-          const detail = member.summary || character.arc || character.bio || '';
-          return `
-            <div onclick="openCharacterModal('${member.id}')" class="p-3 rounded-xl obsidian-glass border border-white/5 hover:border-gold/40 cursor-pointer transition">
-              <div class="text-[10px] font-mono text-gold mb-1">${member.label || character.faction || '人物'}</div>
-              <div class="font-serif font-black text-sm text-parchment mb-1">${character.name || member.id}</div>
-              <p class="text-[11px] text-slate-400 font-sans leading-relaxed line-clamp-2">${detail}</p>
-            </div>
-          `;
-        }).join('');
-        return `
-          <section>
-            <h4 class="font-serif font-bold text-sm text-purple-300 mb-3">${group.groupName}</h4>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">${members}</div>
-          </section>
-        `;
-      }).join('');
-
-      modal.classList.remove('hidden');
-    }
-
-    function closeHomonymModal() {
-      document.getElementById('homonym-modal')?.classList.add('hidden');
-    }
-
-    // ============================================================================
-    // 10. GENEALOGY / RELATIONSHIP COMPLETE TREE MODAL (PAN & ZOOM)
-    // ============================================================================
-    let treeState = { zoom: 1.0, panX: 40, panY: 40 };
-
-    function openGenealogyModal() {
-      const modal = document.getElementById('genealogy-modal');
-      modal.classList.remove('hidden');
-      renderGenealogyCanvas();
-      applyTreeTransform();
-    }
-
-    function closeGenealogyModal() {
-      document.getElementById('genealogy-modal')?.classList.add('hidden');
-    }
-
-    function setTreeZoom(delta) {
-      treeState.zoom = Math.max(0.4, Math.min(2.0, treeState.zoom + delta));
-      applyTreeTransform();
-    }
-
-    function resetTreeZoom() {
-      treeState.zoom = 1.0;
-      treeState.panX = 40;
-      treeState.panY = 40;
-      applyTreeTransform();
-    }
-
-    function applyTreeTransform() {
-      const canvas = document.getElementById('tree-canvas');
-      const text = document.getElementById('tree-zoom-text');
-      if (!canvas || !text) return;
-      canvas.style.transform = `translate(${treeState.panX}px, ${treeState.panY}px) scale(${treeState.zoom})`;
-      text.innerText = `${Math.round(treeState.zoom * 100)}%`;
-    }
-
-    function renderGenealogyCanvas() {
-      const axisLayer = document.getElementById('tree-axis-layer');
-      const svgLayer = document.getElementById('tree-svg-layer');
-      const nodesLayer = document.getElementById('tree-nodes-layer');
-      if (!axisLayer || !svgLayer || !nodesLayer) return;
-
-      const chars = Object.values(CHARACTERS);
-      if (chars.length === 0) return;
-
-      const cols = 4;
-      const colWidth = 240;
-      const rowHeight = 140;
-      const startX = 80;
-      const startY = 80;
-
-      const treeNodes = chars.map((c, idx) => {
-        const col = idx % cols;
-        const row = Math.floor(idx / cols);
-        const x = startX + col * colWidth;
-        const y = startY + row * rowHeight;
-        return { ...c, x, y };
-      });
-
-      const numRows = Math.ceil(chars.length / cols);
-      let axisHtml = '';
-      for (let r = 0; r < numRows; r++) {
-        const y = startY + r * rowHeight;
-        axisHtml += `
-          <div style="top: ${y}px;" class="absolute left-6 right-6 border-b border-white/5 flex items-center justify-between text-[10px] font-mono text-slate-500">
-            <span>人物梯队 #${r + 1}</span>
-          </div>
-        `;
-      }
-      axisLayer.innerHTML = axisHtml;
-
-      // Build relationship links
-      const links = [];
-      treeNodes.forEach(src => {
-        if (src.relations && typeof src.relations === 'object') {
-          Object.values(src.relations).forEach(target => {
-            const targets = Array.isArray(target) ? target : [target];
-            targets.forEach(tgtId => {
-              const dst = treeNodes.find(n => n.id === tgtId);
-              if (dst && src.id !== dst.id) {
-                links.push([src, dst]);
-              }
-            });
-          });
+    function handleGenealogyClick(event) {
+      const storyDataObj = (typeof STORY_DATA !== 'undefined' && STORY_DATA) ? STORY_DATA : (window.__STORY_DATA__ || {});
+      const workbenchUrl = storyDataObj.genealogyWorkbench || (storyDataObj.id ? `./${storyDataObj.id}_genealogy.html` : null);
+      if (workbenchUrl) {
+        window.open(workbenchUrl, '_blank');
+        if (event) {
+          event.preventDefault();
+          event.stopPropagation();
         }
-      });
-
-      let svgHtml = '';
-      links.forEach(([s, d]) => {
-        const midY = (s.y + d.y) / 2;
-        svgHtml += `
-          <path d="M ${s.x + 80} ${s.y + 24} C ${s.x + 80} ${midY}, ${d.x + 80} ${midY}, ${d.x + 80} ${d.y + 24}"
-                fill="none" stroke="rgba(212, 168, 83, 0.4)" stroke-width="1.8" />
-        `;
-      });
-      svgLayer.innerHTML = svgHtml;
-
-      nodesLayer.innerHTML = treeNodes.map(n => `
-        <div onclick="openCharacterModal('${n.id}')"
-             style="left: ${n.x}px; top: ${n.y}px;"
-             class="absolute w-44 p-2.5 rounded-xl obsidian-glass border border-gold/40 text-parchment hover:border-gold hover:scale-105 transition cursor-pointer text-center shadow-lg">
-          <div class="text-[9px] font-mono text-gold/70 mb-0.5 truncate">${n.faction || n.genLabel || '人物档案'}</div>
-          <div class="font-serif font-bold text-xs truncate">${n.name}</div>
-        </div>
-      `).join('');
+        return false;
+      }
+      return false;
     }
 
     // ============================================================================
@@ -5754,14 +5623,11 @@
     function initEraMasterCardObserver(sortedNodes) {
       const viewport = document.getElementById('storyline-viewport');
       if (!viewport) return;
-      if (viewport.dataset.eraObserverBound === 'true') return;
-      viewport.dataset.eraObserverBound = 'true';
+
+      const eras = getNormalizedEras(sortedNodes);
+      const totalRows = sortedNodes.length;
 
       viewport.addEventListener('scroll', () => {
-        const canvasNodes = getCanvasNodes();
-        const eras = getCanvasEras(canvasNodes);
-        const totalRows = canvasNodes.length;
-        if (totalRows === 0) return;
         const scrollTop = viewport.scrollTop;
         const centerRow = Math.max(0, Math.min(totalRows - 1, Math.round((scrollTop + viewport.clientHeight / 2 - START_Y) / ROW_GAP)));
         
@@ -5787,7 +5653,7 @@
       const container = document.getElementById('chapter-quick-nav');
       if (!container) return;
 
-      const eras = getNormalizedEras(getSortedNodes());
+      const eras = getNormalizedEras(sortedNodes);
       container.innerHTML = `
         <div class="text-[9px] font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
           <span>章节目录</span>
@@ -5795,7 +5661,7 @@
         </div>
         <div class="flex flex-col gap-1 max-h-56 overflow-y-auto no-scrollbar">
         ` + eras.map((era, idx) => `
-          <div class="chapter-nav-item ${era.id === state.currentEraId ? 'active' : ''}" onclick="scrollToEra(${era.id})" title="${era.name}">
+          <div class="chapter-nav-item ${idx === 0 ? 'active' : ''}" onclick="scrollToEra(${era.id})" title="${era.name}">
             <span class="text-[9px] font-cinzel text-gold font-bold">${era.roman} · ${era.sub || ''}</span>
             <span class="text-[11px] font-serif text-slate-300 truncate">${era.name}</span>
           </div>
@@ -5804,20 +5670,15 @@
     }
 
     function scrollToEra(eraId) {
-      const allNodes = getSortedNodes();
-      const eras = getNormalizedEras(allNodes);
+      const sortedNodes = getSortedNodes();
+      const eras = getNormalizedEras(sortedNodes);
       const era = eras.find(e => e.id === eraId);
       if (!era) return;
-      const viewport = document.getElementById('storyline-viewport');
-      if (state.canvasScope === 'era') {
-        state.focusedEra = eraId;
-        state.currentEraId = eraId;
-        renderAll();
-        viewport?.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
       const targetY = getRowY(era.startRow) - 100;
-      viewport?.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+      document.getElementById('storyline-viewport')?.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: 'smooth'
+      });
     }
 
     function scrollToNextEra() {
@@ -5826,35 +5687,6 @@
       let nextId = state.currentEraId + 1;
       if (nextId > eras.length) nextId = 1;
       scrollToEra(nextId);
-    }
-
-    function isCanvasScopeEligible() {
-      if (!STORY_DATA || !Array.isArray(STORY_DATA.nodes)) return false;
-      const topNodeCount = STORY_DATA.nodes.filter(node => node && node.lod <= 2).length;
-      return topNodeCount > 45 && Array.isArray(STORY_DATA.eras) && STORY_DATA.eras.length > 1;
-    }
-
-    function initCanvasScopeControl() {
-      const control = document.getElementById('canvas-scope-control');
-      const select = document.getElementById('canvas-scope-select');
-      if (!control || !select) return;
-      const eligible = isCanvasScopeEligible();
-      control.classList.toggle('hidden', !eligible);
-      control.classList.toggle('flex', eligible);
-      select.value = state.canvasScope;
-    }
-
-    function setCanvasScope(scope) {
-      state.canvasScope = scope === 'era' ? 'era' : 'all';
-      if (state.canvasScope === 'era') {
-        const eras = getNormalizedEras(getSortedNodes());
-        const focused = eras.find(era => era.id === state.currentEraId) || eras[0];
-        state.focusedEra = focused ? focused.id : 1;
-      } else {
-        state.focusedEra = null;
-      }
-      renderAll();
-      document.getElementById('storyline-viewport')?.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Controls
@@ -5911,7 +5743,6 @@
       setIcon('icon-chrono-btn', 'chrono');
       setIcon('icon-users-btn', 'users');
       setIcon('icon-tree-btn', 'tree');
-      setIcon('icon-compass-btn', 'compass');
       setIcon('icon-zoomin-btn', 'zoom-in');
       setIcon('icon-zoomout-btn', 'zoom-out');
       setIcon('icon-traj-flame', 'trajectory');
@@ -5923,10 +5754,7 @@
       setIcon('icon-drawer-close', 'close');
       setIcon('icon-modal-close', 'close');
       setIcon('icon-modal-trace', 'trajectory');
-      setIcon('icon-homonym-compass', 'compass');
-      setIcon('icon-homonym-close', 'close');
-      setIcon('icon-tree-modal', 'tree');
-      setIcon('icon-tree-close', 'close');
+
       setIcon('icon-traj-card-flame', 'trajectory');
       setIcon('icon-companion-btn', 'companion');
       setIcon('icon-dossier-btn', 'dossier');
@@ -5985,11 +5813,39 @@
         if (nameEl) nameEl.innerText = eras[0].name;
         if (subEl) subEl.innerText = eras[0].sub;
       }
+
+      initGenealogyEntrance();
+    }
+
+    function initGenealogyEntrance() {
+      const btn = document.getElementById('btn-genealogy');
+      if (!btn) return;
+      const storyDataObj = (typeof STORY_DATA !== 'undefined' && STORY_DATA) ? STORY_DATA : (window.__STORY_DATA__ || {});
+      const hasGenealogy = Boolean(storyDataObj.genealogyWorkbench || storyDataObj.genealogy);
+      if (!hasGenealogy) {
+        btn.classList.add('hidden');
+        return;
+      }
+      btn.classList.remove('hidden');
+      const genealogyNs = (typeof storyDataObj.genealogy === 'object' && storyDataObj.genealogy) ? storyDataObj.genealogy : {};
+      const uiLabels = genealogyNs.uiLabels || {};
+      const isNetwork = genealogyNs.mode === 'network';
+      
+      const labelEl = document.getElementById('btn-genealogy-label') || btn.querySelector('.font-serif');
+      if (labelEl) {
+        labelEl.innerText = uiLabels.navLabel || (isNetwork ? '关系图谱' : '关系谱系');
+      }
+      btn.title = uiLabels.entryTitle || (isNetwork ? '打开人物关系图谱全景工作台' : '打开人物关系谱系全景工作台');
+
+      const workbenchUrl = storyDataObj.genealogyWorkbench || (storyDataObj.id ? `./${storyDataObj.id}_genealogy.html` : null);
+      if (workbenchUrl) {
+        btn.href = workbenchUrl;
+      }
     }
 
     function renderAll() {
       updateDynamicTrackCoordinates();
-      const sortedNodes = getCanvasNodes();
+      const sortedNodes = getSortedNodes();
       const { stageWidth, stageHeight } = getDimensions(sortedNodes);
 
       const stage = document.getElementById('storyline-stage');
@@ -6011,7 +5867,6 @@
       initChapterQuickNav(sortedNodes);
       updateActiveVisuals(sortedNodes);
       syncTrackHeadersPosition();
-      initCanvasScopeControl();
     }
 
     // ============================================================================
@@ -6021,7 +5876,6 @@
       initStoryMetadata();
       initSpoilerDropdown();
       mountStaticIcons();
-      initHomonymEntry();
       initCharacterRoster();
       renderAll();
       initSceneryEffects();
