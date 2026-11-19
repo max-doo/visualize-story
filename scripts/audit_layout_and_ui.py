@@ -281,8 +281,8 @@ def run_audit():
     # CHECK 7: Zero Duplicate IDs & Scaffold Synchronization
     # -------------------------------------------------------------
     template_path = Path("visualize-story/assets/template.html")
-    builder_path = Path("build_template_file.py")
-    skill_zip = Path("visualize-story.skill")
+    builder_path = Path("scripts/build_template_file.py")
+    skill_zip = Path("deliverables/visualize-story.skill")
 
     with open(template_path, "r", encoding="utf-8") as f:
         t_text = f.read()

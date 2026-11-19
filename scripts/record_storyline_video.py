@@ -7,8 +7,8 @@ import numpy as np
 from playwright.sync_api import sync_playwright
 
 def record_deterministic_storyline_video(
-    html_path="百年孤独故事线_典藏流光版.html",
-    output_mp4="百年孤独_典藏版_3比4竖屏滚动录屏.mp4",
+    html_path="deliverables/百年孤独故事线_典藏流光版.html",
+    output_mp4="deliverables/百年孤独_典藏版_3比4竖屏滚动录屏.mp4",
     total_seconds=20.0,
     fps=30,
     hold_start_seconds=1.0,

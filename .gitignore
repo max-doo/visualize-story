@@ -6,6 +6,8 @@ __pycache__/
 # Test outputs and test generation scripts
 test_outputs/
 visual_reports/
+scratch/
+deliverables/
 
 # Packaged distribution artifacts
 *.skill

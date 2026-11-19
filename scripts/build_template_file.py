@@ -7,7 +7,7 @@ Fixed Unscaled Historical Axis (Decoupled Left Ruler) & Active Range SVG Paths.
 """
 from pathlib import Path
 
-OUT_PATH = Path("visualize-story/assets/template.html")
+OUT_PATH = Path(__file__).resolve().parent.parent / "visualize-story" / "assets" / "template.html"
 
 TEMPLATE_HTML = r"""<!DOCTYPE html>
 <html lang="zh-CN" class="dark">
@@ -67,7 +67,7 @@ TEMPLATE_HTML = r"""<!DOCTYPE html>
     }
     
     html, body {
-      background-color: #07080e;
+      background-color: #05060a;
       color: #ede5d5;
       overflow: hidden;
       height: 100vh;
@@ -79,25 +79,12 @@ TEMPLATE_HTML = r"""<!DOCTYPE html>
       font-family: "Noto Serif SC", "Songti SC", "SimSun", ui-serif, Georgia, serif;
     }
 
-    /* Ambient Cosmic Vignette Background */
-    .cosmic-atmosphere {
-      background: 
-        radial-gradient(circle at 18% 22%, rgba(212, 168, 83, 0.07) 0%, transparent 45%),
-        radial-gradient(circle at 82% 62%, rgba(167, 139, 250, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 50% 92%, rgba(52, 211, 153, 0.05) 0%, transparent 60%),
-        radial-gradient(ellipse at 50% 0%, rgba(16, 22, 38, 0.95) 0%, #06070b 100%);
-    }
-
-    /* Static Planet Ring Arc (Fixed on viewport background - NEVER SCROLLS) */
-    .planet-arc {
+    /* Preset-driven GPU fluid background */
+    #epic-shader-canvas {
       position: fixed;
-      top: -160px;
-      left: -120px;
-      width: 520px;
-      height: 520px;
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.035);
-      box-shadow: inset 0 0 70px rgba(167, 139, 250, 0.03), 0 0 90px rgba(56, 189, 248, 0.02);
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
       z-index: 0;
     }
@@ -109,38 +96,7 @@ TEMPLATE_HTML = r"""<!DOCTYPE html>
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Static Mountain Wilderness Silhouette (Fixed on viewport bottom - NEVER SCROLLS) */
-    .macondo-scenery-layer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100vw;
-      height: 280px;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .mountain-fog-flow {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 200%;
-      height: 180px;
-      background: linear-gradient(90deg, 
-        transparent 0%, 
-        rgba(26, 35, 52, 0.25) 25%, 
-        rgba(212, 168, 83, 0.05) 50%, 
-        rgba(26, 35, 52, 0.25) 75%, 
-        transparent 100%);
-      filter: blur(35px);
-      animation: fogDrift 45s linear infinite;
-    }
-    @keyframes fogDrift {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      z-index: 1;
     }
 
     /* Custom Luxury Gold & Obsidian Scrollbars */
@@ -420,21 +376,13 @@ TEMPLATE_HTML = r"""<!DOCTYPE html>
   </style>
 </head>
 
-<body class="flex flex-col h-screen w-screen overflow-hidden cosmic-atmosphere select-none">
+<body class="flex flex-col h-screen w-screen overflow-hidden select-none">
 
   <!-- ==========================================================================
-       FIXED BACKGROUND SCENERY (100% STATIC, NEVER ROLLS ON SCROLL!)
+       PRESET-DRIVEN FIXED BACKGROUND (GPU FLUID + PARTICLES)
        ========================================================================== -->
-  <div class="planet-arc"></div>
+  <canvas id="epic-shader-canvas"></canvas>
   <canvas id="stardust-canvas"></canvas>
-  <div class="macondo-scenery-layer">
-    <div class="mountain-fog-flow"></div>
-    <svg viewBox="0 0 1600 300" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-[220px] opacity-75">
-      <path d="M0 240 Q 150 140, 320 180 T 680 150 T 1050 170 T 1380 130 T 1600 170 L 1600 300 L 0 300 Z" fill="#121624" opacity="0.6"/>
-      <path d="M0 260 Q 220 190, 480 230 T 920 200 T 1280 220 T 1600 210 L 1600 300 L 0 300 Z" fill="#0d111a" opacity="0.85"/>
-      <path d="M0 280 Q 160 250, 360 270 T 780 255 T 1200 270 T 1600 260 L 1600 300 L 0 300 Z" fill="#06070b"/>
-    </svg>
-  </div>
 
   <!-- ==========================================================================
        LEFT CONTROL RAIL (NAVIGATION, TOOLS, CHAPTERS & ZOOM HUD - CONSOLIDATED)
@@ -539,23 +487,19 @@ TEMPLATE_HTML = r"""<!DOCTYPE html>
        ========================================================================== -->
   <header style="z-index: 45;" class="h-16 shrink-0 bg-obsidian-deep/95 border-b border-obsidian-border px-4 sm:px-6 flex items-center justify-between z-[45] relative backdrop-blur-md">
     
-    <!-- Left: Classical Gold Stamp & Book Title (Clean and compact) -->
-    <div class="flex items-center gap-2.5 z-10 shrink-0 max-w-[240px]">
-      <a href="../index.html" title="返回故事大盘看板" class="hidden sm:flex items-center justify-center w-8 h-8 rounded-lg border border-obsidian-border hover:border-amber-500/40 bg-obsidian-surface/80 hover:bg-obsidian-card text-slate-400 hover:text-amber-300 transition-all text-xs font-mono shrink-0">
-        ◂
+    <!-- Left: Sleek Pill Back Button & Pure Title (Refined Plan B) -->
+    <div class="flex items-center gap-3 z-10 shrink-0 max-w-[360px]">
+      <a href="../index.html" title="返回故事大盘看板" class="hidden sm:flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-white/10 hover:border-amber-400/40 bg-white/[0.04] hover:bg-amber-500/10 text-slate-300 hover:text-amber-200 shadow-sm transition-all duration-200 shrink-0 text-xs font-serif group">
+        <svg class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5 text-slate-400 group-hover:text-amber-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>返回</span>
       </a>
-      <div class="w-9 h-9 rounded-lg border border-gold/60 p-0.5 shadow-[0_0_14px_rgba(212,168,83,0.35)] bg-gradient-to-br from-gold/25 to-black/70 flex items-center justify-center shrink-0">
-        <div id="header-stamp-char" class="w-full h-full border border-gold/40 rounded flex items-center justify-center font-serif font-black text-gold text-lg">
-          史
-        </div>
-      </div>
-      <div class="min-w-0 overflow-hidden">
-        <div class="flex items-baseline gap-2">
-          <h1 id="header-title" class="font-serif font-black text-sm tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] truncate">
-            多轨交叉故事线
-          </h1>
-        </div>
-        <p id="header-tagline" class="text-[10px] font-mono text-slate-400/90 tracking-wide truncate">
+      <div class="min-w-0 overflow-hidden flex flex-col justify-center">
+        <h1 id="header-title" class="font-serif font-black text-xl tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] truncate select-none">
+          多轨交叉故事线
+        </h1>
+        <p id="header-tagline" class="text-[11px] font-mono text-slate-400/80 tracking-wide truncate mt-0.5">
           竖向多轨交叉叙事图谱 · 典藏流光版
         </p>
       </div>
@@ -650,7 +594,7 @@ TEMPLATE_HTML = r"""<!DOCTYPE html>
        ========================================================================== -->
   <!-- Main Stage Wrapper (Side-by-side flex container) -->
   <div id="main-stage-wrapper" class="flex-1 flex flex-row overflow-hidden relative w-full h-[calc(100vh-64px)]">
-  <main id="storyline-viewport" class="flex-1 relative overflow-auto cursor-grab active:cursor-grabbing transition-all duration-300">
+  <main id="storyline-viewport" class="flex-1 relative z-10 overflow-auto cursor-grab active:cursor-grabbing transition-all duration-300">
 
     <!-- Left Ruler: Time / Era Vertical Milestones (Fixed position, unscaled by stage zoom) -->
     <div id="storyline-left-ruler" class="absolute pointer-events-none z-20 w-[160px]"></div>
@@ -1062,6 +1006,10 @@ TEMPLATE_HTML = r"""<!DOCTYPE html>
 /* __STORY_DATA_PLACEHOLDER__ */
   </script>
 
+  <script id="background-presets" type="application/json">
+/* __BACKGROUND_PRESETS_PLACEHOLDER__ */
+  </script>
+
   <!-- ==========================================================================
        JAVASCRIPT APPLICATION ENGINE
        ========================================================================== -->
@@ -1250,6 +1198,35 @@ TEMPLATE_HTML = r"""<!DOCTYPE html>
     }
 
     // ============================================================================
+    // BACKGROUND PRESET REGISTRY (BOUND AT BUILD TIME)
+    // ============================================================================
+    function readBackgroundRegistry() {
+      const el = document.getElementById('background-presets');
+      if (!el) return null;
+      const raw = el.textContent.trim();
+      if (!raw || raw.includes('__BACKGROUND_PRESETS_PLACEHOLDER__')) return null;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        console.error("Failed to parse background presets", e);
+        return null;
+      }
+    }
+
+    const BACKGROUND_REGISTRY = readBackgroundRegistry();
+    const BACKGROUND_PRESETS = (BACKGROUND_REGISTRY && BACKGROUND_REGISTRY.presets) || {};
+    const DEFAULT_BACKGROUND_PRESET = (BACKGROUND_REGISTRY && BACKGROUND_REGISTRY.default) || 'cosmic';
+
+    function getActiveBackgroundPreset() {
+      const declared = STORY_DATA.background && STORY_DATA.background.preset;
+      const presetKey = declared && BACKGROUND_PRESETS[declared] ? declared : DEFAULT_BACKGROUND_PRESET;
+      return {
+        key: presetKey,
+        ...(BACKGROUND_PRESETS[presetKey] || {})
+      };
+    }
+
+    // ============================================================================
     // DYNAMIC RESPONSIVE TRACK & STAGE LAYOUT ENGINE (1080p, 2K/2560p, Ultrawide)
     // ============================================================================
     const rawTracks = STORY_DATA.tracks || [];
@@ -1271,12 +1248,11 @@ TEMPLATE_HTML = r"""<!DOCTYPE html>
       const totalTracksSpan = Math.max(0, (N - 1) * trackGap);
       const center = Math.round(stageWidth / 2);
       let startTrackX = Math.round(center - totalTracksSpan / 2);
-      // Ensure Track 0 never starts before 480px, guaranteeing ample space after [交汇点] (~365px)
-      startTrackX = Math.max(480, startTrackX);
+      // Shifted Track 0 & Time Ruler to the right to grant generous breathing space for title & filters
+      startTrackX = Math.max(640, startTrackX);
 
       // Position Time Ruler in the golden pocket between Left Rail (ends at 192px) and Track 0
-      // Left Rail ends at 192px. Ruler width is 160px. Leaves at least 58px on left, 70px on right.
-      const rulerLeft = Math.max(250, Math.min(300, Math.round((192 + startTrackX - 160) / 2)));
+      const rulerLeft = Math.max(380, Math.min(420, Math.round((192 + startTrackX - 160) / 2)));
 
       return { stageWidth, trackGap, center, startTrackX, rulerLeft };
     }
@@ -3466,69 +3442,286 @@ TEMPLATE_HTML = r"""<!DOCTYPE html>
     }
 
     // ============================================================================
-    // 11. STATIC AMBIENT PARTICLES (FIXED CANVAS LOOP)
+    // 11. PRESET-DRIVEN ATMOSPHERE (GPU FLUID + ASCENDING PARTICLES)
     // ============================================================================
     function initSceneryEffects() {
-      const canvas = document.getElementById('stardust-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w = canvas.width = window.innerWidth;
-      let h = canvas.height = window.innerHeight;
+      const shaderCanvas = document.getElementById('epic-shader-canvas');
+      const particleCanvas = document.getElementById('stardust-canvas');
+      if (!particleCanvas) return;
 
-      window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
+      const preset = getActiveBackgroundPreset();
+      if (!Array.isArray(preset.cBase)) return;
+
+      const pCtx = particleCanvas.getContext('2d');
+      const gl = shaderCanvas ? shaderCanvas.getContext('webgl') : null;
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+
+      function rgb01ToCss(color, alpha = 1) {
+        const [r, g, b] = color.map(v => Math.round(Math.max(0, Math.min(1, v)) * 255));
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      document.body.dataset.backgroundPreset = preset.key;
+      document.body.style.backgroundColor = rgb01ToCss(preset.cBase);
+      document.body.style.backgroundImage =
+        `radial-gradient(circle at 50% 8%, ${rgb01ToCss(preset.cHigh, 0.16)} 0%, transparent 58%),` +
+        `radial-gradient(circle at 82% 75%, ${rgb01ToCss(preset.cMid, 0.12)} 0%, transparent 52%)`;
+
+      function resizeCanvases() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        particleCanvas.width = w;
+        particleCanvas.height = h;
+        if (shaderCanvas) {
+          shaderCanvas.width = w;
+          shaderCanvas.height = h;
+          if (gl) gl.viewport(0, 0, w, h);
+        }
+      }
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+
+      let mouseX = w * 0.5, mouseY = h * 0.5;
+      let targetMouseX = w * 0.5, targetMouseY = h * 0.5;
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = e.clientX;
+        targetMouseY = e.clientY;
       });
 
+      let program = null, posBuffer = null;
+      if (gl) {
+        const vertexShader = gl.createShader(gl.VERTEX_SHADER);
+        gl.shaderSource(vertexShader, `
+          attribute vec2 a_pos;
+          void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+        `);
+        gl.compileShader(vertexShader);
+
+        const fragmentShader = gl.createShader(gl.FRAGMENT_SHADER);
+        gl.shaderSource(fragmentShader, `
+          precision highp float;
+          uniform vec2 u_res;
+          uniform vec2 u_mouse;
+          uniform float u_time;
+          uniform vec3 u_c_base;
+          uniform vec3 u_c_mid;
+          uniform vec3 u_c_high;
+          uniform vec3 u_c_haze;
+
+          float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+              f.y
+            );
+          }
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float a = 0.5;
+            for (int i = 0; i < 4; i++) {
+              v += a * noise(p);
+              p *= 2.04;
+              a *= 0.5;
+            }
+            return v;
+          }
+
+          void main() {
+            vec2 st = gl_FragCoord.xy / u_res.xy;
+            st.x *= u_res.x / u_res.y;
+
+            vec2 m = u_mouse;
+            m.x *= u_res.x / u_res.y;
+            float mouseAttract = smoothstep(0.55, 0.0, length(st - m));
+
+            vec2 q = vec2(fbm(st + 0.04 * u_time), fbm(st + vec2(1.0)));
+            vec2 r = vec2(
+              fbm(st + q + vec2(1.7, 9.2) + 0.06 * u_time + mouseAttract * 0.12),
+              fbm(st + q + vec2(8.3, 2.8) + 0.04 * u_time)
+            );
+            float f = fbm(st + r);
+            float f2 = f * f;
+
+            vec3 col = u_c_base;
+            col += u_c_mid * clamp(f2 * 1.35, 0.0, 1.0);
+            col += u_c_high * clamp(length(q) * 0.75, 0.0, 1.0) * (r.x * r.x) * 1.2;
+            col += u_c_haze * clamp(r.y * 0.8, 0.0, 1.0) * 0.35;
+            col = pow(col, vec3(1.15));
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `);
+        gl.compileShader(fragmentShader);
+
+        if (gl.getShaderParameter(fragmentShader, gl.COMPILE_STATUS)) {
+          program = gl.createProgram();
+          gl.attachShader(program, vertexShader);
+          gl.attachShader(program, fragmentShader);
+          gl.linkProgram(program);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            console.error("Background shader link failed", gl.getProgramInfoLog(program));
+            program = null;
+          }
+        } else {
+          console.error("Background shader compile failed", gl.getShaderInfoLog(fragmentShader));
+        }
+
+        posBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+          -1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1
+        ]), gl.STATIC_DRAW);
+      }
+
       const particles = [];
-      for (let i = 0; i < 40; i++) {
+      const particleCount = 150;
+      const [minSpeed, maxSpeed] = preset.particleSpeed || [0.35, 1.2];
+      for (let i = 0; i < particleCount; i++) {
         particles.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          radius: Math.random() * 1.5 + 0.6,
-          isButterfly: i % 4 === 0,
-          speedY: -(Math.random() * 0.35 + 0.1),
-          speedX: (Math.random() - 0.5) * 0.3,
-          opacity: Math.random() * 0.5 + 0.2,
-          pulse: Math.random() * Math.PI * 2
+          speedY: -(Math.random() * (maxSpeed - minSpeed) + minSpeed),
+          speedX: (Math.random() - 0.5) * 0.35,
+          size: Math.random() * 3.2 + 1.2,
+          alpha: Math.random() * 0.8 + 0.2,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.04,
+          oscillationFreq: Math.random() * 0.02 + 0.01,
+          life: Math.random(),
+          maxLife: Math.random() * 0.006 + 0.0025,
+          isPetal: i % 3 === 0
         });
       }
 
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
+      let currBase = [...preset.cBase];
+      let currMid = [...preset.cMid];
+      let currHigh = [...preset.cHigh];
+      let currHaze = [...preset.cHaze];
+      const startTime = performance.now();
 
-        particles.forEach(p => {
-          p.y += p.speedY;
-          p.x += p.speedX;
-          p.pulse += 0.03;
-          if (p.y < -10) p.y = h + 10;
-          if (p.x < -10) p.x = w + 10;
-          if (p.x > w + 10) p.x = -10;
+      function drawParticle(p, alpha, index) {
+        pCtx.save();
+        pCtx.translate(p.x, p.y);
+        pCtx.rotate(p.rotation);
 
-          const currentOpacity = p.opacity * (0.6 + 0.4 * Math.sin(p.pulse));
+        if (preset.particle === 'stardust') {
+          const glow = pCtx.createRadialGradient(0, 0, 0, 0, 0, p.size * 2.8);
+          glow.addColorStop(0, `rgba(224, 242, 254, ${alpha})`);
+          glow.addColorStop(0.4, `rgba(56, 189, 248, ${alpha * 0.5})`);
+          glow.addColorStop(1, 'transparent');
+          pCtx.fillStyle = glow;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, p.size * 2.8, 0, Math.PI * 2);
+          pCtx.fill();
 
-          if (p.isButterfly) {
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.fillStyle = `rgba(251, 191, 36, ${currentOpacity * 0.8})`;
-            ctx.beginPath();
-            const wingAngle = Math.sin(p.pulse * 3) * 3;
-            ctx.ellipse(-2, 0, 3, Math.abs(wingAngle) + 1, 0, 0, Math.PI * 2);
-            ctx.ellipse(2, 0, 3, Math.abs(wingAngle) + 1, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          } else {
-            ctx.fillStyle = `rgba(212, 168, 83, ${currentOpacity})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fill();
+          if (p.size > 2.6 && alpha > 0.5) {
+            pCtx.strokeStyle = `rgba(167, 139, 250, ${alpha * 0.4})`;
+            pCtx.lineWidth = 0.8;
+            pCtx.beginPath();
+            pCtx.moveTo(-p.size * 3.5, 0);
+            pCtx.lineTo(p.size * 3.5, 0);
+            pCtx.moveTo(0, -p.size * 3.5);
+            pCtx.lineTo(0, p.size * 3.5);
+            pCtx.stroke();
           }
-        });
+        } else if (preset.particle === 'snow') {
+          pCtx.fillStyle = p.isPetal
+            ? `rgba(248, 250, 252, ${alpha * 0.8})`
+            : `rgba(251, 191, 36, ${alpha * 0.5})`;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, p.size * 1.4, 0, Math.PI * 2);
+          pCtx.fill();
+        } else if (preset.particle === 'vapor') {
+          const glow = pCtx.createRadialGradient(0, 0, 0, 0, 0, p.size * 2.6);
+          glow.addColorStop(0, `rgba(243, 232, 255, ${alpha})`);
+          glow.addColorStop(0.5, `rgba(129, 140, 248, ${alpha * 0.45})`);
+          glow.addColorStop(1, 'transparent');
+          pCtx.fillStyle = glow;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, p.size * 2.6, 0, Math.PI * 2);
+          pCtx.fill();
+        } else {
+          pCtx.fillStyle = index % 2 === 0
+            ? `rgba(245, 158, 11, ${alpha * 0.75})`
+            : `rgba(244, 63, 94, ${alpha * 0.5})`;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, p.size * 1.5, 0, Math.PI * 2);
+          pCtx.fill();
+        }
 
-        requestAnimationFrame(draw);
+        pCtx.restore();
       }
 
-      draw();
+      function drawLoop(now) {
+        requestAnimationFrame(drawLoop);
+        const t = (now - startTime) / 1000;
+
+        mouseX += (targetMouseX - mouseX) * 0.06;
+        mouseY += (targetMouseY - mouseY) * 0.06;
+
+        for (let i = 0; i < 3; i++) {
+          currBase[i] += (preset.cBase[i] - currBase[i]) * 0.05;
+          currMid[i] += (preset.cMid[i] - currMid[i]) * 0.05;
+          currHigh[i] += (preset.cHigh[i] - currHigh[i]) * 0.05;
+          currHaze[i] += (preset.cHaze[i] - currHaze[i]) * 0.05;
+        }
+
+        if (gl && program) {
+          gl.useProgram(program);
+          gl.uniform2f(gl.getUniformLocation(program, "u_res"), w, h);
+          gl.uniform2f(gl.getUniformLocation(program, "u_mouse"), mouseX, h - mouseY);
+          gl.uniform1f(gl.getUniformLocation(program, "u_time"), t * 0.28);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_base"), currBase[0], currBase[1], currBase[2]);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_mid"), currMid[0], currMid[1], currMid[2]);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_high"), currHigh[0], currHigh[1], currHigh[2]);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_haze"), currHaze[0], currHaze[1], currHaze[2]);
+
+          const posLoc = gl.getAttribLocation(program, "a_pos");
+          gl.enableVertexAttribArray(posLoc);
+          gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+          gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+
+        pCtx.clearRect(0, 0, w, h);
+        pCtx.save();
+        pCtx.globalCompositeOperation = 'screen';
+
+        particles.forEach((p, index) => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(t * 1.5 + p.y * p.oscillationFreq) * 0.7;
+          p.rotation += p.rotSpeed;
+          p.life += p.maxLife;
+
+          if (p.y < -30 || p.life > 1.0) {
+            p.y = h + Math.random() * 25;
+            p.x = Math.random() * w;
+            p.life = 0;
+          }
+          if (p.x < -30) p.x = w + 20;
+          if (p.x > w + 30) p.x = -20;
+
+          const dx = mouseX - p.x;
+          const dy = mouseY - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > 0.001 && dist < 180) {
+            p.x -= (dx / dist) * 1.4;
+            p.y -= 1.2;
+          }
+
+          const alpha = Math.sin(p.life * Math.PI) * p.alpha;
+          if (alpha > 0) drawParticle(p, alpha, index);
+        });
+
+        pCtx.restore();
+      }
+
+      requestAnimationFrame(drawLoop);
     }
 
     // ============================================================================

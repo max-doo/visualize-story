@@ -10,7 +10,10 @@ Also maintains backward compatibility with test_outputs/.
 
 import shutil
 import subprocess
+import sys
 from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
 
 datasets = [
     ("storylines/hundred_years/story_data.json", "storylines/hundred_years/hundred_years_storyline.html", "test_outputs/hundred_years/storyline.html"),
