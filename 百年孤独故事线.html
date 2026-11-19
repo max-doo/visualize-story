@@ -67,8 +67,8 @@
       background: #40485f;
     }
 
-    /* Vertical Timeline Viewport Background */
-    #timeline-viewport {
+    /* Vertical Storyline Viewport Background */
+    #storyline-viewport {
       cursor: grab;
       background-color: #121318;
       background-image:
@@ -76,7 +76,7 @@
         linear-gradient(to right, rgba(24, 26, 34, 0.75), rgba(18, 19, 24, 0.95));
       background-size: 28px 28px, 100% 100%;
     }
-    #timeline-viewport.grabbing {
+    #storyline-viewport.grabbing {
       cursor: grabbing;
     }
 
@@ -109,23 +109,23 @@
     }
 
     /* Node Marker Styling */
-    .timeline-node-group {
+    .storyline-node-group {
       cursor: pointer;
       transition: opacity 0.25s ease;
     }
-    .timeline-node-ring {
+    .storyline-node-ring {
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
     }
-    .timeline-node-group:hover .timeline-node-ring,
-    .timeline-node-group.node-active .timeline-node-ring {
+    .storyline-node-group:hover .storyline-node-ring,
+    .storyline-node-group.node-active .storyline-node-ring {
       transform: scale(1.28);
       box-shadow: 0 0 24px currentColor;
     }
-    .timeline-node-pill {
+    .storyline-node-pill {
       transition: all 0.2s ease;
     }
-    .timeline-node-group:hover .timeline-node-pill,
-    .timeline-node-group.node-active .timeline-node-pill {
+    .storyline-node-group:hover .storyline-node-pill,
+    .storyline-node-group.node-active .storyline-node-pill {
       border-color: rgba(212, 168, 83, 0.85);
       color: #fde68a;
       transform: translateY(-1px);
@@ -261,7 +261,7 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
-    #timeline-viewport {
+    #storyline-viewport {
       touch-action: pan-x pan-y pinch-zoom;
       -webkit-overflow-scrolling: touch;
     }
@@ -401,11 +401,11 @@
     </div>
   </div>
 
-  <!-- ================= 2. MAIN VERTICAL TIMELINE VIEWPORT ================= -->
+  <!-- ================= 2. MAIN VERTICAL STORYLINE VIEWPORT ================= -->
   <div class="relative flex-1 flex overflow-hidden">
 
-    <!-- VERTICAL SCROLLABLE & PANNABLE TIMELINE CANVAS -->
-    <div id="timeline-viewport" class="flex-1 overflow-y-auto overflow-x-auto relative scroll-smooth">
+    <!-- VERTICAL SCROLLABLE & PANNABLE STORYLINE CANVAS -->
+    <div id="storyline-viewport" class="flex-1 overflow-y-auto overflow-x-auto relative scroll-smooth">
 
       <!-- STICKY TOP TRACK COLUMN HEADER BAR -->
       <div class="sticky top-0 z-20 w-full bg-canvas-panel/90 backdrop-blur-md border-b border-canvas-border">
@@ -417,15 +417,15 @@
         </div>
       </div>
 
-      <!-- CENTERED VERTICAL TIMELINE STAGE -->
+      <!-- CENTERED VERTICAL STORYLINE STAGE -->
       <div class="w-full flex justify-center pb-28">
-        <div id="timeline-stage" class="relative origin-top transition-transform duration-150 ease-out" style="width: 1240px; height: 4720px;">
+        <div id="storyline-stage" class="relative origin-top transition-transform duration-150 ease-out" style="width: 1240px; height: 4720px;">
 
           <!-- 2A. LEFT-SIDE VERTICAL TIME & CHAPTER RULER -->
-          <div id="timeline-left-ruler" class="absolute top-0 bottom-0 left-0 w-[215px] pointer-events-none z-10"></div>
+          <div id="storyline-left-ruler" class="absolute top-0 bottom-0 left-0 w-[215px] pointer-events-none z-10"></div>
 
           <!-- 2B. SVG LAYER FOR VERTICAL TRACKS & INTERSECTING S-CURVES -->
-          <svg id="timeline-svg" class="absolute inset-0 w-full h-full pointer-events-none" width="1240" height="4720" xmlns="http://www.w3.org/2000/svg">
+          <svg id="storyline-svg" class="absolute inset-0 w-full h-full pointer-events-none" width="1240" height="4720" xmlns="http://www.w3.org/2000/svg">
             <g id="svg-grid-guides"></g>
             <g id="svg-track-glows"></g>
             <g id="svg-track-paths"></g>
@@ -433,7 +433,7 @@
           </svg>
 
           <!-- 2C. HTML INTERACTIVE NODES LAYER -->
-          <div id="timeline-nodes-layer" class="absolute inset-0 w-full h-full"></div>
+          <div id="storyline-nodes-layer" class="absolute inset-0 w-full h-full"></div>
 
         </div>
       </div>
@@ -1027,9 +1027,9 @@
     ];
 
     // ============================================================================
-    // 2. VERTICAL TIMELINE NODES DATA (Concise `shortTitle` on canvas, full `title` in popover)
+    // 2. VERTICAL STORYLINE NODES DATA (Concise `shortTitle` on canvas, full `title` in popover)
     // ============================================================================
-    const TIMELINE_NODES = [
+    const STORYLINE_NODES = [
       {
         id: 'n0',
         row: 0,
@@ -1968,7 +1968,7 @@
 
     // 5.2 Render Left-Side Vertical Time & Chapter Ruler (| · | · |)
     function renderLeftVerticalRuler() {
-      const ruler = document.getElementById('timeline-left-ruler');
+      const ruler = document.getElementById('storyline-left-ruler');
       if (!ruler) return;
 
       // 5 Vertical Era Blocks along the far-left column (X = 16..158)
@@ -1994,7 +1994,7 @@
       let ticksHtml = '';
       for (let row = 0; row < TOTAL_ROWS; row++) {
         const y = getRowY(row);
-        const node = TIMELINE_NODES[row];
+        const node = STORYLINE_NODES[row];
         const chapShort = node ? node.chapter.split(' · ')[0] : `节点 ${row + 1}`;
         ticksHtml += `
           <div style="top: ${y}px;" class="absolute left-[156px] w-[54px] -translate-y-1/2 flex items-center justify-end gap-1.5 pr-1">
@@ -2019,7 +2019,7 @@
 
       const rowPoints = [];
       for (let row = 0; row < TOTAL_ROWS; row++) {
-        const node = TIMELINE_NODES[row];
+        const node = STORYLINE_NODES[row];
         const y = getRowY(row);
         if (node && node.tracks.includes(trackId)) {
           rowPoints.push({ x: TRACKS[node.hostTrack].x, y });
@@ -2069,7 +2069,7 @@
       let guidesHtml = '';
       for (let row = 0; row < TOTAL_ROWS; row++) {
         const y = getRowY(row);
-        const node = TIMELINE_NODES[row];
+        const node = STORYLINE_NODES[row];
         const targetX = node ? TRACKS[node.hostTrack].x : STAGE_WIDTH - 80;
         guidesHtml += `<line x1="208" y1="${y}" x2="${targetX}" y2="${y}" stroke="rgba(212, 168, 83, 0.14)" stroke-width="1" stroke-dasharray="3 6" />`;
         guidesHtml += `<line x1="${targetX}" y1="${y}" x2="${STAGE_WIDTH - 40}" y2="${y}" stroke="rgba(148, 163, 184, 0.04)" stroke-width="1" />`;
@@ -2098,11 +2098,11 @@
     }
 
     // 5.5 Render Interactive Circular Nodes & Single/Double Rings
-    function renderTimelineNodes() {
-      const container = document.getElementById('timeline-nodes-layer');
+    function renderStorylineNodes() {
+      const container = document.getElementById('storyline-nodes-layer');
       if (!container) return;
 
-      container.innerHTML = TIMELINE_NODES.map(node => {
+      container.innerHTML = STORYLINE_NODES.map(node => {
         const x = TRACKS[node.hostTrack].x;
         const y = getRowY(node.row);
         const primaryTrack = TRACKS[node.hostTrack];
@@ -2125,7 +2125,7 @@
                onmouseenter="handleNodeHover('${node.id}', event)"
                onmouseleave="handleNodeLeave('${node.id}')"
                onclick="handleNodeClick('${node.id}', event)"
-               class="timeline-node-group absolute -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center">
+               class="storyline-node-group absolute -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center">
 
             <!-- Pulse Halo for Convergence or Trajectory Hit -->
             <div id="node-halo-${node.id}"
@@ -2134,7 +2134,7 @@
 
             <!-- Circular Node Ring (Hollow ring with inner core) -->
             <div style="width: ${ringSize}px; height: ${ringSize}px; border-color: ${primaryTrack.color}; box-shadow: 0 0 15px ${primaryTrack.color}88;"
-                 class="timeline-node-ring relative rounded-full bg-canvas-bg border-[3px] flex items-center justify-center shrink-0">
+                 class="storyline-node-ring relative rounded-full bg-canvas-bg border-[3px] flex items-center justify-center shrink-0">
               ${isConvergence ? `
                 <div style="border-color: ${secondaryColor};" class="w-3.5 h-3.5 rounded-full border-2 bg-slate-950 flex items-center justify-center">
                   <div class="w-1.5 h-1.5 rounded-full bg-white"></div>
@@ -2147,7 +2147,7 @@
             <!-- Concise Side Title Pill with explicit ID -->
             <div style="${labelPositionStyle}" class="absolute top-1/2 -translate-y-1/2 w-[210px] sm:w-[235px] flex flex-col pointer-events-auto">
               <div id="node-pill-${node.id}"
-                   class="timeline-node-pill px-2.5 py-1 rounded-lg bg-canvas-bg/92 border border-slate-800/90 text-slate-300 text-xs font-medium leading-snug backdrop-blur-sm transition-all shadow-md">
+                   class="storyline-node-pill px-2.5 py-1 rounded-lg bg-canvas-bg/92 border border-slate-800/90 text-slate-300 text-xs font-medium leading-snug backdrop-blur-sm transition-all shadow-md">
                 ${node.title}
               </div>
               <div class="flex items-center gap-1.5 mt-1 px-1">
@@ -2171,7 +2171,7 @@
     // 5.6 Performant In-Place Visual State Updater (Zero DOM Destruction during hover)
     function updateActiveVisuals() {
       const activeNodeId = state.pinnedNodeId || state.hoveredNodeId;
-      const activeNode = activeNodeId ? TIMELINE_NODES.find(n => n.id === activeNodeId) : null;
+      const activeNode = activeNodeId ? STORYLINE_NODES.find(n => n.id === activeNodeId) : null;
 
       // Update SVG Track opacities & widths in-place
       TRACKS.forEach(t => {
@@ -2203,7 +2203,7 @@
       const trajGroup = document.getElementById('svg-char-trajectory');
       if (trajGroup) {
         if (state.trajectoryCharId) {
-          const charNodes = TIMELINE_NODES
+          const charNodes = STORYLINE_NODES
             .filter(n => n.characters.includes(state.trajectoryCharId))
             .sort((a, b) => a.row - b.row);
 
@@ -2232,7 +2232,7 @@
       }
 
       // Update Node DOM Elements in-place without rebuilding DOM
-      TIMELINE_NODES.forEach(node => {
+      STORYLINE_NODES.forEach(node => {
         const el = document.getElementById(`node-el-${node.id}`);
         const pill = document.getElementById(`node-pill-${node.id}`);
         const halo = document.getElementById(`node-halo-${node.id}`);
@@ -2279,7 +2279,7 @@
     function renderAll() {
       renderTopTrackHeaders();
       renderSVGTracksAndGuides();
-      renderTimelineNodes();
+      renderStorylineNodes();
     }
 
     // ============================================================================
@@ -2324,7 +2324,7 @@
     }
 
     function showNodePopover(nodeId) {
-      const node = TIMELINE_NODES.find(n => n.id === nodeId);
+      const node = STORYLINE_NODES.find(n => n.id === nodeId);
       if (!node) return;
 
       const popover = document.getElementById('node-popover');
@@ -2500,8 +2500,8 @@
         renderRelGroup('伴侣 / 情劫对象', c.relations.partners) +
         renderRelGroup('子女与深刻羁绊', [...(c.relations.children || []), ...(c.relations.others || [])]);
 
-      // Associated Timeline Plot Nodes
-      const charNodes = TIMELINE_NODES.filter(n => n.characters.includes(charId));
+      // Associated Storyline Plot Nodes
+      const charNodes = STORYLINE_NODES.filter(n => n.characters.includes(charId));
       document.getElementById('modal-char-events').innerHTML = charNodes.map(n => {
         const primaryTrack = TRACKS[n.hostTrack];
         return `
@@ -2543,7 +2543,7 @@
       closeMobileEraSheet();
       if (state.drawerOpen) toggleCharacterDrawer();
 
-      const node = TIMELINE_NODES.find(n => n.id === nodeId);
+      const node = STORYLINE_NODES.find(n => n.id === nodeId);
       if (!node) return;
 
       // Reset track filter if excluded
@@ -2551,7 +2551,7 @@
         setTrackFilter('all');
       }
 
-      const viewport = document.getElementById('timeline-viewport');
+      const viewport = document.getElementById('storyline-viewport');
       const targetX = TRACKS[node.hostTrack].x * state.zoom - viewport.clientWidth / 2;
       const targetY = getRowY(node.row) * state.zoom - viewport.clientHeight / 2 + 60;
       viewport.scrollTo({
@@ -2578,7 +2578,7 @@
 
       if (charId && CHARACTERS[charId]) {
         const c = CHARACTERS[charId];
-        const charNodes = TIMELINE_NODES.filter(n => n.characters.includes(charId));
+        const charNodes = STORYLINE_NODES.filter(n => n.characters.includes(charId));
         document.getElementById('traj-char-name').textContent = `${c.name} (${c.genLabel})`;
         document.getElementById('traj-char-name').onclick = () => openCharacterModal(charId);
         document.getElementById('traj-node-count').textContent = charNodes.length;
@@ -2628,7 +2628,7 @@
         scrollToRow(0);
         return;
       }
-      const viewport = document.getElementById('timeline-viewport');
+      const viewport = document.getElementById('storyline-viewport');
       if (!viewport || !TRACKS[trackId]) return;
       const targetX = TRACKS[trackId].x * state.zoom - viewport.clientWidth / 2;
       viewport.scrollTo({ left: Math.max(0, targetX), behavior: 'smooth' });
@@ -2659,7 +2659,7 @@
     }
 
     function applyZoom() {
-      const stage = document.getElementById('timeline-stage');
+      const stage = document.getElementById('storyline-stage');
       const headerStage = document.getElementById('sticky-header-stage');
       stage.style.transform = `scale(${state.zoom})`;
       if (headerStage) {
@@ -2672,9 +2672,9 @@
     }
 
     function scrollToRow(rowIndex, callback) {
-      const viewport = document.getElementById('timeline-viewport');
+      const viewport = document.getElementById('storyline-viewport');
       if (!viewport) return;
-      const node = TIMELINE_NODES[rowIndex];
+      const node = STORYLINE_NODES[rowIndex];
       const targetY = getRowY(rowIndex) * state.zoom - viewport.clientHeight / 2 + 60;
       const targetX = node ? Math.max(0, TRACKS[node.hostTrack].x * state.zoom - viewport.clientWidth / 2) : viewport.scrollLeft;
       viewport.scrollTo({ left: targetX, top: Math.max(0, targetY), behavior: 'smooth' });
@@ -2685,7 +2685,7 @@
 
     // Initialize Mouse Drag-to-Scroll & Touch Gestures (Pinch-to-Zoom)
     function initViewportInteractions() {
-      const viewport = document.getElementById('timeline-viewport');
+      const viewport = document.getElementById('storyline-viewport');
       if (!viewport) return;
       let isDown = false;
       let startX = 0;
@@ -2695,7 +2695,7 @@
       let dragged = false;
 
       viewport.addEventListener('mousedown', (e) => {
-        if (e.target.closest('.timeline-node-group') || e.target.closest('#node-popover') || e.target.closest('#sticky-header-stage')) return;
+        if (e.target.closest('.storyline-node-group') || e.target.closest('#node-popover') || e.target.closest('#sticky-header-stage')) return;
         isDown = true;
         dragged = false;
         viewport.classList.add('grabbing');

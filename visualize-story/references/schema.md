@@ -277,5 +277,5 @@ export interface BookInterpretationDossier {
 Validation rules are deterministically implemented in `scripts/validate_storyline.py` and executed via:
 
 ```bash
-python scripts/storyline_cli.py validate --data story_data.json
+python <skill-dir>/scripts/storyline_cli.py validate --strict --data story_data.json
 ```

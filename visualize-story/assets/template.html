@@ -2450,60 +2450,95 @@
     // 3. SVG RENDERING ENGINE (MULTI-LAYER GLOW, S-CURVES & PULSES)
     // ============================================================================
     function buildVerticalTrackSVGPath(trackId, sortedNodes) {
+      if (!Array.isArray(sortedNodes) || sortedNodes.length === 0) return '';
+
       const track = TRACKS.find(t => t.id === trackId) || TRACKS[0];
       const baseX = track.x;
-      
-      // Find all row indices where this track has an event
-      const trackNodeIndices = [];
+      const rowHeight = (typeof ROW_GAP !== 'undefined') 
+        ? ROW_GAP 
+        : (typeof getRowY === 'function' ? (getRowY(1) - getRowY(0)) : 180);
+
+      // 1. 抽取该轨道显式参与的全部物理事件节点
+      const activeEvents = [];
       for (let i = 0; i < sortedNodes.length; i++) {
         const node = sortedNodes[i];
         if (node && node.tracks && node.tracks.includes(trackId)) {
-          trackNodeIndices.push(i);
-        }
-      }
-
-      if (trackNodeIndices.length === 0) {
-        return '';
-      }
-
-      const firstRow = trackNodeIndices[0];
-      const lastRow = trackNodeIndices[trackNodeIndices.length - 1];
-
-      const rowPoints = [];
-      for (let row = firstRow; row <= lastRow; row++) {
-        const node = sortedNodes[row];
-        const y = getRowY(row);
-        if (node && node.tracks && node.tracks.includes(trackId)) {
           const host = TRACKS.find(t => t.id === node.hostTrack) || track;
-          rowPoints.push({ x: host.x, y });
-        } else {
-          rowPoints.push({ x: baseX, y });
+          activeEvents.push({
+            row: i,
+            x: host.x,
+            y: getRowY(i)
+          });
         }
       }
 
-      if (rowPoints.length === 0) return '';
-      if (rowPoints.length === 1) {
-        return `M ${rowPoints[0].x} ${rowPoints[0].y - 2} L ${rowPoints[0].x} ${rowPoints[0].y + 2}`;
+      if (activeEvents.length === 0) return '';
+      if (activeEvents.length === 1) {
+        const pt = activeEvents[0];
+        return `M ${pt.x} ${pt.y - 10} L ${pt.x} ${pt.y + 10}`;
       }
 
-      let d = `M ${rowPoints[0].x} ${rowPoints[0].y}`;
-      for (let i = 1; i < rowPoints.length; i++) {
-        const prev = rowPoints[i - 1];
-        const curr = rowPoints[i];
+      // 2. 规划极简、自然、零冗余折返的航标序列
+      // 核心法则：
+      // (1) 相邻事件紧凑（gap <= 2，即中间仅 0 或 1 行空隙）：两点直接相连，绝不插入任何中间拐弯点！
+      // (2) 长期空闲（gap >= 3）：事件结束后平滑归位母港 baseX 保持纵向列感与防挤压，下一事件前平滑出航。
+      const rawWaypoints = [];
 
-        if (prev.x === curr.x) {
-          d += ` L ${curr.x} ${curr.y}`;
-        } else {
-          const startCurveY = prev.y + (curr.y - prev.y) * 0.16;
-          const endCurveY = curr.y - 14;
-          const cp1y = startCurveY + (endCurveY - startCurveY) * 0.52;
-          const cp2y = endCurveY - (endCurveY - startCurveY) * 0.48;
+      for (let k = 0; k < activeEvents.length; k++) {
+        const curr = activeEvents[k];
+        rawWaypoints.push({ x: curr.x, y: curr.y });
 
-          d += ` L ${prev.x} ${startCurveY}`;
-          d += ` C ${prev.x} ${cp1y}, ${curr.x} ${cp2y}, ${curr.x} ${endCurveY}`;
-          d += ` L ${curr.x} ${curr.y}`;
+        if (k < activeEvents.length - 1) {
+          const next = activeEvents[k + 1];
+          const gap = next.row - curr.row;
+
+          if (gap <= 2) {
+            // 两点之间直接相连！不插入任何中间插值点，彻底杜绝中途波浪曲折
+            continue;
+          } else {
+            // 充分空间（>= 2 行空闲）：平滑回归母港车道，避免多轨长时间共线挤压
+            const totalDy = next.y - curr.y;
+            const glideLen = Math.min(rowHeight * 1.5, totalDy * 0.35);
+
+            if (Math.abs(curr.x - baseX) > 1) {
+              rawWaypoints.push({ x: baseX, y: curr.y + glideLen });
+            }
+            if (Math.abs(next.x - baseX) > 1) {
+              rawWaypoints.push({ x: baseX, y: next.y - glideLen });
+            }
+          }
         }
       }
+
+      // 去除可能产生的相邻重复点
+      const waypoints = [];
+      for (let i = 0; i < rawWaypoints.length; i++) {
+        const pt = rawWaypoints[i];
+        if (waypoints.length > 0) {
+          const last = waypoints[waypoints.length - 1];
+          if (Math.abs(last.x - pt.x) < 0.5 && Math.abs(last.y - pt.y) < 0.5) {
+            continue;
+          }
+        }
+        waypoints.push(pt);
+      }
+
+      // 3. 全域反对称连续三次贝塞尔流式拼接（两点单段自然过渡，无中间多余拐点）
+      let d = `M ${waypoints[0].x} ${waypoints[0].y}`;
+      for (let i = 1; i < waypoints.length; i++) {
+        const p0 = waypoints[i - 1];
+        const p1 = waypoints[i];
+
+        if (Math.abs(p0.x - p1.x) < 0.5) {
+          d += ` L ${p1.x} ${p1.y}`;
+        } else {
+          const dy = p1.y - p0.y;
+          const cp1y = p0.y + dy * 0.5;
+          const cp2y = p1.y - dy * 0.5;
+          d += ` C ${p0.x} ${cp1y}, ${p1.x} ${cp2y}, ${p1.x} ${p1.y}`;
+        }
+      }
+
       return d;
     }
 

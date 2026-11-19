@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>故事线图鉴</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+            sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
+            cinzel: ['"Cinzel"', 'serif']
+          },
+          colors: {
+            obsidian: {
+              deep: '#07090e',
+              bg: '#0a0d14',
+              surface: '#0f1420',
+              card: '#141a29',
+              border: 'rgba(255, 255, 255, 0.07)'
+            },
+            parchment: '#f5ede2',
+            gold: {
+              glow: '#fbbf24',
+              dim: '#d4a853'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #07090e; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4a853; }
+
+    /* Subtle grid backdrop */
+    .bg-grid-pattern {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian-deep text-slate-300 font-sans min-h-screen antialiased bg-grid-pattern selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- ==================== TOP NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-obsidian-deep/85 backdrop-blur-md border-b border-obsidian-border">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8 h-14 flex items-center justify-between">
+      <!-- Brand Logo (Pure Vector SVG) -->
+      <div class="flex items-center space-x-2.5">
+        <div class="w-7 h-7 rounded-md bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <span class="font-serif font-bold text-parchment text-sm tracking-wide">故事线</span>
+      </div>
+
+      <!-- Right: Story Count & Rescan (Clean Vector SVG) -->
+      <div class="flex items-center space-x-3">
+        <span id="story-count-pill" class="text-xs text-slate-400 font-serif">4 篇故事</span>
+        <button onclick="syncLocalDirectory()" class="text-xs text-slate-400 hover:text-amber-300 px-2.5 py-1 rounded-md border border-obsidian-border hover:border-amber-500/30 transition-colors flex items-center gap-1.5" title="从本地目录直接同步刷新">
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          <span>重新扫描</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-7xl mx-auto px-6 sm:px-8 py-8 space-y-6">
+    
+    <!-- Clean Minimalist Header & Search -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-obsidian-border/70">
+      <div>
+        <h1 class="font-serif text-2xl font-bold text-parchment tracking-tight">故事图谱总览</h1>
+        <p class="text-xs text-slate-400 mt-1">点击卡片直达完整多轨交叉故事线</p>
+      </div>
+
+      <!-- Search Input (Clean Vector SVG) -->
+      <div class="relative w-full sm:w-72">
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="搜索作品、人物、母题..." 
+          oninput="handleSearch(this.value)"
+          class="w-full bg-obsidian-surface border border-obsidian-border hover:border-white/20 focus:border-amber-500/50 rounded-lg pl-8 pr-7 py-1.5 text-xs text-parchment placeholder-slate-500 focus:outline-none transition-colors"
+        />
+        <svg class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-2.5 top-2 text-slate-500 hover:text-slate-300 text-xs">
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Pills Toolbar (No Emojis) -->
+    <div class="flex items-center justify-between gap-2">
+      <!-- Topology Buttons -->
+      <div class="flex items-center flex-wrap gap-1.5" id="topology-filters">
+        <button data-topo="all" onclick="setTopologyFilter('all')" class="topo-btn px-3 py-1 rounded-lg text-xs font-medium transition-all bg-amber-500/20 text-amber-200 border border-amber-500/40">
+          全部
+        </button>
+        <button data-topo="git-polyphony" onclick="setTopologyFilter('git-polyphony')" class="topo-btn px-3 py-1 rounded-lg text-xs font-medium transition-all bg-obsidian-surface hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-obsidian-border">
+          <span class="w-1.5 h-1.5 rounded-full bg-red-400 inline-block mr-1.5"></span>
+          <span>复调群像分流</span>
+        </button>
+        <button data-topo="orthogonal" onclick="setTopologyFilter('orthogonal')" class="topo-btn px-3 py-1 rounded-lg text-xs font-medium transition-all bg-obsidian-surface hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-obsidian-border">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block mr-1.5"></span>
+          <span>正交主副线</span>
+        </button>
+        <button data-topo="dual-helix" onclick="setTopologyFilter('dual-helix')" class="topo-btn px-3 py-1 rounded-lg text-xs font-medium transition-all bg-obsidian-surface hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-obsidian-border">
+          <span class="w-1.5 h-1.5 rounded-full bg-violet-400 inline-block mr-1.5"></span>
+          <span>双螺旋交互</span>
+        </button>
+        <button data-topo="layered-spacetime" onclick="setTopologyFilter('layered-spacetime')" class="topo-btn px-3 py-1 rounded-lg text-xs font-medium transition-all bg-obsidian-surface hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-obsidian-border">
+          <span class="w-1.5 h-1.5 rounded-full bg-sky-400 inline-block mr-1.5"></span>
+          <span>多层时空交错</span>
+        </button>
+      </div>
+
+      <!-- Sort Selection -->
+      <select id="sort-select" onchange="handleSort(this.value)" class="bg-obsidian-surface border border-obsidian-border rounded-lg px-2.5 py-1 text-xs text-slate-400 focus:outline-none hover:text-slate-200">
+        <option value="default">默认推荐</option>
+        <option value="title-asc">作品名称 (A➔Z)</option>
+      </select>
+    </div>
+
+    <!-- ==================== STORIES GRID ==================== -->
+    <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5">
+      <!-- Rendered dynamically by JavaScript -->
+    </div>
+
+    <!-- Empty State (Vector SVG, No Emoji) -->
+    <div id="empty-state" class="hidden py-16 text-center space-y-2.5 bg-obsidian-surface/30 rounded-xl border border-dashed border-obsidian-border">
+      <svg class="w-8 h-8 text-slate-600 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/>
+      </svg>
+      <div class="text-xs text-slate-400 font-serif">未检索到匹配的故事图鉴</div>
+      <button onclick="resetFilters()" class="text-xs text-amber-300 hover:underline">重置筛选</button>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-20 border-t border-obsidian-border py-6 text-center text-[11px] text-slate-600 font-serif">
+    叙事多轨交叉故事线图鉴 · Standalone Interactive Visualizations
+  </footer>
+
+  <!-- ==================== STORY DETAIL DRAWER ==================== -->
+  <div id="detail-drawer-overlay" onclick="closeDetailDrawer()" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-200"></div>
+  
+  <aside id="detail-drawer" class="fixed top-0 right-0 z-50 w-full sm:w-[540px] lg:w-[600px] h-full bg-obsidian-bg border-l border-obsidian-border shadow-2xl transform translate-x-full transition-transform duration-250 ease-out flex flex-col">
+    <!-- Drawer Header -->
+    <div class="p-6 border-b border-obsidian-border flex items-start justify-between bg-obsidian-deep/50">
+      <div>
+        <div class="flex items-center space-x-2">
+          <span id="drawer-topo-badge" class="px-2 py-0.5 rounded text-[11px] border"></span>
+        </div>
+        <h2 id="drawer-title" class="font-serif text-xl font-bold text-parchment mt-2"></h2>
+        <p id="drawer-subtitle" class="text-xs text-slate-400 font-serif mt-0.5"></p>
+      </div>
+      <button onclick="closeDetailDrawer()" class="p-1 text-slate-400 hover:text-slate-200 rounded-lg hover:bg-obsidian-surface">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Drawer Tabs -->
+    <div class="flex border-b border-obsidian-border px-6 text-xs font-serif bg-obsidian-deep/30">
+      <button id="tab-btn-synopsis" onclick="switchDrawerTab('synopsis')" class="drawer-tab-btn py-3 px-3 border-b-2 border-amber-400 text-amber-300 font-medium">
+        总览与控制观念
+      </button>
+      <button id="tab-btn-tracks" onclick="switchDrawerTab('tracks')" class="drawer-tab-btn py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+        多轨光谱
+      </button>
+      <button id="tab-btn-structure" onclick="switchDrawerTab('structure')" class="drawer-tab-btn py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200">
+        纪元与人物
+      </button>
+    </div>
+
+    <!-- Drawer Body -->
+    <div id="drawer-content" class="flex-1 overflow-y-auto p-6 space-y-6">
+      <!-- Injected by JavaScript -->
+    </div>
+
+    <!-- Drawer Footer / Launch Button -->
+    <div class="p-4 border-t border-obsidian-border bg-obsidian-surface/60">
+      <a id="drawer-launch-btn" href="#" class="w-full py-2.5 px-4 rounded-lg bg-amber-500 hover:bg-amber-400 text-obsidian-deep font-bold text-xs flex items-center justify-center space-x-2 transition-all">
+        <span>进入故事线</span>
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ==================== EMBEDDED DATA ==================== -->
+  <script id="stories-data" type="application/json">
+[
+  {
+    "id": "hundred_years_solitude",
+    "folder": "hundred_years",
+    "title": "《百年孤独》",
+    "subtitle": "加西亚·马尔克斯著 · 竖向多轨交叉时间轴与家族宿命图鉴",
+    "topologyType": "orthogonal",
+    "topologyName": "正交主副线",
+    "topologyBadge": "border-amber-500/25 text-amber-300 bg-amber-500/10",
+    "topologyColor": "#e5a93c",
+    "topologyDesc": "宏微观交织 · 史诗命运 · 因果正交拓扑",
+    "relativeLink": "hundred_years/hundred_years_storyline.html",
+    "htmlFile": "hundred_years_storyline.html",
+    "controllingIdea": {
+      "statement": "一个家族若丧失真诚去爱与打破心理壁垒的能力，必将在封闭狭隘的近亲繁衍、狂热权力的虚无循环与羊皮卷的绝对宿命下走向灭顶之灾；唯有打破百年孤独的精神孤岛、拥抱真实的人间互联，才能避免被不可逆的历史飓风彻底抹去。",
+      "coreValue": "真挚博爱与生命互联 vs 精神孤立与宿命轮回",
+      "causeMechanism": "在时间循环与封闭欲望的家族宿命压迫下，因缺乏超越狭隘自我的爱的能力，导致不可阻挡的精神熵增与历史失忆，最终在预言破译的瞬间遭遇物理与象征层面的双重湮灭"
+    },
+    "masterSynopsis": "《百年孤独》是一部跨越布恩迪亚家族七代兴衰与马孔多百年沧桑的魔幻现实主义史诗。第一代族长何塞·阿尔卡蒂奥·布恩迪亚因斗鸡决斗刺死同胞并受亡魂困扰，携妻子乌尔苏拉翻越群山，在沼泽河畔建立世外桃源马孔多。吉普赛智者梅尔基亚德斯带来磁铁、望远镜与神秘羊皮卷手稿。随着外部世界侵蚀，次子奥雷里亚诺成长为传奇上校，发动三十二次内战却在残暴与背叛中陷入无边孤独，最终退隐工坊熔铸小金鱼。家族历经第三代繁华与俏姑娘蕾梅黛丝白日飞升、第四代外资香蕉公司入侵与三千罢工工人大屠杀、以及随之而来的四年十一个月零两天的漫天大雨。百岁地母乌尔苏拉逝去后，马孔多沦为被历史遗忘的废墟。第六代奥雷里亚诺·巴比伦与从欧洲归来的姑姑阿玛兰妲·乌尔苏拉陷入狂热绝伦的近亲之恋，生下家族百年预言中长有猪尾巴的第七代男婴。男婴旋即被蚂蚁吞噬，当奥雷里亚诺·巴比伦破译出梅尔基亚德斯用梵文写就的家族终局手稿时，神圣飓风拔地而起，将这座百年孤独的镜子之城永远抹杀于大地之上。",
+    "sampleQuote": "“多年以后，面对行刑队，奥雷里亚诺·布恩迪亚上校将会回想起父亲带他去见识冰块的那个遥远的下午。”",
+    "eras": [
+      {
+        "roman": "Ⅰ",
+        "name": "创世与失眠",
+        "sub": "Ch. 01–03"
+      },
+      {
+        "roman": "Ⅱ",
+        "name": "内战与上校",
+        "sub": "Ch. 04–09"
+      },
+      {
+        "roman": "Ⅲ",
+        "name": "黄金与飞升",
+        "sub": "Ch. 10–12"
+      },
+      {
+        "roman": "Ⅳ",
+        "name": "香蕉大屠杀",
+        "sub": "Ch. 12–15"
+      },
+      {
+        "roman": "Ⅴ",
+        "name": "大雨与终局",
+        "sub": "Ch. 16–20"
+      }
+    ],
+    "tracks": [
+      {
+        "id": 0,
+        "name": "马孔多兴衰",
+        "color": "#f59e0b",
+        "icon": "🏛️"
+      },
+      {
+        "id": 1,
+        "name": "家族宿命",
+        "color": "#a855f7",
+        "icon": "📜"
+      },
+      {
+        "id": 2,
+        "name": "战争抗争",
+        "color": "#ef4444",
+        "icon": "⚔️"
+      },
+      {
+        "id": 3,
+        "name": "情欲与孤独",
+        "color": "#10b981",
+        "icon": "🌹"
+      }
+    ],
+    "characters": [
+      {
+        "id": "jab1",
+        "name": "何塞·阿尔卡蒂奥·布恩迪亚",
+        "faction": "第一代 · 家族缔造者",
+        "totem": "",
+        "arc": "创世远征 → 捆于栗子树下逝世",
+        "quote": "“世界上正在发生不可思议的事情，就在河对岸已经有各种魔法机器，而我们却还像驴子一样生活。”",
+        "tags": [
+          "创世族长",
+          "炼金狂热",
+          "星期一循环",
+          "黄花雨送葬"
+        ]
+      },
+      {
+        "id": "ursula",
+        "name": "乌尔苏拉·伊瓜兰",
+        "faction": "第一代 · 家族百年支柱",
+        "totem": "",
+        "arc": "创世远征 → 活至约120岁高龄逝世",
+        "quote": "“时间不是在流逝，而是在原地打转。”",
+        "tags": [
+          "坚韧母神",
+          "猪尾巴恐惧",
+          "洞察轮回",
+          "百岁支柱"
+        ]
+      },
+      {
+        "id": "melquiades",
+        "name": "梅尔基亚德斯",
+        "faction": "传奇先知 · 吉普赛智者",
+        "totem": "",
+        "arc": "跨越死亡归来 → 马孔多第一位死者",
+        "quote": "“家族的第一个人被捆在树上，最后一个人正被蚂蚁吃掉。”",
+        "tags": [
+          "全知先知",
+          "失眠症救星",
+          "超越生死",
+          "宿命书写者"
+        ]
+      },
+      {
+        "id": "prudencio",
+        "name": "普鲁邓希奥·阿吉拉尔",
+        "faction": "宿命引路人 · 决斗亡魂",
+        "totem": "",
+        "arc": "死于斗鸡场的长矛之下",
+        "quote": "“两个昔日的仇敌在死亡与疯癫的荒漠中成了最亲密的旅伴。”",
+        "tags": [
+          "原罪鬼魂",
+          "迫使迁徙",
+          "跨越仇恨"
+        ]
+      },
+      {
+        "id": "ja2",
+        "name": "何塞·阿尔卡蒂奥 (二代长子)",
+        "faction": "第二代 · 刺青巨人长子",
+        "totem": "",
+        "arc": "翻山越岭途中出生 → 离奇枪声身亡",
+        "quote": "“一条鲜血的细流从门下涌出，穿过街道和客厅，一直流到乌尔苏拉脚边。”",
+        "tags": [
+          "原始野性",
+          "浪迹天涯",
+          "迎娶养妹",
+          "血迹寻母"
+        ]
+      },
+      {
+        "id": "aureliano_col",
+        "name": "奥雷里亚诺·布恩迪亚上校",
+        "faction": "第二代 · 革命最高统帅",
+        "totem": "",
+        "arc": "马孔多第一位出生者 → 栗子树下小便时辞世",
+        "quote": "“骄傲把你引向了歧途，你现在比以往任何时候都更害怕孤独。”",
+        "tags": [
+          "预知直觉",
+          "32场起义",
+          "权力异化",
+          "冰冷孤独"
+        ]
+      },
+      {
+        "id": "amaranta",
+        "name": "阿玛兰妲",
+        "faction": "第二代 · 黑纱与寿衣的化身",
+        "totem": "",
+        "arc": "马孔多初建期 → 织完寿衣当晚如期逝世",
+        "quote": "“她对丽贝卡的恨，比她对皮埃特罗·克雷斯皮的爱还要深沉持久。”",
+        "tags": [
+          "嫉妒执念",
+          "灼手悔恨",
+          "终生未嫁",
+          "织寿衣赴死"
+        ]
+      },
+      {
+        "id": "rebeca",
+        "name": "丽贝卡",
+        "faction": "第二代 · 吃湿土的养女",
+        "totem": "",
+        "arc": "携父母遗骨袋到来 → 幽居荒宅孤独终老",
+        "quote": "“每当陷入绝望的思念，她便偷偷去花园里大把吞吃潮湿的泥土和墙皮。”",
+        "tags": [
+          "食土怪癖",
+          "失眠症源头",
+          "狂野婚姻",
+          "自我活埋"
+        ]
+      }
+    ],
+    "nodeCount": 28,
+    "chapterCount": 20
+  },
+  {
+    "id": "long_season",
+    "folder": "long_season",
+    "title": "《漫长的季节》",
+    "subtitle": "多层时空交叉叙事时间轴与人物命运图鉴",
+    "topologyType": "layered-spacetime",
+    "topologyName": "多层时空交错",
+    "topologyBadge": "border-sky-500/25 text-sky-300 bg-sky-500/10",
+    "topologyColor": "#38bdf8",
+    "topologyDesc": "年代跨度 · 悬念解谜 · 跨时空交叠拓扑",
+    "relativeLink": "long_season/long_season_storyline.html",
+    "htmlFile": "long_season_storyline.html",
+    "controllingIdea": {
+      "statement": "",
+      "coreValue": "",
+      "causeMechanism": ""
+    },
+    "masterSynopsis": "",
+    "sampleQuote": "“你弹的那首曲子叫什么名字？真好听。”",
+    "eras": [
+      {
+        "roman": "Ⅰ",
+        "name": "秋季余晖",
+        "sub": "1997年 · 桦钢黄昏与相遇之秋"
+      },
+      {
+        "roman": "Ⅱ",
+        "name": "深秋沉沦",
+        "sub": "1998年 · 碎尸迷案与宿命绝境"
+      },
+      {
+        "roman": "Ⅲ",
+        "name": "暮年破茧",
+        "sub": "2016年 · 执念追凶与终局释怀"
+      }
+    ],
+    "tracks": [
+      {
+        "id": 0,
+        "name": "1997·桦钢秋季余晖",
+        "color": "#f59e0b",
+        "icon": "🍂"
+      },
+      {
+        "id": 1,
+        "name": "1998·碎尸惨案沉沦",
+        "color": "#ef4444",
+        "icon": "🩸"
+      },
+      {
+        "id": 2,
+        "name": "2016·老年追凶破茧",
+        "color": "#38bdf8",
+        "icon": "🔍"
+      }
+    ],
+    "characters": [
+      {
+        "id": "char_wangxiang",
+        "name": "王响",
+        "faction": "桦钢老劳模 / 执念追凶者",
+        "totem": "玉米地蒸汽火车 / 红色毛线衣",
+        "arc": "劳模荣光 (+) ➔ 痛失爱子与家破人亡 (--) ➔ 执念十八载 ➔ 破茧释怀向前看 (++)",
+        "quote": "“往前看，别回头！”",
+        "tags": [
+          "全国劳模",
+          "执念父亲",
+          "时代弃儿",
+          "终局释怀"
+        ]
+      },
+      {
+        "id": "char_gongbiao",
+        "name": "龚彪",
+        "faction": "九十年代大学生 / 倒霉乐天派",
+        "totem": "绿化出租车 / 保温杯",
+        "arc": "天之骄子意气风发 (+) ➔ 背锅下岗与婚姻蹉跎 (-) ➔ 彩票中奖车坠河释怀大笑 (++)",
+        "quote": "“彪子这辈子，该爱的爱了，该乐的乐了，痛快！”",
+        "tags": [
+          "统招大学生",
+          "倒霉乐天派",
+          "接盘侠",
+          "豁达老男孩"
+        ]
+      },
+      {
+        "id": "char_madesheng",
+        "name": "马德胜",
+        "faction": "前刑警队长 / 执着神探",
+        "totem": "刑警警徽 / 拉丁舞服",
+        "arc": "铁面神探风光正盛 (+) ➔ 办案受阻怒脱警服 (--) ➔ 脑梗爆发神智归位破悬案 (++)",
+        "quote": "“这辈子就这一个案子没破，我咽不下这口气！”",
+        "tags": [
+          "桦林神探",
+          "拉丁舞王",
+          "警魂不灭",
+          "破局奇兵"
+        ]
+      },
+      {
+        "id": "char_wangyang",
+        "name": "王阳",
+        "faction": "桦钢子弟 / 青年诗人",
+        "totem": "录音机 / 红色毛线衣 / 诗集《漫长的》",
+        "arc": "迷茫叛逆文艺青年 (+) ➔ 卷入罪恶深渊绝望挣扎 (-) ➔ 舍命跳河救赎沈墨溺亡 (++)",
+        "quote": "“打个响指吧，他说。我们打个共鸣的响指。”",
+        "tags": [
+          "纯情诗人",
+          "绝境少年",
+          "舍己救赎",
+          "不朽亡魂"
+        ]
+      },
+      {
+        "id": "char_shenmo",
+        "name": "沈墨",
+        "faction": "医学生 / 喋血复仇者 / 幸存幽灵",
+        "totem": "残缺断指 / 钢琴 / 红色毛线衣",
+        "arc": "清冷孤女渴望阳光 (+) ➔ 屡遭摧残化身血色修罗 (---) ➔ 隐匿廿载手刃宿怨终局伏法 (++)",
+        "quote": "“算了吧？怎么算啊！你告诉我到底该怎么算？！”",
+        "tags": [
+          "复仇夜叉",
+          "偷天换日",
+          "宿命孤魂",
+          "悲剧源泉"
+        ]
+      },
+      {
+        "id": "char_fuweijun",
+        "name": "傅卫军",
+        "faction": "聋哑混混 / 录像厅老板",
+        "totem": "助听器 / 录音带 / 灭火器",
+        "arc": "草莽狠戾护姐狂魔 (+) ➔ 协助姐姐分尸灭迹 (-) ➔ 顶包入狱病死囹圄守护秘密 (++)",
+        "quote": "（手语）：【只要姐姐能活下去，我什么都愿意做。】",
+        "tags": [
+          "无声守护",
+          "铁血手足",
+          "顶罪死士",
+          "无悔牺牲"
+        ]
+      },
+      {
+        "id": "char_yinhong",
+        "name": "殷红",
+        "faction": "夜总会陪酒女 / 背叛牺牲者",
+        "totem": "迷药水 / 廉价发卡",
+        "arc": "风尘求存渴望上岸 (+) ➔ 嫉妒作祟下药背叛 (--) ➔ 贪婪索贿反遭肢解碎尸 (---)",
+        "quote": "“沈墨，在这个泥潭里，谁比谁干净啊？大家都一样！”",
+        "tags": [
+          "风尘堕落",
+          "人性幽微",
+          "背叛闺蜜",
+          "碎尸残躯"
+        ]
+      },
+      {
+        "id": "char_xingsan",
+        "name": "邢三",
+        "faction": "原保卫科长 / 倒卖黑市假牌者",
+        "totem": "假枪套 / 医用透析尿袋",
+        "arc": "狐假虎威作威作福 (+) ➔ 贼喊捉贼陷害王阳 (-) ➔ 身挂尿袋重病苟延残喘 (--) ",
+        "quote": "“王响，你瞅瞅我现在这副德行，你还恨我啥啊？”",
+        "tags": [
+          "厂区恶霸",
+          "贼喊捉贼",
+          "时代弃犬",
+          "凄凉残喘"
+        ]
+      }
+    ],
+    "nodeCount": 26,
+    "chapterCount": 0
+  },
+  {
+    "id": "shawshank",
+    "folder": "shawshank",
+    "title": "《肖申克的救赎》",
+    "subtitle": "双螺旋叙事图鉴：高墙牢狱求生与永恒精神希望救赎 (1947–1966)",
+    "topologyType": "dual-helix",
+    "topologyName": "双螺旋交互",
+    "topologyBadge": "border-violet-500/25 text-violet-300 bg-violet-500/10",
+    "topologyColor": "#a78bfa",
+    "topologyDesc": "内外双线 · 救赎希望 · 价值转换拓扑",
+    "relativeLink": "shawshank/shawshank_storyline.html",
+    "htmlFile": "shawshank_storyline.html",
+    "controllingIdea": {
+      "statement": "当个体在二十年体制化绝望中坚守精神超越时，自由意志终将穿透最坚硬的花岗岩高墙。",
+      "coreValue": "自由意志与精神救赎 vs 极权官僚与体制化异化",
+      "causeMechanism": "隐忍坚守的地质学耐心、超越规则的智慧与未曾泯灭的人性希望"
+    },
+    "masterSynopsis": "《肖申克的救赎》讲述年轻银行副总裁安迪·杜弗伦因被冤枉杀害妻子及其情夫而被判处终身监禁，押赴戒备森严的肖申克州立监狱。在长达近二十年的服刑岁月里，安迪面对残暴的狱警哈德利、道貌岸然的典狱长诺顿以及牢狱体制对囚徒人格的无情剥夺，并未陷入精神异化。他凭借卓越的金融专长为狱警合法避税，为同伴争取片刻尊严与冰镇啤酒；他以难以想象的毅力扩建监狱图书馆，在广播中冒死播放莫扎特歌剧唤醒整座监狱死寂的灵魂。同时，安迪凭借一把仅有掌心大小的地质小石锤，在女星海报的掩护下，耗费十九年时光凿穿坚硬的花岗岩牢壁，在一个雷雨交加之夜爬过五百码污浊下水道奔向太平洋的浩瀚自由，最终在墨西哥阳光明媚的芝华塔尼欧海滩与重获新生的老友瑞德深情相拥。",
+    "sampleQuote": "我是无辜的，先生。但每个人在这里都说自己无辜。",
+    "eras": [
+      {
+        "roman": "Ⅰ",
+        "name": "冤狱与初入肖申克",
+        "sub": "1947–1949"
+      },
+      {
+        "roman": "Ⅱ",
+        "name": "牢狱建制与微光洗礼",
+        "sub": "1949–1963"
+      },
+      {
+        "roman": "Ⅲ",
+        "name": "惊天越狱与自由重逢",
+        "sub": "1965–1966"
+      }
+    ],
+    "tracks": [
+      {
+        "id": 0,
+        "name": "牢狱求生与越狱行动",
+        "color": "#e5a93c",
+        "icon": "⛏️"
+      },
+      {
+        "id": 1,
+        "name": "制度化对抗与精神希望",
+        "color": "#a78bfa",
+        "icon": "🕊️"
+      }
+    ],
+    "characters": [
+      {
+        "id": "andy",
+        "name": "安迪·杜弗兰",
+        "faction": "肖申克囚徒 / 核心主角",
+        "totem": "⛏️ 地质小石锤",
+        "arc": "蒙冤受难 (+) ➔ 牢狱沉潜 (--) ➔ 破壁重生 (++)",
+        "quote": "“希望是件好东西，也许是世上最好的东西，而美好的东西永不消逝。”",
+        "tags": [
+          "核心主角",
+          "破壁之匙",
+          "自由化身"
+        ]
+      },
+      {
+        "id": "red",
+        "name": "埃利斯·波德·“瑞德”·雷丁",
+        "faction": "肖申克囚徒 / 叙述者",
+        "totem": "🥫 太平洋锡盒",
+        "arc": "制度同化 (-) ➔ 拒绝希望 (--) ➔ 精神苏醒 (++)",
+        "quote": "“我希望能够跨越边界，我希望太平洋像我梦境中那样蔚蓝，我希望看见我的朋友，并和他握手。我希望。”",
+        "tags": [
+          "灵魂叙述者",
+          "狱中元老",
+          "希望觉醒"
+        ]
+      },
+      {
+        "id": "norton",
+        "name": "塞缪尔·诺顿典狱长",
+        "faction": "狱政统治者 / 伪善独裁",
+        "totem": "📖 伪善圣经",
+        "arc": "伪善独裁 (--) ➔ 贪婪膨胀 (--) ➔ 罪恶崩塌 (--) | 最终饮弹自裁",
+        "quote": "“我是这所监狱的光明。把信仰交给上帝，把贱命交给我。”",
+        "tags": [
+          "狱政暴君",
+          "贪腐黑金",
+          "伪善化身"
+        ]
+      },
+      {
+        "id": "hadley",
+        "name": "拜伦·哈德利警长",
+        "faction": "狱政执法者 / 暴力打手",
+        "totem": "🔫 警用左轮",
+        "arc": "暴虐执法 (--) ➔ 利益合谋 (-) ➔ 镣铐伏法 (--) | 痛哭落网",
+        "quote": "“如果你敢摔下来，我就在你落地前开枪打死你！”",
+        "tags": [
+          "暴力鹰犬",
+          "嗜血狱警",
+          "护甲利刃"
+        ]
+      },
+      {
+        "id": "brooks",
+        "name": "布鲁克斯·哈特伦",
+        "faction": "肖申克囚徒 / 制度化牺牲者",
+        "totem": "🪵 刻字木梁",
+        "arc": "习惯高墙 (-) ➔ 恐惧自由 (--) ➔ 绝望自缢 (--) | 制度化悲剧",
+        "quote": "“刚入狱时你恨它，然后习惯它，最后你离不开它。这就是体制化。”",
+        "tags": [
+          "制度化悲剧",
+          "图书老者",
+          "高墙弃儿"
+        ]
+      },
+      {
+        "id": "tommy",
+        "name": "汤米·威廉姆斯",
+        "faction": "肖申克囚徒 / 关键证人",
+        "totem": "🎓 C级文凭成绩单",
+        "arc": "混迹市井 (-) ➔ 好学求进 (+) ➔ 惨遭灭口 (--) | 燃尽希望",
+        "quote": "“他说那个倒霉的银行家替他顶了罪！安迪，你当年完全是被冤枉的！”",
+        "tags": [
+          "翻案证人",
+          "求知青年",
+          "无辜牺牲"
+        ]
+      },
+      {
+        "id": "totem_rock_hammer",
+        "name": "地质小石锤",
+        "faction": "核心信物 / 救赎密钥",
+        "totem": "⛏️ 地质小石锤",
+        "arc": "伪装工具 (+) ➔ 掘壁坚守 (++) ➔ 劈开自由 (++)",
+        "quote": "“地质学是关于时间和压力的学问，这也是肖申克所需要的。”",
+        "tags": [
+          "核心信物",
+          "自由之匙",
+          "时间证明"
+        ]
+      },
+      {
+        "id": "totem_poster",
+        "name": "丽塔·海华丝海报",
+        "faction": "核心信物 / 视觉掩护",
+        "totem": "🖼️ 女郎海报",
+        "arc": "美丽屏障 (+) ➔ 岁月伪装 (++) ➔ 洞见真相 (++)",
+        "quote": "“有时你只需要一幅海报，就能遮住整个世界。”",
+        "tags": [
+          "核心信物",
+          "绝妙掩护",
+          "梦幻化身"
+        ]
+      }
+    ],
+    "nodeCount": 18,
+    "chapterCount": 8
+  },
+  {
+    "id": "three_body_epic",
+    "folder": "three_body",
+    "title": "《三体》全三部：地球往事·黑暗森林·死神永生",
+    "subtitle": "刘慈欣著 · 跨越一千八百九十万年的宇宙文明多轨史诗图鉴",
+    "topologyType": "git-polyphony",
+    "topologyName": "复调群像分流",
+    "topologyBadge": "border-red-500/25 text-red-300 bg-red-500/10",
+    "topologyColor": "#ef4444",
+    "topologyDesc": "多方博弈 · 支线生灭 · 复杂复调拓扑",
+    "relativeLink": "three_body/three_body_storyline.html",
+    "htmlFile": "three_body_storyline.html",
+    "controllingIdea": {
+      "statement": "人类文明在宇宙冷酷的黑暗森林法则与降维灭绝打击下最终走向母星覆灭，但唯有超越个体生死与极端道德羁绊的理性火种与终极微光，才能在归零重生的宏大轮回中赋予时间以文明的意义。",
+      "coreValue": "文明存续与人性微光 vs 宇宙黑暗森林法则与冷酷熵增",
+      "causeMechanism": "在不可逆的时空尺度与维度战争中，以破除猜疑链的绝命威慑、曲率逃逸与小宇宙质量归还实现对文明宿命的终极超越"
+    },
+    "masterSynopsis": "《三体》三部曲是一部跨越一千八百九十万年的宇宙文明多轨编年史诗。动乱狂潮中叶文洁向宇宙发出第一声啼鸣，引来四光年外绝境中的三体舰队。在智子锁死基础科学的绝望阴云下，人类启动面壁计划，罗辑借杨冬墓前的顿悟参透宇宙社会学猜疑链，以手枪自指的雪地威慑逼退侵略者，开启半个世纪的威慑纪元。然而，人类社会的女性化与盲目道德推戴程心执剑，交接五十四秒即遭水滴突袭弃剑沦陷。万有引力号引发跨星际坐标广播导致三体母星覆灭，引来未知神级文明歌者随手抛掷二向箔，太阳系三维世界无可挽回地坍缩为一幅静止的二维巨画。程心与艾AA乘唯一的曲率光速飞船逃往云天明相赠的恒星DX3906，在光速黑域的死线扩张中错失千万年岁月。最终，程心与关一帆进入647号独立小宇宙，在收到宇宙归零广播后，毅然归还全部物质质量，仅留存一个装有一只生态小鱼的微型玻璃球，驶向大宇宙新生的未知未来。",
+    "sampleQuote": "“上帝是个虚构的幻影，但物理学的定律是真实的！”",
+    "eras": [
+      {
+        "roman": "Ⅰ",
+        "name": "地球往事",
+        "sub": "1967–2007年 · 危机萌芽篇"
+      },
+      {
+        "roman": "Ⅱ",
+        "name": "黑暗森林",
+        "sub": "危机纪元元年–208年 · 面壁与威慑篇"
+      },
+      {
+        "roman": "Ⅲ",
+        "name": "威慑与广播",
+        "sub": "威慑纪元–广播纪元 · 错失执剑与母星毁灭"
+      },
+      {
+        "roman": "Ⅳ",
+        "name": "掩体与归零",
+        "sub": "掩体纪元–时间尽头 · 二维坍缩与宇宙漂流"
+      }
+    ],
+    "tracks": [
+      {
+        "id": 0,
+        "name": "地球面壁威慑",
+        "color": "#38bdf8",
+        "icon": "🛡️"
+      },
+      {
+        "id": 1,
+        "name": "ETO降临监控",
+        "color": "#ef4444",
+        "icon": "👁️"
+      },
+      {
+        "id": 2,
+        "name": "阶梯计划童话",
+        "color": "#a855f7",
+        "icon": "📜"
+      },
+      {
+        "id": 3,
+        "name": "星舰深渊文明",
+        "color": "#10b981",
+        "icon": "🚀"
+      },
+      {
+        "id": 4,
+        "name": "宇宙黑暗森林",
+        "color": "#f59e0b",
+        "icon": "🌌"
+      }
+    ],
+    "characters": [
+      {
+        "id": "ye_wenjie",
+        "name": "叶文洁",
+        "faction": "ETO最高统帅 / 红岸天体物理学家",
+        "totem": "📡 红岸巨大抛物面天线 & 破旧《寂静的春天》",
+        "arc": "人间绝望 (--) ➔ 呼唤异星降临 (-) ➔ 墓前点化宇宙社会学 (+)",
+        "quote": "“到这里来吧，我将帮助你们获得这个世界，我的文明已无力解决自己的问题。”",
+        "tags": [
+          "背叛全人类",
+          "统帅",
+          "火种点播者",
+          "冷酷悲悯"
+        ]
+      },
+      {
+        "id": "wang_miao",
+        "name": "汪淼",
+        "faction": "纳米材料科学家 / 科学边界调查者",
+        "totem": "🕸️ 超高强度纳米飞刃丝 & 视网膜幽灵倒计时",
+        "arc": "真理崩塌恐慌 (--) ➔ 飞刃古筝攻坚 (+) ➔ 麦田重燃抗争信念 (++)",
+        "quote": "“你们以为物理学不存在了？只要我手里的纳米丝还在，真理就还在！”",
+        "tags": [
+          "纳米之父",
+          "游戏破局者",
+          "古筝斩舰",
+          "执著求真"
+        ]
+      },
+      {
+        "id": "shi_qiang",
+        "name": "史强",
+        "faction": "前反恐刑警队长 / PDC安全防卫顾问",
+        "totem": "🚬 劣质烟卷 & 华北麦田飞蝗",
+        "arc": "痞气草莽刑警 (0) ➔ 破壁心理大师 (+) ➔ 忠诚护道者 (++)",
+        "quote": "“虫子从来就没有被真正战胜过！”",
+        "tags": [
+          "大史",
+          "绝不信邪",
+          "心理洞察",
+          "人类守护神"
+        ]
+      },
+      {
+        "id": "ding_yi",
+        "name": "丁仪",
+        "faction": "理论物理学家 / 太阳系舰队顾问",
+        "totem": "🎱 撞乱的台球 & 水滴探测器冷光",
+        "arc": "杨冬之痛沉沦 (-) ➔ 物理圣殿守望者 (+) ➔ 水滴前绝命呼喊 (++)",
+        "quote": "“傻孩子们，快跑啊！这根本不是外交使节，这是死神！”",
+        "tags": [
+          "六角星",
+          "物理泰斗",
+          "第一接触者",
+          "向死而生"
+        ]
+      },
+      {
+        "id": "evans",
+        "name": "麦克·伊文斯",
+        "faction": "地球三体运动 (ETO) 实际出资人与降临派领袖",
+        "totem": "🚢 审判日号六万吨油轮 & 三体第二红岸通信阵列",
+        "arc": "物种共产主义悲悯 (+) ➔ 极端反人类黑化 (--) ➔ 巨轮受诛身首异处 (--)",
+        "quote": "“人类不配拥有地球，请主降临，毁灭我们。”",
+        "tags": [
+          "降临派领袖",
+          "狂热信徒",
+          "物种救赎",
+          "血染巴拿马"
+        ]
+      },
+      {
+        "id": "shen_yufei",
+        "name": "申玉菲",
+        "faction": "科学边界核心成员 / ETO拯救派代表",
+        "totem": "🖥️ 三体游戏V装具 & 魏成通宵算稿",
+        "arc": "物理学信徒 (+) ➔ 拯救派狂热求索 (0) ➔ 派系内讧枪杀身亡 (-)",
+        "quote": "“佛祖保佑我主，脱离苦海。”",
+        "tags": [
+          "拯救派",
+          "科学边界",
+          "佛音数学",
+          "殉道者"
+        ]
+      },
+      {
+        "id": "luo_ji",
+        "name": "罗辑",
+        "faction": "第四位面壁者 / 终极执剑人 / 地球文明守墓人",
+        "totem": "🔫 绝命对决的手枪 & 冥王星两百岁石雕工兵铲",
+        "arc": "浪荡学者 (0) ➔ 悟透黑暗森林绝望 (-) ➔ 孤胆执剑五十四年 (++) ➔ 冥王星守墓 (++)",
+        "quote": "“我对三体世界说话：如果我死了，引力波系统将立刻向全宇宙广播三体星系坐标。”",
+        "tags": [
+          "面壁者",
+          "执剑人",
+          "执剑五十四载",
+          "救世主与独裁者"
+        ]
+      },
+      {
+        "id": "tyler",
+        "name": "弗里德里克·泰勒",
+        "faction": "第一位面壁者 / 前美国国防部长",
+        "totem": "👻 量子化宏原子幽灵战舰",
+        "arc": "雄心战略统帅 (+) ➔ 量子幽灵破壁 (--) ➔ 绝望吞枪自尽 (--)",
+        "quote": "“我所设想的无畏军团，只有在自己舰队全军覆没化作量子幽灵后，才能获得真正的胜利。”",
+        "tags": [
+          "第一面壁者",
+          "幽灵舰队",
+          "破壁而亡",
+          "殉道残影"
+        ]
+      }
+    ],
+    "nodeCount": 51,
+    "chapterCount": 16
+  }
+]
+  </script>
+
+  <!-- ==================== CLIENT SCRIPT ==================== -->
+  <script>
+    let stories = [];
+    let currentTopology = 'all';
+    let searchQuery = '';
+    let currentSort = 'default';
+    let activeStory = null;
+    let activeDrawerTab = 'synopsis';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const raw = document.getElementById('stories-data').textContent;
+        stories = JSON.parse(raw);
+      } catch (err) {
+        console.error("Failed to parse embedded stories data", err);
+      }
+      renderStories();
+    });
+
+    function setTopologyFilter(topo) {
+      currentTopology = topo;
+      document.querySelectorAll('.topo-btn').forEach(btn => {
+        if (btn.getAttribute('data-topo') === topo) {
+          btn.className = 'topo-btn px-3 py-1 rounded-lg text-xs font-medium transition-all bg-amber-500/20 text-amber-200 border border-amber-500/40';
+        } else {
+          btn.className = 'topo-btn px-3 py-1 rounded-lg text-xs font-medium transition-all bg-obsidian-surface hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-obsidian-border';
+        }
+      });
+      renderStories();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('clear-search').classList.toggle('hidden', !searchQuery);
+      renderStories();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      searchQuery = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      renderStories();
+    }
+
+    function handleSort(val) {
+      currentSort = val;
+      renderStories();
+    }
+
+    function resetFilters() {
+      setTopologyFilter('all');
+      clearSearch();
+      document.getElementById('sort-select').value = 'default';
+      currentSort = 'default';
+      renderStories();
+    }
+
+    // Render Clean Story Cards (No emoji, no clutter)
+    function renderStories() {
+      const grid = document.getElementById('stories-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('story-count-pill');
+
+      let filtered = stories.filter(s => {
+        if (currentTopology !== 'all' && s.topologyType !== currentTopology) {
+          return false;
+        }
+        if (searchQuery) {
+          const str = (s.title + ' ' + s.subtitle + ' ' + s.topologyName + ' ' + (s.controllingIdea.statement || '') + ' ' + (s.sampleQuote || '') + ' ' + (s.characters || []).map(c => c.name).join(' ')).toLowerCase();
+          if (!str.includes(searchQuery)) return false;
+        }
+        return true;
+      });
+
+      if (currentSort === 'title-asc') {
+        filtered.sort((a, b) => a.title.localeCompare(b.title, 'zh-CN'));
+      } else {
+        filtered.sort((a, b) => b.nodeCount - a.nodeCount);
+      }
+
+      if (countEl) {
+        countEl.textContent = filtered.length + ' 篇故事';
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(story => {
+        // Track badges (clean, concise tags with colored dots, no emoji)
+        const trackPills = (story.tracks || []).slice(0, 4).map(t => `
+          <span class="inline-flex items-center space-x-1.5 px-2 py-0.5 rounded text-[11px] font-sans border" style="border-color: ${t.color}30; background-color: ${t.color}12; color: ${t.color};">
+            <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${t.color};"></span>
+            <span class="truncate max-w-[90px]">${t.name}</span>
+          </span>
+        `).join('');
+
+        const tracksMore = (story.tracks && story.tracks.length > 4) ? `
+          <span class="px-1.5 py-0.5 rounded text-[10px] bg-slate-800 text-slate-400">+${story.tracks.length - 4}</span>
+        ` : '';
+
+        // Clean quote or summary
+        let highlight = story.controllingIdea && story.controllingIdea.statement 
+          ? story.controllingIdea.statement 
+          : (story.sampleQuote || story.subtitle || "点击直达多轨时序与叙事流变图鉴。");
+        if (highlight.length > 80) {
+          highlight = highlight.substring(0, 80) + '...';
+        }
+
+        return `
+          <article class="group relative flex flex-col justify-between bg-obsidian-surface hover:bg-obsidian-card rounded-xl border border-obsidian-border hover:border-amber-500/35 p-5 transition-all duration-200 hover:shadow-lg">
+            
+            <div class="space-y-3">
+              <!-- Top Row: Topology & Detail Trigger -->
+              <div class="flex items-center justify-between text-xs">
+                <span class="inline-flex items-center space-x-1.5 px-2 py-0.5 rounded text-[11px] border ${story.topologyBadge}">
+                  <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${story.topologyColor};"></span>
+                  <span>${story.topologyName}</span>
+                </span>
+                <button onclick="openStoryDetail('${story.id}')" class="text-xs text-slate-400 hover:text-amber-300 transition-colors flex items-center gap-1">
+                  <span>详情</span>
+                </button>
+              </div>
+
+              <!-- Title & Subtitle -->
+              <div>
+                <a href="${story.relativeLink || '#'}" class="block font-serif font-bold text-base sm:text-lg text-parchment group-hover:text-amber-200 transition-colors leading-snug">
+                  ${story.title}
+                </a>
+                <p class="text-xs text-slate-400 mt-1 line-clamp-1 font-serif">${story.subtitle || ''}</p>
+              </div>
+
+              <!-- Refined Quote/Summary (No heavy boxes) -->
+              <div class="border-l-2 border-amber-500/40 pl-3 py-0.5 text-xs text-slate-300 italic font-serif leading-relaxed line-clamp-2">
+                “${highlight}”
+              </div>
+
+              <!-- Track Spectrum -->
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                ${trackPills}
+                ${tracksMore}
+              </div>
+            </div>
+
+            <!-- Single Clean Action CTA (Vector SVG Arrow) -->
+            <div class="mt-5 pt-3 border-t border-obsidian-border/60">
+              <a href="${story.relativeLink || '#'}" class="w-full py-2 px-3 text-xs rounded-lg bg-obsidian-card hover:bg-amber-500 text-slate-200 hover:text-obsidian-deep font-bold border border-obsidian-border hover:border-amber-400 transition-all flex items-center justify-center space-x-1.5 group/btn">
+                <span>进入故事线</span>
+                <svg class="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+            </div>
+
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Story Detail Drawer
+    function openStoryDetail(storyId) {
+      activeStory = stories.find(s => s.id === storyId);
+      if (!activeStory) return;
+
+      document.getElementById('drawer-title').textContent = activeStory.title;
+      document.getElementById('drawer-subtitle').textContent = activeStory.subtitle || '';
+      
+      const badge = document.getElementById('drawer-topo-badge');
+      badge.className = 'px-2 py-0.5 rounded text-[11px] border ' + activeStory.topologyBadge;
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full inline-block mr-1.5" style="background-color: ${activeStory.topologyColor};"></span><span>${activeStory.topologyName}</span>`;
+
+      document.getElementById('drawer-launch-btn').href = activeStory.relativeLink || '#';
+
+      switchDrawerTab(activeDrawerTab);
+
+      const overlay = document.getElementById('detail-drawer-overlay');
+      const drawer = document.getElementById('detail-drawer');
+      overlay.classList.remove('opacity-0', 'pointer-events-none');
+      overlay.classList.add('opacity-100');
+      drawer.classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailDrawer() {
+      const overlay = document.getElementById('detail-drawer-overlay');
+      const drawer = document.getElementById('detail-drawer');
+      overlay.classList.add('opacity-0', 'pointer-events-none');
+      overlay.classList.remove('opacity-100');
+      drawer.classList.add('translate-x-full');
+      document.body.style.overflow = '';
+    }
+
+    function switchDrawerTab(tabName) {
+      activeDrawerTab = tabName;
+      document.querySelectorAll('.drawer-tab-btn').forEach(btn => {
+        btn.className = 'drawer-tab-btn py-3 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200';
+      });
+      const activeBtn = document.getElementById('tab-btn-' + tabName);
+      if (activeBtn) {
+        activeBtn.className = 'drawer-tab-btn py-3 px-3 border-b-2 border-amber-400 text-amber-300 font-medium';
+      }
+
+      const container = document.getElementById('drawer-content');
+      if (!activeStory) return;
+
+      if (tabName === 'synopsis') {
+        container.innerHTML = `
+          <div class="space-y-4 font-serif">
+            <div class="p-4 rounded-lg bg-obsidian-surface border border-amber-500/25 space-y-2">
+              <div class="text-amber-300 font-bold text-xs flex items-center space-x-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                <span>核心控制观念 (Controlling Idea)</span>
+              </div>
+              <p class="text-xs text-parchment leading-relaxed">
+                ${activeStory.controllingIdea.statement || '暂无显式控制观念记录。'}
+              </p>
+              ${activeStory.controllingIdea.coreValue ? `
+                <div class="mt-2 pt-2 border-t border-obsidian-border text-[11px] text-slate-400">
+                  <span class="text-amber-400">母题对抗:</span> ${activeStory.controllingIdea.coreValue}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="font-bold text-parchment text-xs">故事总览梗概</div>
+              <p class="text-xs text-slate-300 leading-relaxed bg-obsidian-surface/60 p-3.5 rounded-lg border border-obsidian-border">
+                ${activeStory.masterSynopsis || activeStory.subtitle || '完整核事件时序与因果网已就绪。'}
+              </p>
+            </div>
+
+            ${activeStory.sampleQuote ? `
+              <div class="p-3 rounded-lg bg-amber-500/10 border-l-2 border-amber-400 text-xs text-amber-200 italic">
+                “${activeStory.sampleQuote}”
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else if (tabName === 'tracks') {
+        const tracksList = (activeStory.tracks || []).map(t => `
+          <div class="p-3 rounded-lg bg-obsidian-surface border border-obsidian-border flex items-center justify-between">
+            <div class="flex items-center space-x-2.5">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${t.color};"></span>
+              <span class="text-parchment font-medium text-xs">${t.name}</span>
+            </div>
+            <span class="text-[10px] text-slate-500 font-mono">${t.color}</span>
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="space-y-3 font-serif">
+            <div class="text-xs text-slate-400">${activeStory.topologyDesc}</div>
+            <div class="space-y-2">
+              ${tracksList || '<div class="text-slate-500">暂无轨道数据</div>'}
+            </div>
+          </div>
+        `;
+      } else if (tabName === 'structure') {
+        const erasHtml = (activeStory.eras || []).map(e => `
+          <div class="p-2.5 rounded-lg bg-obsidian-surface border border-obsidian-border flex items-center space-x-2.5 font-serif">
+            <span class="font-cinzel text-amber-400 font-bold text-sm w-5">${e.roman}</span>
+            <div>
+              <div class="text-parchment text-xs font-medium">${e.name}</div>
+              <div class="text-[10px] text-slate-500">${e.sub || ''}</div>
+            </div>
+          </div>
+        `).join('');
+
+        const charsHtml = (activeStory.characters || []).map(c => `
+          <div class="p-2.5 rounded-lg bg-obsidian-surface border border-obsidian-border font-serif">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-parchment text-xs">${c.name}</span>
+              <span class="text-[10px] text-slate-500">${c.faction || ''}</span>
+            </div>
+            ${c.totem ? `<div class="text-[10px] text-amber-300/80 mt-0.5">信物: ${c.totem}</div>` : ''}
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="space-y-4 font-serif">
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-parchment">纪元划分</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${erasHtml || '<div class="text-slate-500">暂无纪元数据</div>'}
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-obsidian-border">
+              <div class="text-xs font-bold text-parchment">主要人物</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${charsHtml || '<div class="text-slate-500">暂无人物数据</div>'}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // Local Directory Rescan
+    async function syncLocalDirectory() {
+      if (!window.showDirectoryPicker) {
+        alert("请在项目终端运行：python visualize-story/scripts/storyline_cli.py dashboard 即可秒级完成全盘刷新。");
+        return;
+      }
+      try {
+        const dirHandle = await window.showDirectoryPicker();
+        let count = 0;
+        for await (const entry of dirHandle.values()) {
+          if (entry.kind === 'directory') {
+            try {
+              const fileHandle = await entry.getFileHandle('story_data.json');
+              const file = await fileHandle.getFile();
+              const text = await file.text();
+              const json = JSON.parse(text);
+              const cleanFolder = entry.name;
+              const storyId = json.id || cleanFolder;
+              const existingIdx = stories.findIndex(s => s.id === storyId);
+              const topoType = json.topologyType || 'orthogonal';
+              const topoMap = {
+                'git-polyphony': { name: '复调群像分流', badge: 'border-red-500/25 text-red-300 bg-red-500/10', color: '#ef4444' },
+                'orthogonal': { name: '正交主副线', badge: 'border-amber-500/25 text-amber-300 bg-amber-500/10', color: '#e5a93c' },
+                'dual-helix': { name: '双螺旋交互', badge: 'border-violet-500/25 text-violet-300 bg-violet-500/10', color: '#a78bfa' },
+                'layered-spacetime': { name: '多层时空交错', badge: 'border-sky-500/25 text-sky-300 bg-sky-500/10', color: '#38bdf8' }
+              };
+              const topoInfo = topoMap[topoType] || { name: '多轨交叉故事线', badge: 'border-amber-500/25 text-amber-300 bg-amber-500/10', color: '#e5a93c' };
+
+              const newMeta = {
+                id: storyId,
+                folder: cleanFolder,
+                title: json.title || cleanFolder,
+                subtitle: json.subtitle || '',
+                topologyType: topoType,
+                topologyName: topoInfo.name,
+                topologyBadge: topoInfo.badge,
+                topologyColor: topoInfo.color,
+                topologyDesc: '多轨交叉故事线',
+                relativeLink: `${cleanFolder}/${cleanFolder}_storyline.html`,
+                htmlFile: `${cleanFolder}_storyline.html`,
+                controllingIdea: {
+                  statement: json.bookDossier?.controllingIdea?.statement || '',
+                  coreValue: json.bookDossier?.controllingIdea?.coreValue || '',
+                  causeMechanism: json.bookDossier?.controllingIdea?.causeMechanism || ''
+                },
+                masterSynopsis: json.bookDossier?.masterSynopsis || '',
+                sampleQuote: json.nodes?.[0]?.quote || '',
+                eras: json.eras || [],
+                tracks: json.tracks || [],
+                characters: Object.values(json.characters || {}).slice(0, 8),
+                nodeCount: (json.nodes || []).length
+              };
+
+              if (existingIdx >= 0) {
+                stories[existingIdx] = newMeta;
+              } else {
+                stories.push(newMeta);
+              }
+              count++;
+            } catch (ignore) {}
+          }
+        }
+        renderStories();
+        if (count > 0) alert(`✅ 成功扫描并载入了 ${count} 篇故事线！`);
+      } catch (err) {
+        if (err.name !== 'AbortError') console.error(err);
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDetailDrawer();
+    });
+  </script>
+</body>
+</html>

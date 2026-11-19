@@ -11,6 +11,10 @@ import json
 import argparse
 from pathlib import Path
 
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 # Local module imports
 from validate_storyline import validate_dataset, validate_file
 from build_storyline import build_storyline_html
@@ -112,7 +116,8 @@ def cmd_init(args):
     ledger_file = out_dir / "plot_ledger.md"
     ledger_template = f"""# 《{title}》中间态结构化剧情账本 (Canonical Plot Ledger)
 
-> 本文档由 SOP V3.0 脚手架自动生成。用于在生成可视化时间轴前沉淀客观事实与时序。
+> 本文档由 SOP V3.1 脚手架自动生成。用于在生成可视化时间轴前沉淀客观事实与时序。
+> **拓扑判定**：{topology}
 
 ## 0. 叙事轨道设定 (Tracks)
 | 轨道ID | 轨道名称 | 图标 | 主题色彩HEX | 叙事维度说明 |
@@ -128,7 +133,7 @@ def cmd_init(args):
 | `char_protagonist` | 主角姓名 | 称号/外号 | 核心阵营 | 🗝️ 初始信物 | 懵懂 (+) ➔ 觉醒 (++) | 故事核心视角与破局者。 |
 
 ## 2. 按篇章/纪元划分的核事件流水账 (Chronological & Narrative Beat Sheet)
-### 纪元 I：初章纪元（对应原著范围：Ch.01 - Ch.05）
+### 纪元 Ⅰ：初章纪元（对应原著范围：Ch.01 - Ch.05）
 * **[Beat 01]**
   * **叙事序 (`syuzhetOrder`)**：1 | **故事客观序 (`fabulaOrder`)**：1
   * **时间刻度**：第 1 章
@@ -146,10 +151,11 @@ def cmd_init(args):
     print(f"✨ Successfully initialized project at: {out_dir}")
     print(f"   📄 Structured JSON:    {data_file}")
     print(f"   📝 Markdown Ledger:    {ledger_file}")
+    cli_path = SCRIPT_DIR / "storyline_cli.py"
     print(f"\nNext Steps:")
     print(f"   1. Edit {ledger_file.name} or {data_file.name}")
-    print(f"   2. Validate: python scripts/storyline_cli.py validate --data {data_file}")
-    print(f"   3. Compile:  python scripts/storyline_cli.py build --data {data_file} --output {out_dir}/{story_id}_storyline.html")
+    print(f'   2. Validate: python "{cli_path}" validate --strict --data "{data_file}"')
+    print(f'   3. Compile:  python "{cli_path}" build --strict --data "{data_file}" --output "{out_dir}/{story_id}_storyline.html"')
     print(f"      (Compiling will automatically synchronize the dashboard at storylines/index.html)")
 
 def cmd_add_track(args):
@@ -299,20 +305,25 @@ def cmd_add_chapter(args):
         data = json.load(f)
 
     cid = args.id
-    themes = [t.strip() for t in args.themes.split(",")] if args.themes else []
-    node_ids = [n.strip() for n in args.nodes.split(",")] if args.nodes else []
-
-    chronotopes = []
-    if args.time_span or args.spatial_anchor or args.focalization:
-        chronotopes.append({
-            "timeSpan": args.time_span or "",
-            "spatialAnchor": args.spatial_anchor or "",
-            "focalization": args.focalization or ""
-        })
-
     chapters = data.setdefault("chapters", [])
     existing = [i for i, c in enumerate(chapters) if c.get("id") == cid]
-    existing_hooks = chapters[existing[0]].get("hooks", []) if existing else []
+    old = chapters[existing[0]] if existing else {}
+
+    themes = old.get("activeThemes", []) if args.themes is None else [t.strip() for t in args.themes.split(",") if t.strip()]
+    node_ids = old.get("nodeIds", []) if args.nodes is None else [n.strip() for n in args.nodes.split(",") if n.strip()]
+
+    if args.time_span is None and args.spatial_anchor is None and args.focalization is None:
+        chronotopes = old.get("chronotopes", [])
+    else:
+        old_chrono = old.get("chronotopes") or [{}]
+        base_chrono = old_chrono[0]
+        chronotopes = [{
+            "timeSpan": base_chrono.get("timeSpan", "") if args.time_span is None else args.time_span,
+            "spatialAnchor": base_chrono.get("spatialAnchor", "") if args.spatial_anchor is None else args.spatial_anchor,
+            "focalization": base_chrono.get("focalization", "") if args.focalization is None else args.focalization
+        }]
+
+    existing_hooks = old.get("hooks", [])
 
     hooks = []
     if getattr(args, 'hooks', None):
@@ -337,26 +348,27 @@ def cmd_add_chapter(args):
     else:
         hooks = existing_hooks
 
-    new_chapter = {
+    new_chapter = dict(old)
+    new_chapter.update({
         "id": cid,
-        "volumeOrAct": args.volume or "",
+        "volumeOrAct": old.get("volumeOrAct", "") if args.volume is None else args.volume,
         "chapterIndex": args.index,
         "title": args.title,
         "chronotopes": chronotopes,
         "proseStory": args.prose,
-        "valueChargeShift": args.value_shift or "+ ➔ -",
+        "valueChargeShift": old.get("valueChargeShift", "+ ➔ -") if args.value_shift is None else args.value_shift,
         "activeThemes": themes,
-        "keyQuote": args.quote or "",
+        "keyQuote": old.get("keyQuote", "") if args.quote is None else args.quote,
         "hooks": hooks,
         "nodeIds": node_ids
-    }
+    })
 
     if existing:
-        old_node_ids = set(chapters[existing[0]].get("nodeIds", []))
-        removed_nodes = old_node_ids - set(node_ids)
-        for node in data.get("nodes", []):
-            if node.get("id") in removed_nodes and node.get("chapterId") == cid:
-                del node["chapterId"]
+        if args.nodes is not None:
+            removed_nodes = set(old.get("nodeIds", [])) - set(node_ids)
+            for node in data.get("nodes", []):
+                if node.get("id") in removed_nodes and node.get("chapterId") == cid:
+                    del node["chapterId"]
         chapters[existing[0]] = new_chapter
         print(f"Updated chapter '{cid}': {args.title}")
     else:
@@ -406,12 +418,23 @@ def cmd_import_ledger(args):
     with open(ledger_path, "r", encoding="utf-8") as f:
         content = f.read()
 
-    dataset = parse_plot_ledger_markdown(content)
+    base = None
+    if out_path.exists():
+        try:
+            with open(out_path, "r", encoding="utf-8") as f:
+                base = json.load(f)
+        except (json.JSONDecodeError, OSError) as exc:
+            print(f"⚠️  Existing dataset not reused ({exc}); importing as a new project.")
+
+    dataset = parse_plot_ledger_markdown(content, base=base, topology_override=getattr(args, 'topology', None))
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(dataset, f, ensure_ascii=False, indent=2)
 
     print(f"✅ Successfully converted ledger '{ledger_path}' to JSON '{out_path}'!")
     print(f"   Parsed {len(dataset['nodes'])} nodes, {len(dataset['characters'])} characters, {len(dataset['eras'])} eras.")
+    if base:
+        kept = [k for k in ('id', 'topologyType', 'subtitle', 'chapters', 'bookDossier') if k in dataset]
+        print(f"   Preserved from existing dataset: {', '.join(kept)}")
 
 def cmd_validate(args):
     """Validates dataset JSON against SOP V3.1."""
@@ -430,14 +453,19 @@ def cmd_validate(args):
 
 def cmd_build(args):
     """Compiles dataset JSON into standalone HTML."""
-    build_storyline_html(
-        args.data,
-        output_path=args.output,
-        template_path=args.template,
-        skip_validation=args.skip_validation,
-        story_name=getattr(args, 'story_name', None),
-        update_dashboard_flag=not getattr(args, 'no_dashboard', False)
-    )
+    try:
+        build_storyline_html(
+            args.data,
+            output_path=args.output,
+            template_path=args.template,
+            skip_validation=args.skip_validation,
+            story_name=getattr(args, 'story_name', None),
+            update_dashboard_flag=not getattr(args, 'no_dashboard', False),
+            strict=getattr(args, 'strict', False)
+        )
+    except (ValueError, FileNotFoundError) as exc:
+        print(f"❌ Build failed: {exc}")
+        sys.exit(1)
 
 def cmd_dashboard(args):
     """Generates or updates the homepage dashboard for storylines."""
@@ -522,14 +550,14 @@ def main():
     p_chap.add_argument("--index", type=int, required=True, help="1-based chapter sequence index")
     p_chap.add_argument("--title", required=True, help="Chapter title")
     p_chap.add_argument("--prose", required=True, help="Continuous narrative micro-prose (200~350 words)")
-    p_chap.add_argument("--value-shift", default="+ ➔ -", help="Value charge polarity change")
-    p_chap.add_argument("--volume", default="", help="Volume or Act name (e.g. 'Vol.01 绝望高墙')")
-    p_chap.add_argument("--themes", default="", help="Comma-separated active theme IDs")
-    p_chap.add_argument("--nodes", default="", help="Comma-separated linked node IDs")
-    p_chap.add_argument("--time-span", default="", help="Chronotope time span")
-    p_chap.add_argument("--spatial-anchor", default="", help="Chronotope spatial anchor")
-    p_chap.add_argument("--focalization", default="", help="Chronotope focalization")
-    p_chap.add_argument("--quote", default="", help="Signature quote")
+    p_chap.add_argument("--value-shift", default=None, help="Value charge polarity change (omit to keep existing)")
+    p_chap.add_argument("--volume", default=None, help="Volume or Act name (omit to keep existing)")
+    p_chap.add_argument("--themes", default=None, help="Comma-separated active theme IDs (omit to keep existing)")
+    p_chap.add_argument("--nodes", default=None, help="Comma-separated linked node IDs (omit to keep existing)")
+    p_chap.add_argument("--time-span", default=None, help="Chronotope time span (omit to keep existing)")
+    p_chap.add_argument("--spatial-anchor", default=None, help="Chronotope spatial anchor (omit to keep existing)")
+    p_chap.add_argument("--focalization", default=None, help="Chronotope focalization (omit to keep existing)")
+    p_chap.add_argument("--quote", default=None, help="Signature quote (omit to keep existing)")
     p_chap.add_argument("--hooks", default=None, help="JSON array string of hooks or comma-separated hook descriptors")
 
     # set-dossier (SOP V3.1)
@@ -545,6 +573,7 @@ def main():
     p_imp = subparsers.add_parser("import-ledger", help="Import a markdown plot_ledger.md and compile to JSON")
     p_imp.add_argument("--ledger", "-l", required=True, help="Path to plot_ledger.md")
     p_imp.add_argument("--out", "-o", required=True, help="Output story JSON path")
+    p_imp.add_argument("--topology", choices=["dual-helix", "orthogonal", "git-polyphony", "layered-spacetime"], default=None, help="Override topologyType parsed from the ledger")
 
     # validate
     p_val = subparsers.add_parser("validate", help="Validate a story JSON dataset against SOP V3.1")
@@ -558,6 +587,7 @@ def main():
     p_bld.add_argument("--story-name", default=None, help="Prefix name for <storyname>_storyline.html")
     p_bld.add_argument("--template", "-t", default=None, help="Custom template HTML path")
     p_bld.add_argument("--skip-validation", action="store_true", help="Skip schema validation")
+    p_bld.add_argument("--strict", action="store_true", help="Enforce strict SOP V3.1 presence of chapters and bookDossier")
     p_bld.add_argument("--no-dashboard", action="store_true", help="Skip auto-updating storylines/index.html dashboard")
 
     # dashboard

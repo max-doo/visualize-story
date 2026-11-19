@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Narrative Storyline Dataset Validator (SOP V3.0 Specification)
+Narrative Storyline Dataset Validator (SOP V3.1 Specification)
 Validates dataset JSON files against structural and narratological constraints.
 """
 
@@ -171,7 +171,8 @@ def validate_dataset(data, strict=False):
         else:
             for cid in nchars:
                 if cid not in char_ids:
-                    warnings.append(f"Node '{nid}' refers to character '{cid}' not registered in characters dict.")
+                    msg = f"Node '{nid}' refers to character '{cid}' not registered in characters dict."
+                    (errors if strict else warnings).append(msg)
 
         # Git lifecycle checks
         for st in node.get('spawnTracks', []):
@@ -390,7 +391,8 @@ def validate_dataset(data, strict=False):
             cid = ch.get('id', '')
             for th_id in ch.get('activeThemes', []):
                 if th_id not in canonical_theme_ids:
-                    warnings.append(f"Chapter '{cid}' references activeTheme '{th_id}' not found in bookDossier.dialecticalThemes.")
+                    msg = f"Chapter '{cid}' references activeTheme '{th_id}' not found in bookDossier.dialecticalThemes."
+                    (errors if strict else warnings).append(msg)
 
     # Node.chapterId check and bidirectional linkage validation
     for node in nodes:

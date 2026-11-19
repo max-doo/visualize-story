@@ -9,7 +9,7 @@ This guide provides deep technical specifications for the 4 narrative topologies
 - [1. The 4 Narrative Topology Models](#1-the-4-narrative-topology-models)
   - [Type A: Dual-Helix (单核/双螺旋拓扑)](#type-a-dual-helix-单核双螺旋拓扑)
   - [Type B: Orthogonal A/B/C Plot (正交主副线拓扑)](#type-b-orthogonal-abc-plot-正交主副线拓扑)
-  - [Type C: Git-Polyphony (复调群像与动态分支拓扑)](#type-c-git-polyphony-复调群像与动态分支拓扑)
+  - [Type C: Git-Polyphony (复调群像分流拓扑)](#type-c-git-polyphony-复调群像分流拓扑)
   - [Type D: Layered Spacetime (多层时空/嵌套拓扑)](#type-d-layered-spacetime-多层时空嵌套拓扑)
 - [2. Git-Branch Dynamic Track Lifecycle (解决超多轨道排布难题)](#2-git-branch-dynamic-track-lifecycle-解决超多轨道排布难题)
   - [2.1 Lifecycle State Machine: Spawn, Merge, Terminate](#21-lifecycle-state-machine-spawn-merge-terminate)
@@ -24,36 +24,31 @@ This guide provides deep technical specifications for the 4 narrative topologies
 ### Type A: Dual-Helix (单核/双螺旋拓扑)
 * **Target Works**: Character-driven monologues, road movies, intimate survival/escape stories.
   * *Examples*: 《肖申克的救赎》《老人与海》《1917》《荒野猎人》
-* **Recommended Tracks**: 1 ~ 2 Tracks
-  * `Track 0 (A-Plot)`: External physical action / survival / mission progression line.
-  * `Track 1 (B-Plot)`: Internal belief / psychological transformation / core relationship line.
+* `Track 0 (A-Plot)`: External physical action / survival / mission progression line.
+* `Track 1 (B-Plot)`: Internal belief / psychological transformation / core relationship line.
 * **Canvas Feature**: Clean, parallel twin tracks that periodically twist together at core epiphany moments (McKee Value Charge shift).
 
 ### Type B: Orthogonal A/B/C Plot (正交主副线拓扑)
 * **Target Works**: Family epics, multi-generational chronicles, classic feature films.
   * *Examples*: 《百年孤独》《教父》《霸王别姬》《大话西游》
-* **Recommended Tracks**: 3 ~ 5 Tracks
-  * `Track 0`: Macro-environmental / historical / town destiny track.
-  * `Track 1`: Core causal / family curse / political conflict track.
-  * `Track 2`: Adversarial battle / power struggle track.
-  * `Track 3`: Micro-human desire / psychological loneliness / forbidden romance track.
+* `Track 0`: Macro-environmental / historical / town destiny track.
+* `Track 1`: Core causal / family curse / political conflict track.
+* `Track 2`: Adversarial battle / power struggle track.
+* `Track 3`: Micro-human desire / psychological loneliness / forbidden romance track.
 * **Canvas Feature**: High-density crossover curves showing macro events triggering micro human tragedies.
 
 ### Type C: Git-Polyphony (复调群像分流拓扑)
 * **Target Works**: Multi-POV fantasy epics, military chronicles, multi-strand crime narratives.
   * *Examples*: 《权力的游戏》《三国演义》《水浒传》《三体》《低俗小说》
-* **Recommended Tracks**: 5 ~ 15+ Tracks (dynamically active on screen $\le 6$).
 * **Canvas Feature**: Sub-factions branch off and collapse; tracks do not all extend from beginning to end.
-* **🚫 User-Facing Labeling Rule (产物呈现铁律)**:
-  虽然内部数据结构与算法使用 `git-polyphony` 作为技术标识符，但在**所有前端展示、页面标题、Tagline、解读手记及报告等交付物中，必须严格转译为正统叙事学术语「复调群像分流拓扑」，严禁向读者输出任何包含 “Git” 的技术词汇**。
+* **User-Facing Labels**: 对外称谓与禁用词见 `SKILL.md` 的「输出红线」，本节不再重复。
 
 ### Type D: Layered Spacetime (多层时空/嵌套拓扑)
 * **Target Works**: Time travel, non-linear multi-era mysteries, nested dream levels, parallel dimensions.
   * *Examples*: 《漫长的季节》《盗梦空间》《信条》《暗黑》《瞬息全宇宙》
-* **Recommended Tracks**: 3 ~ 6 Tracks (divided by era or dimension)
-  * `Track 0`: Past / origin era (e.g. 1997年桦钢余晖线).
-  * `Track 1`: Turning point era (e.g. 1998年碎尸惨剧线).
-  * `Track 2`: Present / revelation era (e.g. 2016年老年追凶线).
+* `Track 0`: Past / origin era (e.g. 1997年桦钢余晖线).
+* `Track 1`: Turning point era (e.g. 1998年碎尸惨剧线).
+* `Track 2`: Present / revelation era (e.g. 2016年老年追凶线).
 * **Canvas Feature**: Cross-track curves represent clues spanning across decades or cross-dimensional kicks.
 
 ---

@@ -82,7 +82,7 @@ def resolve_output_path(data_or_path, dataset, output_path=None, story_name=None
 
     return final_path.resolve(), story_name
 
-def build_storyline_html(data_or_path, output_path=None, template_path=None, skip_validation=False, story_name=None, update_dashboard_flag=True):
+def build_storyline_html(data_or_path, output_path=None, template_path=None, skip_validation=False, story_name=None, update_dashboard_flag=True, strict=False):
     """
     Compiles dataset into standalone HTML file conforming to SOP V3.1.
     """
@@ -101,7 +101,7 @@ def build_storyline_html(data_or_path, output_path=None, template_path=None, ski
 
     # 2. Validate
     if not skip_validation:
-        is_valid, errors, warnings = validate_dataset(dataset)
+        is_valid, errors, warnings = validate_dataset(dataset, strict=strict)
         if not is_valid:
             error_msg = "\n".join([f"  - {e}" for e in errors])
             raise ValueError(f"Dataset validation failed against SOP V3.1:\n{error_msg}")

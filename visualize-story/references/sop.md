@@ -27,7 +27,7 @@
 
 ## 一、 Skill 全局架构总览（End-to-End Agentic Pipeline）
 
-为彻底解决大模型「凭记忆胡编乱造时序」、「超长原著层级摘要复合误差放大（Compounding Error Propagation）」以及「单次抽取引发严苛格式与优美散文注意力竞争（Attention Dilution）」三大痛点，本 Skill 严格遵循以下**五阶流水线架构**：
+为控制「凭记忆编造时序」、「层级摘要复合误差放大（Compounding Error Propagation）」与「格式约束和散文质量争夺注意力（Attention Dilution）」三类问题，流水线按以下顺序组织：
 
 ```
                     [输入：原著长文本 / 模糊作品名]
@@ -112,7 +112,7 @@ $$
 ### 1.3 宏观分卷与大幕划分（Volume / Act Hierarchy）
 建立作品的宏观层级划分（如《三体》三部曲或多幕结构），为后续 Summary LOD 2 的中观篇章变焦提供骨架。
 
-*(执行 Prompt 详见 [prompts.md#prompt-0-phase--1-macro-blueprint-extractor](prompts.md#prompt-0-phase--1-macro-blueprint-extractor))*
+*(执行 Prompt 详见 [prompts.md](prompts.md) 的 Prompt 0)*
 
 ---
 
@@ -124,7 +124,7 @@ $$
 
 | 路由分支 | 触发条件 | 核心执行策略 |
 | :--- | :--- | :--- |
-| **路径 A：原著长文本分治路径**<br>*(Raw Material Map-Reduce)* | 用户上传了小说全文（TXT/MD/EPUB/PDF）、完整剧本或长篇大纲（通常 $>15,000$ 字）。 | 启动 **「章节边界切分 + 多 Worker 并行结构化提取 + Reducer 汇总对齐」** 流程。 |
+| **路径 A：原著长文本分治路径**<br>*(Raw Material Map-Reduce)* | 用户上传了小说全文（TXT/MD/EPUB/PDF）、完整剧本或长篇大纲。 | 启动 **「章节边界切分 + 多 Worker 并行结构化提取 + Reducer 汇总对齐」** 流程。 |
 | **路径 B：联网深度调研路径**<br>*(Web Search Grounding)* | 用户仅提供作品名称（如“把《漫长的季节》做成时间线”），或上传的材料不完整。 | 启动 **「三层递进式 Web Search 检索」**，拉取分章/分集梗概、人物百科与时间线考据，交叉验证后合成为中间账本。 |
 | **路径 A+B：混合校验路径**<br>*(Hybrid Mode)* | 用户上传了部分原著/剧本，同时该作品存在公开的复杂时间线设定。 | 以路径 A 原著提取为主，辅以路径 B 搜索公开的官方年表校准客观时间（Fabula）。 |
 
@@ -132,10 +132,7 @@ $$
 
 ### 0.2 路径 A：超长原始文本的「分章切片 + 多 Worker 并行提炼」协议
 
-> [!WARNING]
-> **主会话行为硬性禁令 (Negative Constraint)**：
-> 当原著文本总量 $> 15,000$ 字或章节数 $> 5$ 章时，**严禁在主会话中直接读取原著全文或逐章在主会话中进行循环抽取**！
-> 主控 Agent **必须**根据 [第十四章子代理派发协议](#十四-子代理派发与上下文防爆协议-subagent-dispatch--context-guardrail-protocol) 调用子代理（如 `invoke_subagent` 或 `run_workflow`），将文本切片并行派发给独立的 Worker 处理。所有 Worker 的抽取成果必须写入本地磁盘文件（`scratch/chunks/chunk_{id}.json`），严禁在对话流中直接传递原始长文本。
+路径 A 的派发方式、落盘路径与并行协议见 [第十四章](#十四-子代理派发与上下文防爆协议-subagent-dispatch--context-guardrail-protocol)；本节只定义切片粒度。
 
 #### Step 1：语义边界切分（Semantic Chunking）
 * **按自然叙事单元切分**：优先按原著的**「章 / 回 / 卷 / 幕 / 集（Chapter / Act / Episode）」**切分。
@@ -160,7 +157,7 @@ $$
 > [!WARNING]
 > **主会话行为硬性禁令 (Negative Constraint)**：
 > 当执行多轮全网检索、维基百科查证及分集梗概核验时，**严禁在主会话中直接进行大几十次连续搜索和网页抓取**！
-> 主控 Agent **必须**派发独立的 `research` 角色子代理（加载 [prompts.md#prompt-3](prompts.md#prompt-3-chronology-grounding-researcher-path-b-web-search--verification)），在独立沙箱中完成事实核验并将考据成果写入磁盘（`scratch/grounding_dossier.md`）交付，避免主会话被海量搜索抓取噪音污染。
+> 主控 Agent **必须**派发独立的 `research` 角色子代理（加载 [Prompt 3](prompts.md)），在独立沙箱中完成事实核验并将考据成果写入磁盘（`scratch/grounding_dossier.md`）交付，避免主会话被海量搜索抓取噪音污染。
 
 1. **第一轮：宏观骨架与分集/分章梗概检索**：搜索作品完整章节目录、分集剧情与百科词条。
 2. **第二轮：客观故事线与多线交织考据检索**：专门搜索考证过的“故事内部客观年表（Chronological Storyline）”，区分 Fabula 与 Syuzhet。
@@ -178,22 +175,7 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 
 ## 五、 叙事拓扑建模（Phase 1）：四大拓扑选型与复调群像分流决策
 
-根据题材特征诊断拓扑形态，从以下 **4 种叙事拓扑模型** 中匹配最契合的一种：
-
-| 拓扑类型 | 适用题材与代表作 | 推荐总轨道数 | 轨道划分维度 |
-| :--- | :--- | :--- | :--- |
-| **Type A：单核/双螺旋拓扑**<br>*(Dual-Helix)* | 独角戏、公路片、极简短篇<br>《肖申克的救赎》《老人与海》《1917》 | **1 ~ 2 条** | • **Track 0 (A-Plot)**：外在生存/行动推进线<br>• **Track 1 (B-Plot)**：内在信念/精神救赎线 |
-| **Type B：正交主副线拓扑**<br>*(Orthogonal A/B/C)* | 家族史诗、商业电影、时代小说<br>《百年孤独》《教父》《霸王别姬》 | **3 ~ 5 条** | • **宏观环境轨**（时代兴衰）<br>• **核心冲突轨**（家族宿命/政治）<br>• **微观人性轨**（情欲/隐秘执念） |
-| **Type C：复调群像分流拓扑**<br>*(Ensemble Polyphony)* | 多POV奇幻史诗、历史群像<br>《权力的游戏》《三国演义》《水浒传》《三体》 | **5 ~ 15+ 条**<br>*(同屏活跃 $\le 6$ 条)* | 按**独立阵营 / 地域势力 / 核心 POV** 划分，并启用**动态分支生命周期（分流诞生 / 合流归一 / 中途湮灭）**。 |
-| **Type D：多层时空/嵌套拓扑**<br>*(Layered Spacetime)* | 科幻穿越、多重梦境、平行宇宙<br>《漫长的季节》《盗梦空间》《信条》《暗黑》 | **3 ~ 6 条** | 按**空间层级 / 梦境深度 / 时代纪元**划分，节点交汇代表跨时空干涉。 |
-
-> **🚫 产物去工程化与语境隔离红线 (Zero Technical Jargon Redline)**：
-> 1. **严禁在产物中暴露内部工程词**：时间线图谱面向的是最终读者、文学学者与影视创作者。底层的 `git-polyphony`、`spawnTracks`、`mergeTracks` 等为内部代码与 Schema 标识符。
-> 2. **面向读者的文学语义映射规范**：
->    - 在所有 HTML 页面、标题副标（Tagline）、全书解读智库（`structureRationale`）、章节微缩散文及 UI 文本中，**严禁出现 “Git”、“Git分支”、“工程算法” 等软件开发用语**。
->    - 对外展示一律统一规范映射为正统叙事学术语：`git-polyphony` 统一展示为 **“复调群像分流拓扑”**；生命周期统一表述为 **“群像动态生灭”**、**“势力分流诞生”**、**“多线合流归一”** 与 **“中途湮灭覆灭”**。
->
-> **深入技术指南**：关于轨道动态生命周期（`spawnTracks`、`mergeTracks`、`terminateTracks`）的底层坐标计算与 JSON 配置范式，请参阅专门技术文档 **[Topology Architecture & Dynamic Track Lifecycle Guide](topology_guide.md)**。
+选型规则（拓扑类型与轨道规模）见 `SKILL.md` 的主流程；各类型的适用题材、轨道划分维度、动态生命周期与交集判定见 **[Topology Guide](topology_guide.md)**。本节不再重复类型表。
 
 ---
 
@@ -218,9 +200,8 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 4. **机制 D：戏剧反讽与平行蒙太奇对位（Dramatic Counterpoint）**：表面独立的轨道在同一时刻形成强烈的主题共振或镜像反差。
 
 ### 6.3 宿主轨道归属算法（`hostTrack` Selection Rule）
-交汇节点在画布上只能锚定在一条主列坐标 `hostTrack` 上：
-1. **终结/分叉优先**：若触发了轨道的 `terminateTracks`（覆灭）或 `spawnTracks`（诞生），优先落在发生生命周期变更的轨道上；
-2. **最大价值负荷优先**：选择承受最直接、最惨烈不可逆处境转折的轨道作为 `hostTrack`。
+
+交汇节点只能锚定在一条主列坐标 `hostTrack` 上；判定优先级见 [Topology Guide](topology_guide.md) 第 3 节，本节不再重复。
 
 ---
 
@@ -293,19 +274,7 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 
 ## 十三、 Multi-Agent 系统提示词套件指引 (Prompts Suite)
 
-在实际执行流水线任务时，不同子 Agent 的系统提示词严格解耦维护于专门提示词仓库中：
-
-👉 **请统一参阅：[Multi-Agent Prompts Suite (prompts.md)](prompts.md)**
-
-提示词模块与本 SOP 流程映射如下：
-- **Phase -1（宏观意向蓝图）** $\rightarrow$ [Prompt 0: Macro Blueprint Extractor](prompts.md#prompt-0-phase--1-macro-blueprint-extractor)
-- **Phase 0-A（客观事实抽取）** $\rightarrow$ [Prompt 1-A: Fact & Beat Extractor](prompts.md#prompt-1-a-phase-0-a-fact--beat-extractor)
-- **Phase 0-B（文学散文润色）** $\rightarrow$ [Prompt 1-B: Density Prose Synthesizer](prompts.md#prompt-1-b-phase-0-b-density-prose-synthesizer)
-- **Phase 0-C（全局对齐审计）** $\rightarrow$ [Prompt 1-C: Reducer Agent](prompts.md#prompt-1-c-phase-0-c-reducer-agent--semantic-guardrail)
-- **全景解读智库生成** $\rightarrow$ [Prompt 2: DIMENSION-5 Synthesizer](prompts.md#prompt-2-whole-book-interpretation-dossier-synthesizer)
-- **路径 B 外部联网考据** $\rightarrow$ [Prompt 3: Chronology Grounding Researcher](prompts.md#prompt-3-chronology-grounding-researcher-path-b-web-search--verification)
-- **故事线与三态应用构建** $\rightarrow$ [Prompt 4: Topology Architect & Storyline Builder](prompts.md#prompt-4-topology-architect--storyline-builder-phases-1-3)
-- **全链路质量工程审计** $\rightarrow$ [Prompt 5: Quality & Integrity Auditor](prompts.md#prompt-5-quality--integrity-auditor-sop-v31-compliance-auditor)
+不同子 Agent 的系统提示词独立维护于 **[prompts.md](prompts.md)**。何时使用哪一份，以 `SKILL.md` 的「参考路由」为准，本节不再重复映射。
 
 ---
 
@@ -315,14 +284,14 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 
 ### 14.1 任务分工与会话权责矩阵
 
-| 任务流水线阶段 | 执行宿主 (Host) | 工具形态 / 调用方式 | 职责定义与隔离原因 |
-| :--- | :---: | :---: | :--- |
-| **Phase -1: 宏观意向蓝图提取** | **主会话 (Main Session)** | 主模型直接生成 | 耗费 Token 少（< 1k），提炼核心控制观念与 3~5 个母题字典，作为全局根约束常驻主会话。 |
-| **Phase 0 (路径 A): 分章事实抽取与微缩散文** | **独立 Worker 子代理**<br>*(强制派发)* | `invoke_subagent` / `run_workflow` / `swarm` | **严禁在主会话处理！** 面对 $>1.5$ 万字原著，必须按每 $5 \sim 8$ 章切片派发给独立的 Worker 并行提取，结果持久化为磁盘 JSON 文件。 |
-| **Phase 0 (路径 B): 外部深度考据与调研** | **独立 Research 子代理**<br>*(强制派发)* | `invoke_subagent` (Role: `research`) | **严禁在主会话连续搜索！** 将数十次 Web Search、分集剧情抓取与网页解析封印在独立沙箱中，输出精炼账本至磁盘。 |
-| **Phase 0-C: Reducer 全局对齐与封印** | **主会话 或 独立 Reducer** | 读取磁盘 `chunks/` 汇总 | 仅读取磁盘中提取完成的结构化片段，执行轻量实体映射、伏笔闭环校验与反向索引补全。 |
-| **Phase 1~3: 校验与 HTML 渲染交付** | **主会话 (Main Session)** | 命令行直接执行 Python CLI 工具 | 直接调用 `storyline_cli.py validate` 与 `storyline_cli.py build`，确定性生成单文件 HTML，不耗费 LLM 生成 Token。 |
-| **Phase 5: 规范与全量质量审计** | **独立 Auditor 子代理**<br>*(推荐派发)* | `invoke_subagent` (Prompt 5) | 由独立无记忆干扰的 Auditor 对产物进行盲审，输出合规性报告，杜绝主模型“自产自评”的虚假自信。 |
+| 任务流水线阶段 | 执行宿主 (Host) | 职责定义与隔离原因 |
+| :--- | :---: | :--- |
+| **Phase -1: 宏观蓝图提取** | **主会话** | Token 消耗小，提炼控制观念与 3~5 个母题，作为全局根约束常驻。 |
+| **Phase 0 (路径 A): 分章事实抽取与微缩散文** | **独立 Worker**<br>*(强制派发)* | **严禁在主会话处理！** 按每 $5 \sim 8$ 章切片派发给独立 Worker 并行提取，结果持久化为磁盘 JSON 文件。 |
+| **Phase 0 (路径 B): 外部深度考据与调研** | **独立 Research**<br>*(强制派发)* | **严禁在主会话连续搜索！** 将数十次 Web Search、分集剧情抓取与网页解析隔离在子代理，输出精炼账本至磁盘。 |
+| **Phase 0-C: Reducer 全局对齐** | **主会话 或 独立 Reducer** | 仅读取磁盘中提取完成的结构化片段，执行实体映射、伏笔闭环校验与反向索引补全。 |
+| **Phase 1~3: 建模与构建** | **主会话** | 直接调用 Python CLI，确定性生成单文件 HTML，不耗费 LLM 生成 Token。 |
+| **Phase 4: 规范与全量质量审计** | **独立 Auditor**<br>*(推荐派发)* | 用 Prompt 5 对产物盲审，输出合规性报告，杜绝“自产自评”。 |
 
 ### 14.2 物理落盘交付协议 (File-based Handover Protocol)
 
@@ -352,6 +321,6 @@ Phase 0 交付标准 Markdown 格式账本，包含：
    - 统一输出根目录：`storylines/`
    - 各故事独立故事线应用：`storylines/<storyname>/<storyname>_storyline.html`
    - 故事线全局首页大盘：`storylines/index.html` (全景图谱卡片与速览详情抽屉)
-   - 提取切片：`storylines/{project}/chunks/chunk_{chunk_id}.json` 或 `scratch/chunks/`
-   - 考据底座：`storylines/{project}/grounding_dossier.md`
+   - 提取切片：`scratch/chunks/chunk_{id}.json`
+   - 考据底座：`scratch/grounding_dossier.md`
    - 审计报告：`storylines/{project}/audit_report.md`

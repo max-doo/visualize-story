@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Plot Ledger Parser (SOP V3.0 Specification)
+Plot Ledger Parser (SOP V3.1 Specification)
 Parses a Canonical Plot Ledger (plot_ledger.md) into a structured JSON dataset.
 """
 
@@ -10,9 +10,9 @@ import sys
 import json
 from pathlib import Path
 
-def parse_plot_ledger_markdown(markdown_text):
+def parse_plot_ledger_markdown(markdown_text, base=None, topology_override=None):
     """
-    Parses SOP V3.0 plot_ledger.md into NarrativeStorylineDatasetV3 structure.
+    Parses SOP V3.1 plot_ledger.md into NarrativeStorylineDatasetV3 structure.
     """
     lines = markdown_text.splitlines()
 
@@ -26,6 +26,9 @@ def parse_plot_ledger_markdown(markdown_text):
         first_h1 = re.search(r'^#\s+(.+)$', markdown_text, re.MULTILINE)
         if first_h1:
             title = first_h1.group(1).strip()
+
+    topology_match = re.search(r'>\s*\*\*拓扑判定\*\*\s*[：:]\s*([a-z-]+)', markdown_text)
+    ledger_topology = topology_match.group(1).strip() if topology_match else None
 
     # 2. Extract Tracks (if Section 0 exists, else default orthogonal tracks)
     tracks = []
@@ -92,7 +95,7 @@ def parse_plot_ledger_markdown(markdown_text):
     sec2_text = sec2_match.group(1) if sec2_match else markdown_text
 
     # Split by ### 纪元
-    era_blocks = re.split(r'(?=###\s*纪元|\n###\s*[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ0-9]+)', sec2_text)
+    era_blocks = re.split(r'(?=###\s*纪元|\n###\s*[ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ0-9IVXLCDMivxlcdm]+)', sec2_text)
 
     global_node_idx = 1
     for block in era_blocks:
@@ -100,7 +103,7 @@ def parse_plot_ledger_markdown(markdown_text):
         if not block: continue
 
         # Check if era header
-        era_header = re.match(r'###\s*纪元\s*([ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ0-9]+)[：:\s]+([^\n（(]+)(?:[（(]对应原著范围[：:\s]*([^）)]+)[）)])?', block)
+        era_header = re.match(r'###\s*纪元\s*([ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ0-9IVXLCDMivxlcdm]+)[：:\s]+([^\n（(]+)(?:[（(]对应原著范围[：:\s]*([^）)]+)[）)])?', block)
         if era_header:
             roman = era_header.group(1).strip()
             name = era_header.group(2).strip()
@@ -110,6 +113,8 @@ def parse_plot_ledger_markdown(markdown_text):
         else:
             # Fallback era
             if not eras:
+                if not ('[Beat' in block or '核心动作' in block or '不可逆转折' in block):
+                    continue
                 eras.append({'roman': 'Ⅰ', 'name': '主体纪元', 'sub': '全书范围'})
             era_idx = len(eras) - 1
 
@@ -261,19 +266,31 @@ def parse_plot_ledger_markdown(markdown_text):
             nodes.append(node_data)
             global_node_idx += 1
 
+    base = base or {}
     if not eras:
-        eras = [{'roman': 'Ⅰ', 'name': '全书篇章', 'sub': '全局汇总'}]
+        eras = base.get('eras') or [{'roman': 'Ⅰ', 'name': '全书篇章', 'sub': '全局汇总'}]
 
     dataset = {
-        'id': re.sub(r'[^a-zA-Z0-9_-]', '', title).lower() or 'storyline',
+        'id': base.get('id') or re.sub(r'[^a-zA-Z0-9_-]', '', title).lower() or 'storyline',
         'title': title,
-        'topologyType': 'orthogonal',
-        'defaultChronology': 'fabula',
+        'topologyType': topology_override or ledger_topology or base.get('topologyType') or 'orthogonal',
+        'defaultChronology': base.get('defaultChronology') or 'fabula',
         'tracks': tracks,
         'eras': eras,
         'nodes': nodes,
         'characters': characters
     }
+    if base.get('subtitle'):
+        dataset['subtitle'] = base['subtitle']
+    if base.get('chapters'):
+        dataset['chapters'] = base['chapters']
+        nodes_by_id = {n['id']: n for n in nodes}
+        for ch in base['chapters']:
+            for nid in ch.get('nodeIds', []):
+                if nid in nodes_by_id:
+                    nodes_by_id[nid]['chapterId'] = ch.get('id')
+    if base.get('bookDossier'):
+        dataset['bookDossier'] = base['bookDossier']
 
     return dataset
 
