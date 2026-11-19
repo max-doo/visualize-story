@@ -12,7 +12,7 @@ from pathlib import Path
 
 def parse_plot_ledger_markdown(markdown_text):
     """
-    Parses SOP V3.0 plot_ledger.md into NarrativeTimelineDatasetV3 structure.
+    Parses SOP V3.0 plot_ledger.md into NarrativeStorylineDatasetV3 structure.
     """
     lines = markdown_text.splitlines()
 
@@ -265,7 +265,7 @@ def parse_plot_ledger_markdown(markdown_text):
         eras = [{'roman': 'Ⅰ', 'name': '全书篇章', 'sub': '全局汇总'}]
 
     dataset = {
-        'id': re.sub(r'[^a-zA-Z0-9_-]', '', title).lower() or 'timeline',
+        'id': re.sub(r'[^a-zA-Z0-9_-]', '', title).lower() or 'storyline',
         'title': title,
         'topologyType': 'orthogonal',
         'defaultChronology': 'fabula',

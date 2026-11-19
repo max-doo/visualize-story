@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Narrative Timeline Dataset Validator (SOP V3.0 Specification)
+Narrative Storyline Dataset Validator (SOP V3.0 Specification)
 Validates dataset JSON files against structural and narratological constraints.
 """
 
@@ -12,9 +12,9 @@ from pathlib import Path
 VALID_TOPOLOGIES = {'dual-helix', 'orthogonal', 'git-polyphony', 'layered-spacetime'}
 VALID_CHRONOLOGIES = {'fabula', 'syuzhet'}
 
-def validate_dataset(data):
+def validate_dataset(data, strict=False):
     """
-    Validates the dataset dictionary against SOP V3.0 Schema.
+    Validates the dataset dictionary against SOP V3.1 Schema.
     Returns: (is_valid: bool, errors: list, warnings: list)
     """
     errors = []
@@ -194,7 +194,7 @@ def validate_dataset(data):
     orphaned_chars = [cid for cid in char_ids if cid not in referenced_chars]
     if orphaned_chars:
         warnings.append(
-            f"Character participation warning: Registered character(s) never appear in any timeline beat: {orphaned_chars}. "
+            f"Character participation warning: Registered character(s) never appear in any storyline beat: {orphaned_chars}. "
             f"Consider associating them with relevant scenes or removing unused entries."
         )
 
@@ -223,10 +223,195 @@ def validate_dataset(data):
             f"(If the work is an ultra-concise short film or minimalist monologue, this notice may be safely ignored.)"
         )
 
+    # 7. Chapters Validation (SOP V3.1)
+    chapters = data.get('chapters')
+    chapter_ids = set()
+    setup_hook_ids = set()
+    node_to_chapter = {}
+
+    if chapters is None:
+        if strict:
+            errors.append("Strict SOP V3.1 mode: 'chapters' array is missing.")
+        else:
+            warnings.append("[SOP V3.1 Notice] 'chapters' array is missing. Dataset operates in legacy SOP V3.0 mode without Chapter Companion.")
+    elif not isinstance(chapters, list):
+        errors.append("'chapters' must be an array of chapter objects.")
+    else:
+        chapter_indices = set()
+        for c_idx, ch in enumerate(chapters):
+            if not isinstance(ch, dict):
+                errors.append(f"Chapter at index {c_idx} must be an object.")
+                continue
+            cid = ch.get('id')
+            if not cid:
+                errors.append(f"Chapter at index {c_idx} missing 'id'.")
+            elif cid in chapter_ids:
+                errors.append(f"Duplicate chapter id: '{cid}'")
+            else:
+                chapter_ids.add(cid)
+
+            cindex = ch.get('chapterIndex')
+            if cindex is None or not isinstance(cindex, int) or cindex < 1:
+                errors.append(f"Chapter '{cid}' has invalid 'chapterIndex': {cindex}. Must be a positive integer.")
+            elif cindex in chapter_indices:
+                errors.append(f"Chapter '{cid}' has duplicate chapterIndex: {cindex}")
+            else:
+                chapter_indices.add(cindex)
+
+            if not ch.get('title'):
+                errors.append(f"Chapter '{cid}' missing 'title'.")
+
+            # proseStory validation
+            prose = ch.get('proseStory')
+            if not prose:
+                errors.append(f"Chapter '{cid}' missing 'proseStory'.")
+            else:
+                if len(prose) < 50:
+                    warnings.append(f"Chapter '{cid}' proseStory is very short ({len(prose)} chars). Recommended 200~350 chars.")
+                elif len(prose) > 600:
+                    warnings.append(f"Chapter '{cid}' proseStory is long ({len(prose)} chars). Consider compressing to 200~350 chars.")
+                explicit_tags = ['【起因】', '【经过】', '【高潮】', '【结局】', '【冲突】', '【转折】']
+                for tag in explicit_tags:
+                    if tag in prose:
+                        warnings.append(f"Chapter '{cid}' proseStory contains explicit tag '{tag}'. SOP V3.1 recommends natural continuous prose.")
+
+            # valueChargeShift
+            if not ch.get('valueChargeShift'):
+                warnings.append(f"Chapter '{cid}' missing 'valueChargeShift'. Recommended for dramatic rhythm tracking.")
+
+            # chronotopes
+            chronotopes = ch.get('chronotopes')
+            if chronotopes is not None and not isinstance(chronotopes, list):
+                errors.append(f"Chapter '{cid}' 'chronotopes' must be a list of chronotope objects.")
+
+            # hooks
+            hooks = ch.get('hooks', [])
+            if not isinstance(hooks, list):
+                errors.append(f"Chapter '{cid}' 'hooks' must be a list.")
+            else:
+                for h_idx, hook in enumerate(hooks):
+                    if not isinstance(hook, dict):
+                        errors.append(f"Chapter '{cid}' hook at index {h_idx} must be an object.")
+                        continue
+                    hid = hook.get('hookId')
+                    htype = hook.get('type')
+                    if not hid:
+                        errors.append(f"Chapter '{cid}' hook at index {h_idx} missing 'hookId'.")
+                    if htype not in {'setup', 'payoff'}:
+                        errors.append(f"Chapter '{cid}' hook '{hid}' has invalid type: '{htype}'. Must be 'setup' or 'payoff'.")
+                    if htype == 'setup' and hid:
+                        setup_hook_ids.add(hid)
+
+            # nodeIds
+            ch_node_ids = ch.get('nodeIds', [])
+            if not isinstance(ch_node_ids, list):
+                errors.append(f"Chapter '{cid}' 'nodeIds' must be a list.")
+            else:
+                for nid in ch_node_ids:
+                    if nid not in node_ids:
+                        errors.append(f"Chapter '{cid}' references non-existent nodeId: '{nid}'.")
+                    else:
+                        node_to_chapter[nid] = cid
+
+        # Check chapterIndex monotonic ordering
+        sorted_indices = [ch.get('chapterIndex') for ch in chapters if isinstance(ch, dict) and isinstance(ch.get('chapterIndex'), int)]
+        if sorted_indices != sorted(sorted_indices):
+            warnings.append("Chapters in 'chapters' are not arranged in ascending order of 'chapterIndex'. Canonical dataset ordering is recommended.")
+
+        # Second pass on payoff hooks to verify linkage to setup hooks
+        for ch in chapters:
+            cid = ch.get('id', '')
+            for hook in ch.get('hooks', []):
+                if hook.get('type') == 'payoff':
+                    rel = hook.get('relatedHookId')
+                    if not rel:
+                        warnings.append(f"Chapter '{cid}' payoff hook '{hook.get('hookId')}' has no 'relatedHookId'.")
+                    elif rel not in setup_hook_ids:
+                        warnings.append(f"Chapter '{cid}' payoff hook '{hook.get('hookId')}' references unlinked setup hook '{rel}'.")
+
+    # 8. Book Interpretation Dossier Validation (SOP V3.1)
+    book_dossier = data.get('bookDossier')
+    canonical_theme_ids = set()
+    if book_dossier is None:
+        if strict:
+            errors.append("Strict SOP V3.1 mode: 'bookDossier' object is missing.")
+        else:
+            warnings.append("[SOP V3.1 Notice] 'bookDossier' is missing. Dataset operates in legacy SOP V3.0 mode without DIMENSION-5 Panoptic Dossier.")
+    elif not isinstance(book_dossier, dict):
+        errors.append("'bookDossier' must be an object.")
+    else:
+            # controllingIdea
+            ci = book_dossier.get('controllingIdea')
+            if not isinstance(ci, dict):
+                errors.append("bookDossier missing 'controllingIdea' object.")
+            else:
+                for req in ['statement', 'coreValue', 'causeMechanism']:
+                    if not ci.get(req):
+                        errors.append(f"bookDossier.controllingIdea missing '{req}'.")
+
+            # masterSynopsis
+            if not book_dossier.get('masterSynopsis'):
+                warnings.append("bookDossier missing 'masterSynopsis' (recommended ~500 chars for Summary LOD 1).")
+
+            # dialecticalThemes
+            themes = book_dossier.get('dialecticalThemes', [])
+            if not isinstance(themes, list) or len(themes) == 0:
+                warnings.append("bookDossier recommended to contain at least 2 'dialecticalThemes'.")
+            else:
+                for t_idx, th in enumerate(themes):
+                    if not isinstance(th, dict):
+                        errors.append(f"Theme at index {t_idx} must be an object.")
+                        continue
+                    tid = th.get('id')
+                    if not tid:
+                        errors.append(f"Theme at index {t_idx} missing 'id'.")
+                    elif tid in canonical_theme_ids:
+                        errors.append(f"Duplicate theme id: '{tid}'")
+                    else:
+                        canonical_theme_ids.add(tid)
+                    if not th.get('name'):
+                        errors.append(f"Theme '{tid}' missing 'name'.")
+                    if not th.get('thesis') or not th.get('antithesis'):
+                        warnings.append(f"Theme '{tid}' recommended to have both 'thesis' and 'antithesis'.")
+
+            # narrativePoetics
+            np = book_dossier.get('narrativePoetics')
+            if np is not None and not isinstance(np, dict):
+                errors.append("bookDossier 'narrativePoetics' must be an object.")
+
+            # readingGuide
+            rg = book_dossier.get('readingGuide')
+            if rg is not None and not isinstance(rg, dict):
+                errors.append("bookDossier 'readingGuide' must be an object.")
+
+    # Cross-validation between chapters and bookDossier themes
+    if chapters and canonical_theme_ids:
+        for ch in chapters:
+            cid = ch.get('id', '')
+            for th_id in ch.get('activeThemes', []):
+                if th_id not in canonical_theme_ids:
+                    warnings.append(f"Chapter '{cid}' references activeTheme '{th_id}' not found in bookDossier.dialecticalThemes.")
+
+    # Node.chapterId check and bidirectional linkage validation
+    for node in nodes:
+        nid = node.get('id')
+        n_cid = node.get('chapterId')
+        if n_cid:
+            if n_cid not in chapter_ids:
+                errors.append(f"Node '{nid}' references non-existent chapterId: '{n_cid}'.")
+            elif node_to_chapter.get(nid) and node_to_chapter.get(nid) != n_cid:
+                errors.append(f"Bidirectional mismatch: Node '{nid}' declares chapterId '{n_cid}', but Chapter '{node_to_chapter[nid]}' also claims it.")
+
+    if chapters:
+        for nid, cid in node_to_chapter.items():
+            matching_node = next((n for n in nodes if n.get('id') == nid), None)
+            if matching_node and not matching_node.get('chapterId'):
+                warnings.append(f"Node '{nid}' is listed in Chapter '{cid}.nodeIds' but does not declare 'chapterId: \"{cid}\"'. Bidirectional indexing is recommended.")
+
     is_valid = len(errors) == 0
     return is_valid, errors, warnings
 
-def validate_file(file_path):
+def validate_file(file_path, strict=False):
     path = Path(file_path)
     if not path.exists():
         return False, [f"File not found: {file_path}"], []
@@ -236,17 +421,19 @@ def validate_file(file_path):
     except Exception as e:
         return False, [f"JSON parsing error: {e}"], []
 
-    return validate_dataset(data)
+    return validate_dataset(data, strict=strict)
 
 if __name__ == '__main__':
-    if len(sys.argv) < 2:
-        print("Usage: python validate_timeline.py <dataset.json>")
+    strict_mode = '--strict' in sys.argv
+    args = [a for a in sys.argv[1:] if a != '--strict']
+    if len(args) < 1:
+        print("Usage: python validate_storyline.py <dataset.json> [--strict]")
         sys.exit(1)
 
-    file_path = sys.argv[1]
-    is_valid, errors, warnings = validate_file(file_path)
+    file_path = args[0]
+    is_valid, errors, warnings = validate_file(file_path, strict=strict_mode)
 
-    print(f"\n🔍 Validating {file_path} against SOP V3.0...")
+    print(f"\n🔍 Validating {file_path} against SOP V3.1...")
     if warnings:
         print(f"\n⚠️  {len(warnings)} Warnings:")
         for w in warnings:
@@ -264,11 +451,17 @@ if __name__ == '__main__':
         l1 = sum(1 for n in d.get('nodes', []) if n.get('lod') == 1)
         l2 = sum(1 for n in d.get('nodes', []) if n.get('lod') == 2)
         l3 = sum(1 for n in d.get('nodes', []) if n.get('lod') == 3)
-        print(f"\n✅ Dataset successfully validated against SOP V3.0!")
+        chs = d.get('chapters') or []
+        dossier = d.get('bookDossier')
+        print(f"\n✅ Dataset successfully validated against SOP V3.1!")
         print(f"   📊 Narrative Structure Metrics:")
         print(f"      • Beats:      {total} nodes ({len(d.get('eras', []))} eras, avg {total/max(1, len(d.get('eras', []))):.1f} nodes/era)")
         print(f"      • LOD Health: L1 Climax={l1} ({l1/max(1,total):.0%}) | L2 Kernel={l2} ({l2/max(1,total):.0%}) | L3 Scene={l3} ({l3/max(1,total):.0%})")
         print(f"      • Entities:   {len(d.get('characters', {}))} registered | {len(d.get('tracks', []))} tracks")
+        if chs:
+            print(f"      • Companion:  {len(chs)} chapters registered with micro-prose & chronotopes")
+        if dossier:
+            print(f"      • Dossier:    DIMENSION-5 Panoptic Dossier registered (Controlling Idea: '{dossier.get('controllingIdea', {}).get('coreValue', 'N/A')}')")
         if total > 45:
             print(f"      • Pagination: Sub-Canvas Pagination active (Total > 45 nodes)")
         sys.exit(0)

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Timeline Scaffolding & Management CLI (SOP V3.0)
+Storyline Scaffolding & Management CLI (SOP V3.1)
 Unified command-line interface for creating, editing, validating, and building
-narrative multi-track timeline visualization projects.
+narrative multi-track storyline visualization projects (with Chapter Companion & Panoptic Dossier).
 """
 
 import sys
@@ -12,18 +12,20 @@ import argparse
 from pathlib import Path
 
 # Local module imports
-from validate_timeline import validate_dataset, validate_file
-from build_timeline import build_timeline_html
+from validate_storyline import validate_dataset, validate_file
+from build_storyline import build_storyline_html
 from parse_ledger import parse_plot_ledger_markdown
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 
 def cmd_init(args):
-    """Scaffolds a new narrative timeline project with template files."""
-    out_dir = Path(args.out_dir).resolve()
+    """Scaffolds a new narrative storyline project with template files."""
+    story_id = args.id or "story_01"
+    target_dir = args.out_dir or f"./storylines/{story_id}"
+    out_dir = Path(target_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    title = args.title or "故事多线时间轴"
+    title = args.title or "故事多线图鉴"
     topology = args.topology or "orthogonal"
 
     # Default tracks based on topology
@@ -55,7 +57,7 @@ def cmd_init(args):
         ]
 
     dataset = {
-        "id": args.id or "story_timeline",
+        "id": args.id or "story_storyline",
         "title": title,
         "subtitle": args.subtitle or "竖向多轨交叉叙事图鉴",
         "topologyType": topology,
@@ -146,8 +148,9 @@ def cmd_init(args):
     print(f"   📝 Markdown Ledger:    {ledger_file}")
     print(f"\nNext Steps:")
     print(f"   1. Edit {ledger_file.name} or {data_file.name}")
-    print(f"   2. Validate: python scripts/timeline_cli.py validate --data {data_file}")
-    print(f"   3. Compile:  python scripts/timeline_cli.py build --data {data_file} --output {out_dir}/timeline.html")
+    print(f"   2. Validate: python scripts/storyline_cli.py validate --data {data_file}")
+    print(f"   3. Compile:  python scripts/storyline_cli.py build --data {data_file} --output {out_dir}/{story_id}_storyline.html")
+    print(f"      (Compiling will automatically synchronize the dashboard at storylines/index.html)")
 
 def cmd_add_track(args):
     """Adds a new track to dataset JSON."""
@@ -265,14 +268,132 @@ def cmd_add_node(args):
         lbl = getattr(args, 'terminate_label', '支线覆灭') or '支线覆灭'
         new_node['terminateTracks'] = [{'trackId': args.terminate_track, 'label': lbl}]
 
-    # Add or update
+    # Chapter ID link & bidirectional sync (SOP V3.1)
     existing = [i for i, n in enumerate(data.get("nodes", [])) if n["id"] == args.id]
+    existing_node = data["nodes"][existing[0]] if existing else {}
+    target_cid = getattr(args, 'chapter_id', None) or existing_node.get("chapterId")
+    if target_cid:
+        new_node["chapterId"] = target_cid
+        for ch in data.get("chapters", []):
+            if ch.get("id") == target_cid:
+                if args.id not in ch.setdefault("nodeIds", []):
+                    ch["nodeIds"].append(args.id)
+            elif ch.get("id") != target_cid and args.id in ch.get("nodeIds", []):
+                ch["nodeIds"].remove(args.id)
+
+    # Add or update
     if existing:
         data["nodes"][existing[0]] = new_node
         print(f"Updated node '{args.id}': {args.title}")
     else:
         data.setdefault("nodes", []).append(new_node)
         print(f"Added node '{args.id}': {args.title}")
+
+    with open(data_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+def cmd_add_chapter(args):
+    """Adds or updates a chapter in dataset JSON (SOP V3.1)."""
+    data_path = Path(args.data)
+    with open(data_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    cid = args.id
+    themes = [t.strip() for t in args.themes.split(",")] if args.themes else []
+    node_ids = [n.strip() for n in args.nodes.split(",")] if args.nodes else []
+
+    chronotopes = []
+    if args.time_span or args.spatial_anchor or args.focalization:
+        chronotopes.append({
+            "timeSpan": args.time_span or "",
+            "spatialAnchor": args.spatial_anchor or "",
+            "focalization": args.focalization or ""
+        })
+
+    chapters = data.setdefault("chapters", [])
+    existing = [i for i, c in enumerate(chapters) if c.get("id") == cid]
+    existing_hooks = chapters[existing[0]].get("hooks", []) if existing else []
+
+    hooks = []
+    if getattr(args, 'hooks', None):
+        h_str = args.hooks.strip()
+        if h_str.startswith("["):
+            try:
+                hooks = json.loads(h_str)
+            except Exception:
+                hooks = existing_hooks
+        else:
+            for item in h_str.split(","):
+                parts = [p.strip() for p in item.split(":")]
+                if len(parts) >= 2:
+                    hk_dict = {
+                        "hookId": parts[0],
+                        "type": parts[1] if parts[1] in ("setup", "payoff") else "setup",
+                        "description": parts[2] if len(parts) > 2 else "伏笔钩子"
+                    }
+                    if len(parts) > 3 and parts[3]:
+                        hk_dict["relatedHookId"] = parts[3]
+                    hooks.append(hk_dict)
+    else:
+        hooks = existing_hooks
+
+    new_chapter = {
+        "id": cid,
+        "volumeOrAct": args.volume or "",
+        "chapterIndex": args.index,
+        "title": args.title,
+        "chronotopes": chronotopes,
+        "proseStory": args.prose,
+        "valueChargeShift": args.value_shift or "+ ➔ -",
+        "activeThemes": themes,
+        "keyQuote": args.quote or "",
+        "hooks": hooks,
+        "nodeIds": node_ids
+    }
+
+    if existing:
+        old_node_ids = set(chapters[existing[0]].get("nodeIds", []))
+        removed_nodes = old_node_ids - set(node_ids)
+        for node in data.get("nodes", []):
+            if node.get("id") in removed_nodes and node.get("chapterId") == cid:
+                del node["chapterId"]
+        chapters[existing[0]] = new_chapter
+        print(f"Updated chapter '{cid}': {args.title}")
+    else:
+        chapters.append(new_chapter)
+        print(f"Added chapter '{cid}': {args.title}")
+
+    # Sync node.chapterId for referenced nodes
+    for nid in node_ids:
+        for node in data.get("nodes", []):
+            if node.get("id") == nid:
+                node["chapterId"] = cid
+
+    with open(data_path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+def cmd_set_dossier(args):
+    """Sets or updates whole-book interpretation dossier in dataset JSON (SOP V3.1)."""
+    data_path = Path(args.data)
+    with open(data_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    if args.from_json:
+        with open(args.from_json, "r", encoding="utf-8") as jf:
+            dossier_data = json.load(jf)
+        data["bookDossier"] = dossier_data
+        print(f"Loaded book dossier from {args.from_json}")
+    else:
+        dossier = data.setdefault("bookDossier", {})
+        if args.controlling_idea:
+            dossier.setdefault("controllingIdea", {})["statement"] = args.controlling_idea
+        if args.core_value:
+            dossier.setdefault("controllingIdea", {})["coreValue"] = args.core_value
+        if args.cause_mechanism:
+            dossier.setdefault("controllingIdea", {})["causeMechanism"] = args.cause_mechanism
+        if args.master_synopsis:
+            dossier["masterSynopsis"] = args.master_synopsis
+        print("Updated book dossier fields.")
 
     with open(data_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
@@ -293,8 +414,8 @@ def cmd_import_ledger(args):
     print(f"   Parsed {len(dataset['nodes'])} nodes, {len(dataset['characters'])} characters, {len(dataset['eras'])} eras.")
 
 def cmd_validate(args):
-    """Validates dataset JSON against SOP V3.0."""
-    is_valid, errors, warnings = validate_file(args.data)
+    """Validates dataset JSON against SOP V3.1."""
+    is_valid, errors, warnings = validate_file(args.data, strict=args.strict)
     if warnings:
         print(f"⚠️  {len(warnings)} Warnings:")
         for w in warnings:
@@ -305,20 +426,34 @@ def cmd_validate(args):
             print(f"  - {e}")
         sys.exit(1)
     else:
-        print("✅ Validation PASSED! Dataset is fully compliant with SOP V3.0.")
+        print("✅ Validation PASSED! Dataset is fully compliant with SOP V3.1.")
 
 def cmd_build(args):
     """Compiles dataset JSON into standalone HTML."""
-    build_timeline_html(args.data, args.output, args.template, args.skip_validation)
+    build_storyline_html(
+        args.data,
+        output_path=args.output,
+        template_path=args.template,
+        skip_validation=args.skip_validation,
+        story_name=getattr(args, 'story_name', None),
+        update_dashboard_flag=not getattr(args, 'no_dashboard', False)
+    )
+
+def cmd_dashboard(args):
+    """Generates or updates the homepage dashboard for storylines."""
+    from build_dashboard import update_dashboard
+    storylines_dir = Path(args.dir).resolve()
+    out_file = Path(args.output).resolve() if args.output else storylines_dir / "index.html"
+    update_dashboard(storylines_dir, out_file)
 
 def main():
-    parser = argparse.ArgumentParser(description="Narrative Timeline Scaffolding & Builder CLI (SOP V3.0)")
+    parser = argparse.ArgumentParser(description="Narrative Storyline Scaffolding & Builder CLI (SOP V3.1)")
     subparsers = parser.add_subparsers(dest="command", help="Available subcommands")
 
     # init
-    p_init = subparsers.add_parser("init", help="Initialize a new timeline project directory with templates")
-    p_init.add_argument("--out-dir", "-o", default="./my_timeline", help="Target output directory")
-    p_init.add_argument("--title", "-t", default="新故事时间轴", help="Title of the work")
+    p_init = subparsers.add_parser("init", help="Initialize a new storyline project directory with templates")
+    p_init.add_argument("--out-dir", "-o", default=None, help="Target output directory (default: ./storylines/<id>)")
+    p_init.add_argument("--title", "-t", default="新故事图鉴", help="Title of the work")
     p_init.add_argument("--subtitle", "-s", default="", help="Subtitle")
     p_init.add_argument("--id", default="story_01", help="Unique project id")
     p_init.add_argument("--topology", choices=["dual-helix", "orthogonal", "git-polyphony", "layered-spacetime"], default="orthogonal", help="Narrative topology model")
@@ -370,6 +505,7 @@ def main():
     p_node.add_argument("--summary", required=True, help="Detailed causal summary")
     p_node.add_argument("--quote", default="", help="Verbatim quote")
     p_node.add_argument("--characters", default="", help="Comma-separated character IDs")
+    p_node.add_argument("--chapter-id", default=None, help="Associated NarrativeChapter ID (SOP V3.1)")
     p_node.add_argument("--spawn-track", type=int, default=None, help="Track ID to spawn at this node")
     p_node.add_argument("--spawn-from", type=int, default=None, help="Mother track ID for spawn")
     p_node.add_argument("--spawn-label", default="分支诞生", help="Label for spawned branch")
@@ -379,21 +515,56 @@ def main():
     p_node.add_argument("--terminate-track", type=int, default=None, help="Track ID to terminate at this node")
     p_node.add_argument("--terminate-label", default="支线覆灭", help="Label for terminated branch")
 
+    # add-chapter (SOP V3.1)
+    p_chap = subparsers.add_parser("add-chapter", help="Add or update a narrative chapter in story dataset (SOP V3.1)")
+    p_chap.add_argument("--data", "-d", required=True, help="Path to story JSON")
+    p_chap.add_argument("--id", required=True, help="Unique chapter ID (e.g. ch_01)")
+    p_chap.add_argument("--index", type=int, required=True, help="1-based chapter sequence index")
+    p_chap.add_argument("--title", required=True, help="Chapter title")
+    p_chap.add_argument("--prose", required=True, help="Continuous narrative micro-prose (200~350 words)")
+    p_chap.add_argument("--value-shift", default="+ ➔ -", help="Value charge polarity change")
+    p_chap.add_argument("--volume", default="", help="Volume or Act name (e.g. 'Vol.01 绝望高墙')")
+    p_chap.add_argument("--themes", default="", help="Comma-separated active theme IDs")
+    p_chap.add_argument("--nodes", default="", help="Comma-separated linked node IDs")
+    p_chap.add_argument("--time-span", default="", help="Chronotope time span")
+    p_chap.add_argument("--spatial-anchor", default="", help="Chronotope spatial anchor")
+    p_chap.add_argument("--focalization", default="", help="Chronotope focalization")
+    p_chap.add_argument("--quote", default="", help="Signature quote")
+    p_chap.add_argument("--hooks", default=None, help="JSON array string of hooks or comma-separated hook descriptors")
+
+    # set-dossier (SOP V3.1)
+    p_dos = subparsers.add_parser("set-dossier", help="Set whole-book interpretation dossier (SOP V3.1)")
+    p_dos.add_argument("--data", "-d", required=True, help="Path to story JSON")
+    p_dos.add_argument("--from-json", default=None, help="Path to JSON file containing BookInterpretationDossier")
+    p_dos.add_argument("--controlling-idea", default=None, help="Controlling idea statement")
+    p_dos.add_argument("--core-value", default=None, help="Core value pair (e.g. '自由意志 vs 体制异化')")
+    p_dos.add_argument("--cause-mechanism", default=None, help="Decisive driving cause mechanism")
+    p_dos.add_argument("--master-synopsis", default=None, help="500-word master synopsis for Summary LOD 1")
+
     # import-ledger
     p_imp = subparsers.add_parser("import-ledger", help="Import a markdown plot_ledger.md and compile to JSON")
     p_imp.add_argument("--ledger", "-l", required=True, help="Path to plot_ledger.md")
     p_imp.add_argument("--out", "-o", required=True, help="Output story JSON path")
 
     # validate
-    p_val = subparsers.add_parser("validate", help="Validate a story JSON dataset against SOP V3.0")
+    p_val = subparsers.add_parser("validate", help="Validate a story JSON dataset against SOP V3.1")
     p_val.add_argument("--data", "-d", required=True, help="Path to story JSON")
+    p_val.add_argument("--strict", action="store_true", help="Enforce strict SOP V3.1 presence of chapters and bookDossier")
 
     # build
     p_bld = subparsers.add_parser("build", help="Build standalone HTML visualization application")
     p_bld.add_argument("--data", "-d", required=True, help="Path to story JSON")
-    p_bld.add_argument("--output", "-o", required=True, help="Path to output HTML file")
+    p_bld.add_argument("--output", "-o", default=None, help="Path to output HTML file or directory (default: storylines/<storyname>/<storyname>_storyline.html)")
+    p_bld.add_argument("--story-name", default=None, help="Prefix name for <storyname>_storyline.html")
     p_bld.add_argument("--template", "-t", default=None, help="Custom template HTML path")
     p_bld.add_argument("--skip-validation", action="store_true", help="Skip schema validation")
+    p_bld.add_argument("--no-dashboard", action="store_true", help="Skip auto-updating storylines/index.html dashboard")
+
+    # dashboard
+    p_dash = subparsers.add_parser("dashboard", help="Generate or refresh storylines homepage dashboard (index.html)")
+    p_dash.add_argument("--dir", "-d", default="./storylines", help="Path to unified storylines root directory (default: ./storylines)")
+    p_dash.add_argument("--output", "-o", default=None, help="Optional output dashboard index.html path")
+    p_dash.add_argument("--watch", "-w", action="store_true", help="Watch mode: continuously recompile dashboard on file changes")
 
     args = parser.parse_args()
     if not args.command:
@@ -406,9 +577,12 @@ def main():
         "add-era": cmd_add_era,
         "add-character": cmd_add_character,
         "add-node": cmd_add_node,
+        "add-chapter": cmd_add_chapter,
+        "set-dossier": cmd_set_dossier,
         "import-ledger": cmd_import_ledger,
         "validate": cmd_validate,
-        "build": cmd_build
+        "build": cmd_build,
+        "dashboard": cmd_dashboard
     }
 
     cmds[args.command](args)

@@ -21,7 +21,7 @@
 ### 核心第一性原理：数据层、中间层与视图层三层解耦
 
 $$
-\text{Raw Text / Web Corpus} \xrightarrow{\text{Map-Reduce / Search}} \underbrace{\text{Canonical Plot Ledger}}_{\text{Intermediate Layer (事实底座)}} \xrightarrow{\text{Narratology}} \underbrace{\text{Topology + Fractal Nodes}}_{\text{Data Layer (叙事模型)}} \xrightarrow{\text{Render}} \underbrace{\text{Interactive Timeline}}_{\text{View Layer (视觉交互)}}
+\text{Raw Text / Web Corpus} \xrightarrow{\text{Map-Reduce / Search}} \underbrace{\text{Canonical Plot Ledger}}_{\text{Intermediate Layer (事实底座)}} \xrightarrow{\text{Narratology}} \underbrace{\text{Topology + Fractal Nodes}}_{\text{Data Layer (叙事模型)}} \xrightarrow{\text{Render}} \underbrace{\text{Interactive Storyline}}_{\text{View Layer (视觉交互)}}
 $$
 
 ---
@@ -84,11 +84,11 @@ Agent 接收到任务后，首先根据输入条件选择执行路径：
   * `"{作品名}" 分章梗概 OR 章节内容总结 OR 剧情梳理`
   * `"{Work Title}" episode guide OR chapter summary wiki`
 
-#### 第二轮：客观时间线与多线交织考据检索（Chronology & Timeline Verification）
-* **检索目标**：专门针对非线性叙事、多阵营交错作品，搜索前人或学术界已考证过的**“故事内部客观年表（Chronological Timeline）”**。
+#### 第二轮：客观故事线与多线交织考据检索（Chronology & Storyline Verification）
+* **检索目标**：专门针对非线性叙事、多阵营交错作品，搜索前人或学术界已考证过的**“故事内部客观年表（Chronological Storyline）”**。
 * **Query 构造范式**：
-  * `"{作品名}" 完整时间线 梳理 OR 编年史 OR 剧情解析`
-  * `"{Work Title}" chronological timeline explained OR plot structure analysis`
+  * `"{作品名}" 完整故事线 梳理 OR 编年史 OR 剧情解析`
+  * `"{Work Title}" chronological storyline explained OR plot structure analysis`
 
 #### 第三轮：人物关系网、关键转折点与经典台词补全（Entity & Quote Enrichment）
 * **检索目标**：核实同名人物区分、核心人物生卒年/结局、关键麦高芬道具流转路径及原著标志性台词。
@@ -231,7 +231,7 @@ Agent 接收到任务后，首先根据输入条件选择执行路径：
 Skill 最终注入前端渲染引擎的数据结构必须符合以下 TypeScript / JSON 接口规范：
 
 ```typescript
-interface NarrativeTimelineDatasetV3 {
+interface NarrativeStorylineDatasetV3 {
   id: string;
   title: string;
   topologyType: 'dual-helix' | 'orthogonal' | 'git-polyphony' | 'layered-spacetime';
@@ -327,11 +327,11 @@ interface NarrativeTimelineDatasetV3 {
 ```markdown
 # Role: 影视与文学时间线考据研究员 (Chronology Grounding Researcher)
 
-用户希望为作品《{work_title}》构建高精度的多线交叉时间轴，但未提供完整原著文本。
+用户希望为作品《{work_title}》构建高精度的多线交叉故事线，但未提供完整原著文本。
 你必须禁止直接凭空依赖内部记忆编造顺序，立即调用 Web Search 工具执行以下三步调研：
 
 1. **检索分章/分集剧情梗概**：搜索该作品完整的章节梗概或分集剧情（Episode Guide / Chapter Summary），确保不遗漏中段关键转折。
-2. **检索客观时间线考据**：搜索该作品的“时间线梳理 / Chronological Timeline”，明确区分【故事内部客观时间顺序 (Fabula)】与【作品叙事出场顺序 (Syuzhet)】。
+2. **检索客观故事线考据**：搜索该作品的“故事线梳理 / Chronological Storyline”，明确区分【故事内部客观时间顺序 (Fabula)】与【作品叙事出场顺序 (Syuzhet)】。
 3. **核实核心人物与麦高芬信物**：查清核心人物的阵营归属、同名人物辨析、生死结局节点以及关键信物的流转过程。
 
 调研完成后，按 SOP V3.0 的《中间态结构化剧情账本》格式输出完整的事实底座文档。
@@ -342,7 +342,7 @@ interface NarrativeTimelineDatasetV3 {
 ```markdown
 # Role: 首席叙事拓扑架构师与数据可视化工程师 (Narrative Topology Architect)
 
-你已获得经严格核查的《中间态结构化剧情账本》。请按照 SOP V3.0 规范，将其转化为单文件交互式 HTML 时间轴应用：
+你已获得经严格核查的《中间态结构化剧情账本》。请按照 SOP V3.0 规范，将其转化为单文件交互式 HTML 故事线应用：
 
 1. **拓扑诊断**：判断该作品属于「双螺旋 (1-2轨)」、「正交主副线 (3-5轨)」、「复调群像 Git 分支 (5-12轨)」还是「多层时空嵌套」，据此建立 `tracks`。若存在中途登场、合流或团灭的支线，必须在对应节点配置 `spawnTracks`、`mergeTracks` 或 `terminateTracks`。
 2. **三级 LOD 分级**：将全局转折点定为 `lod: 1`，主干因果转折点定为 `lod: 2`，高光细节与伏笔定为 `lod: 3`。

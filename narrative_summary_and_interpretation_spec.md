@@ -40,7 +40,7 @@
 ## 一、 架构演进背景与核心矛盾剖析
 
 ### 1.1 现有系统（SOP V3.0）的优势与盲点
-在 SOP V3.0 中，`narrative-timeline` 成功建立了以**微观/中观事件拓扑**为核心的工程架构：
+在 SOP V3.0 中，`visualize-story` 成功建立了以**微观/中观事件拓扑**为核心的工程架构：
 * 实现了基于本事（Fabula）与叙事（Syuzhet）的双轴排序；
 * 引入了罗伯特·麦基（Robert McKee）的不可逆价值转换（`Value Charge`）和罗兰·巴特（Roland Barthes）的核事件（`Kernel Beats`）；
 * 建立了 Git 动态分支轨道与 LOD 1/2/3 视觉降噪。
@@ -348,7 +348,7 @@ export interface BookInterpretationDossier {
    * 展开专业风琴区：
      * **价值转换仪表盘**：动态渲染麦基极性跃迁（如 `-- ➔ +`）；
      * **伏笔钩子卡**：展示 Setup 与 Payoff 的跨章连接；
-     * **底层节点清单**：列出关联的所有 Timeline Nodes，支持单点高亮。
+     * **底层节点清单**：列出关联的所有 Storyline Nodes，支持单点高亮。
 
 ### 6.3 创作者专业视区：全局麦基波形与伏笔张力弦
 
@@ -399,6 +399,6 @@ export interface BookInterpretationDossier {
 1. **核心规范文档**：[narrative_summary_and_interpretation_spec.md](file:///d:/Project/VisualizeStory/narrative_summary_and_interpretation_spec.md)（本文档，作为 SOP V3.1 正式规范）；
 2. **独立审核报告**：[audit_report_narrative_spec.md](file:///d:/Project/VisualizeStory/audit_report_narrative_spec.md)；
 3. **下一步执行动作**：
-   * 同步更新 `narrative-timeline/references/schema_v3.md` 与 `references/sop_v3_0.md`；
-   * 在 `narrative-timeline/references/prompts.md` 中注入 Phase -1 与两段式 Chain-of-Density 提取提示词；
+   * 同步更新 `visualize-story/references/schema.md` 与 `references/sop.md`；
+   * 在 `visualize-story/references/prompts.md` 中注入 Phase -1 与两段式 Chain-of-Density 提取提示词；
    * 在 `template.html` 前端模板中接入 Summary LOD、双模伴读抽屉、全书解读全景智库与剧作学波形仪表盘。
