@@ -5,46 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title id="page-title">《三体》全三部：地球往事·黑暗森林·死神永生 | 竖向多轨交叉故事线与叙事图鉴</title>
   
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Cinzel, Noto Serif SC, Noto Sans SC, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
-            sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
-            cinzel: ['"Cinzel"', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
-          },
-          colors: {
-            obsidian: {
-              deep: '#06070b',
-              bg: '#090b12',
-              surface: '#10131d',
-              card: '#151926',
-              border: 'rgba(255, 255, 255, 0.08)',
-              borderGold: 'rgba(212, 168, 83, 0.4)'
-            },
-            parchment: '#f4ede0',
-            gold: {
-              light: '#fef08a',
-              glow: '#fbbf24',
-              DEFAULT: '#d4a853',
-              dark: '#855b1a'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Build-time Tailwind CSS; no runtime CDN or remote fonts. -->
+  <style id="tailwind-offline">*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:PingFang SC,Microsoft YaHei,Noto Sans SC,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.\!container{width:100%!important}.container{width:100%}@media (min-width:640px){.\!container{max-width:640px!important}.container{max-width:640px}}@media (min-width:768px){.\!container{max-width:768px!important}.container{max-width:768px}}@media (min-width:1024px){.\!container{max-width:1024px!important}.container{max-width:1024px}}@media (min-width:1280px){.\!container{max-width:1280px!important}.container{max-width:1280px}}@media (min-width:1536px){.\!container{max-width:1536px!important}.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-x-0{left:0;right:0}.bottom-4{bottom:1rem}.left-0{left:0}.left-1\/2{left:50%}.left-2\.5{left:.625rem}.left-4{left:1rem}.left-6{left:1.5rem}.right-0{right:0}.right-2\.5{right:.625rem}.right-4{right:1rem}.right-6{right:1.5rem}.top-0{top:0}.top-1\/2{top:50%}.top-2{top:.5rem}.top-20{top:5rem}.top-4{top:1rem}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[40\]{z-index:40}.z-\[45\]{z-index:45}.z-\[60\]{z-index:60}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mr-1\.5{margin-right:.375rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.line-clamp-2{-webkit-line-clamp:2}.line-clamp-2,.line-clamp-3{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical}.line-clamp-3{-webkit-line-clamp:3}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-28{height:7rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-36{height:9rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-\[1\.5px\]{height:1.5px}.h-\[92vh\]{height:92vh}.h-\[calc\(100vh-64px\)\]{height:calc(100vh - 64px)}.h-full{height:100%}.h-screen{height:100vh}.max-h-56{max-height:14rem}.max-h-\[85vh\]{max-height:85vh}.max-h-\[90vh\]{max-height:90vh}.min-h-0{min-height:0}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-44{width:11rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-80{width:20rem}.w-96{width:24rem}.w-\[160px\]{width:160px}.w-full{width:100%}.w-screen{width:100vw}.min-w-0{min-width:0}.min-w-full{min-width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-\[100px\]{max-width:100px}.max-w-\[110px\]{max-width:110px}.max-w-\[120px\]{max-width:120px}.max-w-\[180px\]{max-width:180px}.max-w-\[280px\]{max-width:280px}.max-w-\[360px\]{max-width:360px}.max-w-\[80px\]{max-width:80px}.max-w-\[92vw\]{max-width:92vw}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.origin-top-left{transform-origin:top left}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.translate-x-full{--tw-translate-x:100%}.scale-105,.translate-x-full{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-grab{cursor:grab}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-row{flex-direction:row}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-6{gap:1.5rem}.-space-x-1\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(-.375rem*var(--tw-space-x-reverse));margin-left:calc(-.375rem*(1 - var(--tw-space-x-reverse)))}.space-x-1\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.375rem*var(--tw-space-x-reverse));margin-left:calc(.375rem*(1 - var(--tw-space-x-reverse)))}.space-x-2>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.5rem*var(--tw-space-x-reverse));margin-left:calc(.5rem*(1 - var(--tw-space-x-reverse)))}.space-x-2\.5>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.625rem*var(--tw-space-x-reverse));margin-left:calc(.625rem*(1 - var(--tw-space-x-reverse)))}.space-x-3>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-right:calc(.75rem*var(--tw-space-x-reverse));margin-left:calc(.75rem*(1 - var(--tw-space-x-reverse)))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.375rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.rounded-r{border-top-right-radius:.25rem;border-bottom-right-radius:.25rem}.rounded-r-xl{border-top-right-radius:.75rem;border-bottom-right-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-l-2{border-left-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-500\/25{border-color:rgba(245,158,11,.25)}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-amber-500\/35{border-color:rgba(245,158,11,.35)}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-cyan-500\/30{border-color:rgba(6,182,212,.3)}.border-gold{--tw-border-opacity:1;border-color:rgb(212 168 83/var(--tw-border-opacity,1))}.border-gold\/20{border-color:rgba(212,168,83,.2)}.border-gold\/25{border-color:rgba(212,168,83,.25)}.border-gold\/30{border-color:rgba(212,168,83,.3)}.border-gold\/40{border-color:rgba(212,168,83,.4)}.border-gold\/50{border-color:rgba(212,168,83,.5)}.border-gold\/60{border-color:rgba(212,168,83,.6)}.border-gold\/70{border-color:rgba(212,168,83,.7)}.border-obsidian-border{border-color:hsla(0,0%,100%,.08)}.border-purple-500\/30{border-color:rgba(168,85,247,.3)}.border-purple-500\/35{border-color:rgba(168,85,247,.35)}.border-purple-500\/40{border-color:rgba(168,85,247,.4)}.border-red-500\/25{border-color:rgba(239,68,68,.25)}.border-sky-500\/25{border-color:rgba(14,165,233,.25)}.border-violet-500\/25{border-color:rgba(139,92,246,.25)}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/15{border-color:hsla(0,0%,100%,.15)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/5,.border-white\/\[0\.05\]{border-color:hsla(0,0%,100%,.05)}.border-white\/\[0\.06\]{border-color:hsla(0,0%,100%,.06)}.border-white\/\[0\.08\]{border-color:hsla(0,0%,100%,.08)}.border-opacity-70{--tw-border-opacity:0.7}.bg-\[\#0d121c\]{--tw-bg-opacity:1;background-color:rgb(13 18 28/var(--tw-bg-opacity,1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-amber-500\/5{background-color:rgba(245,158,11,.05)}.bg-black\/20{background-color:rgba(0,0,0,.2)}.bg-black\/30{background-color:rgba(0,0,0,.3)}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-black\/60{background-color:rgba(0,0,0,.6)}.bg-black\/80{background-color:rgba(0,0,0,.8)}.bg-black\/85{background-color:rgba(0,0,0,.85)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.bg-cyan-500\/10{background-color:rgba(6,182,212,.1)}.bg-cyan-500\/25{background-color:rgba(6,182,212,.25)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-gold{--tw-bg-opacity:1;background-color:rgb(212 168 83/var(--tw-bg-opacity,1))}.bg-gold\/10{background-color:rgba(212,168,83,.1)}.bg-gold\/15{background-color:rgba(212,168,83,.15)}.bg-gold\/20{background-color:rgba(212,168,83,.2)}.bg-gold\/25{background-color:rgba(212,168,83,.25)}.bg-gold\/40{background-color:rgba(212,168,83,.4)}.bg-gold\/5{background-color:rgba(212,168,83,.05)}.bg-obsidian-card{--tw-bg-opacity:1;background-color:rgb(21 25 38/var(--tw-bg-opacity,1))}.bg-obsidian-deep{--tw-bg-opacity:1;background-color:rgb(6 7 11/var(--tw-bg-opacity,1))}.bg-obsidian-deep\/45{background-color:rgba(6,7,11,.45)}.bg-obsidian-deep\/60{background-color:rgba(6,7,11,.6)}.bg-obsidian-deep\/75{background-color:rgba(6,7,11,.75)}.bg-obsidian-deep\/85{background-color:rgba(6,7,11,.85)}.bg-obsidian-deep\/90{background-color:rgba(6,7,11,.9)}.bg-obsidian-deep\/95{background-color:rgba(6,7,11,.95)}.bg-obsidian-surface\/90{background-color:rgba(16,19,29,.9)}.bg-obsidian-surface\/95{background-color:rgba(16,19,29,.95)}.bg-purple-500\/15{background-color:rgba(168,85,247,.15)}.bg-purple-500\/20{background-color:rgba(168,85,247,.2)}.bg-red-400{--tw-bg-opacity:1;background-color:rgb(248 113 113/var(--tw-bg-opacity,1))}.bg-red-500\/10{background-color:rgba(239,68,68,.1)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-transparent{background-color:transparent}.bg-violet-400{--tw-bg-opacity:1;background-color:rgb(167 139 250/var(--tw-bg-opacity,1))}.bg-violet-500\/10{background-color:rgba(139,92,246,.1)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-white\/20{background-color:hsla(0,0%,100%,.2)}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-white\/\[0\.03\]{background-color:hsla(0,0%,100%,.03)}.bg-white\/\[0\.04\]{background-color:hsla(0,0%,100%,.04)}.p-0\.5{padding:.125rem}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-7{padding-top:1.75rem;padding-bottom:1.75rem}.pb-3{padding-bottom:.75rem}.pl-3{padding-left:.75rem}.pl-3\.5{padding-left:.875rem}.pl-4{padding-left:1rem}.pl-8{padding-left:2rem}.pr-3{padding-right:.75rem}.pr-7{padding-right:1.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-center{text-align:center}.font-cinzel{font-family:Cinzel,Georgia,serif}.font-mono{font-family:JetBrains Mono,ui-monospace,monospace}.font-sans{font-family:PingFang SC,Microsoft YaHei,Noto Sans SC,system-ui,sans-serif}.font-serif{font-family:"Noto Serif SC",Songti SC,SimSun,ui-serif,Georgia,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-100\/90{color:hsla(48,96%,89%,.9)}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-200\/90{color:hsla(48,97%,77%,.9)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-amber-400\/80{color:rgba(251,191,36,.8)}.text-current{color:currentColor}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252/var(--tw-text-opacity,1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-gold{--tw-text-opacity:1;color:rgb(212 168 83/var(--tw-text-opacity,1))}.text-gold\/70{color:rgba(212,168,83,.7)}.text-gold\/80{color:rgba(212,168,83,.8)}.text-obsidian-deep{--tw-text-opacity:1;color:rgb(6 7 11/var(--tw-text-opacity,1))}.text-parchment{--tw-text-opacity:1;color:rgb(244 237 224/var(--tw-text-opacity,1))}.text-parchment\/85{color:hsla(39,48%,92%,.85)}.text-parchment\/90{color:hsla(39,48%,92%,.9)}.text-parchment\/95{color:hsla(39,48%,92%,.95)}.text-purple-200{--tw-text-opacity:1;color:rgb(233 213 255/var(--tw-text-opacity,1))}.text-purple-300{--tw-text-opacity:1;color:rgb(216 180 254/var(--tw-text-opacity,1))}.text-purple-400{--tw-text-opacity:1;color:rgb(192 132 252/var(--tw-text-opacity,1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-300\/90{color:rgba(203,213,225,.9)}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-400\/80{color:rgba(148,163,184,.8)}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-violet-300{--tw-text-opacity:1;color:rgb(196 181 253/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-500::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139/var(--tw-placeholder-opacity,1))}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139/var(--tw-placeholder-opacity,1))}.opacity-0{opacity:0}.opacity-50{opacity:.5}.opacity-70{opacity:.7}.opacity-85{opacity:.85}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_12px_rgba\(255\2c 255\2c 255\2c 0\.15\)\]{--tw-shadow:0 0 12px hsla(0,0%,100%,.15);--tw-shadow-colored:0 0 12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_12px_rgba\(6\2c 182\2c 212\2c 0\.2\)\]{--tw-shadow:0 0 12px rgba(6,182,212,.2);--tw-shadow-colored:0 0 12px var(--tw-shadow-color)}.shadow-\[0_0_12px_rgba\(6\2c 182\2c 212\2c 0\.2\)\],.shadow-\[0_0_14px_\$\{t\.glowColor\}\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_14px_\$\{t\.glowColor\}\]{--tw-shadow:0 0 14px ${t.glowColor};--tw-shadow-colored:0 0 14px var(--tw-shadow-color)}.shadow-\[0_0_15px_rgba\(251\2c 191\2c 36\2c 0\.4\)\]{--tw-shadow:0 0 15px rgba(251,191,36,.4);--tw-shadow-colored:0 0 15px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_16px_rgba\(6\2c 182\2c 212\2c 0\.4\)\]{--tw-shadow:0 0 16px rgba(6,182,212,.4);--tw-shadow-colored:0 0 16px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_50px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{--tw-shadow:0 0 50px rgba(0,0,0,.85);--tw-shadow-colored:0 0 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_\#22d3ee\]{--tw-shadow:0 0 8px #22d3ee;--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-\[0_0_8px_\#22d3ee\],.shadow-\[0_0_8px_\#ffffff\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_\#ffffff\]{--tw-shadow:0 0 8px #fff;--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-\[0_0_8px_\$\{t\.color\}\]{--tw-shadow:0 0 8px ${t.color};--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-\[0_0_8px_\$\{t\.color\}\],.shadow-\[0_12px_30px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_12px_30px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{--tw-shadow:0 12px 30px rgba(0,0,0,.85);--tw-shadow-colored:0 12px 30px var(--tw-shadow-color)}.shadow-\[0_20px_50px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{--tw-shadow:0 20px 50px rgba(0,0,0,.85);--tw-shadow-colored:0 20px 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_25px_60px_rgba\(0\2c 0\2c 0\2c 0\.9\)\]{--tw-shadow:0 25px 60px rgba(0,0,0,.9);--tw-shadow-colored:0 25px 60px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_30px_70px_rgba\(0\2c 0\2c 0\2c 0\.95\)\]{--tw-shadow:0 30px 70px rgba(0,0,0,.95);--tw-shadow-colored:0 30px 70px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_8px_30px_rgba\(251\2c 191\2c 36\2c 0\.3\)\]{--tw-shadow:0 8px 30px rgba(251,191,36,.3);--tw-shadow-colored:0 8px 30px var(--tw-shadow-color)}.shadow-\[0_8px_30px_rgba\(251\2c 191\2c 36\2c 0\.3\)\],.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-md{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-cyan-400{--tw-ring-opacity:1;--tw-ring-color:rgb(34 211 238/var(--tw-ring-opacity,1))}.ring-gold{--tw-ring-opacity:1;--tw-ring-color:rgb(212 168 83/var(--tw-ring-opacity,1))}.ring-white\/70{--tw-ring-color:hsla(0,0%,100%,.7)}.blur{--tw-blur:blur(8px)}.blur,.blur-sm{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-sm{--tw-blur:blur(4px)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgba(0,0,0,.1)) drop-shadow(0 1px 1px rgba(0,0,0,.06))}.drop-shadow,.drop-shadow-\[0_0_6px_\$\{color\}\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_0_6px_\$\{color\}\]{--tw-drop-shadow:drop-shadow(0 0 6px ${color})}.drop-shadow-\[0_2px_8px_rgba\(0\2c 0\2c 0\2c 0\.85\)\]{--tw-drop-shadow:drop-shadow(0 2px 8px rgba(0,0,0,.85))}.drop-shadow-\[0_2px_8px_rgba\(0\2c 0\2c 0\2c 0\.85\)\],.drop-shadow-sm{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-sm{--tw-drop-shadow:drop-shadow(0 1px 1px rgba(0,0,0,.05))}.grayscale{--tw-grayscale:grayscale(100%)}.filter,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[2px\]{--tw-backdrop-blur:blur(2px)}.backdrop-blur-\[2px\],.backdrop-blur-md{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.backdrop-blur-sm,.backdrop-blur-xl{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.duration-75{transition-duration:75ms}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.selection\:bg-amber-500\/30 ::-moz-selection{background-color:rgba(245,158,11,.3)}.selection\:bg-amber-500\/30 ::selection{background-color:rgba(245,158,11,.3)}.selection\:text-amber-200 ::-moz-selection{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.selection\:text-amber-200 ::selection{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.selection\:bg-amber-500\/30::-moz-selection{background-color:rgba(245,158,11,.3)}.selection\:bg-amber-500\/30::selection{background-color:rgba(245,158,11,.3)}.selection\:text-amber-200::-moz-selection{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.selection\:text-amber-200::selection{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-amber-400\/40:hover{border-color:rgba(251,191,36,.4)}.hover\:border-cyan-400:hover{--tw-border-opacity:1;border-color:rgb(34 211 238/var(--tw-border-opacity,1))}.hover\:border-gold:hover{--tw-border-opacity:1;border-color:rgb(212 168 83/var(--tw-border-opacity,1))}.hover\:border-gold\/30:hover{border-color:rgba(212,168,83,.3)}.hover\:border-gold\/40:hover{border-color:rgba(212,168,83,.4)}.hover\:border-gold\/50:hover{border-color:rgba(212,168,83,.5)}.hover\:border-white\/20:hover{border-color:hsla(0,0%,100%,.2)}.hover\:border-white\/25:hover{border-color:hsla(0,0%,100%,.25)}.hover\:border-white\/50:hover{border-color:hsla(0,0%,100%,.5)}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.hover\:bg-amber-500\/10:hover{background-color:rgba(245,158,11,.1)}.hover\:bg-black\/60:hover{background-color:rgba(0,0,0,.6)}.hover\:bg-cyan-500\/15:hover{background-color:rgba(6,182,212,.15)}.hover\:bg-gold\/10:hover{background-color:rgba(212,168,83,.1)}.hover\:bg-gold\/20:hover{background-color:rgba(212,168,83,.2)}.hover\:bg-gold\/25:hover{background-color:rgba(212,168,83,.25)}.hover\:bg-gold\/30:hover{background-color:rgba(212,168,83,.3)}.hover\:bg-gold\/35:hover{background-color:rgba(212,168,83,.35)}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/20:hover{background-color:hsla(0,0%,100%,.2)}.hover\:bg-white\/5:hover{background-color:hsla(0,0%,100%,.05)}.hover\:bg-white\/\[0\.07\]:hover{background-color:hsla(0,0%,100%,.07)}.hover\:stroke-purple-300:hover{stroke:#d8b4fe}.hover\:stroke-\[3\.5\]:hover{stroke-width:3.5}.hover\:text-amber-200:hover{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.hover\:text-amber-300:hover{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.hover\:text-gold:hover{--tw-text-opacity:1;color:rgb(212 168 83/var(--tw-text-opacity,1))}.hover\:text-parchment:hover{--tw-text-opacity:1;color:rgb(244 237 224/var(--tw-text-opacity,1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.hover\:text-slate-300:hover{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-amber-500\/50:focus{border-color:rgba(245,158,11,.5)}.focus\:border-gold:focus{--tw-border-opacity:1;border-color:rgb(212 168 83/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:cursor-grabbing:active{cursor:grabbing}.group:hover .group-hover\:-translate-x-0\.5{--tw-translate-x:-0.125rem}.group:hover .group-hover\:-translate-x-0\.5,.group:hover .group-hover\:translate-x-0\.5{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:translate-x-0\.5{--tw-translate-x:0.125rem}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05}.group:hover .group-hover\:scale-105,.group:hover .group-hover\:scale-\[1\.02\]{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-\[1\.02\]{--tw-scale-x:1.02;--tw-scale-y:1.02}.group:hover .group-hover\:border-amber-500\/50{border-color:rgba(245,158,11,.5)}.group:hover .group-hover\:bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.group:hover .group-hover\:text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.group:hover .group-hover\:shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}@media (min-width:640px){.sm\:flex{display:flex}.sm\:w-64{width:16rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2{gap:.5rem}.sm\:p-6{padding:1.5rem}.sm\:p-7{padding:1.75rem}.sm\:px-2\.5{padding-left:.625rem;padding-right:.625rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-\[11px\]{font-size:11px}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:hidden{display:none}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:text-sm{font-size:.875rem;line-height:1.25rem}}</style>
 
   <style>
     /* ==========================================================================
@@ -56,37 +18,24 @@
     }
     
     html, body {
-      background-color: #07080e;
+      background-color: #05060a;
       color: #ede5d5;
       overflow: hidden;
       height: 100vh;
       width: 100vw;
-      font-family: "Noto Sans SC", system-ui, sans-serif;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
     }
 
     .font-serif {
       font-family: "Noto Serif SC", "Songti SC", "SimSun", ui-serif, Georgia, serif;
     }
 
-    /* Ambient Cosmic Vignette Background */
-    .cosmic-atmosphere {
-      background: 
-        radial-gradient(circle at 18% 22%, rgba(212, 168, 83, 0.07) 0%, transparent 45%),
-        radial-gradient(circle at 82% 62%, rgba(167, 139, 250, 0.06) 0%, transparent 50%),
-        radial-gradient(circle at 50% 92%, rgba(52, 211, 153, 0.05) 0%, transparent 60%),
-        radial-gradient(ellipse at 50% 0%, rgba(16, 22, 38, 0.95) 0%, #06070b 100%);
-    }
-
-    /* Static Planet Ring Arc (Fixed on viewport background - NEVER SCROLLS) */
-    .planet-arc {
+    /* Preset-driven GPU fluid background */
+    #epic-shader-canvas {
       position: fixed;
-      top: -160px;
-      left: -120px;
-      width: 520px;
-      height: 520px;
-      border-radius: 9999px;
-      border: 1px solid rgba(255, 255, 255, 0.035);
-      box-shadow: inset 0 0 70px rgba(167, 139, 250, 0.03), 0 0 90px rgba(56, 189, 248, 0.02);
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
       z-index: 0;
     }
@@ -98,38 +47,7 @@
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Static Mountain Wilderness Silhouette (Fixed on viewport bottom - NEVER SCROLLS) */
-    .macondo-scenery-layer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100vw;
-      height: 280px;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .mountain-fog-flow {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 200%;
-      height: 180px;
-      background: linear-gradient(90deg, 
-        transparent 0%, 
-        rgba(26, 35, 52, 0.25) 25%, 
-        rgba(212, 168, 83, 0.05) 50%, 
-        rgba(26, 35, 52, 0.25) 75%, 
-        transparent 100%);
-      filter: blur(35px);
-      animation: fogDrift 45s linear infinite;
-    }
-    @keyframes fogDrift {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      z-index: 1;
     }
 
     /* Custom Luxury Gold & Obsidian Scrollbars */
@@ -324,6 +242,12 @@
       border-color: rgba(212, 168, 83, 0.45);
       transform: translateX(2px);
     }
+    .action-dock-btn:focus-visible {
+      outline: 2px solid #d4a853;
+      outline-offset: 2px;
+      color: #fdf6e7;
+      background: rgba(212, 168, 83, 0.15);
+    }
     .action-dock-btn.active {
       color: #fbbf24;
       background: rgba(212, 168, 83, 0.22);
@@ -409,21 +333,13 @@
   </style>
 </head>
 
-<body class="flex flex-col h-screen w-screen overflow-hidden cosmic-atmosphere select-none">
+<body class="flex flex-col h-screen w-screen overflow-hidden select-none">
 
   <!-- ==========================================================================
-       FIXED BACKGROUND SCENERY (100% STATIC, NEVER ROLLS ON SCROLL!)
+       PRESET-DRIVEN FIXED BACKGROUND (GPU FLUID + PARTICLES)
        ========================================================================== -->
-  <div class="planet-arc"></div>
+  <canvas id="epic-shader-canvas"></canvas>
   <canvas id="stardust-canvas"></canvas>
-  <div class="macondo-scenery-layer">
-    <div class="mountain-fog-flow"></div>
-    <svg viewBox="0 0 1600 300" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-[220px] opacity-75">
-      <path d="M0 240 Q 150 140, 320 180 T 680 150 T 1050 170 T 1380 130 T 1600 170 L 1600 300 L 0 300 Z" fill="#121624" opacity="0.6"/>
-      <path d="M0 260 Q 220 190, 480 230 T 920 200 T 1280 220 T 1600 210 L 1600 300 L 0 300 Z" fill="#0d111a" opacity="0.85"/>
-      <path d="M0 280 Q 160 250, 360 270 T 780 255 T 1200 270 T 1600 260 L 1600 300 L 0 300 Z" fill="#06070b"/>
-    </svg>
-  </div>
 
   <!-- ==========================================================================
        LEFT CONTROL RAIL (NAVIGATION, TOOLS, CHAPTERS & ZOOM HUD - CONSOLIDATED)
@@ -466,17 +382,17 @@
       </button>
 
       <!-- Complete Genealogy / Relationship Matrix Modal Button -->
-      <button id="btn-genealogy" onclick="openGenealogyModal()" title="世系谱系与人物关系全景图"
+      <button id="btn-genealogy" onclick="openGenealogyModal()" title="人物关系全景图"
               class="action-dock-btn">
         <span class="w-4 h-4 text-gold flex items-center justify-center shrink-0" id="icon-tree-btn"></span>
-        <span class="font-serif">关系谱系</span>
+        <span class="font-serif">人物关系</span>
       </button>
 
-      <!-- Thematic Analysis / Homonym Matrix Modal Button -->
-      <button id="btn-homonym" onclick="openHomonymModal()" title="深度辨析与叙事脉络"
-              class="action-dock-btn">
+      <!-- Homonym Disambiguation Modal Button (shown only when grouped data exists) -->
+      <button id="btn-homonym" onclick="openHomonymModal()" title="同名人物辨析"
+              class="action-dock-btn hidden">
         <span class="w-4 h-4 text-purple-300 flex items-center justify-center shrink-0" id="icon-compass-btn"></span>
-        <span class="font-serif">深度辨析</span>
+        <span class="font-serif">同名辨析</span>
       </button>
     </div>
 
@@ -528,23 +444,19 @@
        ========================================================================== -->
   <header style="z-index: 45;" class="h-16 shrink-0 bg-obsidian-deep/95 border-b border-obsidian-border px-4 sm:px-6 flex items-center justify-between z-[45] relative backdrop-blur-md">
     
-    <!-- Left: Classical Gold Stamp & Book Title (Clean and compact) -->
-    <div class="flex items-center gap-2.5 z-10 shrink-0 max-w-[240px]">
-      <a href="../index.html" title="返回故事大盘看板" class="hidden sm:flex items-center justify-center w-8 h-8 rounded-lg border border-obsidian-border hover:border-amber-500/40 bg-obsidian-surface/80 hover:bg-obsidian-card text-slate-400 hover:text-amber-300 transition-all text-xs font-mono shrink-0">
-        ◂
+    <!-- Left: Sleek Pill Back Button & Pure Title (Refined Plan B) -->
+    <div class="flex items-center gap-3 z-10 shrink-0 max-w-[360px]">
+      <a href="../index.html" title="返回故事大盘看板" class="hidden sm:flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-white/10 hover:border-amber-400/40 bg-white/[0.04] hover:bg-amber-500/10 text-slate-300 hover:text-amber-200 shadow-sm transition-all duration-200 shrink-0 text-xs font-serif group">
+        <svg class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5 text-slate-400 group-hover:text-amber-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>返回</span>
       </a>
-      <div class="w-9 h-9 rounded-lg border border-gold/60 p-0.5 shadow-[0_0_14px_rgba(212,168,83,0.35)] bg-gradient-to-br from-gold/25 to-black/70 flex items-center justify-center shrink-0">
-        <div id="header-stamp-char" class="w-full h-full border border-gold/40 rounded flex items-center justify-center font-serif font-black text-gold text-lg">
-          史
-        </div>
-      </div>
-      <div class="min-w-0 overflow-hidden">
-        <div class="flex items-baseline gap-2">
-          <h1 id="header-title" class="font-serif font-black text-sm tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] truncate">
-            多轨交叉故事线
-          </h1>
-        </div>
-        <p id="header-tagline" class="text-[10px] font-mono text-slate-400/90 tracking-wide truncate">
+      <div class="min-w-0 overflow-hidden flex flex-col justify-center">
+        <h1 id="header-title" class="font-serif font-black text-xl tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] truncate select-none">
+          多轨交叉故事线
+        </h1>
+        <p id="header-tagline" class="text-[11px] font-mono text-slate-400/80 tracking-wide truncate mt-0.5">
           竖向多轨交叉叙事图谱 · 典藏流光版
         </p>
       </div>
@@ -574,6 +486,15 @@
 
     <!-- Right: Minimal Essential Storyline Controls ONLY (No Collision!) -->
     <div class="flex items-center gap-2 z-20 shrink-0">
+      <!-- Canvas Scope (shown for large L1+L2 datasets only) -->
+      <div id="canvas-scope-control" class="hidden items-center bg-obsidian-surface/90 border border-obsidian-border rounded-lg px-2 py-1 text-xs text-slate-300">
+        <select id="canvas-scope-select" onchange="setCanvasScope(this.value)" aria-label="故事线显示范围"
+                class="bg-transparent text-xs text-parchment focus:outline-none cursor-pointer">
+          <option value="all" class="bg-obsidian-deep text-parchment">全书</option>
+          <option value="era" class="bg-obsidian-deep text-parchment">本卷</option>
+        </select>
+      </div>
+
       <!-- Chronology Toggle Button (Fabula vs Syuzhet) -->
       <button id="btn-chrono-toggle" onclick="toggleChronology()" title="切换物理时序 / 叙事呈现次序"
               class="px-2.5 py-1.5 rounded-lg bg-obsidian-surface/90 border border-obsidian-border text-xs text-slate-300 hover:text-parchment hover:border-gold/40 hover:bg-gold/10 transition flex items-center gap-1.5 shadow-sm">
@@ -639,7 +560,7 @@
        ========================================================================== -->
   <!-- Main Stage Wrapper (Side-by-side flex container) -->
   <div id="main-stage-wrapper" class="flex-1 flex flex-row overflow-hidden relative w-full h-[calc(100vh-64px)]">
-  <main id="storyline-viewport" class="flex-1 relative overflow-auto cursor-grab active:cursor-grabbing transition-all duration-300">
+  <main id="storyline-viewport" class="flex-1 relative z-10 overflow-auto cursor-grab active:cursor-grabbing transition-all duration-300">
 
     <!-- Left Ruler: Time / Era Vertical Milestones (Fixed position, unscaled by stage zoom) -->
     <div id="storyline-left-ruler" class="absolute pointer-events-none z-20 w-[160px]"></div>
@@ -952,7 +873,7 @@
   </div>
 
   <!-- ==========================================================================
-       HOMONYM & THEMATIC ANALYSIS MODAL
+       HOMONYM DISAMBIGUATION MODAL
        ========================================================================== -->
   <div id="homonym-modal"
        class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
@@ -961,35 +882,14 @@
       <div class="p-5 border-b border-white/10 flex items-center justify-between bg-black/30">
         <div class="flex items-center gap-3">
           <span class="w-5 h-5 text-purple-400 flex items-center justify-center" id="icon-homonym-compass"></span>
-          <h3 id="homonym-modal-title" class="font-serif font-black text-base text-parchment">叙事全景 · 核心阵营与人物宿命辨析</h3>
+          <h3 id="homonym-modal-title" class="font-serif font-black text-base text-parchment">同名人物辨析</h3>
         </div>
         <button onclick="closeHomonymModal()" class="text-slate-400 hover:text-white transition p-1">
           <span class="w-4 h-4 block" id="icon-homonym-close"></span>
         </button>
       </div>
 
-      <div class="overflow-y-auto p-6 space-y-6">
-        <div>
-          <h4 id="homonym-col1-title" class="font-serif font-bold text-sm text-sky-400 mb-3 flex items-center gap-1.5">
-            <span class="w-4 h-4 flex items-center justify-center" id="icon-hn-fish"></span> 核心主角与驱动者 — 命运探寻与关键抉择
-          </h4>
-          <div id="homonym-aurelianos" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-        </div>
-
-        <div>
-          <h4 id="homonym-col2-title" class="font-serif font-bold text-sm text-amber-400 mb-3 flex items-center gap-1.5">
-            <span class="w-4 h-4 flex items-center justify-center" id="icon-hn-compass"></span> 宿命对抗与催化者 — 时代狂潮与激进力量
-          </h4>
-          <div id="homonym-arcadios" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
-        </div>
-
-        <div>
-          <h4 id="homonym-col3-title" class="font-serif font-bold text-sm text-purple-400 mb-3 flex items-center gap-1.5">
-            <span class="w-4 h-4 flex items-center justify-center" id="icon-hn-butterfly"></span> 守护者、见证人与宿命纽带
-          </h4>
-          <div id="homonym-women" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </div>
-      </div>
+      <div id="homonym-groups" class="overflow-y-auto p-6 space-y-6"></div>
     </div>
   </div>
 
@@ -1004,7 +904,7 @@
       <div class="p-4 px-6 border-b border-white/10 flex items-center justify-between bg-black/40">
         <div class="flex items-center gap-3">
           <span class="w-5 h-5 text-gold flex items-center justify-center" id="icon-tree-modal"></span>
-          <h3 id="tree-modal-title" class="font-serif font-black text-base text-parchment">人物关系世系谱图 · 全景矩阵</h3>
+          <h3 id="tree-modal-title" class="font-serif font-black text-base text-parchment">人物关系图谱 · 全景矩阵</h3>
         </div>
 
         <div class="flex items-center gap-3">
@@ -1053,6 +953,9 @@
   "id": "three_body_epic",
   "title": "《三体》全三部：地球往事·黑暗森林·死神永生",
   "subtitle": "刘慈欣著 · 跨越一千八百九十万年的宇宙文明多轨史诗图鉴",
+  "background": {
+    "preset": "cosmic"
+  },
   "topologyType": "git-polyphony",
   "defaultChronology": "fabula",
   "tracks": [
@@ -3407,7 +3310,1341 @@
         "n51"
       ]
     }
-  ]
+  ],
+  "genealogy": {
+    "version": "3.3",
+    "mode": "network",
+    "dualTrackSystem": "custom",
+    "bandLabel": "层",
+    "bandBadgePrefix": "L",
+    "bands": [
+      {
+        "index": 0,
+        "label": "地球往事 · 红岸与 ETO"
+      },
+      {
+        "index": 1,
+        "label": "面壁与威慑"
+      },
+      {
+        "index": 2,
+        "label": "星舰与执剑"
+      },
+      {
+        "index": 3,
+        "label": "三体与宇宙"
+      }
+    ],
+    "trackLabels": {
+      "human": "人类主线",
+      "eto": "ETO",
+      "wallfacer": "面壁计划",
+      "starfleet": "星舰文明",
+      "cosmos": "宇宙文明"
+    },
+    "trackColors": {
+      "human": "#38bdf8",
+      "eto": "#ef4444",
+      "wallfacer": "#a855f7",
+      "starfleet": "#10b981",
+      "cosmos": "#f59e0b"
+    },
+    "characterOverrides": {
+      "ye_wenjie": {
+        "generation": 0,
+        "gender": "female",
+        "birthOrder": 1,
+        "apparentTrack": "human",
+        "soulTrack": "human",
+        "totemSymbol": "红岸抛物面天线与《寂静的春天》",
+        "epitaph": "引来三体舰队，晚年点化执剑人。"
+      },
+      "wang_miao": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 2,
+        "apparentTrack": "human",
+        "soulTrack": "human",
+        "totemSymbol": "纳米飞刃丝与幽灵倒计时",
+        "epitaph": "以飞刃切开审判日号，重燃抗争。"
+      },
+      "shi_qiang": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 3,
+        "apparentTrack": "human",
+        "soulTrack": "human",
+        "totemSymbol": "劣质烟卷与华北麦田",
+        "epitaph": "以痞气与忠诚护住人类火种。"
+      },
+      "ding_yi": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 4,
+        "apparentTrack": "human",
+        "soulTrack": "human",
+        "totemSymbol": "撞乱台球与水滴冷光",
+        "epitaph": "在水滴镜面前留下最后警告。"
+      },
+      "evans": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 1,
+        "apparentTrack": "eto",
+        "soulTrack": "eto",
+        "totemSymbol": "审判日号与第二红岸天线",
+        "epitaph": "以爱物种之名背叛人类，血染巴拿马。"
+      },
+      "shen_yufei": {
+        "generation": 0,
+        "gender": "female",
+        "birthOrder": 2,
+        "apparentTrack": "eto",
+        "soulTrack": "eto",
+        "totemSymbol": "三体V装具与通宵算稿",
+        "epitaph": "为拯救主而殉道，死于派系内讧。"
+      },
+      "luo_ji": {
+        "generation": 1,
+        "gender": "male",
+        "birthOrder": 1,
+        "apparentTrack": "wallfacer",
+        "soulTrack": "wallfacer",
+        "totemSymbol": "绝命手枪与冥王星工兵铲",
+        "epitaph": "悟透黑暗森林，执剑五十四年。"
+      },
+      "tyler": {
+        "generation": 1,
+        "gender": "male",
+        "birthOrder": 2,
+        "apparentTrack": "wallfacer",
+        "soulTrack": "wallfacer",
+        "totemSymbol": "量子幽灵舰队",
+        "epitaph": "幽灵舰队梦碎，未名湖畔饮弹。"
+      },
+      "rey_diaz": {
+        "generation": 1,
+        "gender": "male",
+        "birthOrder": 3,
+        "apparentTrack": "wallfacer",
+        "soulTrack": "wallfacer",
+        "totemSymbol": "水星氢弹群",
+        "epitaph": "以水星要挟世界，死于民众石刑。"
+      },
+      "hines": {
+        "generation": 1,
+        "gender": "male",
+        "birthOrder": 4,
+        "apparentTrack": "wallfacer",
+        "soulTrack": "wallfacer",
+        "totemSymbol": "思想钢印机",
+        "epitaph": "思想钢印暗藏逃亡，被妻子破壁。"
+      },
+      "cheng_xin": {
+        "generation": 2,
+        "gender": "female",
+        "birthOrder": 2,
+        "apparentTrack": "human",
+        "soulTrack": "human",
+        "totemSymbol": "执剑红色引爆柄与生态鱼球",
+        "epitaph": "两度弃剑，以爱之名见证终焉。"
+      },
+      "thomas_wade": {
+        "generation": 2,
+        "gender": "male",
+        "birthOrder": 4,
+        "apparentTrack": "human",
+        "soulTrack": "human",
+        "totemSymbol": "冰冷雪茄与反物质弹枪口",
+        "epitaph": "不择手段前进，最终守诺缴械。"
+      },
+      "ai_aa": {
+        "generation": 2,
+        "gender": "female",
+        "birthOrder": 5,
+        "apparentTrack": "human",
+        "soulTrack": "human",
+        "totemSymbol": "曲率星环号",
+        "epitaph": "驾星环号逃离降维，伴程心万年。"
+      },
+      "guan_yifan": {
+        "generation": 2,
+        "gender": "male",
+        "birthOrder": 6,
+        "apparentTrack": "human",
+        "soulTrack": "human",
+        "totemSymbol": "四维翘曲点与蓝色空间号",
+        "epitaph": "穿越四维遗迹，于蓝星相守万年。"
+      },
+      "zhang_beihai": {
+        "generation": 2,
+        "gender": "male",
+        "birthOrder": 1,
+        "apparentTrack": "starfleet",
+        "soulTrack": "starfleet",
+        "totemSymbol": "自然选择号与陨石枪弹",
+        "epitaph": "隐忍半生，率星舰文明远航。"
+      },
+      "yun_tianming": {
+        "generation": 2,
+        "gender": "male",
+        "birthOrder": 3,
+        "apparentTrack": "starfleet",
+        "soulTrack": "starfleet",
+        "totemSymbol": "DX3906产权证与无重量小船",
+        "epitaph": "孤脑入敌营，以童话递出天机。"
+      },
+      "sophon": {
+        "generation": 3,
+        "gender": "other",
+        "birthOrder": 1,
+        "apparentTrack": "cosmos",
+        "soulTrack": "cosmos",
+        "totemSymbol": "和服与武士刀",
+        "epitaph": "锁死人类物理，终成文明传声筒。"
+      },
+      "singer": {
+        "generation": 3,
+        "gender": "other",
+        "birthOrder": 2,
+        "apparentTrack": "cosmos",
+        "soulTrack": "cosmos",
+        "totemSymbol": "二向箔",
+        "epitaph": "随手掷出二向箔，清理太阳系。"
+      }
+    },
+    "unions": {
+      "u_ye_wenjie_evans": {
+        "id": "u_ye_wenjie_evans",
+        "generation": 0,
+        "nature": "command",
+        "spouses": [
+          "ye_wenjie",
+          "evans"
+        ],
+        "children": [],
+        "label": "ETO 统帅与出资人",
+        "credibility": "canonical"
+      },
+      "u_wang_miao_shi_qiang": {
+        "id": "u_wang_miao_shi_qiang",
+        "generation": 0,
+        "nature": "ally",
+        "spouses": [
+          "wang_miao",
+          "shi_qiang"
+        ],
+        "children": [],
+        "label": "倒计时案并肩",
+        "credibility": "canonical"
+      },
+      "u_wang_miao_ding_yi": {
+        "id": "u_wang_miao_ding_yi",
+        "generation": 0,
+        "nature": "ally",
+        "spouses": [
+          "wang_miao",
+          "ding_yi"
+        ],
+        "children": [],
+        "label": "科学边界同道",
+        "credibility": "canonical"
+      },
+      "u_wang_miao_ye_wenjie": {
+        "id": "u_wang_miao_ye_wenjie",
+        "generation": 0,
+        "nature": "investigation",
+        "spouses": [
+          "wang_miao",
+          "ye_wenjie"
+        ],
+        "children": [],
+        "label": "追查红岸真相",
+        "credibility": "canonical"
+      },
+      "u_wang_miao_shen_yufei": {
+        "id": "u_wang_miao_shen_yufei",
+        "generation": 0,
+        "nature": "investigation",
+        "spouses": [
+          "wang_miao",
+          "shen_yufei"
+        ],
+        "children": [],
+        "label": "三体游戏线索",
+        "credibility": "canonical"
+      },
+      "u_ye_wenjie_sophon": {
+        "id": "u_ye_wenjie_sophon",
+        "generation": 3,
+        "nature": "summon",
+        "spouses": [
+          "ye_wenjie",
+          "sophon"
+        ],
+        "children": [],
+        "label": "红岸呼唤引来三体",
+        "credibility": "canonical"
+      },
+      "u_ye_wenjie_luo_ji": {
+        "id": "u_ye_wenjie_luo_ji",
+        "generation": 1,
+        "nature": "mentorship",
+        "spouses": [
+          "ye_wenjie",
+          "luo_ji"
+        ],
+        "children": [],
+        "label": "墓前点化宇宙社会学",
+        "credibility": "canonical"
+      },
+      "u_shi_qiang_luo_ji": {
+        "id": "u_shi_qiang_luo_ji",
+        "generation": 1,
+        "nature": "protection",
+        "spouses": [
+          "shi_qiang",
+          "luo_ji"
+        ],
+        "children": [],
+        "label": "面壁者贴身护卫",
+        "credibility": "canonical"
+      },
+      "u_luo_ji_sophon": {
+        "id": "u_luo_ji_sophon",
+        "generation": 3,
+        "nature": "rivalry",
+        "spouses": [
+          "luo_ji",
+          "sophon"
+        ],
+        "children": [],
+        "label": "黑暗森林威慑对峙",
+        "credibility": "canonical"
+      },
+      "u_tyler_luo_ji": {
+        "id": "u_tyler_luo_ji",
+        "generation": 1,
+        "nature": "peer",
+        "spouses": [
+          "tyler",
+          "luo_ji"
+        ],
+        "children": [],
+        "label": "面壁计划同侪",
+        "credibility": "canonical"
+      },
+      "u_rey_diaz_luo_ji": {
+        "id": "u_rey_diaz_luo_ji",
+        "generation": 1,
+        "nature": "peer",
+        "spouses": [
+          "rey_diaz",
+          "luo_ji"
+        ],
+        "children": [],
+        "label": "面壁计划同侪",
+        "credibility": "canonical"
+      },
+      "u_hines_luo_ji": {
+        "id": "u_hines_luo_ji",
+        "generation": 1,
+        "nature": "peer",
+        "spouses": [
+          "hines",
+          "luo_ji"
+        ],
+        "children": [],
+        "label": "面壁计划同侪",
+        "credibility": "canonical"
+      },
+      "u_cheng_xin_yun_tianming": {
+        "id": "u_cheng_xin_yun_tianming",
+        "generation": 2,
+        "nature": "devotion",
+        "spouses": [
+          "cheng_xin",
+          "yun_tianming"
+        ],
+        "children": [],
+        "label": "阶梯计划孤脑",
+        "credibility": "canonical"
+      },
+      "u_cheng_xin_thomas_wade": {
+        "id": "u_cheng_xin_thomas_wade",
+        "generation": 2,
+        "nature": "rivalry",
+        "spouses": [
+          "cheng_xin",
+          "thomas_wade"
+        ],
+        "children": [],
+        "label": "曲率飞船路线之争",
+        "credibility": "canonical"
+      },
+      "u_thomas_wade_yun_tianming": {
+        "id": "u_thomas_wade_yun_tianming",
+        "generation": 2,
+        "nature": "command",
+        "spouses": [
+          "thomas_wade",
+          "yun_tianming"
+        ],
+        "children": [],
+        "label": "PIA 阶梯计划",
+        "credibility": "canonical"
+      },
+      "u_cheng_xin_ai_aa": {
+        "id": "u_cheng_xin_ai_aa",
+        "generation": 2,
+        "nature": "ally",
+        "spouses": [
+          "cheng_xin",
+          "ai_aa"
+        ],
+        "children": [],
+        "label": "星环集团搭档",
+        "credibility": "canonical"
+      },
+      "u_cheng_xin_guan_yifan": {
+        "id": "u_cheng_xin_guan_yifan",
+        "generation": 2,
+        "nature": "devotion",
+        "spouses": [
+          "cheng_xin",
+          "guan_yifan"
+        ],
+        "children": [],
+        "label": "蓝星万年相守",
+        "credibility": "canonical"
+      },
+      "u_guan_yifan_ai_aa": {
+        "id": "u_guan_yifan_ai_aa",
+        "generation": 2,
+        "nature": "ally",
+        "spouses": [
+          "guan_yifan",
+          "ai_aa"
+        ],
+        "children": [],
+        "label": "万有引力号同行",
+        "credibility": "canonical"
+      },
+      "u_ding_yi_zhang_beihai": {
+        "id": "u_ding_yi_zhang_beihai",
+        "generation": 2,
+        "nature": "ally",
+        "spouses": [
+          "ding_yi",
+          "zhang_beihai"
+        ],
+        "children": [],
+        "label": "太空军技术托付",
+        "credibility": "canonical"
+      },
+      "u_sophon_cheng_xin": {
+        "id": "u_sophon_cheng_xin",
+        "generation": 3,
+        "nature": "rivalry",
+        "spouses": [
+          "sophon",
+          "cheng_xin"
+        ],
+        "children": [],
+        "label": "执剑交接即弃剑",
+        "credibility": "canonical"
+      },
+      "u_singer_cheng_xin": {
+        "id": "u_singer_cheng_xin",
+        "generation": 3,
+        "nature": "cosmic",
+        "spouses": [
+          "singer",
+          "cheng_xin"
+        ],
+        "children": [],
+        "label": "二向箔清理太阳系",
+        "credibility": "canonical"
+      }
+    },
+    "metanarrativeEdges": [],
+    "twinLinks": [],
+    "disambiguationHub": [],
+    "uiLabels": {
+      "pageTitle": "人物关系图谱",
+      "pageSubtitle": "面壁执剑 · 星舰远航 · 黑暗森林",
+      "documentTitleSuffix": "人物关系与文明命运",
+      "graphTitle": "人物关系与文明博弈，共{characters}位人物、{relations}段关系",
+      "emptyText": "暂无可展示的人物关系",
+      "navLabel": "关系图谱",
+      "entryTitle": "打开人物关系图谱",
+      "dashboardCta": "图谱",
+      "fallbackModalTitle": "人物关系图谱 · 全景矩阵"
+    },
+    "natureLabels": {
+      "command": "统属",
+      "ally": "同盟",
+      "investigation": "追查",
+      "summon": "召唤",
+      "rivalry": "对立",
+      "peer": "同侪",
+      "devotion": "羁绊",
+      "cosmic": "降维",
+      "mentorship": "点化",
+      "protection": "守护"
+    },
+    "natureGlyphs": {
+      "command": "⌘",
+      "ally": "◇",
+      "investigation": "⌕",
+      "summon": "",
+      "rivalry": "",
+      "peer": "≡",
+      "devotion": "",
+      "cosmic": "◈",
+      "mentorship": "",
+      "protection": "◈"
+    },
+    "natureTones": {
+      "command": "influence",
+      "ally": "alliance",
+      "investigation": "alliance",
+      "summon": "influence",
+      "rivalry": "conflict",
+      "peer": "neutral",
+      "devotion": "alliance",
+      "cosmic": "conflict",
+      "mentorship": "influence",
+      "protection": "alliance"
+    },
+    "generations": [
+      {
+        "index": 0,
+        "label": "地球往事 · 红岸与 ETO"
+      },
+      {
+        "index": 1,
+        "label": "面壁与威慑"
+      },
+      {
+        "index": 2,
+        "label": "星舰与执剑"
+      },
+      {
+        "index": 3,
+        "label": "三体与宇宙"
+      }
+    ],
+    "layout": {
+      "version": "3.2",
+      "mode": "network",
+      "bandLabel": "层",
+      "bandBadgePrefix": "L",
+      "canvas": {
+        "width": 1420,
+        "height": 778,
+        "minZoom": 0.18,
+        "maxZoom": 2.2,
+        "defaultZoom": 0.82
+      },
+      "generations": [
+        {
+          "index": 0,
+          "label": "地球往事 · 红岸与 ETO",
+          "y": 106,
+          "height": 110
+        },
+        {
+          "index": 1,
+          "label": "面壁与威慑",
+          "y": 278,
+          "height": 110
+        },
+        {
+          "index": 2,
+          "label": "星舰与执剑",
+          "y": 450,
+          "height": 110
+        },
+        {
+          "index": 3,
+          "label": "三体与宇宙",
+          "y": 622,
+          "height": 110
+        }
+      ],
+      "nodes": {
+        "ai_aa": {
+          "x": 732,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "cheng_xin": {
+          "x": 324,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "ding_yi": {
+          "x": 1140,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "evans": {
+          "x": 324,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#ef4444"
+        },
+        "guan_yifan": {
+          "x": 936,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "hines": {
+          "x": 732,
+          "y": 292,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#a855f7"
+        },
+        "luo_ji": {
+          "x": 120,
+          "y": 292,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#a855f7"
+        },
+        "rey_diaz": {
+          "x": 528,
+          "y": 292,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#a855f7"
+        },
+        "shen_yufei": {
+          "x": 732,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#ef4444"
+        },
+        "shi_qiang": {
+          "x": 528,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "singer": {
+          "x": 324,
+          "y": 636,
+          "w": 160,
+          "h": 82,
+          "generation": 3,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "sophon": {
+          "x": 120,
+          "y": 636,
+          "w": 160,
+          "h": 82,
+          "generation": 3,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "thomas_wade": {
+          "x": 528,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "tyler": {
+          "x": 324,
+          "y": 292,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#a855f7"
+        },
+        "wang_miao": {
+          "x": 936,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "ye_wenjie": {
+          "x": 120,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "yun_tianming": {
+          "x": 120,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#10b981"
+        },
+        "zhang_beihai": {
+          "x": 1140,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#10b981"
+        }
+      },
+      "unions": {
+        "u_cheng_xin_ai_aa": {
+          "nodeX": 608,
+          "nodeY": 566,
+          "busY": 566,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "cheng_xin",
+              "pathD": "M 404 546 L 404 566 L 608 566"
+            },
+            {
+              "id": "ai_aa",
+              "pathD": "M 812 546 L 812 566 L 608 566"
+            }
+          ],
+          "busPath": "M 608 566",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 608,
+            "y": 590
+          }
+        },
+        "u_cheng_xin_guan_yifan": {
+          "nodeX": 710,
+          "nodeY": 566,
+          "busY": 566,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "cheng_xin",
+              "pathD": "M 404 546 L 404 566 L 710 566"
+            },
+            {
+              "id": "guan_yifan",
+              "pathD": "M 1016 546 L 1016 566 L 710 566"
+            }
+          ],
+          "busPath": "M 710 566",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 710,
+            "y": 590
+          }
+        },
+        "u_cheng_xin_thomas_wade": {
+          "nodeX": 506,
+          "nodeY": 566,
+          "busY": 566,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "cheng_xin",
+              "pathD": "M 404 546 L 404 566 L 506 566"
+            },
+            {
+              "id": "thomas_wade",
+              "pathD": "M 608 546 L 608 566 L 506 566"
+            }
+          ],
+          "busPath": "M 506 566",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 506,
+            "y": 590
+          }
+        },
+        "u_cheng_xin_yun_tianming": {
+          "nodeX": 302,
+          "nodeY": 566,
+          "busY": 566,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "cheng_xin",
+              "pathD": "M 404 546 L 404 566 L 302 566"
+            },
+            {
+              "id": "yun_tianming",
+              "pathD": "M 200 546 L 200 566 L 302 566"
+            }
+          ],
+          "busPath": "M 302 566",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 302,
+            "y": 590
+          }
+        },
+        "u_ding_yi_zhang_beihai": {
+          "nodeX": 1118,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "ding_yi",
+              "pathD": "M 1220 202 L 1220 247 L 1360 247 L 1360 419 L 1118 419"
+            },
+            {
+              "id": "zhang_beihai",
+              "pathD": "M 1220 464 L 1220 419 L 1118 419"
+            }
+          ],
+          "busPath": "M 1118 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 1118,
+            "y": 393
+          }
+        },
+        "u_guan_yifan_ai_aa": {
+          "nodeX": 914,
+          "nodeY": 566,
+          "busY": 566,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "guan_yifan",
+              "pathD": "M 1016 546 L 1016 566 L 914 566"
+            },
+            {
+              "id": "ai_aa",
+              "pathD": "M 812 546 L 812 566 L 914 566"
+            }
+          ],
+          "busPath": "M 914 566",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 914,
+            "y": 590
+          }
+        },
+        "u_hines_luo_ji": {
+          "nodeX": 506,
+          "nodeY": 394,
+          "busY": 394,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "hines",
+              "pathD": "M 812 374 L 812 394 L 506 394"
+            },
+            {
+              "id": "luo_ji",
+              "pathD": "M 200 374 L 200 394 L 506 394"
+            }
+          ],
+          "busPath": "M 506 394",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 506,
+            "y": 418
+          }
+        },
+        "u_luo_ji_sophon": {
+          "nodeX": 302,
+          "nodeY": 591,
+          "busY": 591,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "luo_ji",
+              "pathD": "M 200 374 L 200 419 L 60 419 L 60 591 L 302 591"
+            },
+            {
+              "id": "sophon",
+              "pathD": "M 200 636 L 200 591 L 302 591"
+            }
+          ],
+          "busPath": "M 302 591",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 381,
+            "y": 591
+          }
+        },
+        "u_rey_diaz_luo_ji": {
+          "nodeX": 404,
+          "nodeY": 394,
+          "busY": 394,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "rey_diaz",
+              "pathD": "M 608 374 L 608 394 L 404 394"
+            },
+            {
+              "id": "luo_ji",
+              "pathD": "M 200 374 L 200 394 L 404 394"
+            }
+          ],
+          "busPath": "M 404 394",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 404,
+            "y": 418
+          }
+        },
+        "u_shi_qiang_luo_ji": {
+          "nodeX": 302,
+          "nodeY": 247,
+          "busY": 247,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "shi_qiang",
+              "pathD": "M 608 202 L 608 247 L 302 247"
+            },
+            {
+              "id": "luo_ji",
+              "pathD": "M 200 292 L 200 247 L 302 247"
+            }
+          ],
+          "busPath": "M 302 247",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 376,
+            "y": 221
+          }
+        },
+        "u_singer_cheng_xin": {
+          "nodeX": 302,
+          "nodeY": 591,
+          "busY": 591,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "singer",
+              "pathD": "M 404 636 L 404 591 L 302 591"
+            },
+            {
+              "id": "cheng_xin",
+              "pathD": "M 404 546 L 404 591 L 302 591"
+            }
+          ],
+          "busPath": "M 302 591",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 223,
+            "y": 565
+          }
+        },
+        "u_sophon_cheng_xin": {
+          "nodeX": 302,
+          "nodeY": 591,
+          "busY": 591,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "sophon",
+              "pathD": "M 200 636 L 200 591 L 302 591"
+            },
+            {
+              "id": "cheng_xin",
+              "pathD": "M 404 546 L 404 591 L 302 591"
+            }
+          ],
+          "busPath": "M 302 591",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 228,
+            "y": 591
+          }
+        },
+        "u_thomas_wade_yun_tianming": {
+          "nodeX": 404,
+          "nodeY": 566,
+          "busY": 566,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "thomas_wade",
+              "pathD": "M 608 546 L 608 566 L 404 566"
+            },
+            {
+              "id": "yun_tianming",
+              "pathD": "M 200 546 L 200 566 L 404 566"
+            }
+          ],
+          "busPath": "M 404 566",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 474,
+            "y": 616
+          }
+        },
+        "u_tyler_luo_ji": {
+          "nodeX": 302,
+          "nodeY": 394,
+          "busY": 394,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "tyler",
+              "pathD": "M 404 374 L 404 394 L 302 394"
+            },
+            {
+              "id": "luo_ji",
+              "pathD": "M 200 374 L 200 394 L 302 394"
+            }
+          ],
+          "busPath": "M 302 394",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 302,
+            "y": 418
+          }
+        },
+        "u_wang_miao_ding_yi": {
+          "nodeX": 1118,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "wang_miao",
+              "pathD": "M 1016 202 L 1016 222 L 1118 222"
+            },
+            {
+              "id": "ding_yi",
+              "pathD": "M 1220 202 L 1220 222 L 1118 222"
+            }
+          ],
+          "busPath": "M 1118 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 1118,
+            "y": 246
+          }
+        },
+        "u_wang_miao_shen_yufei": {
+          "nodeX": 914,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "wang_miao",
+              "pathD": "M 1016 202 L 1016 222 L 914 222"
+            },
+            {
+              "id": "shen_yufei",
+              "pathD": "M 812 202 L 812 222 L 914 222"
+            }
+          ],
+          "busPath": "M 914 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 914,
+            "y": 246
+          }
+        },
+        "u_wang_miao_shi_qiang": {
+          "nodeX": 812,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "wang_miao",
+              "pathD": "M 1016 202 L 1016 222 L 812 222"
+            },
+            {
+              "id": "shi_qiang",
+              "pathD": "M 608 202 L 608 222 L 812 222"
+            }
+          ],
+          "busPath": "M 812 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 812,
+            "y": 246
+          }
+        },
+        "u_wang_miao_ye_wenjie": {
+          "nodeX": 608,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "wang_miao",
+              "pathD": "M 1016 202 L 1016 222 L 608 222"
+            },
+            {
+              "id": "ye_wenjie",
+              "pathD": "M 200 202 L 200 222 L 608 222"
+            }
+          ],
+          "busPath": "M 608 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 608,
+            "y": 246
+          }
+        },
+        "u_ye_wenjie_evans": {
+          "nodeX": 302,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "ye_wenjie",
+              "pathD": "M 200 202 L 200 222 L 302 222"
+            },
+            {
+              "id": "evans",
+              "pathD": "M 404 202 L 404 222 L 302 222"
+            }
+          ],
+          "busPath": "M 302 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 381,
+            "y": 272
+          }
+        },
+        "u_ye_wenjie_luo_ji": {
+          "nodeX": 302,
+          "nodeY": 247,
+          "busY": 247,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "ye_wenjie",
+              "pathD": "M 200 202 L 200 247 L 302 247"
+            },
+            {
+              "id": "luo_ji",
+              "pathD": "M 200 292 L 200 247 L 302 247"
+            }
+          ],
+          "busPath": "M 302 247",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 386,
+            "y": 247
+          }
+        },
+        "u_ye_wenjie_sophon": {
+          "nodeX": 302,
+          "nodeY": 591,
+          "busY": 591,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "ye_wenjie",
+              "pathD": "M 200 202 L 200 247 L 60 247 L 60 591 L 302 591"
+            },
+            {
+              "id": "sophon",
+              "pathD": "M 200 636 L 200 591 L 302 591"
+            }
+          ],
+          "busPath": "M 302 591",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 302,
+            "y": 617
+          }
+        }
+      },
+      "metanarrativeEdges": {},
+      "twinLinks": {},
+      "jumps": [],
+      "stats": {
+        "cardOverlaps": 0,
+        "busOverlaps": 0,
+        "unresolvedLeafDrift": 0,
+        "crossGenerationRoutes": 7,
+        "crossings": 0,
+        "leafAnchored": 18
+      }
+    }
+  },
+  "genealogyWorkbench": "three_body_genealogy.html"
+}
+
+  </script>
+
+  <script id="background-presets" type="application/json">
+
+{
+  "default": "cosmic",
+  "presets": {
+    "cosmic": {
+      "id": 1,
+      "label": "深空冷峻",
+      "description": "冷黑深空、冰蓝流体星云与升腾量子星尘",
+      "cBase": [
+        0.01,
+        0.013,
+        0.02
+      ],
+      "cMid": [
+        0.03,
+        0.06,
+        0.14
+      ],
+      "cHigh": [
+        0.12,
+        0.22,
+        0.38
+      ],
+      "cHaze": [
+        0.02,
+        0.05,
+        0.09
+      ],
+      "particle": "stardust",
+      "particleSpeed": [
+        0.35,
+        1.1
+      ]
+    },
+    "noir": {
+      "id": 2,
+      "label": "工业碎雪",
+      "description": "钢青暮色、铁轨暗金余辉与升腾碎雪烟尘",
+      "cBase": [
+        0.01,
+        0.012,
+        0.016
+      ],
+      "cMid": [
+        0.03,
+        0.06,
+        0.1
+      ],
+      "cHigh": [
+        0.18,
+        0.11,
+        0.04
+      ],
+      "cHaze": [
+        0.02,
+        0.03,
+        0.05
+      ],
+      "particle": "snow",
+      "particleSpeed": [
+        0.45,
+        1.35
+      ]
+    },
+    "redemption": {
+      "id": 3,
+      "label": "破晓雨汽",
+      "description": "风暴暗蓝、破晓蔚蓝与逆流升腾雨汽",
+      "cBase": [
+        0.01,
+        0.011,
+        0.016
+      ],
+      "cMid": [
+        0.03,
+        0.04,
+        0.11
+      ],
+      "cHigh": [
+        0.12,
+        0.18,
+        0.35
+      ],
+      "cHaze": [
+        0.04,
+        0.03,
+        0.08
+      ],
+      "particle": "vapor",
+      "particleSpeed": [
+        0.3,
+        1.05
+      ]
+    },
+    "legend": {
+      "id": 4,
+      "label": "残阳烽烟",
+      "description": "深赤残阳、青铜熔金与盘旋升空古战尘埃",
+      "cBase": [
+        0.012,
+        0.008,
+        0.01
+      ],
+      "cMid": [
+        0.12,
+        0.03,
+        0.04
+      ],
+      "cHigh": [
+        0.28,
+        0.14,
+        0.04
+      ],
+      "cHaze": [
+        0.04,
+        0.02,
+        0.03
+      ],
+      "particle": "bronze",
+      "particleSpeed": [
+        0.4,
+        1.3
+      ]
+    }
+  }
 }
 
   </script>
@@ -3429,6 +4666,8 @@
       'dove': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 5c-2 0-3.5 1-4.5 2.5C14 10 11 11 8 11c-2 0-3.5-.6-5-1.5 1 3 3.5 5 7 5.5l-2 4"/><path d="M8 11c0-4 3-7 7-7 2 0 3.5 1 5 1-1 1.5-1 3 0 4-1.5 4-5 6-9 6"/></svg>`,
       'leaf': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M20 4C10 4 4 8 4 15c0 3 2 5 5 5 7 0 11-6 11-16Z"/><path d="M4 20c3-5 7-8 12-11"/></svg>`,
       'pickaxe': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="M4 20 14 10"/><path d="M13 4c5 0 8 2 9 5-4-2-7-2-11-1-3 1-5 1-7 0 2-2 5-3 9-4Z"/></svg>`,
+      'key': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="7.5" cy="15.5" r="3.5"/><path d="m10 13 8-8"/><path d="m15 8 3 3"/><path d="m17 6 2 2"/></svg>`,
+      'gem': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><path d="m6 3-3 6 9 12 9-12-3-6H6Z"/><path d="M3 9h18"/><path d="m9 3 3 6 3-6"/><path d="m12 9 3 12"/><path d="m12 9-3 12"/></svg>`,
       'lock': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>`,
       'parent': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="9" cy="6" r="3"/><circle cx="17" cy="8" r="2"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="m16 14 4-3 2 3"/></svg>`,
       'partner': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M14 19a5 5 0 0 1 5-5h1a5 5 0 0 1 2 5v2"/><path d="m10 14 2-2 2 2"/></svg>`,
@@ -3521,38 +4760,42 @@
       `;
     }
 
-    function parseTotemOrSymbol(rawStr) {
-      if (!rawStr) return { key: 'info', text: '' };
+    function parseTotemOrSymbol(rawStr, explicitIcon = '') {
+      if (!rawStr && !explicitIcon) return { key: 'info', text: '' };
+      if (explicitIcon && SVG_ICONS[explicitIcon]) {
+        return { key: explicitIcon, text: String(rawStr || '').trim() };
+      }
       let key = 'info';
-      if (rawStr.includes('冰块') || rawStr.includes('冰')) key = 'ice';
-      else if (rawStr.includes('金鱼') || rawStr.includes('鱼')) key = 'fish';
-      else if (rawStr.includes('蝴蝶')) key = 'butterfly';
-      else if (rawStr.includes('羊皮卷') || rawStr.includes('信') || rawStr.includes('书') || rawStr.includes('卷')) key = 'scroll';
-      else if (rawStr.includes('暴雨') || rawStr.includes('雨')) key = 'rain';
-      else if (rawStr.includes('风暴') || rawStr.includes('飓风')) key = 'storm';
-      else if (rawStr.includes('火车') || rawStr.includes('列车')) key = 'train';
-      else if (rawStr.includes('树') || rawStr.includes('林')) key = 'tree-chestnut';
-      else if (rawStr.includes('剑') || rawStr.includes('刀') || rawStr.includes('决斗')) key = 'sword';
-      else if (rawStr.includes('火') || rawStr.includes('炎') || rawStr.includes('枪')) key = 'flame';
-      else if (rawStr.includes('王') || rawStr.includes('皇') || rawStr.includes('冠')) key = 'crown';
-      else if (rawStr.includes('血') || rawStr.includes('亡魂') || rawStr.includes('鬼魂') || rawStr.includes('死')) key = 'blood';
-      else if (rawStr.includes('防护') || rawStr.includes('盾')) key = 'shield';
-      else if (rawStr.includes('观察') || rawStr.includes('凝视')) key = 'eye';
-      else if (rawStr.includes('远征') || rawStr.includes('宇宙') || rawStr.includes('星空')) key = 'galaxy';
-      else if (rawStr.includes('飞升') || rawStr.includes('飞船') || rawStr.includes('火箭')) key = 'rocket';
-      else if (rawStr.includes('希望') || rawStr.includes('鸽')) key = 'dove';
-      else if (rawStr.includes('落叶') || rawStr.includes('秋天')) key = 'leaf';
-      else if (rawStr.includes('挖掘') || rawStr.includes('矿') || rawStr.includes('镐')) key = 'pickaxe';
-      else if (rawStr.includes('星') || rawStr.includes('光') || rawStr.includes('眼')) key = 'sparkles';
-      else if (rawStr.includes('十字') || rawStr.includes('圣')) key = 'cross';
-      else if (rawStr.includes('时间') || rawStr.includes('表') || rawStr.includes('钟')) key = 'clock';
+      const text = String(rawStr || '');
+      if (text.includes('冰块') || text.includes('冰晶') || text.includes('寒冰')) key = 'ice';
+      else if (text.includes('金鱼')) key = 'fish';
+      else if (text.includes('蝴蝶')) key = 'butterfly';
+      else if (text.includes('羊皮卷') || text.includes('卷轴') || text.includes('手稿') || text.includes('密信')) key = 'scroll';
+      else if (text.includes('暴雨') || text.includes('雨幕') || text.includes('冷雨')) key = 'rain';
+      else if (text.includes('风暴') || text.includes('飓风')) key = 'storm';
+      else if (text.includes('火车') || text.includes('列车')) key = 'train';
+      else if (text.includes('古树') || text.includes('栗树') || text.includes('家族树') || text.includes('密林')) key = 'tree-chestnut';
+      else if (text.includes('长剑') || text.includes('铁剑') || text.includes('佩剑') || text.includes('决斗')) key = 'sword';
+      else if (text.includes('火焰') || text.includes('烈火') || text.includes('枪火')) key = 'flame';
+      else if (text.includes('王冠') || text.includes('皇冠')) key = 'crown';
+      else if (text.includes('血迹') || text.includes('亡魂') || text.includes('鬼魂')) key = 'blood';
+      else if (text.includes('盾牌') || text.includes('护盾')) key = 'shield';
+      else if (text.includes('凝视') || text.includes('注视')) key = 'eye';
+      else if (text.includes('宇宙') || text.includes('星空') || text.includes('星图')) key = 'galaxy';
+      else if (text.includes('飞船') || text.includes('火箭') || text.includes('升空')) key = 'rocket';
+      else if (text.includes('白鸽') || text.includes('和平鸽')) key = 'dove';
+      else if (text.includes('落叶') || text.includes('秋天') || text.includes('秋叶')) key = 'leaf';
+      else if (text.includes('矿镐') || text.includes('鹤嘴锄') || text.includes('挖掘')) key = 'pickaxe';
+      else if (text.includes('星光') || text.includes('闪光') || text.includes('星屑')) key = 'sparkles';
+      else if (text.includes('十字架') || text.includes('圣物')) key = 'cross';
+      else if (text.includes('时钟') || text.includes('怀表') || text.includes('沙漏')) key = 'clock';
 
-      const cleanText = rawStr.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]|\uFE0F/g, '').trim();
+      const cleanText = text.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27BF]|[\uE000-\uF8FF]|\uFE0F/g, '').trim();
       return { key, text: cleanText };
     }
 
-    function renderTotemBadge(rawStr, badgeClass = 'bg-amber-500/10 text-amber-300 border-amber-500/30') {
-      const { key, text } = parseTotemOrSymbol(rawStr);
+    function renderTotemBadge(rawStr, badgeClass = 'bg-amber-500/10 text-amber-300 border-amber-500/30', explicitIcon = '') {
+      const { key, text } = parseTotemOrSymbol(rawStr, explicitIcon);
       return `
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-serif font-medium border ${badgeClass} shadow-sm">
           ${getIcon(key, 'w-3.5 h-3.5')}
@@ -3599,6 +4842,62 @@
       };
     }
 
+    // Route the relationship-genealogy dock entry to the sibling workbench when present.
+    (function bindGenealogyEntry() {
+      const button = document.getElementById('btn-genealogy');
+      if (!button) return;
+      const genealogy = STORY_DATA.genealogy || {};
+      const labels = genealogy.uiLabels || {};
+      const mode = genealogy.mode === 'network' ? 'network' : 'kinship';
+      const navLabel = labels.navLabel || (mode === 'network' ? '关系图谱' : '关系谱系');
+      const entryTitle = labels.entryTitle || (mode === 'network' ? '打开人物关系图谱' : '打开人物谱系工作台');
+      const labelEl = button.querySelector('.font-serif');
+      if (labelEl) labelEl.textContent = navLabel;
+      button.title = entryTitle;
+      button.setAttribute('aria-label', entryTitle);
+      const modalTitle = document.getElementById('tree-modal-title');
+      if (modalTitle) {
+        modalTitle.textContent = labels.fallbackModalTitle || '人物关系图谱 · 全景矩阵';
+      }
+
+      const target = String(STORY_DATA.genealogyWorkbench || '');
+      if (!target || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(target)) return;
+      button.removeAttribute('onclick');
+      button.dataset.genealogyWorkbench = target;
+      button.addEventListener('click', () => {
+        window.location.assign(target);
+      });
+    })();
+
+    // ============================================================================
+    // BACKGROUND PRESET REGISTRY (BOUND AT BUILD TIME)
+    // ============================================================================
+    function readBackgroundRegistry() {
+      const el = document.getElementById('background-presets');
+      if (!el) return null;
+      const raw = el.textContent.trim();
+      if (!raw || raw.includes('__BACKGROUND_PRESETS_PLACEHOLDER__')) return null;
+      try {
+        return JSON.parse(raw);
+      } catch (e) {
+        console.error("Failed to parse background presets", e);
+        return null;
+      }
+    }
+
+    const BACKGROUND_REGISTRY = readBackgroundRegistry();
+    const BACKGROUND_PRESETS = (BACKGROUND_REGISTRY && BACKGROUND_REGISTRY.presets) || {};
+    const DEFAULT_BACKGROUND_PRESET = (BACKGROUND_REGISTRY && BACKGROUND_REGISTRY.default) || 'cosmic';
+
+    function getActiveBackgroundPreset() {
+      const declared = STORY_DATA.background && STORY_DATA.background.preset;
+      const presetKey = declared && BACKGROUND_PRESETS[declared] ? declared : DEFAULT_BACKGROUND_PRESET;
+      return {
+        key: presetKey,
+        ...(BACKGROUND_PRESETS[presetKey] || {})
+      };
+    }
+
     // ============================================================================
     // DYNAMIC RESPONSIVE TRACK & STAGE LAYOUT ENGINE (1080p, 2K/2560p, Ultrawide)
     // ============================================================================
@@ -3621,12 +4920,11 @@
       const totalTracksSpan = Math.max(0, (N - 1) * trackGap);
       const center = Math.round(stageWidth / 2);
       let startTrackX = Math.round(center - totalTracksSpan / 2);
-      // Ensure Track 0 never starts before 480px, guaranteeing ample space after [交汇点] (~365px)
-      startTrackX = Math.max(480, startTrackX);
+      // Shifted Track 0 & Time Ruler to the right to grant generous breathing space for title & filters
+      startTrackX = Math.max(640, startTrackX);
 
       // Position Time Ruler in the golden pocket between Left Rail (ends at 192px) and Track 0
-      // Left Rail ends at 192px. Ruler width is 160px. Leaves at least 58px on left, 70px on right.
-      const rulerLeft = Math.max(250, Math.min(300, Math.round((192 + startTrackX - 160) / 2)));
+      const rulerLeft = Math.max(380, Math.min(420, Math.round((192 + startTrackX - 160) / 2)));
 
       return { stageWidth, trackGap, center, startTrackX, rulerLeft };
     }
@@ -3688,6 +4986,8 @@
       pinnedNodeId: null,
       hoveredNodeId: null,
       currentEraId: 1,
+      canvasScope: 'all',
+      focusedEra: null,
       // SOP V3.1 State Extensions
       companionOpen: false,
       companionLOD: 3,       // 1 = Macro, 2 = Volume, 3 = Chapter
@@ -4376,8 +5676,8 @@
                 ${(poetics.symbolicNetwork || []).map(sym => `
                   <div class="p-3 rounded-lg bg-black/40 border border-white/5 space-y-1">
                     <div class="flex items-center gap-1.5 font-serif font-bold text-xs text-gold">
-                      ${getIcon(parseTotemOrSymbol(sym.totem).key, 'w-3.5 h-3.5')}
-                      <span>${parseTotemOrSymbol(sym.totem).text || '象征信物'}</span>
+                      ${getIcon(parseTotemOrSymbol(sym.totem, sym.totemIcon).key, 'w-3.5 h-3.5')}
+                      <span>${parseTotemOrSymbol(sym.totem, sym.totemIcon).text || '象征信物'}</span>
                     </div>
                     <div class="text-[11px] text-slate-300"><strong>表层指代：</strong>${sym.literalMeaning}</div>
                     <div class="text-[11px] text-amber-200/90"><strong>深层隐喻：</strong>${sym.symbolicMeaning}</div>
@@ -4722,6 +6022,7 @@
         el.classList.toggle('spoiler-masked', isMasked);
       });
 
+      initHomonymEntry();
       if (state.companionOpen) {
         renderChapterCompanion();
       }
@@ -4764,6 +6065,14 @@
       }));
     }
 
+    function getCanvasNodes() {
+      const allNodes = getSortedNodes();
+      if (state.canvasScope !== 'era' || state.focusedEra === null) return allNodes;
+      return allNodes
+        .filter(node => node.eraIndex === state.focusedEra - 1)
+        .map((node, index) => ({ ...node, row: index }));
+    }
+
     function getNormalizedEras(sortedNodes) {
       if (!STORY_DATA.eras || STORY_DATA.eras.length === 0) {
         return [{
@@ -4798,6 +6107,20 @@
           color: era.color || 'border-amber-500/40 text-amber-300 bg-amber-500/5'
         };
       });
+    }
+
+    function getCanvasEras(sortedNodes) {
+      const allEras = getNormalizedEras(getSortedNodes());
+      if (state.canvasScope !== 'era' || state.focusedEra === null) {
+        return getNormalizedEras(sortedNodes);
+      }
+      const focused = allEras.find(era => era.id === state.focusedEra);
+      if (!focused) return getNormalizedEras(sortedNodes);
+      return [{
+        ...focused,
+        startRow: 0,
+        endRow: Math.max(0, sortedNodes.length - 1)
+      }];
     }
 
     function getRowY(row) {
@@ -5107,7 +6430,7 @@
         const pillLeftOffset = placeLeft ? -(cardWidth + rayWidth) : rayWidth;
         const rayLeft = placeLeft ? -rayWidth : 0;
 
-        const { key: totemKey, text: totemCleanText } = parseTotemOrSymbol(node.totem);
+        const { key: totemKey, text: totemCleanText } = parseTotemOrSymbol(node.totem, node.totemIcon);
         const chapters = getNormalizedChapters();
         const chapObj = chapters.find(c => c.id === node.chapterId || (c.nodeIds || []).includes(node.id));
         const chapIdx = chapObj ? chapObj.chapterIndex : (node.chapterIndex || (node.eraIndex + 1));
@@ -5183,7 +6506,7 @@
       ruler.style.width = "160px";
 
       const z = state.zoomLevel;
-      const eras = getNormalizedEras(sortedNodes);
+      const eras = getCanvasEras(sortedNodes);
       const erasHtml = eras.map(era => {
         const top = (getRowY(era.startRow) - 50) * z;
         const height = Math.max(80, ((era.endRow - era.startRow + 1) * ROW_GAP) * z);
@@ -5219,7 +6542,7 @@
     // ============================================================================
     // 6. VISUAL STATE & INTERACTIVITY UPDATES
     // ============================================================================
-    function updateActiveVisuals(sortedNodes = getSortedNodes()) {
+    function updateActiveVisuals(sortedNodes = getCanvasNodes()) {
       const { activeTrackFilter, onlyConvergence, activeCharTrajectory } = state;
 
       ['all', ...TRACKS.map(t => t.id)].forEach(id => {
@@ -5280,7 +6603,7 @@
       renderCharacterTrajectoryPath(sortedNodes);
     }
 
-    function renderCharacterTrajectoryPath(sortedNodes = getSortedNodes()) {
+    function renderCharacterTrajectoryPath(sortedNodes = getCanvasNodes()) {
       const trajGroup = document.getElementById('svg-char-trajectory');
       const banner = document.getElementById('trajectory-banner');
       if (!trajGroup) return;
@@ -5379,7 +6702,7 @@
       hideNodePopover();
 
       // Locate chapter and jump to chapter companion card
-      const sortedNodes = getSortedNodes();
+      const sortedNodes = getCanvasNodes();
       const node = sortedNodes.find(n => n.id === nodeId);
       if (!node) return;
 
@@ -5411,9 +6734,6 @@
       const node = sortedNodes.find(n => n.id === nodeId);
       if (!popover || !node) return;
 
-      const host = TRACKS.find(t => t.id === node.hostTrack) || TRACKS[0];
-      const { key: totemKey, text: totemCleanText } = parseTotemOrSymbol(node.totem);
-
       let targetChapId = node.chapterId;
       if (!targetChapId) {
         const chapters = getNormalizedChapters();
@@ -5421,14 +6741,21 @@
         if (found) targetChapId = found.id;
       }
 
-      document.getElementById('pop-chapter').innerText = node.chapCode || node.chapter || `Node #${node.id}`;
+      const chaptersList = getNormalizedChapters();
+      const nodeChapObj = chaptersList.find(c => c.id === targetChapId || (c.nodeIds || []).includes(node.id));
+      const nodeChapIdx = nodeChapObj ? nodeChapObj.chapterIndex : (node.chapterIndex || (node.eraIndex + 1));
+      const isThisNodeMasked = state.spoilerChapter !== null && nodeChapIdx > state.spoilerChapter;
+
+      document.getElementById('pop-chapter').innerText = isThisNodeMasked
+        ? '后续章节'
+        : (node.chapCode || node.chapter || `Node #${node.id}`);
       const chapJumpContainer = document.getElementById('pop-chapter-jump-container');
       const popChapterEl = document.getElementById('pop-chapter');
       if (popChapterEl) {
-        popChapterEl.dataset.chapterId = targetChapId || '';
+        popChapterEl.dataset.chapterId = isThisNodeMasked ? '' : (targetChapId || '');
       }
       if (chapJumpContainer) {
-        chapJumpContainer.style.display = 'block';
+        chapJumpContainer.style.display = isThisNodeMasked ? 'none' : 'block';
         const label = document.getElementById('pop-jump-chapter-label');
         if (label) {
           label.innerText = targetChapId ? `查看所属章节散文伴读 (${targetChapId})` : '打开章节流光伴读';
@@ -5436,7 +6763,7 @@
       }
       
       const tracksContainer = document.getElementById('pop-tracks');
-      tracksContainer.innerHTML = (node.tracks || [node.hostTrack]).map(tid => {
+      tracksContainer.innerHTML = isThisNodeMasked ? '' : (node.tracks || [node.hostTrack]).map(tid => {
         const t = TRACKS.find(tr => tr.id === tid);
         if (!t) return '';
         return `<span class="px-1.5 py-0.5 rounded text-[10px] font-serif border ${t.badgeClass}">${t.name}</span>`;
@@ -5451,30 +6778,24 @@
         backdrop?.classList.add('hidden');
       }
 
-      document.getElementById('pop-title').innerText = node.title;
-      document.getElementById('pop-totem').innerHTML = renderTotemBadge(node.totem);
+      document.getElementById('pop-title').innerText = isThisNodeMasked ? '后续剧情尚未解锁' : node.title;
+      document.getElementById('pop-totem').innerHTML = isThisNodeMasked ? '' : renderTotemBadge(node.totem, undefined, node.totemIcon);
       
       const chargeEl = document.getElementById('pop-charge');
-      if (chargeEl && node.valueCharge) {
+      if (chargeEl && node.valueCharge && !isThisNodeMasked) {
         chargeEl.innerText = node.valueCharge;
         chargeEl.classList.remove('hidden');
       } else if (chargeEl) {
         chargeEl.classList.add('hidden');
       }
 
-      const chaptersList = getNormalizedChapters();
-      const nodeChapObj = chaptersList.find(c => c.id === targetChapId || (c.nodeIds || []).includes(node.id));
-      const nodeChapIdx = nodeChapObj ? nodeChapObj.chapterIndex : (node.chapterIndex || (node.eraIndex + 1));
-      const isThisNodeMasked = state.spoilerChapter !== null && nodeChapIdx > state.spoilerChapter;
-
       const sumEl = document.getElementById('pop-summary');
       if (sumEl) {
         if (isThisNodeMasked) {
           sumEl.innerHTML = `
             <div class="p-2 mb-2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-200 text-[11px] font-mono flex items-center gap-1.5">
-              <span class="flex items-center gap-1">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中 (第 ${state.spoilerChapter} 章后节点)</span>
+              <span class="flex items-center gap-1">${getIcon('shield', 'w-3.5 h-3.5')} 当前阅读进度为第 ${state.spoilerChapter} 章，此节点尚未解锁</span>
             </div>
-            <div class="text-slate-300">${node.summary}</div>
           `;
         } else {
           sumEl.innerText = node.summary;
@@ -5483,7 +6804,7 @@
       
       const quoteContainer = document.getElementById('pop-quote-container');
       const quoteEl = document.getElementById('pop-quote');
-      if (node.quote && node.quote.trim()) {
+      if (!isThisNodeMasked && node.quote && node.quote.trim()) {
         quoteEl.innerText = `“${node.quote}”`;
         quoteContainer?.classList.remove('hidden');
       } else {
@@ -5491,7 +6812,7 @@
       }
 
       const charsContainer = document.getElementById('pop-characters');
-      charsContainer.innerHTML = (node.characters || []).map(cid => {
+      charsContainer.innerHTML = isThisNodeMasked ? '' : (node.characters || []).map(cid => {
         const c = CHARACTERS[cid];
         const name = c ? c.name : cid;
         return `
@@ -5600,7 +6921,7 @@
 
       list.innerHTML = chars.map(c => {
         const symbolStr = c.symbol || c.totem || '';
-        const { key: symbolKey, text: symbolText } = parseTotemOrSymbol(symbolStr);
+        const { key: symbolKey, text: symbolText } = parseTotemOrSymbol(symbolStr, c.totemIcon);
         return `
           <div onclick="openCharacterModal('${c.id}')"
                class="p-3.5 rounded-xl obsidian-glass hover:border-gold/50 cursor-pointer transition">
@@ -5631,7 +6952,7 @@
       document.getElementById('modal-char-lifespan').innerText = c.lifespan || c.arc || '';
       document.getElementById('modal-char-name').innerText = c.name;
       document.getElementById('modal-char-spanish').innerText = c.spanish || c.en || '';
-      document.getElementById('modal-char-symbol').innerHTML = renderTotemBadge(c.symbol || c.totem || '');
+      document.getElementById('modal-char-symbol').innerHTML = renderTotemBadge(c.symbol || c.totem || '', undefined, c.totemIcon);
       
       const quoteBox = document.getElementById('modal-quote-box');
       const quoteEl = document.getElementById('modal-char-quote');
@@ -5678,28 +6999,46 @@
     }
 
     // ============================================================================
-    // 9. HOMONYM & THEMATIC ANALYSIS MODAL
+    // 9. HOMONYM DISAMBIGUATION MODAL
     // ============================================================================
+    function getHomonymGroups() {
+      const groups = STORY_DATA.genealogy && STORY_DATA.genealogy.disambiguationHub;
+      if (!Array.isArray(groups)) return [];
+      return groups.filter(group => group && group.groupName && Array.isArray(group.members) && group.members.length >= 2);
+    }
+
+    function initHomonymEntry() {
+      const button = document.getElementById('btn-homonym');
+      if (!button) return;
+      const canReveal = state.spoilerChapter === null && getHomonymGroups().length > 0;
+      button.classList.toggle('hidden', !canReveal);
+    }
+
     function openHomonymModal() {
       const modal = document.getElementById('homonym-modal');
-      const chars = Object.values(CHARACTERS);
+      const groupsEl = document.getElementById('homonym-groups');
+      const groups = getHomonymGroups();
+      if (!modal || !groupsEl || groups.length === 0) return;
 
-      // Distribute characters or thematic groups into 3 columns
-      const col1 = chars.slice(0, Math.ceil(chars.length / 3));
-      const col2 = chars.slice(Math.ceil(chars.length / 3), Math.ceil((chars.length * 2) / 3));
-      const col3 = chars.slice(Math.ceil((chars.length * 2) / 3));
-
-      const renderItems = (items) => items.map(item => `
-        <div onclick="openCharacterModal('${item.id}')" class="p-3 rounded-xl obsidian-glass border border-white/5 hover:border-gold/40 cursor-pointer transition">
-          <div class="text-[10px] font-mono text-gold mb-1">${item.faction || item.genLabel || '核心角色'}</div>
-          <div class="font-serif font-black text-xs text-parchment mb-1">${item.name}</div>
-          <p class="text-[11px] text-slate-400 font-sans leading-relaxed line-clamp-2">${item.lifespan || item.arc || item.bio || ''}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('homonym-aurelianos').innerHTML = renderItems(col1);
-      document.getElementById('homonym-arcadios').innerHTML = renderItems(col2);
-      document.getElementById('homonym-women').innerHTML = renderItems(col3);
+      groupsEl.innerHTML = groups.map(group => {
+        const members = group.members.map(member => {
+          const character = CHARACTERS[member.id] || {};
+          const detail = member.summary || character.arc || character.bio || '';
+          return `
+            <div onclick="openCharacterModal('${member.id}')" class="p-3 rounded-xl obsidian-glass border border-white/5 hover:border-gold/40 cursor-pointer transition">
+              <div class="text-[10px] font-mono text-gold mb-1">${member.label || character.faction || '人物'}</div>
+              <div class="font-serif font-black text-sm text-parchment mb-1">${character.name || member.id}</div>
+              <p class="text-[11px] text-slate-400 font-sans leading-relaxed line-clamp-2">${detail}</p>
+            </div>
+          `;
+        }).join('');
+        return `
+          <section>
+            <h4 class="font-serif font-bold text-sm text-purple-300 mb-3">${group.groupName}</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">${members}</div>
+          </section>
+        `;
+      }).join('');
 
       modal.classList.remove('hidden');
     }
@@ -5816,69 +7155,286 @@
     }
 
     // ============================================================================
-    // 11. STATIC AMBIENT PARTICLES (FIXED CANVAS LOOP)
+    // 11. PRESET-DRIVEN ATMOSPHERE (GPU FLUID + ASCENDING PARTICLES)
     // ============================================================================
     function initSceneryEffects() {
-      const canvas = document.getElementById('stardust-canvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w = canvas.width = window.innerWidth;
-      let h = canvas.height = window.innerHeight;
+      const shaderCanvas = document.getElementById('epic-shader-canvas');
+      const particleCanvas = document.getElementById('stardust-canvas');
+      if (!particleCanvas) return;
 
-      window.addEventListener('resize', () => {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
+      const preset = getActiveBackgroundPreset();
+      if (!Array.isArray(preset.cBase)) return;
+
+      const pCtx = particleCanvas.getContext('2d');
+      const gl = shaderCanvas ? shaderCanvas.getContext('webgl') : null;
+      let w = window.innerWidth;
+      let h = window.innerHeight;
+
+      function rgb01ToCss(color, alpha = 1) {
+        const [r, g, b] = color.map(v => Math.round(Math.max(0, Math.min(1, v)) * 255));
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      document.body.dataset.backgroundPreset = preset.key;
+      document.body.style.backgroundColor = rgb01ToCss(preset.cBase);
+      document.body.style.backgroundImage =
+        `radial-gradient(circle at 50% 8%, ${rgb01ToCss(preset.cHigh, 0.16)} 0%, transparent 58%),` +
+        `radial-gradient(circle at 82% 75%, ${rgb01ToCss(preset.cMid, 0.12)} 0%, transparent 52%)`;
+
+      function resizeCanvases() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        particleCanvas.width = w;
+        particleCanvas.height = h;
+        if (shaderCanvas) {
+          shaderCanvas.width = w;
+          shaderCanvas.height = h;
+          if (gl) gl.viewport(0, 0, w, h);
+        }
+      }
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+
+      let mouseX = w * 0.5, mouseY = h * 0.5;
+      let targetMouseX = w * 0.5, targetMouseY = h * 0.5;
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = e.clientX;
+        targetMouseY = e.clientY;
       });
 
+      let program = null, posBuffer = null;
+      if (gl) {
+        const vertexShader = gl.createShader(gl.VERTEX_SHADER);
+        gl.shaderSource(vertexShader, `
+          attribute vec2 a_pos;
+          void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+        `);
+        gl.compileShader(vertexShader);
+
+        const fragmentShader = gl.createShader(gl.FRAGMENT_SHADER);
+        gl.shaderSource(fragmentShader, `
+          precision highp float;
+          uniform vec2 u_res;
+          uniform vec2 u_mouse;
+          uniform float u_time;
+          uniform vec3 u_c_base;
+          uniform vec3 u_c_mid;
+          uniform vec3 u_c_high;
+          uniform vec3 u_c_haze;
+
+          float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+              f.y
+            );
+          }
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float a = 0.5;
+            for (int i = 0; i < 4; i++) {
+              v += a * noise(p);
+              p *= 2.04;
+              a *= 0.5;
+            }
+            return v;
+          }
+
+          void main() {
+            vec2 st = gl_FragCoord.xy / u_res.xy;
+            st.x *= u_res.x / u_res.y;
+
+            vec2 m = u_mouse;
+            m.x *= u_res.x / u_res.y;
+            float mouseAttract = smoothstep(0.55, 0.0, length(st - m));
+
+            vec2 q = vec2(fbm(st + 0.04 * u_time), fbm(st + vec2(1.0)));
+            vec2 r = vec2(
+              fbm(st + q + vec2(1.7, 9.2) + 0.06 * u_time + mouseAttract * 0.12),
+              fbm(st + q + vec2(8.3, 2.8) + 0.04 * u_time)
+            );
+            float f = fbm(st + r);
+            float f2 = f * f;
+
+            vec3 col = u_c_base;
+            col += u_c_mid * clamp(f2 * 1.35, 0.0, 1.0);
+            col += u_c_high * clamp(length(q) * 0.75, 0.0, 1.0) * (r.x * r.x) * 1.2;
+            col += u_c_haze * clamp(r.y * 0.8, 0.0, 1.0) * 0.35;
+            col = pow(col, vec3(1.15));
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `);
+        gl.compileShader(fragmentShader);
+
+        if (gl.getShaderParameter(fragmentShader, gl.COMPILE_STATUS)) {
+          program = gl.createProgram();
+          gl.attachShader(program, vertexShader);
+          gl.attachShader(program, fragmentShader);
+          gl.linkProgram(program);
+          if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            console.error("Background shader link failed", gl.getProgramInfoLog(program));
+            program = null;
+          }
+        } else {
+          console.error("Background shader compile failed", gl.getShaderInfoLog(fragmentShader));
+        }
+
+        posBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+          -1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1
+        ]), gl.STATIC_DRAW);
+      }
+
       const particles = [];
-      for (let i = 0; i < 40; i++) {
+      const particleCount = 150;
+      const [minSpeed, maxSpeed] = preset.particleSpeed || [0.35, 1.2];
+      for (let i = 0; i < particleCount; i++) {
         particles.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          radius: Math.random() * 1.5 + 0.6,
-          isButterfly: i % 4 === 0,
-          speedY: -(Math.random() * 0.35 + 0.1),
-          speedX: (Math.random() - 0.5) * 0.3,
-          opacity: Math.random() * 0.5 + 0.2,
-          pulse: Math.random() * Math.PI * 2
+          speedY: -(Math.random() * (maxSpeed - minSpeed) + minSpeed),
+          speedX: (Math.random() - 0.5) * 0.35,
+          size: Math.random() * 3.2 + 1.2,
+          alpha: Math.random() * 0.8 + 0.2,
+          rotation: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.04,
+          oscillationFreq: Math.random() * 0.02 + 0.01,
+          life: Math.random(),
+          maxLife: Math.random() * 0.006 + 0.0025,
+          isPetal: i % 3 === 0
         });
       }
 
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
+      let currBase = [...preset.cBase];
+      let currMid = [...preset.cMid];
+      let currHigh = [...preset.cHigh];
+      let currHaze = [...preset.cHaze];
+      const startTime = performance.now();
 
-        particles.forEach(p => {
-          p.y += p.speedY;
-          p.x += p.speedX;
-          p.pulse += 0.03;
-          if (p.y < -10) p.y = h + 10;
-          if (p.x < -10) p.x = w + 10;
-          if (p.x > w + 10) p.x = -10;
+      function drawParticle(p, alpha, index) {
+        pCtx.save();
+        pCtx.translate(p.x, p.y);
+        pCtx.rotate(p.rotation);
 
-          const currentOpacity = p.opacity * (0.6 + 0.4 * Math.sin(p.pulse));
+        if (preset.particle === 'stardust') {
+          const glow = pCtx.createRadialGradient(0, 0, 0, 0, 0, p.size * 2.8);
+          glow.addColorStop(0, `rgba(224, 242, 254, ${alpha})`);
+          glow.addColorStop(0.4, `rgba(56, 189, 248, ${alpha * 0.5})`);
+          glow.addColorStop(1, 'transparent');
+          pCtx.fillStyle = glow;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, p.size * 2.8, 0, Math.PI * 2);
+          pCtx.fill();
 
-          if (p.isButterfly) {
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.fillStyle = `rgba(251, 191, 36, ${currentOpacity * 0.8})`;
-            ctx.beginPath();
-            const wingAngle = Math.sin(p.pulse * 3) * 3;
-            ctx.ellipse(-2, 0, 3, Math.abs(wingAngle) + 1, 0, 0, Math.PI * 2);
-            ctx.ellipse(2, 0, 3, Math.abs(wingAngle) + 1, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.restore();
-          } else {
-            ctx.fillStyle = `rgba(212, 168, 83, ${currentOpacity})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-            ctx.fill();
+          if (p.size > 2.6 && alpha > 0.5) {
+            pCtx.strokeStyle = `rgba(167, 139, 250, ${alpha * 0.4})`;
+            pCtx.lineWidth = 0.8;
+            pCtx.beginPath();
+            pCtx.moveTo(-p.size * 3.5, 0);
+            pCtx.lineTo(p.size * 3.5, 0);
+            pCtx.moveTo(0, -p.size * 3.5);
+            pCtx.lineTo(0, p.size * 3.5);
+            pCtx.stroke();
           }
-        });
+        } else if (preset.particle === 'snow') {
+          pCtx.fillStyle = p.isPetal
+            ? `rgba(248, 250, 252, ${alpha * 0.8})`
+            : `rgba(251, 191, 36, ${alpha * 0.5})`;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, p.size * 1.4, 0, Math.PI * 2);
+          pCtx.fill();
+        } else if (preset.particle === 'vapor') {
+          const glow = pCtx.createRadialGradient(0, 0, 0, 0, 0, p.size * 2.6);
+          glow.addColorStop(0, `rgba(243, 232, 255, ${alpha})`);
+          glow.addColorStop(0.5, `rgba(129, 140, 248, ${alpha * 0.45})`);
+          glow.addColorStop(1, 'transparent');
+          pCtx.fillStyle = glow;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, p.size * 2.6, 0, Math.PI * 2);
+          pCtx.fill();
+        } else {
+          pCtx.fillStyle = index % 2 === 0
+            ? `rgba(245, 158, 11, ${alpha * 0.75})`
+            : `rgba(244, 63, 94, ${alpha * 0.5})`;
+          pCtx.beginPath();
+          pCtx.arc(0, 0, p.size * 1.5, 0, Math.PI * 2);
+          pCtx.fill();
+        }
 
-        requestAnimationFrame(draw);
+        pCtx.restore();
       }
 
-      draw();
+      function drawLoop(now) {
+        requestAnimationFrame(drawLoop);
+        const t = (now - startTime) / 1000;
+
+        mouseX += (targetMouseX - mouseX) * 0.06;
+        mouseY += (targetMouseY - mouseY) * 0.06;
+
+        for (let i = 0; i < 3; i++) {
+          currBase[i] += (preset.cBase[i] - currBase[i]) * 0.05;
+          currMid[i] += (preset.cMid[i] - currMid[i]) * 0.05;
+          currHigh[i] += (preset.cHigh[i] - currHigh[i]) * 0.05;
+          currHaze[i] += (preset.cHaze[i] - currHaze[i]) * 0.05;
+        }
+
+        if (gl && program) {
+          gl.useProgram(program);
+          gl.uniform2f(gl.getUniformLocation(program, "u_res"), w, h);
+          gl.uniform2f(gl.getUniformLocation(program, "u_mouse"), mouseX, h - mouseY);
+          gl.uniform1f(gl.getUniformLocation(program, "u_time"), t * 0.28);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_base"), currBase[0], currBase[1], currBase[2]);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_mid"), currMid[0], currMid[1], currMid[2]);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_high"), currHigh[0], currHigh[1], currHigh[2]);
+          gl.uniform3f(gl.getUniformLocation(program, "u_c_haze"), currHaze[0], currHaze[1], currHaze[2]);
+
+          const posLoc = gl.getAttribLocation(program, "a_pos");
+          gl.enableVertexAttribArray(posLoc);
+          gl.bindBuffer(gl.ARRAY_BUFFER, posBuffer);
+          gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+          gl.drawArrays(gl.TRIANGLES, 0, 6);
+        }
+
+        pCtx.clearRect(0, 0, w, h);
+        pCtx.save();
+        pCtx.globalCompositeOperation = 'screen';
+
+        particles.forEach((p, index) => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(t * 1.5 + p.y * p.oscillationFreq) * 0.7;
+          p.rotation += p.rotSpeed;
+          p.life += p.maxLife;
+
+          if (p.y < -30 || p.life > 1.0) {
+            p.y = h + Math.random() * 25;
+            p.x = Math.random() * w;
+            p.life = 0;
+          }
+          if (p.x < -30) p.x = w + 20;
+          if (p.x > w + 30) p.x = -20;
+
+          const dx = mouseX - p.x;
+          const dy = mouseY - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist > 0.001 && dist < 180) {
+            p.x -= (dx / dist) * 1.4;
+            p.y -= 1.2;
+          }
+
+          const alpha = Math.sin(p.life * Math.PI) * p.alpha;
+          if (alpha > 0) drawParticle(p, alpha, index);
+        });
+
+        pCtx.restore();
+      }
+
+      requestAnimationFrame(drawLoop);
     }
 
     // ============================================================================
@@ -5887,11 +7443,14 @@
     function initEraMasterCardObserver(sortedNodes) {
       const viewport = document.getElementById('storyline-viewport');
       if (!viewport) return;
-
-      const eras = getNormalizedEras(sortedNodes);
-      const totalRows = sortedNodes.length;
+      if (viewport.dataset.eraObserverBound === 'true') return;
+      viewport.dataset.eraObserverBound = 'true';
 
       viewport.addEventListener('scroll', () => {
+        const canvasNodes = getCanvasNodes();
+        const eras = getCanvasEras(canvasNodes);
+        const totalRows = canvasNodes.length;
+        if (totalRows === 0) return;
         const scrollTop = viewport.scrollTop;
         const centerRow = Math.max(0, Math.min(totalRows - 1, Math.round((scrollTop + viewport.clientHeight / 2 - START_Y) / ROW_GAP)));
         
@@ -5917,7 +7476,7 @@
       const container = document.getElementById('chapter-quick-nav');
       if (!container) return;
 
-      const eras = getNormalizedEras(sortedNodes);
+      const eras = getNormalizedEras(getSortedNodes());
       container.innerHTML = `
         <div class="text-[9px] font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
           <span>章节目录</span>
@@ -5925,7 +7484,7 @@
         </div>
         <div class="flex flex-col gap-1 max-h-56 overflow-y-auto no-scrollbar">
         ` + eras.map((era, idx) => `
-          <div class="chapter-nav-item ${idx === 0 ? 'active' : ''}" onclick="scrollToEra(${era.id})" title="${era.name}">
+          <div class="chapter-nav-item ${era.id === state.currentEraId ? 'active' : ''}" onclick="scrollToEra(${era.id})" title="${era.name}">
             <span class="text-[9px] font-cinzel text-gold font-bold">${era.roman} · ${era.sub || ''}</span>
             <span class="text-[11px] font-serif text-slate-300 truncate">${era.name}</span>
           </div>
@@ -5934,15 +7493,20 @@
     }
 
     function scrollToEra(eraId) {
-      const sortedNodes = getSortedNodes();
-      const eras = getNormalizedEras(sortedNodes);
+      const allNodes = getSortedNodes();
+      const eras = getNormalizedEras(allNodes);
       const era = eras.find(e => e.id === eraId);
       if (!era) return;
+      const viewport = document.getElementById('storyline-viewport');
+      if (state.canvasScope === 'era') {
+        state.focusedEra = eraId;
+        state.currentEraId = eraId;
+        renderAll();
+        viewport?.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       const targetY = getRowY(era.startRow) - 100;
-      document.getElementById('storyline-viewport')?.scrollTo({
-        top: Math.max(0, targetY),
-        behavior: 'smooth'
-      });
+      viewport?.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
     }
 
     function scrollToNextEra() {
@@ -5951,6 +7515,35 @@
       let nextId = state.currentEraId + 1;
       if (nextId > eras.length) nextId = 1;
       scrollToEra(nextId);
+    }
+
+    function isCanvasScopeEligible() {
+      if (!STORY_DATA || !Array.isArray(STORY_DATA.nodes)) return false;
+      const topNodeCount = STORY_DATA.nodes.filter(node => node && node.lod <= 2).length;
+      return topNodeCount > 45 && Array.isArray(STORY_DATA.eras) && STORY_DATA.eras.length > 1;
+    }
+
+    function initCanvasScopeControl() {
+      const control = document.getElementById('canvas-scope-control');
+      const select = document.getElementById('canvas-scope-select');
+      if (!control || !select) return;
+      const eligible = isCanvasScopeEligible();
+      control.classList.toggle('hidden', !eligible);
+      control.classList.toggle('flex', eligible);
+      select.value = state.canvasScope;
+    }
+
+    function setCanvasScope(scope) {
+      state.canvasScope = scope === 'era' ? 'era' : 'all';
+      if (state.canvasScope === 'era') {
+        const eras = getNormalizedEras(getSortedNodes());
+        const focused = eras.find(era => era.id === state.currentEraId) || eras[0];
+        state.focusedEra = focused ? focused.id : 1;
+      } else {
+        state.focusedEra = null;
+      }
+      renderAll();
+      document.getElementById('storyline-viewport')?.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Controls
@@ -6021,9 +7614,6 @@
       setIcon('icon-modal-trace', 'trajectory');
       setIcon('icon-homonym-compass', 'compass');
       setIcon('icon-homonym-close', 'close');
-      setIcon('icon-hn-fish', 'fish');
-      setIcon('icon-hn-compass', 'compass');
-      setIcon('icon-hn-butterfly', 'butterfly');
       setIcon('icon-tree-modal', 'tree');
       setIcon('icon-tree-close', 'close');
       setIcon('icon-traj-card-flame', 'trajectory');
@@ -6088,7 +7678,7 @@
 
     function renderAll() {
       updateDynamicTrackCoordinates();
-      const sortedNodes = getSortedNodes();
+      const sortedNodes = getCanvasNodes();
       const { stageWidth, stageHeight } = getDimensions(sortedNodes);
 
       const stage = document.getElementById('storyline-stage');
@@ -6110,6 +7700,7 @@
       initChapterQuickNav(sortedNodes);
       updateActiveVisuals(sortedNodes);
       syncTrackHeadersPosition();
+      initCanvasScopeControl();
     }
 
     // ============================================================================
@@ -6119,6 +7710,7 @@
       initStoryMetadata();
       initSpoilerDropdown();
       mountStaticIcons();
+      initHomonymEntry();
       initCharacterRoster();
       renderAll();
       initSceneryEffects();

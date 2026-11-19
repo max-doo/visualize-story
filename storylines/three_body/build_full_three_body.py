@@ -9,10 +9,10 @@ import json
 import sys
 from pathlib import Path
 
-# Add project root to path for V3.1 modules
-ROOT_DIR = Path(__file__).resolve().parent.parent.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
+# Add scripts/ to path for V3.1 modules
+SCRIPTS_DIR = Path(__file__).resolve().parent.parent.parent / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
 try:
     from upgrade_three_body_v31 import get_v31_dossier, get_v31_chapters

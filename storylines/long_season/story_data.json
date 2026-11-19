@@ -2,6 +2,9 @@
   "id": "long_season",
   "title": "《漫长的季节》",
   "subtitle": "多层时空交叉叙事时间轴与人物命运图鉴",
+  "background": {
+    "preset": "noir"
+  },
   "topologyType": "layered-spacetime",
   "defaultChronology": "fabula",
   "tracks": [
@@ -854,6 +857,881 @@
         "char_wangxiang",
         "char_wangyang"
       ]
+    }
+  },
+  "genealogy": {
+    "version": "3.3",
+    "mode": "network",
+    "dualTrackSystem": "custom",
+    "bandLabel": "层",
+    "bandBadgePrefix": "L",
+    "bands": [
+      {
+        "index": 0,
+        "label": "桦钢与家庭"
+      },
+      {
+        "index": 1,
+        "label": "追凶三人组"
+      },
+      {
+        "index": 2,
+        "label": "罪案核心"
+      }
+    ],
+    "trackLabels": {
+      "family": "家庭",
+      "investigation": "追凶",
+      "crime": "罪案",
+      "authority": "厂区",
+      "victim": "受害者"
+    },
+    "trackColors": {
+      "family": "#f59e0b",
+      "investigation": "#38bdf8",
+      "crime": "#ef4444",
+      "authority": "#a78bfa",
+      "victim": "#f472b6"
+    },
+    "characterOverrides": {
+      "char_wangxiang": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 1,
+        "apparentTrack": "family",
+        "soulTrack": "family",
+        "totemSymbol": "蒸汽火车与红色毛衣",
+        "epitaph": "痛失爱子，执念十八年终释怀。"
+      },
+      "char_luomeisu": {
+        "generation": 0,
+        "gender": "female",
+        "birthOrder": 2,
+        "apparentTrack": "family",
+        "soulTrack": "family",
+        "totemSymbol": "红色毛线球与药罐",
+        "epitaph": "闻子死讯，绝望自尽。"
+      },
+      "char_wangyang": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 3,
+        "apparentTrack": "family",
+        "soulTrack": "family",
+        "totemSymbol": "录音机与《漫长的》诗集",
+        "epitaph": "为救沈墨跃入冰河，溺亡。"
+      },
+      "char_gongbiao": {
+        "generation": 1,
+        "gender": "male",
+        "birthOrder": 1,
+        "apparentTrack": "investigation",
+        "soulTrack": "investigation",
+        "totemSymbol": "绿化出租车与保温杯",
+        "epitaph": "背锅半生，彩票中奖后车坠河。"
+      },
+      "char_madesheng": {
+        "generation": 1,
+        "gender": "male",
+        "birthOrder": 2,
+        "apparentTrack": "investigation",
+        "soulTrack": "investigation",
+        "totemSymbol": "警徽与拉丁舞服",
+        "epitaph": "怒脱警服，脑梗后仍破悬案。"
+      },
+      "char_xingsan": {
+        "generation": 1,
+        "gender": "male",
+        "birthOrder": 3,
+        "apparentTrack": "authority",
+        "soulTrack": "authority",
+        "totemSymbol": "假枪套与透析尿袋",
+        "epitaph": "构陷他人，病中挂尿袋苟活。"
+      },
+      "char_shenmo": {
+        "generation": 2,
+        "gender": "female",
+        "birthOrder": 1,
+        "apparentTrack": "crime",
+        "soulTrack": "crime",
+        "totemSymbol": "断指与钢琴",
+        "epitaph": "手刃宿怨，终局伏法。"
+      },
+      "char_fuweijun": {
+        "generation": 2,
+        "gender": "male",
+        "birthOrder": 2,
+        "apparentTrack": "crime",
+        "soulTrack": "crime",
+        "totemSymbol": "助听器与录音带",
+        "epitaph": "替姐顶罪，病死狱中。"
+      },
+      "char_shendongliang": {
+        "generation": 2,
+        "gender": "male",
+        "birthOrder": 4,
+        "apparentTrack": "crime",
+        "soulTrack": "crime",
+        "totemSymbol": "指甲刀与镇静剂",
+        "epitaph": "作恶一生，病榻上被空气针处决。"
+      },
+      "char_yinhong": {
+        "generation": 2,
+        "gender": "female",
+        "birthOrder": 3,
+        "apparentTrack": "victim",
+        "soulTrack": "victim",
+        "totemSymbol": "迷药水与廉价发卡",
+        "epitaph": "下药背叛，反遭碎尸灭迹。"
+      }
+    },
+    "unions": {
+      "u_char_wangxiang_char_luomeisu": {
+        "id": "u_char_wangxiang_char_luomeisu",
+        "generation": 0,
+        "nature": "marriage",
+        "spouses": [
+          "char_wangxiang",
+          "char_luomeisu"
+        ],
+        "children": [],
+        "label": "丧子后家破人亡",
+        "credibility": "canonical"
+      },
+      "u_char_wangxiang_char_wangyang": {
+        "id": "u_char_wangxiang_char_wangyang",
+        "generation": 0,
+        "nature": "kinship",
+        "spouses": [
+          "char_wangxiang",
+          "char_wangyang"
+        ],
+        "children": [],
+        "label": "父子",
+        "credibility": "canonical"
+      },
+      "u_char_luomeisu_char_wangyang": {
+        "id": "u_char_luomeisu_char_wangyang",
+        "generation": 0,
+        "nature": "kinship",
+        "spouses": [
+          "char_luomeisu",
+          "char_wangyang"
+        ],
+        "children": [],
+        "label": "母子",
+        "credibility": "canonical"
+      },
+      "u_char_wangxiang_char_gongbiao": {
+        "id": "u_char_wangxiang_char_gongbiao",
+        "generation": 1,
+        "nature": "mentorship",
+        "spouses": [
+          "char_wangxiang",
+          "char_gongbiao"
+        ],
+        "children": [],
+        "label": "师徒与同事",
+        "credibility": "canonical"
+      },
+      "u_char_wangxiang_char_madesheng": {
+        "id": "u_char_wangxiang_char_madesheng",
+        "generation": 1,
+        "nature": "ally",
+        "spouses": [
+          "char_wangxiang",
+          "char_madesheng"
+        ],
+        "children": [],
+        "label": "十八年追凶同盟",
+        "credibility": "canonical"
+      },
+      "u_char_gongbiao_char_madesheng": {
+        "id": "u_char_gongbiao_char_madesheng",
+        "generation": 1,
+        "nature": "ally",
+        "spouses": [
+          "char_gongbiao",
+          "char_madesheng"
+        ],
+        "children": [],
+        "label": "出租车追凶搭档",
+        "credibility": "canonical"
+      },
+      "u_char_xingsan_char_wangxiang": {
+        "id": "u_char_xingsan_char_wangxiang",
+        "generation": 1,
+        "nature": "rivalry",
+        "spouses": [
+          "char_xingsan",
+          "char_wangxiang"
+        ],
+        "children": [],
+        "label": "假牌构陷旧怨",
+        "credibility": "canonical"
+      },
+      "u_char_xingsan_char_wangyang": {
+        "id": "u_char_xingsan_char_wangyang",
+        "generation": 1,
+        "nature": "betrayal",
+        "spouses": [
+          "char_xingsan",
+          "char_wangyang"
+        ],
+        "children": [],
+        "label": "贼喊捉贼构陷",
+        "credibility": "canonical"
+      },
+      "u_char_shenmo_char_fuweijun": {
+        "id": "u_char_shenmo_char_fuweijun",
+        "generation": 2,
+        "nature": "kinship",
+        "spouses": [
+          "char_shenmo",
+          "char_fuweijun"
+        ],
+        "children": [],
+        "label": "姐弟无声守护",
+        "credibility": "canonical"
+      },
+      "u_char_shenmo_char_wangyang": {
+        "id": "u_char_shenmo_char_wangyang",
+        "generation": 2,
+        "nature": "devotion",
+        "spouses": [
+          "char_shenmo",
+          "char_wangyang"
+        ],
+        "children": [],
+        "label": "绝境相恋",
+        "credibility": "canonical"
+      },
+      "u_char_shenmo_char_yinhong": {
+        "id": "u_char_shenmo_char_yinhong",
+        "generation": 2,
+        "nature": "betrayal",
+        "spouses": [
+          "char_shenmo",
+          "char_yinhong"
+        ],
+        "children": [],
+        "label": "闺蜜下药背叛",
+        "credibility": "canonical"
+      },
+      "u_char_yinhong_char_fuweijun": {
+        "id": "u_char_yinhong_char_fuweijun",
+        "generation": 2,
+        "nature": "crime",
+        "spouses": [
+          "char_yinhong",
+          "char_fuweijun"
+        ],
+        "children": [],
+        "label": "碎尸灭迹",
+        "credibility": "canonical"
+      },
+      "u_char_shendongliang_char_shenmo": {
+        "id": "u_char_shendongliang_char_shenmo",
+        "generation": 2,
+        "nature": "abuse",
+        "spouses": [
+          "char_shendongliang",
+          "char_shenmo"
+        ],
+        "children": [],
+        "label": "养父侵害",
+        "credibility": "canonical"
+      },
+      "u_char_shendongliang_char_madesheng": {
+        "id": "u_char_shendongliang_char_madesheng",
+        "generation": 2,
+        "nature": "investigation",
+        "spouses": [
+          "char_shendongliang",
+          "char_madesheng"
+        ],
+        "children": [],
+        "label": "旧案追查",
+        "credibility": "canonical"
+      },
+      "u_char_wangxiang_char_shenmo": {
+        "id": "u_char_wangxiang_char_shenmo",
+        "generation": 2,
+        "nature": "investigation",
+        "spouses": [
+          "char_wangxiang",
+          "char_shenmo"
+        ],
+        "children": [],
+        "label": "十八年追凶目标",
+        "credibility": "canonical"
+      },
+      "u_char_madesheng_char_shenmo": {
+        "id": "u_char_madesheng_char_shenmo",
+        "generation": 2,
+        "nature": "investigation",
+        "spouses": [
+          "char_madesheng",
+          "char_shenmo"
+        ],
+        "children": [],
+        "label": "悬案真相对峙",
+        "credibility": "canonical"
+      }
+    },
+    "metanarrativeEdges": [],
+    "twinLinks": [],
+    "disambiguationHub": [],
+    "uiLabels": {
+      "pageTitle": "人物关系图谱",
+      "pageSubtitle": "桦钢余晖 · 碎尸悬案 · 十八年追凶",
+      "documentTitleSuffix": "人物关系与命运网络",
+      "graphTitle": "人物关系与追凶网络，共{characters}位人物、{relations}段关系",
+      "emptyText": "暂无可展示的人物关系",
+      "navLabel": "关系图谱",
+      "entryTitle": "打开人物关系图谱",
+      "dashboardCta": "图谱",
+      "fallbackModalTitle": "人物关系图谱 · 全景矩阵"
+    },
+    "natureLabels": {
+      "marriage": "婚姻",
+      "kinship": "亲子",
+      "mentorship": "师徒",
+      "ally": "同盟",
+      "rivalry": "对立",
+      "betrayal": "背叛",
+      "devotion": "羁绊",
+      "crime": "罪案",
+      "abuse": "侵害",
+      "investigation": "追查"
+    },
+    "natureGlyphs": {
+      "marriage": "⚭",
+      "kinship": "◇",
+      "mentorship": "✦",
+      "ally": "≡",
+      "rivalry": "⚔",
+      "betrayal": "✕",
+      "devotion": "♥",
+      "crime": "◈",
+      "abuse": "▲",
+      "investigation": "⌕"
+    },
+    "natureTones": {
+      "marriage": "alliance",
+      "kinship": "alliance",
+      "mentorship": "influence",
+      "ally": "alliance",
+      "rivalry": "conflict",
+      "betrayal": "conflict",
+      "devotion": "alliance",
+      "crime": "conflict",
+      "abuse": "conflict",
+      "investigation": "alliance"
+    },
+    "generations": [
+      {
+        "index": 0,
+        "label": "桦钢与家庭"
+      },
+      {
+        "index": 1,
+        "label": "追凶三人组"
+      },
+      {
+        "index": 2,
+        "label": "罪案核心"
+      }
+    ],
+    "layout": {
+      "version": "3.2",
+      "mode": "network",
+      "bandLabel": "层",
+      "bandBadgePrefix": "L",
+      "canvas": {
+        "width": 1012,
+        "height": 662,
+        "minZoom": 0.18,
+        "maxZoom": 2.2,
+        "defaultZoom": 0.82
+      },
+      "generations": [
+        {
+          "index": 0,
+          "label": "桦钢与家庭",
+          "y": 106,
+          "height": 110
+        },
+        {
+          "index": 1,
+          "label": "追凶三人组",
+          "y": 278,
+          "height": 110
+        },
+        {
+          "index": 2,
+          "label": "罪案核心",
+          "y": 450,
+          "height": 110
+        }
+      ],
+      "nodes": {
+        "char_fuweijun": {
+          "x": 324,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#ef4444"
+        },
+        "char_gongbiao": {
+          "x": 324,
+          "y": 292,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "char_luomeisu": {
+          "x": 528,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "char_madesheng": {
+          "x": 120,
+          "y": 292,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "char_shendongliang": {
+          "x": 528,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#ef4444"
+        },
+        "char_shenmo": {
+          "x": 120,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#ef4444"
+        },
+        "char_wangxiang": {
+          "x": 324,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "char_wangyang": {
+          "x": 120,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "char_xingsan": {
+          "x": 528,
+          "y": 292,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#a78bfa"
+        },
+        "char_yinhong": {
+          "x": 732,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#f472b6"
+        }
+      },
+      "unions": {
+        "u_char_gongbiao_char_madesheng": {
+          "nodeX": 302,
+          "nodeY": 394,
+          "busY": 394,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_gongbiao",
+              "pathD": "M 404 374 L 404 394 L 302 394"
+            },
+            {
+              "id": "char_madesheng",
+              "pathD": "M 200 374 L 200 394 L 302 394"
+            }
+          ],
+          "busPath": "M 302 394",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 376,
+            "y": 444
+          }
+        },
+        "u_char_luomeisu_char_wangyang": {
+          "nodeX": 404,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_luomeisu",
+              "pathD": "M 608 202 L 608 222 L 404 222"
+            },
+            {
+              "id": "char_wangyang",
+              "pathD": "M 200 202 L 200 222 L 404 222"
+            }
+          ],
+          "busPath": "M 404 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 459,
+            "y": 246
+          }
+        },
+        "u_char_madesheng_char_shenmo": {
+          "nodeX": 302,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_madesheng",
+              "pathD": "M 200 374 L 200 419 L 302 419"
+            },
+            {
+              "id": "char_shenmo",
+              "pathD": "M 200 464 L 200 419 L 302 419"
+            }
+          ],
+          "busPath": "M 302 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 372,
+            "y": 393
+          }
+        },
+        "u_char_shendongliang_char_madesheng": {
+          "nodeX": 302,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_shendongliang",
+              "pathD": "M 608 464 L 608 419 L 302 419"
+            },
+            {
+              "id": "char_madesheng",
+              "pathD": "M 200 374 L 200 419 L 302 419"
+            }
+          ],
+          "busPath": "M 302 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 362,
+            "y": 419
+          }
+        },
+        "u_char_shendongliang_char_shenmo": {
+          "nodeX": 404,
+          "nodeY": 566,
+          "busY": 566,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_shendongliang",
+              "pathD": "M 608 546 L 608 566 L 404 566"
+            },
+            {
+              "id": "char_shenmo",
+              "pathD": "M 200 546 L 200 566 L 404 566"
+            }
+          ],
+          "busPath": "M 404 566",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 404,
+            "y": 590
+          }
+        },
+        "u_char_shenmo_char_fuweijun": {
+          "nodeX": 302,
+          "nodeY": 566,
+          "busY": 566,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_shenmo",
+              "pathD": "M 200 546 L 200 566 L 302 566"
+            },
+            {
+              "id": "char_fuweijun",
+              "pathD": "M 404 546 L 404 566 L 302 566"
+            }
+          ],
+          "busPath": "M 302 566",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 302,
+            "y": 590
+          }
+        },
+        "u_char_shenmo_char_wangyang": {
+          "nodeX": 302,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_shenmo",
+              "pathD": "M 200 464 L 200 419 L 302 419"
+            },
+            {
+              "id": "char_wangyang",
+              "pathD": "M 200 202 L 200 247 L 60 247 L 60 419 L 302 419"
+            }
+          ],
+          "busPath": "M 302 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 242,
+            "y": 393
+          }
+        },
+        "u_char_shenmo_char_yinhong": {
+          "nodeX": 506,
+          "nodeY": 566,
+          "busY": 566,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_shenmo",
+              "pathD": "M 200 546 L 200 566 L 506 566"
+            },
+            {
+              "id": "char_yinhong",
+              "pathD": "M 812 546 L 812 566 L 506 566"
+            }
+          ],
+          "busPath": "M 506 566",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 506,
+            "y": 590
+          }
+        },
+        "u_char_wangxiang_char_gongbiao": {
+          "nodeX": 302,
+          "nodeY": 247,
+          "busY": 247,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_wangxiang",
+              "pathD": "M 404 202 L 404 247 L 302 247"
+            },
+            {
+              "id": "char_gongbiao",
+              "pathD": "M 404 292 L 404 247 L 302 247"
+            }
+          ],
+          "busPath": "M 302 247",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 367,
+            "y": 247
+          }
+        },
+        "u_char_wangxiang_char_luomeisu": {
+          "nodeX": 506,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_wangxiang",
+              "pathD": "M 404 202 L 404 222 L 506 222"
+            },
+            {
+              "id": "char_luomeisu",
+              "pathD": "M 608 202 L 608 222 L 506 222"
+            }
+          ],
+          "busPath": "M 506 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 580,
+            "y": 246
+          }
+        },
+        "u_char_wangxiang_char_madesheng": {
+          "nodeX": 302,
+          "nodeY": 247,
+          "busY": 247,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_wangxiang",
+              "pathD": "M 404 202 L 404 247 L 302 247"
+            },
+            {
+              "id": "char_madesheng",
+              "pathD": "M 200 292 L 200 247 L 302 247"
+            }
+          ],
+          "busPath": "M 302 247",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 228,
+            "y": 221
+          }
+        },
+        "u_char_wangxiang_char_shenmo": {
+          "nodeX": 302,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_wangxiang",
+              "pathD": "M 404 202 L 404 247 L 60 247 L 60 419 L 302 419"
+            },
+            {
+              "id": "char_shenmo",
+              "pathD": "M 200 464 L 200 419 L 302 419"
+            }
+          ],
+          "busPath": "M 302 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 228,
+            "y": 419
+          }
+        },
+        "u_char_wangxiang_char_wangyang": {
+          "nodeX": 302,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_wangxiang",
+              "pathD": "M 404 202 L 404 222 L 302 222"
+            },
+            {
+              "id": "char_wangyang",
+              "pathD": "M 200 202 L 200 222 L 302 222"
+            }
+          ],
+          "busPath": "M 302 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 357,
+            "y": 272
+          }
+        },
+        "u_char_xingsan_char_wangxiang": {
+          "nodeX": 506,
+          "nodeY": 247,
+          "busY": 247,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_xingsan",
+              "pathD": "M 608 292 L 608 247 L 506 247"
+            },
+            {
+              "id": "char_wangxiang",
+              "pathD": "M 404 202 L 404 247 L 506 247"
+            }
+          ],
+          "busPath": "M 506 247",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 576,
+            "y": 221
+          }
+        },
+        "u_char_xingsan_char_wangyang": {
+          "nodeX": 302,
+          "nodeY": 247,
+          "busY": 247,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_xingsan",
+              "pathD": "M 608 292 L 608 247 L 302 247"
+            },
+            {
+              "id": "char_wangyang",
+              "pathD": "M 200 202 L 200 247 L 302 247"
+            }
+          ],
+          "busPath": "M 302 247",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 232,
+            "y": 247
+          }
+        },
+        "u_char_yinhong_char_fuweijun": {
+          "nodeX": 608,
+          "nodeY": 566,
+          "busY": 566,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "char_yinhong",
+              "pathD": "M 812 546 L 812 566 L 608 566"
+            },
+            {
+              "id": "char_fuweijun",
+              "pathD": "M 404 546 L 404 566 L 608 566"
+            }
+          ],
+          "busPath": "M 608 566",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 608,
+            "y": 590
+          }
+        }
+      },
+      "metanarrativeEdges": {},
+      "twinLinks": {},
+      "jumps": [],
+      "stats": {
+        "cardOverlaps": 0,
+        "busOverlaps": 0,
+        "unresolvedLeafDrift": 0,
+        "crossGenerationRoutes": 8,
+        "crossings": 0,
+        "leafAnchored": 10
+      }
     }
   }
 }

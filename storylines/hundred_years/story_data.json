@@ -2,6 +2,9 @@
   "id": "hundred_years_solitude",
   "title": "《百年孤独》",
   "subtitle": "加西亚·马尔克斯著 · 竖向多轨交叉时间轴与家族宿命图鉴",
+  "background": {
+    "preset": "legend"
+  },
   "topologyType": "orthogonal",
   "defaultChronology": "fabula",
   "tracks": [
@@ -2437,5 +2440,1431 @@
         "n27"
       ]
     }
-  ]
+  ],
+  "genealogy": {
+    "version": "3.2",
+    "dualTrackSystem": "buendia",
+    "trackLabels": {
+      "aureliano": "智识",
+      "arcadio": "炽烈",
+      "matriarch": "守护",
+      "outsider": "外缘",
+      "prophet": "先知",
+      "destiny_climax": "终局"
+    },
+    "genZeroLabel": "超验层",
+    "generations": [
+      {
+        "index": 0,
+        "label": "超验先知与亡灵"
+      },
+      {
+        "index": 1,
+        "label": "创世始祖"
+      },
+      {
+        "index": 2,
+        "label": "上校与姑妈"
+      },
+      {
+        "index": 3,
+        "label": "暴君与私生"
+      },
+      {
+        "index": 4,
+        "label": "双生与王后"
+      },
+      {
+        "index": 5,
+        "label": "黄蝶与归雁"
+      },
+      {
+        "index": 6,
+        "label": "密室破译"
+      },
+      {
+        "index": 7,
+        "label": "猪尾终局"
+      }
+    ],
+    "unions": {
+      "u_g1_jab1_ursula": {
+        "id": "u_g1_jab1_ursula",
+        "generation": 1,
+        "nature": "formal_marriage",
+        "spouses": [
+          "jab1",
+          "ursula"
+        ],
+        "children": [
+          "ja2",
+          "aureliano_col",
+          "amaranta"
+        ],
+        "label": "表兄妹近亲通婚 · 猪尾恐惧",
+        "credibility": "canonical"
+      },
+      "u_g1_jab1_ursula_adoptive": {
+        "id": "u_g1_jab1_ursula_adoptive",
+        "generation": 1,
+        "nature": "adoptive",
+        "spouses": [
+          "jab1",
+          "ursula"
+        ],
+        "children": [
+          "rebeca"
+        ],
+        "label": "收养远亲孤女丽贝卡",
+        "credibility": "canonical"
+      },
+      "u_g2_ja2_rebeca": {
+        "id": "u_g2_ja2_rebeca",
+        "generation": 2,
+        "nature": "formal_marriage",
+        "spouses": [
+          "ja2",
+          "rebeca"
+        ],
+        "children": [],
+        "label": "养兄妹成婚 · 狂欲",
+        "credibility": "canonical"
+      },
+      "u_g2_ja2_pilar": {
+        "id": "u_g2_ja2_pilar",
+        "generation": 2,
+        "nature": "illicit_liaison",
+        "spouses": [
+          "ja2",
+          "pilar"
+        ],
+        "children": [
+          "arcadio"
+        ],
+        "label": "少年私情 · 生长子",
+        "credibility": "canonical"
+      },
+      "u_g2_aureliano_pilar": {
+        "id": "u_g2_aureliano_pilar",
+        "generation": 2,
+        "nature": "illicit_liaison",
+        "spouses": [
+          "aureliano_col",
+          "pilar"
+        ],
+        "children": [
+          "aureliano_jose"
+        ],
+        "label": "兄弟共用情人 · 生次子",
+        "credibility": "canonical"
+      },
+      "u_g2_aureliano_remedios": {
+        "id": "u_g2_aureliano_remedios",
+        "generation": 2,
+        "nature": "formal_marriage",
+        "spouses": [
+          "aureliano_col",
+          "remedios_moscote"
+        ],
+        "children": [],
+        "label": "童妻早逝 · 双胎未生",
+        "credibility": "canonical"
+      },
+      "u_g3_amaranta_aureliano_jose": {
+        "id": "u_g3_amaranta_aureliano_jose",
+        "generation": 3,
+        "nature": "incestuous_passion",
+        "spouses": [
+          "amaranta",
+          "aureliano_jose"
+        ],
+        "children": [],
+        "label": "姑侄畸恋 · 终未结合",
+        "credibility": "canonical"
+      },
+      "u_g3_arcadio_santa_sofia": {
+        "id": "u_g3_arcadio_santa_sofia",
+        "generation": 3,
+        "nature": "illicit_liaison",
+        "spouses": [
+          "arcadio",
+          "santa_sofia"
+        ],
+        "children": [
+          "remedios_bella",
+          "ja_segundo",
+          "aureliano_second"
+        ],
+        "label": "庇拉尔撮合 · 无名夫妻",
+        "credibility": "canonical"
+      },
+      "u_g4_aureliano_second_fernanda": {
+        "id": "u_g4_aureliano_second_fernanda",
+        "generation": 4,
+        "nature": "formal_marriage",
+        "spouses": [
+          "aureliano_second",
+          "fernanda"
+        ],
+        "children": [
+          "ja_papal",
+          "meme",
+          "amaranta_ursula"
+        ],
+        "label": "狂欢节联姻 · 王后囚笼",
+        "credibility": "canonical"
+      },
+      "u_g4_aureliano_second_petra": {
+        "id": "u_g4_aureliano_second_petra",
+        "generation": 4,
+        "nature": "illicit_liaison",
+        "spouses": [
+          "aureliano_second",
+          "petra"
+        ],
+        "children": [],
+        "label": "半生情妇 · 牲畜奇迹",
+        "credibility": "canonical"
+      },
+      "u_g4_ja_segundo_petra": {
+        "id": "u_g4_ja_segundo_petra",
+        "generation": 4,
+        "nature": "illicit_liaison",
+        "spouses": [
+          "ja_segundo",
+          "petra"
+        ],
+        "children": [],
+        "label": "孪生共用情人 · 难辨彼此",
+        "credibility": "canonical"
+      },
+      "u_g5_meme_mauricio": {
+        "id": "u_g5_meme_mauricio",
+        "generation": 5,
+        "nature": "illicit_liaison",
+        "spouses": [
+          "meme",
+          "mauricio"
+        ],
+        "children": [
+          "aureliano_babilonia"
+        ],
+        "label": "黄蝶幽会 · 雨夜枪声",
+        "credibility": "canonical"
+      },
+      "u_g6_amaranta_ursula_aureliano_babilonia": {
+        "id": "u_g6_amaranta_ursula_aureliano_babilonia",
+        "generation": 6,
+        "nature": "incestuous_passion",
+        "spouses": [
+          "amaranta_ursula",
+          "aureliano_babilonia"
+        ],
+        "children": [
+          "last_aureliano"
+        ],
+        "label": "姨甥乱伦 · 百年终局",
+        "credibility": "canonical"
+      }
+    },
+    "metanarrativeEdges": [
+      {
+        "id": "edge_ouroboros_curse",
+        "source": "last_aureliano",
+        "target": "u_g1_jab1_ursula",
+        "type": "curse_ouroboros_loop",
+        "label": "猪尾男婴 → 始祖近亲原罪",
+        "narrativeMeaning": "百年预言应验：末代被红蚂蚁吃掉，家族随飓风抹去。",
+        "visualStyle": {
+          "strokePattern": "pulsing_solid",
+          "colorToken": "crimson",
+          "glowRadius": 6
+        }
+      },
+      {
+        "id": "edge_prophecy_oracle",
+        "source": "last_aureliano",
+        "target": "melquiades",
+        "type": "prophecy_oracle",
+        "label": "末代应验羊皮卷",
+        "narrativeMeaning": "奥雷里亚诺·巴比伦破译末行时，飓风抹去马孔多。",
+        "visualStyle": {
+          "strokePattern": "dotted",
+          "colorToken": "violet",
+          "glowRadius": 4
+        }
+      },
+      {
+        "id": "edge_fatal_duel_ghost",
+        "source": "prudencio",
+        "target": "jab1",
+        "type": "fatal_duel_ghost",
+        "label": "斗鸡一矛 · 亡魂促迁徙",
+        "narrativeMeaning": "普鲁邓希奥的亡魂迫使始祖夫妇翻山建立马孔多。",
+        "visualStyle": {
+          "strokePattern": "wavy_dash",
+          "colorToken": "teal",
+          "glowRadius": 3
+        }
+      }
+    ],
+    "twinLinks": [
+      {
+        "id": "twin_g4",
+        "a": "ja_segundo",
+        "b": "aureliano_second",
+        "label": "童年换名游戏 · 错葬棺木"
+      }
+    ],
+    "characterOverrides": {
+      "melquiades": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 1,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "prophet",
+        "soulTrack": "prophet",
+        "flankSide": "left",
+        "totemSymbol": "梵文羊皮卷与炼金实验室",
+        "epitaph": "写下家族百年预言 · 死后仍居老宅书房",
+        "signatureQuote": "“家族的第一个人被捆在树上，最后一个人正被蚂蚁吃掉。”"
+      },
+      "prudencio": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 2,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "prophet",
+        "soulTrack": "prophet",
+        "flankSide": "right",
+        "totemSymbol": "塞着茅草的咽喉伤口",
+        "epitaph": "斗鸡场被长矛穿喉 · 亡魂促使始祖远走",
+        "signatureQuote": "“两个昔日的仇敌在死亡与疯癫的荒漠中成了最亲密的旅伴。”"
+      },
+      "jab1": {
+        "generation": 1,
+        "gender": "male",
+        "birthOrder": 1,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "arcadio",
+        "soulTrack": "arcadio",
+        "flankSide": "center",
+        "totemSymbol": "冰块、放大镜、星盘与栗子树",
+        "epitaph": "因斗鸡杀人而远走 · 晚年被捆栗子树下 · 黄花雨送葬",
+        "signatureQuote": "“世界上正在发生不可思议的事情，就在河对岸已经有各种魔法机器，而我们却还像驴子一样生活。”"
+      },
+      "ursula": {
+        "generation": 1,
+        "gender": "female",
+        "birthOrder": 2,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "matriarch",
+        "soulTrack": "matriarch",
+        "flankSide": "center",
+        "totemSymbol": "小糖动物与帆布贞操裤",
+        "epitaph": "撑起百年家业 · 失明后仍洞察轮回 · 缩成婴儿般死去",
+        "signatureQuote": "“时间不是在流逝，而是在原地打转。”"
+      },
+      "ja2": {
+        "generation": 2,
+        "gender": "male",
+        "birthOrder": 2,
+        "microParents": {
+          "father": "始祖",
+          "mother": "乌尔苏拉"
+        },
+        "apparentTrack": "arcadio",
+        "soulTrack": "arcadio",
+        "flankSide": "center",
+        "totemSymbol": "全身刺青、猎枪与寻母血迹",
+        "epitaph": "随吉普赛人远走 · 归来娶养妹 · 离奇枪声身亡",
+        "signatureQuote": "“一条鲜血的细流从门下涌出，穿过街道和客厅，一直流到乌尔苏拉脚边。”"
+      },
+      "aureliano_col": {
+        "generation": 2,
+        "gender": "male",
+        "birthOrder": 5,
+        "microParents": {
+          "father": "始祖",
+          "mother": "乌尔苏拉"
+        },
+        "apparentTrack": "aureliano",
+        "soulTrack": "aureliano",
+        "flankSide": "center",
+        "totemSymbol": "纯金小金鱼与三米白粉笔圈",
+        "epitaph": "发动三十二场起义皆败 · 晚年熔铸小金鱼 · 栗树下死去",
+        "signatureQuote": "“骄傲把你引向了歧途，你现在比以往任何时候都更害怕孤独。”"
+      },
+      "amaranta": {
+        "generation": 2,
+        "gender": "female",
+        "birthOrder": 4,
+        "microParents": {
+          "father": "始祖",
+          "mother": "乌尔苏拉"
+        },
+        "apparentTrack": "matriarch",
+        "soulTrack": "matriarch",
+        "flankSide": "center",
+        "totemSymbol": "黑纱绷带与亲手编织的寿衣",
+        "epitaph": "误杀童妻 · 拒婚致琴师自尽 · 织完寿衣当晚离世",
+        "signatureQuote": "“她对丽贝卡的恨，比她对皮埃特罗·克雷斯皮的爱还要深沉持久。”"
+      },
+      "rebeca": {
+        "generation": 2,
+        "gender": "female",
+        "birthOrder": 3,
+        "microParents": {
+          "father": "始祖(养)",
+          "mother": "乌尔苏拉"
+        },
+        "apparentTrack": "matriarch",
+        "soulTrack": "matriarch",
+        "flankSide": "center",
+        "totemSymbol": "父母骨殖袋与花园湿泥土",
+        "epitaph": "携骨殖袋而来 · 嫁养兄后自我幽闭 · 孤独老死",
+        "signatureQuote": "“每当陷入绝望的思念，她便偷偷去花园里大把吞吃潮湿的泥土和墙皮。”"
+      },
+      "pilar": {
+        "generation": 2,
+        "gender": "female",
+        "birthOrder": 1,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "outsider",
+        "soulTrack": "outsider",
+        "flankSide": "left",
+        "totemSymbol": "占卜纸牌与黄金动物妓院",
+        "epitaph": "纸牌占卜见证百年 · 为两兄弟各生一子 · 活过一百四十五岁",
+        "signatureQuote": "“百年来的纸牌秘密告诉她，这个家族的历史不过是一连串不可逆转的重复。”"
+      },
+      "remedios_moscote": {
+        "generation": 2,
+        "gender": "female",
+        "birthOrder": 6,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "outsider",
+        "soulTrack": "outsider",
+        "flankSide": "right",
+        "totemSymbol": "白色百合花与洋娃娃",
+        "epitaph": "九岁被爱上 · 十四岁怀双胎误饮毒咖啡而死",
+        "signatureQuote": "“她像一缕最温柔的微风吹进了这座充满疯癫与怨恨的宅院。”"
+      },
+      "pietro": {
+        "generation": 2,
+        "gender": "male",
+        "birthOrder": 7,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "outsider",
+        "soulTrack": "outsider",
+        "flankSide": "right",
+        "totemSymbol": "自动钢琴与发条玩具",
+        "epitaph": "两度求婚皆落空 · 亡灵节割腕自尽",
+        "signatureQuote": "“他金黄的卷发和忧郁的礼仪，在布恩迪亚家的女人们心中掀起了一场毁灭性的风暴。”"
+      },
+      "arcadio": {
+        "generation": 3,
+        "gender": "male",
+        "birthOrder": 2,
+        "microParents": {
+          "father": "二代长子",
+          "mother": "庇拉尔"
+        },
+        "apparentTrack": "arcadio",
+        "soulTrack": "arcadio",
+        "flankSide": "center",
+        "totemSymbol": "自封元帅制服与行刑队墙垣",
+        "epitaph": "私生子不知身世 · 执政暴虐 · 行刑队前从容赴死",
+        "signatureQuote": "“告诉我的妻子，给女儿取名乌尔苏拉，给儿子取名何塞·阿尔卡蒂奥……自由党万岁！”"
+      },
+      "aureliano_jose": {
+        "generation": 3,
+        "gender": "male",
+        "birthOrder": 3,
+        "microParents": {
+          "father": "上校",
+          "mother": "庇拉尔"
+        },
+        "apparentTrack": "aureliano",
+        "soulTrack": "aureliano",
+        "flankSide": "center",
+        "totemSymbol": "姑妈的蚊帐与宿命子弹",
+        "epitaph": "恋姑成痴 · 剧院门口中弹身亡",
+        "signatureQuote": "“哪怕去到罗马向教皇下跪，我也要娶阿玛兰妲为妻。”"
+      },
+      "seventeen_aurelianos": {
+        "generation": 3,
+        "gender": "male",
+        "birthOrder": 4,
+        "microParents": {
+          "father": "上校",
+          "mother": "十七女子"
+        },
+        "apparentTrack": "aureliano",
+        "soulTrack": "aureliano",
+        "flankSide": "right",
+        "totemSymbol": "额头永远洗不掉的圣灰十字",
+        "epitaph": "额头灰烬十字成索命标记 · 一夜之间尽遭暗杀",
+        "signatureQuote": "“他们的额头上都被画上了一个永远洗不掉的灰烬十字，那是死神辨认猎物的记号。”"
+      },
+      "santa_sofia": {
+        "generation": 3,
+        "gender": "female",
+        "birthOrder": 1,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "outsider",
+        "soulTrack": "outsider",
+        "flankSide": "left",
+        "totemSymbol": "沉默的家务与小包袱",
+        "epitaph": "无声侍奉四代 · 老宅衰败时拎包袱离去",
+        "signatureQuote": "“她仿佛根本不存在，只有在需要她干活的时候人们才会想起她。”"
+      },
+      "remedios_bella": {
+        "generation": 4,
+        "gender": "female",
+        "birthOrder": 5,
+        "microParents": {
+          "father": "阿尔卡蒂奥",
+          "mother": "桑塔索菲亚"
+        },
+        "apparentTrack": "matriarch",
+        "soulTrack": "matriarch",
+        "flankSide": "center",
+        "totemSymbol": "洁白亚麻床单与致命体香",
+        "epitaph": "不属尘世的美人 · 抓着床单白日飞升",
+        "signatureQuote": "“俏姑娘蕾梅黛丝并不是一个属于这个世界的人，她游离于一切世俗规矩之外。”"
+      },
+      "ja_segundo": {
+        "generation": 4,
+        "gender": "male",
+        "birthOrder": 2,
+        "microParents": {
+          "father": "阿尔卡蒂奥",
+          "mother": "桑塔索菲亚"
+        },
+        "apparentTrack": "arcadio",
+        "soulTrack": "aureliano",
+        "flankSide": "center",
+        "totemSymbol": "装满三千具尸体的两百节车厢",
+        "epitaph": "亲历三千工人屠杀 · 密室研读羊皮卷 · 与孪生兄弟同秒死去",
+        "signatureQuote": "“记住，他们一共是三千多人，全都被扔进了大海！”"
+      },
+      "aureliano_second": {
+        "generation": 4,
+        "gender": "male",
+        "birthOrder": 3,
+        "microParents": {
+          "father": "阿尔卡蒂奥",
+          "mother": "桑塔索菲亚"
+        },
+        "apparentTrack": "aureliano",
+        "soulTrack": "arcadio",
+        "flankSide": "center",
+        "totemSymbol": "手风琴与糊满钞票的墙壁",
+        "epitaph": "牲畜暴增成巨富 · 与佩特拉相守 · 与孪生兄弟同秒死去",
+        "signatureQuote": "“请让开吧，母牛们，生命短暂啊！”"
+      },
+      "fernanda": {
+        "generation": 4,
+        "gender": "female",
+        "birthOrder": 4,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "outsider",
+        "soulTrack": "outsider",
+        "flankSide": "right",
+        "totemSymbol": "黄金便盆与王后斗篷",
+        "epitaph": "以王后礼教囚禁大宅 · 晚年穿破旧王后礼服死去",
+        "signatureQuote": "“她把高原城市阴冷墓室般的礼教规矩带进了马孔多，关上了老宅所有的窗户。”"
+      },
+      "petra": {
+        "generation": 4,
+        "gender": "female",
+        "birthOrder": 1,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "outsider",
+        "soulTrack": "outsider",
+        "flankSide": "left",
+        "totemSymbol": "摇奖彩券与疯狂繁殖的牲畜",
+        "epitaph": "与双胞胎兄弟同度半生 · 牲畜奇迹之源 · 晚年以彩券供养旧家",
+        "signatureQuote": "“她那美洲豹般炽热躯体的爱，让母马一胎生三驹，母鸡一天下两次蛋。”"
+      },
+      "meme": {
+        "generation": 5,
+        "gender": "female",
+        "birthOrder": 2,
+        "microParents": {
+          "father": "奥雷里亚诺第二",
+          "mother": "费尔南达"
+        },
+        "apparentTrack": "matriarch",
+        "soulTrack": "matriarch",
+        "flankSide": "center",
+        "totemSymbol": "成群结队的黄蝴蝶与古钢琴",
+        "epitaph": "与马乌里肖相恋 · 被囚修道院 · 终生失语",
+        "signatureQuote": "“从她爱上马乌里肖的那一刻起，无论她走到哪里，身边总有成群的黄蝴蝶翩翩飞舞。”"
+      },
+      "mauricio": {
+        "generation": 5,
+        "gender": "male",
+        "birthOrder": 3,
+        "microParents": {
+          "father": "不详",
+          "mother": "不详"
+        },
+        "apparentTrack": "outsider",
+        "soulTrack": "outsider",
+        "flankSide": "right",
+        "totemSymbol": "永不消散的黄蝴蝶群",
+        "epitaph": "黄蝶环绕的技工 · 被枪击碎脊椎 · 瘫痪后死去",
+        "signatureQuote": "“他翻开浴室屋顶瓦片准备见心上人时，被一颗子弹打碎了脊梁，余生从未喊过一声疼。”"
+      },
+      "ja_papal": {
+        "generation": 5,
+        "gender": "male",
+        "birthOrder": 1,
+        "microParents": {
+          "father": "奥雷里亚诺第二",
+          "mother": "费尔南达"
+        },
+        "apparentTrack": "arcadio",
+        "soulTrack": "arcadio",
+        "flankSide": "center",
+        "totemSymbol": "乌尔苏拉床底的黄金窖藏",
+        "epitaph": "罗马虚耗而归 · 掘出黄金 · 浴池中被害",
+        "signatureQuote": "“乌尔苏拉藏了半个世纪的黄金，最终成了溺死他的催命符。”"
+      },
+      "amaranta_ursula": {
+        "generation": 5,
+        "gender": "female",
+        "birthOrder": 4,
+        "microParents": {
+          "father": "奥雷里亚诺第二",
+          "mother": "费尔南达"
+        },
+        "apparentTrack": "matriarch",
+        "soulTrack": "matriarch",
+        "flankSide": "center",
+        "totemSymbol": "丝绸项圈与红蚂蚁废墟中的玫瑰",
+        "epitaph": "自欧洲归来重振旧宅 · 与外甥乱伦 · 产下猪尾男婴后血崩而死",
+        "signatureQuote": "“他们在摇摇欲坠、红蚂蚁横行的老宅里，用疯狂的爱欲对抗着整个世界的毁灭。”"
+      },
+      "aureliano_babilonia": {
+        "generation": 6,
+        "gender": "male",
+        "birthOrder": 1,
+        "microParents": {
+          "father": "马乌里肖",
+          "mother": "梅梅"
+        },
+        "apparentTrack": "aureliano",
+        "soulTrack": "aureliano",
+        "flankSide": "center",
+        "totemSymbol": "梅尔基亚德斯的梵文羊皮卷",
+        "epitaph": "密室破译羊皮卷 · 读到末行时随飓风消失",
+        "signatureQuote": "“在读到羊皮卷最后一页之前，他已经明白自己永远走不出这间房间了。”"
+      },
+      "last_aureliano": {
+        "generation": 7,
+        "gender": "male",
+        "birthOrder": 1,
+        "microParents": {
+          "father": "巴比伦",
+          "mother": "阿玛兰妲·乌"
+        },
+        "apparentTrack": "destiny_climax",
+        "soulTrack": "destiny_climax",
+        "flankSide": "center",
+        "totemSymbol": "卷曲的猪尾巴与红蚂蚁洪流",
+        "epitaph": "百年唯一的爱情结晶 · 生有猪尾巴 · 被红蚂蚁吃掉",
+        "signatureQuote": "“他是百年里唯一一个由于爱情而非傲慢或怨恨受孕诞生的布恩迪亚，却注定终结整个家族。”"
+      }
+    },
+    "disambiguationHub": [
+      {
+        "groupName": "奥雷里亚诺",
+        "members": [
+          {
+            "id": "aureliano_col",
+            "label": "① 上校 (G2)",
+            "summary": "发动32场起义"
+          },
+          {
+            "id": "aureliano_jose",
+            "label": "② 上校长子 (G3)",
+            "summary": "痴恋姑妈 · 剧院中弹"
+          },
+          {
+            "id": "seventeen_aurelianos",
+            "label": "③ 十七私生子 (G3)",
+            "summary": "额印灰烬十字 · 一夜被杀"
+          },
+          {
+            "id": "aureliano_second",
+            "label": "④ 享乐大亨 (G4)",
+            "summary": "牲畜暴增狂欢"
+          },
+          {
+            "id": "aureliano_babilonia",
+            "label": "⑤ 密室学者 (G6)",
+            "summary": "羊皮卷终局破译"
+          },
+          {
+            "id": "last_aureliano",
+            "label": "⑥ 猪尾巴男婴 (G7)",
+            "summary": "百年终局被蚂蚁吃掉"
+          }
+        ]
+      },
+      {
+        "groupName": "何塞·阿尔卡蒂奥",
+        "members": [
+          {
+            "id": "jab1",
+            "label": "① 创世始祖 (G1)",
+            "summary": "建马孔多 · 捆于栗树"
+          },
+          {
+            "id": "ja2",
+            "label": "② 二代长子 (G2)",
+            "summary": "刺青巨人 · 枪声身亡"
+          },
+          {
+            "id": "ja_papal",
+            "label": "③ 五代长子 (G5)",
+            "summary": "伪神学博士 · 浴池溺亡"
+          }
+        ]
+      },
+      {
+        "groupName": "阿玛兰妲",
+        "members": [
+          {
+            "id": "amaranta",
+            "label": "① 姑妈 (G2)",
+            "summary": "黑纱寿衣 · 终生未嫁"
+          },
+          {
+            "id": "amaranta_ursula",
+            "label": "② 留欧归雁 (G5)",
+            "summary": "留欧归雁 · 乱伦产子"
+          }
+        ]
+      },
+      {
+        "groupName": "蕾梅黛丝",
+        "members": [
+          {
+            "id": "remedios_moscote",
+            "label": "① 童妻 (G2)",
+            "summary": "十四岁中毒早逝"
+          },
+          {
+            "id": "remedios_bella",
+            "label": "② 俏姑娘 (G4)",
+            "summary": "床单飞升"
+          },
+          {
+            "id": "meme",
+            "label": "③ 梅梅 (G5)",
+            "summary": "黄蝶之恋 · 修道院失语"
+          }
+        ]
+      }
+    ],
+    "layout": {
+      "version": "3.2",
+      "canvas": {
+        "width": 1688,
+        "height": 1466,
+        "minZoom": 0.18,
+        "maxZoom": 2.2,
+        "defaultZoom": 0.82
+      },
+      "generations": [
+        {
+          "index": 0,
+          "label": "超验先知与亡灵",
+          "y": 106,
+          "height": 110
+        },
+        {
+          "index": 1,
+          "label": "创世始祖",
+          "y": 278,
+          "height": 110
+        },
+        {
+          "index": 2,
+          "label": "上校与姑妈",
+          "y": 450,
+          "height": 110
+        },
+        {
+          "index": 3,
+          "label": "暴君与私生",
+          "y": 622,
+          "height": 110
+        },
+        {
+          "index": 4,
+          "label": "双生与王后",
+          "y": 794,
+          "height": 110
+        },
+        {
+          "index": 5,
+          "label": "黄蝶与归雁",
+          "y": 966,
+          "height": 110
+        },
+        {
+          "index": 6,
+          "label": "密室破译",
+          "y": 1138,
+          "height": 110
+        },
+        {
+          "index": 7,
+          "label": "猪尾终局",
+          "y": 1310,
+          "height": 110
+        }
+      ],
+      "nodes": {
+        "amaranta": {
+          "x": 764,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#fb7185"
+        },
+        "amaranta_ursula": {
+          "x": 354,
+          "y": 980,
+          "w": 165,
+          "h": 82,
+          "generation": 5,
+          "flankSide": "center",
+          "cardTone": "#fb7185"
+        },
+        "arcadio": {
+          "x": 563,
+          "y": 636,
+          "w": 160,
+          "h": 82,
+          "generation": 3,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "aureliano_babilonia": {
+          "x": 120,
+          "y": 1152,
+          "w": 165,
+          "h": 82,
+          "generation": 6,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "aureliano_col": {
+          "x": 968,
+          "y": 464,
+          "w": 190,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "aureliano_jose": {
+          "x": 359,
+          "y": 636,
+          "w": 160,
+          "h": 82,
+          "generation": 3,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "aureliano_second": {
+          "x": 739,
+          "y": 808,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#38bdf8"
+        },
+        "fernanda": {
+          "x": 935,
+          "y": 808,
+          "w": 180,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "right",
+          "cardTone": "#2dd4bf"
+        },
+        "ja2": {
+          "x": 324,
+          "y": 464,
+          "w": 200,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "ja_papal": {
+          "x": 563,
+          "y": 980,
+          "w": 200,
+          "h": 82,
+          "generation": 5,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "ja_segundo": {
+          "x": 528,
+          "y": 808,
+          "w": 175,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "jab1": {
+          "x": 120,
+          "y": 292,
+          "w": 195,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "last_aureliano": {
+          "x": 120,
+          "y": 1324,
+          "w": 210,
+          "h": 82,
+          "generation": 7,
+          "flankSide": "center",
+          "cardTone": "#f43f5e"
+        },
+        "mauricio": {
+          "x": 807,
+          "y": 980,
+          "w": 160,
+          "h": 82,
+          "generation": 5,
+          "flankSide": "right",
+          "cardTone": "#2dd4bf"
+        },
+        "melquiades": {
+          "x": 120,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "left",
+          "cardTone": "#a78bfa"
+        },
+        "meme": {
+          "x": 120,
+          "y": 980,
+          "w": 190,
+          "h": 82,
+          "generation": 5,
+          "flankSide": "center",
+          "cardTone": "#fb7185"
+        },
+        "petra": {
+          "x": 120,
+          "y": 808,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "left",
+          "cardTone": "#2dd4bf"
+        },
+        "pietro": {
+          "x": 1403,
+          "y": 464,
+          "w": 165,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "right",
+          "cardTone": "#2dd4bf"
+        },
+        "pilar": {
+          "x": 120,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "left",
+          "cardTone": "#2dd4bf"
+        },
+        "prudencio": {
+          "x": 324,
+          "y": 120,
+          "w": 175,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "right",
+          "cardTone": "#a78bfa"
+        },
+        "rebeca": {
+          "x": 560,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#fb7185"
+        },
+        "remedios_bella": {
+          "x": 324,
+          "y": 808,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#fb7185"
+        },
+        "remedios_moscote": {
+          "x": 1194,
+          "y": 464,
+          "w": 165,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "right",
+          "cardTone": "#2dd4bf"
+        },
+        "santa_sofia": {
+          "x": 120,
+          "y": 636,
+          "w": 195,
+          "h": 82,
+          "generation": 3,
+          "flankSide": "left",
+          "cardTone": "#2dd4bf"
+        },
+        "seventeen_aurelianos": {
+          "x": 767,
+          "y": 636,
+          "w": 160,
+          "h": 82,
+          "generation": 3,
+          "flankSide": "right",
+          "cardTone": "#38bdf8"
+        },
+        "ursula": {
+          "x": 351,
+          "y": 292,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#fb7185"
+        }
+      },
+      "unions": {
+        "u_g1_jab1_ursula": {
+          "nodeX": 324,
+          "nodeY": 333,
+          "busY": 399,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "jab1",
+              "pathD": "M 315 333 L 324 333"
+            },
+            {
+              "id": "ursula",
+              "pathD": "M 351 333 L 324 333"
+            }
+          ],
+          "busPath": "M 324 333 L 324 399 L 1063 399",
+          "dropPaths": {
+            "ja2": "M 424 399 L 424 415 A 4 4 0 0 1 424 423 L 424 464",
+            "aureliano_col": "M 1063 399 L 1063 464",
+            "amaranta": "M 844 399 L 844 464"
+          },
+          "labelPos": {
+            "x": 425,
+            "y": 391
+          }
+        },
+        "u_g1_jab1_ursula_adoptive": {
+          "nodeX": 324,
+          "nodeY": 394,
+          "busY": 419,
+          "subTrack": 1,
+          "spousePaths": [
+            {
+              "id": "jab1",
+              "pathD": "M 218 374 L 218 394 L 324 394"
+            },
+            {
+              "id": "ursula",
+              "pathD": "M 431 374 L 431 394 L 324 394"
+            }
+          ],
+          "busPath": "M 324 394 L 324 419 L 640 419",
+          "dropPaths": {
+            "rebeca": "M 640 419 L 640 464"
+          },
+          "labelPos": {
+            "x": 408,
+            "y": 437
+          }
+        },
+        "u_g2_aureliano_pilar": {
+          "nodeX": 632,
+          "nodeY": 566,
+          "busY": 591,
+          "subTrack": 1,
+          "spousePaths": [
+            {
+              "id": "aureliano_col",
+              "pathD": "M 1063 546 L 1063 566 L 632 566"
+            },
+            {
+              "id": "pilar",
+              "pathD": "M 200 546 L 200 566 L 632 566"
+            }
+          ],
+          "busPath": "M 632 566 L 632 567 A 4 4 0 0 1 632 575 L 632 591 L 439 591",
+          "dropPaths": {
+            "aureliano_jose": "M 439 591 L 439 636"
+          },
+          "labelPos": {
+            "x": 724,
+            "y": 557
+          }
+        },
+        "u_g2_aureliano_remedios": {
+          "nodeX": 1170,
+          "nodeY": 505,
+          "busY": 505,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "aureliano_col",
+              "pathD": "M 1158 505 L 1170 505"
+            },
+            {
+              "id": "remedios_moscote",
+              "pathD": "M 1194 505 L 1170 505"
+            }
+          ],
+          "busPath": "M 1170 505",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 1170,
+            "y": 560
+          }
+        },
+        "u_g2_ja2_pilar": {
+          "nodeX": 312,
+          "nodeY": 566,
+          "busY": 571,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "ja2",
+              "pathD": "M 424 546 L 424 566 L 312 566"
+            },
+            {
+              "id": "pilar",
+              "pathD": "M 200 546 L 200 566 L 312 566"
+            }
+          ],
+          "busPath": "M 312 566 L 312 571 L 643 571",
+          "dropPaths": {
+            "arcadio": "M 643 571 L 643 636"
+          },
+          "labelPos": {
+            "x": 394,
+            "y": 563
+          }
+        },
+        "u_g2_ja2_rebeca": {
+          "nodeX": 532,
+          "nodeY": 505,
+          "busY": 505,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "ja2",
+              "pathD": "M 524 505 L 532 505"
+            },
+            {
+              "id": "rebeca",
+              "pathD": "M 560 505 L 532 505"
+            }
+          ],
+          "busPath": "M 532 505",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 532,
+            "y": 560
+          }
+        },
+        "u_g3_amaranta_aureliano_jose": {
+          "nodeX": 541,
+          "nodeY": 591,
+          "busY": 591,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "amaranta",
+              "pathD": "M 844 546 L 844 591 L 541 591"
+            },
+            {
+              "id": "aureliano_jose",
+              "pathD": "M 439 636 L 439 591 L 541 591"
+            }
+          ],
+          "busPath": "M 541 591",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 628,
+            "y": 591
+          }
+        },
+        "u_g3_arcadio_santa_sofia": {
+          "nodeX": 430,
+          "nodeY": 738,
+          "busY": 743,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "arcadio",
+              "pathD": "M 643 718 L 643 738 L 430 738"
+            },
+            {
+              "id": "santa_sofia",
+              "pathD": "M 218 718 L 218 738 L 430 738"
+            }
+          ],
+          "busPath": "M 430 738 L 430 743 M 404 743 L 819 743",
+          "dropPaths": {
+            "remedios_bella": "M 404 743 L 404 808",
+            "ja_segundo": "M 616 743 L 616 808",
+            "aureliano_second": "M 819 743 L 819 808"
+          },
+          "labelPos": {
+            "x": 522,
+            "y": 735
+          }
+        },
+        "u_g4_aureliano_second_fernanda": {
+          "nodeX": 922,
+          "nodeY": 849,
+          "busY": 915,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "aureliano_second",
+              "pathD": "M 899 849 L 922 849"
+            },
+            {
+              "id": "fernanda",
+              "pathD": "M 935 849 L 922 849"
+            }
+          ],
+          "busPath": "M 922 849 L 922 915 L 215 915",
+          "dropPaths": {
+            "ja_papal": "M 663 915 L 663 980",
+            "meme": "M 215 915 L 215 980",
+            "amaranta_ursula": "M 436 915 L 436 980"
+          },
+          "labelPos": {
+            "x": 922,
+            "y": 907
+          }
+        },
+        "u_g4_aureliano_second_petra": {
+          "nodeX": 510,
+          "nodeY": 910,
+          "busY": 910,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "aureliano_second",
+              "pathD": "M 819 890 L 819 910 L 510 910"
+            },
+            {
+              "id": "petra",
+              "pathD": "M 200 890 L 200 910 L 510 910"
+            }
+          ],
+          "busPath": "M 510 910",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 597,
+            "y": 934
+          }
+        },
+        "u_g4_ja_segundo_petra": {
+          "nodeX": 408,
+          "nodeY": 910,
+          "busY": 910,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "ja_segundo",
+              "pathD": "M 616 890 L 616 910 L 408 910"
+            },
+            {
+              "id": "petra",
+              "pathD": "M 200 890 L 200 910 L 408 910"
+            }
+          ],
+          "busPath": "M 408 910",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 408,
+            "y": 934
+          }
+        },
+        "u_g5_meme_mauricio": {
+          "nodeX": 551,
+          "nodeY": 1082,
+          "busY": 1087,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "meme",
+              "pathD": "M 215 1062 L 215 1082 L 551 1082"
+            },
+            {
+              "id": "mauricio",
+              "pathD": "M 887 1062 L 887 1082 L 551 1082"
+            }
+          ],
+          "busPath": "M 551 1082 L 551 1087 L 202 1087",
+          "dropPaths": {
+            "aureliano_babilonia": "M 202 1087 L 202 1152"
+          },
+          "labelPos": {
+            "x": 638,
+            "y": 1079
+          }
+        },
+        "u_g6_amaranta_ursula_aureliano_babilonia": {
+          "nodeX": 321,
+          "nodeY": 1107,
+          "busY": 1259,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "amaranta_ursula",
+              "pathD": "M 436 1062 L 436 1083 A 4 4 0 0 1 436 1091 L 436 1107 L 321 1107"
+            },
+            {
+              "id": "aureliano_babilonia",
+              "pathD": "M 202 1152 L 202 1107 L 321 1107"
+            }
+          ],
+          "busPath": "M 321 1107 L 321 1259 L 225 1259",
+          "dropPaths": {
+            "last_aureliano": "M 225 1259 L 225 1324"
+          },
+          "labelPos": {
+            "x": 321,
+            "y": 1251
+          }
+        }
+      },
+      "metanarrativeEdges": {
+        "edge_fatal_duel_ghost": {
+          "pathD": "M 412 120 L 412 75 L 60 75 L 60 247 L 218 247 L 218 292",
+          "channel": "outer_left",
+          "labelPos": {
+            "x": 60,
+            "y": 161
+          }
+        },
+        "edge_ouroboros_curse": {
+          "pathD": "M 225 1324 L 225 1279 L 1628 1279 L 1628 247 L 324 247 L 324 333",
+          "channel": "outer_right",
+          "labelPos": {
+            "x": 1628,
+            "y": 763
+          }
+        },
+        "edge_prophecy_oracle": {
+          "pathD": "M 225 1324 L 225 1279 L 60 1279 L 60 64 L 60 64 L 60 75 L 200 75 L 200 120",
+          "channel": "top_sky",
+          "labelPos": {
+            "x": 60,
+            "y": 64
+          }
+        }
+      },
+      "twinLinks": {
+        "twin_g4": {
+          "pathD": "M 703 838 Q 721 866 739 838 M 703 860 Q 721 832 739 860",
+          "labelPos": {
+            "x": 721,
+            "y": 849
+          }
+        }
+      },
+      "jumps": [
+        {
+          "x": 424,
+          "y": 419,
+          "r": 4
+        },
+        {
+          "x": 436,
+          "y": 1087,
+          "r": 4
+        },
+        {
+          "x": 632,
+          "y": 571,
+          "r": 4
+        }
+      ],
+      "stats": {
+        "cardOverlaps": 0,
+        "busOverlaps": 0,
+        "unresolvedLeafDrift": 2,
+        "crossGenerationRoutes": 2,
+        "crossings": 1,
+        "leafAnchored": 8
+      }
+    }
+  }
 }

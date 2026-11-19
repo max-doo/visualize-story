@@ -2,6 +2,9 @@
   "id": "shawshank",
   "title": "《肖申克的救赎》",
   "subtitle": "双螺旋叙事图鉴：高墙牢狱求生与永恒精神希望救赎 (1947–1966)",
+  "background": {
+    "preset": "redemption"
+  },
   "topologyType": "dual-helix",
   "defaultChronology": "fabula",
   "tracks": [
@@ -1039,5 +1042,836 @@
         "n18"
       ]
     }
-  ]
+  ],
+  "genealogy": {
+    "version": "3.3",
+    "mode": "network",
+    "dualTrackSystem": "custom",
+    "bandLabel": "层",
+    "bandBadgePrefix": "L",
+    "bands": [
+      {
+        "index": 0,
+        "label": "肖申克囚徒"
+      },
+      {
+        "index": 1,
+        "label": "狱政权力"
+      },
+      {
+        "index": 2,
+        "label": "救赎信物"
+      }
+    ],
+    "trackLabels": {
+      "prisoner": "囚徒",
+      "authority": "狱政",
+      "symbol": "信物"
+    },
+    "trackColors": {
+      "prisoner": "#c084fc",
+      "authority": "#f59e0b",
+      "symbol": "#2dd4bf"
+    },
+    "characterOverrides": {
+      "andy": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 1,
+        "apparentTrack": "prisoner",
+        "soulTrack": "prisoner",
+        "totemSymbol": "地质小石锤",
+        "epitaph": "凿壁十九年，越狱后重获自由。"
+      },
+      "red": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 2,
+        "apparentTrack": "prisoner",
+        "soulTrack": "prisoner",
+        "totemSymbol": "太平洋锡盒",
+        "epitaph": "挣脱制度化，赴太平洋之约。"
+      },
+      "brooks": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 3,
+        "apparentTrack": "prisoner",
+        "soulTrack": "prisoner",
+        "totemSymbol": "刻字木梁",
+        "epitaph": "出狱恐惧自由，梁上自缢。"
+      },
+      "tommy": {
+        "generation": 0,
+        "gender": "male",
+        "birthOrder": 4,
+        "apparentTrack": "prisoner",
+        "soulTrack": "prisoner",
+        "totemSymbol": "C级文凭成绩单",
+        "epitaph": "握紧希望之际，被狱长灭口。"
+      },
+      "norton": {
+        "generation": 1,
+        "gender": "male",
+        "birthOrder": 1,
+        "apparentTrack": "authority",
+        "soulTrack": "authority",
+        "totemSymbol": "伪善圣经",
+        "epitaph": "伪善敛财，罪行败露饮弹。"
+      },
+      "hadley": {
+        "generation": 1,
+        "gender": "male",
+        "birthOrder": 2,
+        "apparentTrack": "authority",
+        "soulTrack": "authority",
+        "totemSymbol": "警用左轮",
+        "epitaph": "暴力执法，终落法网痛哭。"
+      },
+      "totem_rock_hammer": {
+        "generation": 2,
+        "gender": "other",
+        "birthOrder": 1,
+        "apparentTrack": "symbol",
+        "soulTrack": "symbol",
+        "totemSymbol": "地质小石锤",
+        "epitaph": "十九年凿穿高墙。"
+      },
+      "totem_poster": {
+        "generation": 2,
+        "gender": "other",
+        "birthOrder": 2,
+        "apparentTrack": "symbol",
+        "soulTrack": "symbol",
+        "totemSymbol": "丽塔·海华丝海报",
+        "epitaph": "海报之后藏着自由通道。"
+      },
+      "totem_bible": {
+        "generation": 2,
+        "gender": "other",
+        "birthOrder": 3,
+        "apparentTrack": "symbol",
+        "soulTrack": "symbol",
+        "totemSymbol": "镂空圣经",
+        "epitaph": "藏锤于经，反讽伪善。"
+      },
+      "totem_tin_box": {
+        "generation": 2,
+        "gender": "other",
+        "birthOrder": 4,
+        "apparentTrack": "symbol",
+        "soulTrack": "symbol",
+        "totemSymbol": "黑色锡盒",
+        "epitaph": "埋下承诺，引瑞德赴约。"
+      }
+    },
+    "unions": {
+      "u_andy_red": {
+        "id": "u_andy_red",
+        "generation": 0,
+        "nature": "friendship",
+        "spouses": [
+          "andy",
+          "red"
+        ],
+        "children": [],
+        "label": "十九年狱中挚友",
+        "credibility": "canonical"
+      },
+      "u_andy_brooks": {
+        "id": "u_andy_brooks",
+        "generation": 0,
+        "nature": "peer",
+        "spouses": [
+          "andy",
+          "brooks"
+        ],
+        "children": [],
+        "label": "图书馆传承",
+        "credibility": "canonical"
+      },
+      "u_andy_tommy": {
+        "id": "u_andy_tommy",
+        "generation": 0,
+        "nature": "mentorship",
+        "spouses": [
+          "andy",
+          "tommy"
+        ],
+        "children": [],
+        "label": "读写教习",
+        "credibility": "canonical"
+      },
+      "u_red_brooks": {
+        "id": "u_red_brooks",
+        "generation": 0,
+        "nature": "peer",
+        "spouses": [
+          "red",
+          "brooks"
+        ],
+        "children": [],
+        "label": "制度化两代",
+        "credibility": "canonical"
+      },
+      "u_andy_norton": {
+        "id": "u_andy_norton",
+        "generation": 1,
+        "nature": "rivalry",
+        "spouses": [
+          "andy",
+          "norton"
+        ],
+        "children": [],
+        "label": "洗钱与清算",
+        "credibility": "canonical"
+      },
+      "u_andy_hadley": {
+        "id": "u_andy_hadley",
+        "generation": 1,
+        "nature": "exploitation",
+        "spouses": [
+          "andy",
+          "hadley"
+        ],
+        "children": [],
+        "label": "暴力与避税交易",
+        "credibility": "canonical"
+      },
+      "u_norton_hadley": {
+        "id": "u_norton_hadley",
+        "generation": 1,
+        "nature": "command",
+        "spouses": [
+          "norton",
+          "hadley"
+        ],
+        "children": [],
+        "label": "狱政共谋",
+        "credibility": "canonical"
+      },
+      "u_norton_tommy": {
+        "id": "u_norton_tommy",
+        "generation": 1,
+        "nature": "murder",
+        "spouses": [
+          "norton",
+          "tommy"
+        ],
+        "children": [],
+        "label": "翻案灭口",
+        "credibility": "canonical"
+      },
+      "u_hadley_tommy": {
+        "id": "u_hadley_tommy",
+        "generation": 1,
+        "nature": "murder",
+        "spouses": [
+          "hadley",
+          "tommy"
+        ],
+        "children": [],
+        "label": "枪下灭口",
+        "credibility": "canonical"
+      },
+      "u_andy_totem_rock_hammer": {
+        "id": "u_andy_totem_rock_hammer",
+        "generation": 2,
+        "nature": "symbol",
+        "spouses": [
+          "andy",
+          "totem_rock_hammer"
+        ],
+        "children": [],
+        "label": "十九年凿壁",
+        "credibility": "canonical"
+      },
+      "u_andy_totem_poster": {
+        "id": "u_andy_totem_poster",
+        "generation": 2,
+        "nature": "symbol",
+        "spouses": [
+          "andy",
+          "totem_poster"
+        ],
+        "children": [],
+        "label": "海报掩护",
+        "credibility": "canonical"
+      },
+      "u_andy_totem_bible": {
+        "id": "u_andy_totem_bible",
+        "generation": 2,
+        "nature": "symbol",
+        "spouses": [
+          "andy",
+          "totem_bible"
+        ],
+        "children": [],
+        "label": "圣经藏锤",
+        "credibility": "canonical"
+      },
+      "u_red_totem_tin_box": {
+        "id": "u_red_totem_tin_box",
+        "generation": 2,
+        "nature": "symbol",
+        "spouses": [
+          "red",
+          "totem_tin_box"
+        ],
+        "children": [],
+        "label": "太平洋之约",
+        "credibility": "canonical"
+      },
+      "u_red_totem_rock_hammer": {
+        "id": "u_red_totem_rock_hammer",
+        "generation": 2,
+        "nature": "symbol",
+        "spouses": [
+          "red",
+          "totem_rock_hammer"
+        ],
+        "children": [],
+        "label": "越狱信物",
+        "credibility": "canonical"
+      },
+      "u_norton_totem_bible": {
+        "id": "u_norton_totem_bible",
+        "generation": 2,
+        "nature": "symbol",
+        "spouses": [
+          "norton",
+          "totem_bible"
+        ],
+        "children": [],
+        "label": "伪善圣经",
+        "credibility": "canonical"
+      }
+    },
+    "metanarrativeEdges": [],
+    "twinLinks": [],
+    "disambiguationHub": [],
+    "uiLabels": {
+      "pageTitle": "人物关系图谱",
+      "pageSubtitle": "高墙之内 · 制度化阴影 · 希望救赎",
+      "documentTitleSuffix": "人物关系与精神救赎",
+      "graphTitle": "人物关系与救赎网络，共{characters}位人物、{relations}段关系",
+      "emptyText": "暂无可展示的人物关系",
+      "navLabel": "关系图谱",
+      "entryTitle": "打开人物关系图谱",
+      "dashboardCta": "图谱",
+      "fallbackModalTitle": "人物关系图谱 · 全景矩阵"
+    },
+    "natureLabels": {
+      "friendship": "挚友",
+      "peer": "同侪",
+      "mentorship": "教习",
+      "rivalry": "对立",
+      "exploitation": "压榨",
+      "command": "统属",
+      "murder": "灭口",
+      "symbol": "信物"
+    },
+    "natureGlyphs": {
+      "friendship": "♥",
+      "peer": "≡",
+      "mentorship": "✦",
+      "rivalry": "⚔",
+      "exploitation": "▲",
+      "command": "⌘",
+      "murder": "✕",
+      "symbol": "◈"
+    },
+    "natureTones": {
+      "friendship": "alliance",
+      "peer": "neutral",
+      "mentorship": "influence",
+      "rivalry": "conflict",
+      "exploitation": "conflict",
+      "command": "influence",
+      "murder": "conflict",
+      "symbol": "neutral"
+    },
+    "generations": [
+      {
+        "index": 0,
+        "label": "肖申克囚徒"
+      },
+      {
+        "index": 1,
+        "label": "狱政权力"
+      },
+      {
+        "index": 2,
+        "label": "救赎信物"
+      }
+    ],
+    "layout": {
+      "version": "3.2",
+      "mode": "network",
+      "bandLabel": "层",
+      "bandBadgePrefix": "L",
+      "canvas": {
+        "width": 1052,
+        "height": 606,
+        "minZoom": 0.18,
+        "maxZoom": 2.2,
+        "defaultZoom": 0.82
+      },
+      "generations": [
+        {
+          "index": 0,
+          "label": "肖申克囚徒",
+          "y": 106,
+          "height": 110
+        },
+        {
+          "index": 1,
+          "label": "狱政权力",
+          "y": 278,
+          "height": 110
+        },
+        {
+          "index": 2,
+          "label": "救赎信物",
+          "y": 450,
+          "height": 110
+        }
+      ],
+      "nodes": {
+        "andy": {
+          "x": 324,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#c084fc"
+        },
+        "brooks": {
+          "x": 772,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#c084fc"
+        },
+        "hadley": {
+          "x": 329,
+          "y": 292,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "norton": {
+          "x": 120,
+          "y": 292,
+          "w": 165,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "red": {
+          "x": 528,
+          "y": 120,
+          "w": 200,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#c084fc"
+        },
+        "tommy": {
+          "x": 120,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#c084fc"
+        },
+        "totem_bible": {
+          "x": 324,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#2dd4bf"
+        },
+        "totem_poster": {
+          "x": 120,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#2dd4bf"
+        },
+        "totem_rock_hammer": {
+          "x": 528,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#2dd4bf"
+        },
+        "totem_tin_box": {
+          "x": 732,
+          "y": 464,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#2dd4bf"
+        }
+      },
+      "unions": {
+        "u_andy_brooks": {
+          "nodeX": 628,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "andy",
+              "pathD": "M 404 202 L 404 222 L 628 222"
+            },
+            {
+              "id": "brooks",
+              "pathD": "M 852 202 L 852 222 L 628 222"
+            }
+          ],
+          "busPath": "M 628 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 628,
+            "y": 246
+          }
+        },
+        "u_andy_hadley": {
+          "nodeX": 307,
+          "nodeY": 247,
+          "busY": 247,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "andy",
+              "pathD": "M 404 202 L 404 247 L 307 247"
+            },
+            {
+              "id": "hadley",
+              "pathD": "M 409 292 L 409 247 L 307 247"
+            }
+          ],
+          "busPath": "M 307 247",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 381,
+            "y": 221
+          }
+        },
+        "u_andy_norton": {
+          "nodeX": 307,
+          "nodeY": 247,
+          "busY": 247,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "andy",
+              "pathD": "M 404 202 L 404 247 L 307 247"
+            },
+            {
+              "id": "norton",
+              "pathD": "M 202 292 L 202 247 L 307 247"
+            }
+          ],
+          "busPath": "M 307 247",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 372,
+            "y": 247
+          }
+        },
+        "u_andy_red": {
+          "nodeX": 516,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "andy",
+              "pathD": "M 404 202 L 404 222 L 516 222"
+            },
+            {
+              "id": "red",
+              "pathD": "M 628 202 L 628 222 L 516 222"
+            }
+          ],
+          "busPath": "M 516 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 516,
+            "y": 246
+          }
+        },
+        "u_andy_tommy": {
+          "nodeX": 302,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "andy",
+              "pathD": "M 404 202 L 404 222 L 302 222"
+            },
+            {
+              "id": "tommy",
+              "pathD": "M 200 202 L 200 222 L 302 222"
+            }
+          ],
+          "busPath": "M 302 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 362,
+            "y": 272
+          }
+        },
+        "u_andy_totem_bible": {
+          "nodeX": 302,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "andy",
+              "pathD": "M 404 202 L 404 247 L 60 247 L 60 419 L 302 419"
+            },
+            {
+              "id": "totem_bible",
+              "pathD": "M 404 464 L 404 419 L 302 419"
+            }
+          ],
+          "busPath": "M 302 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 362,
+            "y": 393
+          }
+        },
+        "u_andy_totem_poster": {
+          "nodeX": 302,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "andy",
+              "pathD": "M 404 202 L 404 247 L 60 247 L 60 419 L 302 419"
+            },
+            {
+              "id": "totem_poster",
+              "pathD": "M 200 464 L 200 419 L 302 419"
+            }
+          ],
+          "busPath": "M 302 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 362,
+            "y": 419
+          }
+        },
+        "u_andy_totem_rock_hammer": {
+          "nodeX": 506,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "andy",
+              "pathD": "M 404 202 L 404 247 L 60 247 L 60 419 L 506 419"
+            },
+            {
+              "id": "totem_rock_hammer",
+              "pathD": "M 608 464 L 608 419 L 506 419"
+            }
+          ],
+          "busPath": "M 506 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 506,
+            "y": 393
+          }
+        },
+        "u_hadley_tommy": {
+          "nodeX": 307,
+          "nodeY": 247,
+          "busY": 247,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "hadley",
+              "pathD": "M 409 292 L 409 247 L 307 247"
+            },
+            {
+              "id": "tommy",
+              "pathD": "M 200 202 L 200 247 L 307 247"
+            }
+          ],
+          "busPath": "M 307 247",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 247,
+            "y": 221
+          }
+        },
+        "u_norton_hadley": {
+          "nodeX": 306,
+          "nodeY": 394,
+          "busY": 394,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "norton",
+              "pathD": "M 202 374 L 202 394 L 306 394"
+            },
+            {
+              "id": "hadley",
+              "pathD": "M 409 374 L 409 394 L 306 394"
+            }
+          ],
+          "busPath": "M 306 394",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 366,
+            "y": 444
+          }
+        },
+        "u_norton_tommy": {
+          "nodeX": 307,
+          "nodeY": 247,
+          "busY": 247,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "norton",
+              "pathD": "M 202 292 L 202 247 L 307 247"
+            },
+            {
+              "id": "tommy",
+              "pathD": "M 200 202 L 200 247 L 307 247"
+            }
+          ],
+          "busPath": "M 307 247",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 247,
+            "y": 247
+          }
+        },
+        "u_norton_totem_bible": {
+          "nodeX": 302,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "norton",
+              "pathD": "M 202 374 L 202 419 L 302 419"
+            },
+            {
+              "id": "totem_bible",
+              "pathD": "M 404 464 L 404 419 L 302 419"
+            }
+          ],
+          "busPath": "M 302 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 242,
+            "y": 393
+          }
+        },
+        "u_red_brooks": {
+          "nodeX": 740,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "red",
+              "pathD": "M 628 202 L 628 222 L 740 222"
+            },
+            {
+              "id": "brooks",
+              "pathD": "M 852 202 L 852 222 L 740 222"
+            }
+          ],
+          "busPath": "M 740 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 740,
+            "y": 246
+          }
+        },
+        "u_red_totem_rock_hammer": {
+          "nodeX": 710,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "red",
+              "pathD": "M 628 202 L 628 247 L 992 247 L 992 419 L 710 419"
+            },
+            {
+              "id": "totem_rock_hammer",
+              "pathD": "M 608 464 L 608 419 L 710 419"
+            }
+          ],
+          "busPath": "M 710 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 710,
+            "y": 393
+          }
+        },
+        "u_red_totem_tin_box": {
+          "nodeX": 710,
+          "nodeY": 419,
+          "busY": 419,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "red",
+              "pathD": "M 628 202 L 628 247 L 992 247 L 992 419 L 710 419"
+            },
+            {
+              "id": "totem_tin_box",
+              "pathD": "M 812 464 L 812 419 L 710 419"
+            }
+          ],
+          "busPath": "M 710 419",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 775,
+            "y": 419
+          }
+        }
+      },
+      "metanarrativeEdges": {},
+      "twinLinks": {},
+      "jumps": [],
+      "stats": {
+        "cardOverlaps": 0,
+        "busOverlaps": 0,
+        "unresolvedLeafDrift": 0,
+        "crossGenerationRoutes": 10,
+        "crossings": 0,
+        "leafAnchored": 10
+      }
+    }
+  }
 }

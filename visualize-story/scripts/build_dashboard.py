@@ -13,9 +13,12 @@ import sys
 import json
 import argparse
 import re
+import tempfile
 from pathlib import Path
 from datetime import datetime
 from build_storyline import TRACK_ICON_KEYS
+
+ASSET_DIR = Path(__file__).resolve().parent.parent / "assets"
 
 EMOJI_PATTERN = re.compile(
     '[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uE000-\uF8FF]\uFE0F?'
@@ -68,7 +71,7 @@ TOPOLOGY_META = {
         "badge": "border-violet-500/25 text-violet-300 bg-violet-500/10",
         "color": "#a855f7",
         "lightColor": "#c084fc",
-        "desc": "内外双线 · 救赎希望 · 价值转换拓扑",
+        "desc": "内外双线 · 价值转折 · 螺旋交织拓扑",
         "totem": """<svg class="w-10 h-10 opacity-85" viewBox="0 0 40 40" fill="none">
             <path d="M7 7V33M13 7V33M20 7V33M27 7V33M33 7V33" stroke="#a855f7" stroke-width="1" stroke-opacity="0.5"/>
             <path d="M10 24C14 18 19 15 24 12C28 9 32 10 35 9" stroke="#c084fc" stroke-width="1.5" stroke-linecap="round"/>
@@ -105,7 +108,7 @@ DEFAULT_TOPOLOGY = {
     </svg>"""
 }
 
-def scan_stories(storylines_dir):
+def scan_stories(storylines_dir, link_overrides=None):
     """
     Scans subdirectories in storylines_dir to collect story metadata.
     """
@@ -113,6 +116,7 @@ def scan_stories(storylines_dir):
     if not storylines_path.exists():
         return []
 
+    link_overrides = link_overrides or {}
     stories = []
     
     # Check all subdirectories
@@ -161,11 +165,67 @@ def scan_stories(storylines_dir):
             if htmls:
                 storyline_file = htmls[0]
             else:
-                htmls_all = list(item.glob("*.html"))
+                htmls_all = [
+                    path
+                    for path in sorted(item.glob("*.html"))
+                    if not path.name.endswith("_genealogy.html")
+                    and not path.name.startswith("index")
+                ]
                 if htmls_all:
                     storyline_file = htmls_all[0]
 
-        rel_link = f"{folder_name}/{storyline_file.name}" if storyline_file else None
+        override = link_overrides.get(folder_name) or {}
+        rel_link = override.get("relativeLink") or (
+            f"{folder_name}/{storyline_file.name}" if storyline_file else None
+        )
+
+        # Locate compiled genealogy workbench (dual-wing build)
+        genealogy_file = None
+        genealogy_candidates = [
+            item / f"{folder_name}_genealogy.html",
+            item / f"{story_id}_genealogy.html",
+        ]
+        for c in genealogy_candidates:
+            if c.exists():
+                genealogy_file = c
+                break
+        if not genealogy_file:
+            htmls = sorted(item.glob("*_genealogy.html"))
+            if htmls:
+                genealogy_file = htmls[0]
+        genealogy_link = override.get("genealogyLink") or (
+            f"{folder_name}/{genealogy_file.name}" if genealogy_file else None
+        )
+        genealogy_meta = {}
+        genealogy_namespace = data.get("genealogy") or {}
+        if genealogy_namespace:
+            bands = (
+                genealogy_namespace.get("bands")
+                or genealogy_namespace.get("generations")
+                or []
+            )
+            relations = genealogy_namespace.get("unions") or {}
+            ui_labels = genealogy_namespace.get("uiLabels") or {}
+            genealogy_meta = {
+                "mode": genealogy_namespace.get("mode") or "kinship",
+                "bands": len(bands),
+                "generations": len(bands),
+                "characters": len(genealogy_namespace.get("characterOverrides", {})),
+                "relations": len(relations),
+                "unions": len(relations),
+                "metanarrativeEdges": len(genealogy_namespace.get("metanarrativeEdges", [])),
+                "label": ui_labels.get("navLabel") or (
+                    "关系图谱"
+                    if (genealogy_namespace.get("mode") or "kinship") == "network"
+                    else "关系谱系"
+                ),
+                "cta": ui_labels.get("dashboardCta") or (
+                    "图谱"
+                    if (genealogy_namespace.get("mode") or "kinship") == "network"
+                    else "谱系"
+                ),
+                "entryTitle": ui_labels.get("entryTitle") or "打开人物关系图谱",
+            }
 
         # Dossier & Controlling Idea
         dossier = data.get("bookDossier", {}) or {}
@@ -219,7 +279,17 @@ def scan_stories(storylines_dir):
             "totemSvg": data.get("totemSvg") or topo_info["totem"],
             "themeColor": data.get("themeColor") or topo_info["color"],
             "relativeLink": rel_link,
-            "htmlFile": storyline_file.name if storyline_file else f"{folder_name}_storyline.html",
+            "htmlFile": override.get("htmlFile") or (
+                storyline_file.name if storyline_file else f"{folder_name}_storyline.html"
+            ),
+            "genealogyLink": genealogy_link,
+            "genealogyFile": override.get("genealogyFile") or (
+                genealogy_file.name if genealogy_file else None
+            ),
+            "genealogy": genealogy_meta,
+            "genealogyLabel": genealogy_meta.get("label") or "关系谱系",
+            "genealogyCta": genealogy_meta.get("cta") or "谱系",
+            "genealogyTitle": genealogy_meta.get("entryTitle") or "打开人物关系图谱",
             "controllingIdea": {
                 "statement": ci_statement,
                 "coreValue": ci_core_value,
@@ -251,6 +321,13 @@ def generate_dashboard_html(stories):
     """
     stories_json = json.dumps(stories, ensure_ascii=False, indent=2)
     total_stories = len(stories)
+    offline_tailwind_css = (ASSET_DIR / "tailwind.offline.css").read_text(encoding="utf-8")
+    offline_tailwind_css = re.sub(
+        r"/\*! tailwindcss[^*]*\*/",
+        "",
+        offline_tailwind_css,
+        count=1,
+    )
 
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN" class="dark">
@@ -259,42 +336,8 @@ def generate_dashboard_html(stories):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>故事线</title>
   
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Noto+Sans+SC:wght@300;400;500;600&family=Noto+Serif+SC:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {{
-      darkMode: 'class',
-      theme: {{
-        extend: {{
-          fontFamily: {{
-            serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
-            sans: ['"Noto Sans SC"', 'system-ui', 'sans-serif'],
-            cinzel: ['"Cinzel"', 'serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
-          }},
-          colors: {{
-            obsidian: {{
-              deep: '#07080e',
-              surface: 'rgba(15, 20, 32, 0.75)',
-              card: '#121724',
-              border: 'rgba(255, 255, 255, 0.08)'
-            }},
-            parchment: '#f5ede2',
-            gold: {{
-              glow: '#fbbf24',
-              dim: '#d4a853'
-            }}
-          }}
-        }}
-      }}
-    }};
-  </script>
+  <!-- Build-time Tailwind CSS; no runtime CDN or remote fonts. -->
+  <style id="tailwind-offline">{offline_tailwind_css}</style>
 
   <style>
     /* Custom Luxury Gold & Obsidian Scrollbars */
@@ -420,7 +463,7 @@ def generate_dashboard_html(stories):
       <a href="#" class="flex items-center space-x-2.5 group">
         <div class="w-7 h-7 rounded-lg bg-amber-500/10 border border-amber-500/25 flex items-center justify-center text-amber-400 group-hover:border-amber-500/50 group-hover:bg-amber-500/20 transition-all shadow-inner">
           <!-- True 3D Dual-Track Mobius Loop (Bespoke Handcrafted SVG) -->
-          <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none">
             <!-- Primary Track Passing Under (Deep Amber Gold) -->
             <path d="M16 16C12.2 11.2 8.5 7 4.8 7C1.8 7 0.5 10.2 0.5 16C0.5 21.8 1.8 25 4.8 25C8.5 25 12.2 20.8 16 16" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
             <!-- Overpass Mask with Depth Gap -->
@@ -659,11 +702,27 @@ def generate_dashboard_html(stories):
         `).join('');
 
         const metaText = `${{story.nodeCount}} 节点 · ${{story.eras?.length || story.chapterCount || 0}} 纪元`;
+        const genealogyCta = story.genealogyLink ? `
+          <button
+            onclick="event.stopPropagation(); navigateTo('${{story.genealogyLink}}')"
+            class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-serif border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:border-white/25 transition-all"
+            title="${{story.genealogyTitle || '打开人物关系图谱'}}"
+          >
+            <span>${{story.genealogyCta || '谱系'}}</span>
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 4v6a3 3 0 003 3h7M7 4H4m3 0h3m7 9v4m0 4h-3m3 0h3"/>
+            </svg>
+          </button>
+        ` : '';
+        const cardTarget = story.relativeLink || story.genealogyLink || '';
+        const cardAction = cardTarget
+          ? `onclick="navigateTo('${{cardTarget}}')"`
+          : '';
 
         return `
           <article 
-            onclick="navigateTo('${{story.relativeLink}}')"
-            class="story-card spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between cursor-pointer group" 
+            ${{cardAction}}
+            class="story-card spotlight-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between ${{cardTarget ? 'cursor-pointer' : ''}} group" 
             style="--hover-border: ${{borderHover}}; --hover-glow: ${{borderGlow}};"
             onmousemove="handleCardMouseMove(event, this)"
           >
@@ -726,7 +785,7 @@ def generate_dashboard_html(stories):
                 </div>
                 <button 
                   onclick="event.stopPropagation(); openDetailDrawer('${{story.id}}')" 
-                  class="text-[11px] text-slate-400 hover:text-amber-300 transition-colors px-1.5 py-0.5 rounded hover:bg-white/5 flex items-center gap-0.5 ml-1"
+                  class="text-[11px] text-slate-400 hover:text-amber-300 transition-colors px-1.5 py-0.5 rounded hover:bg-white/5 flex shrink-0 items-center gap-0.5 ml-1 whitespace-nowrap"
                   title="查看详情"
                 >
                   <span>详情</span>
@@ -736,16 +795,19 @@ def generate_dashboard_html(stories):
                 </button>
               </div>
 
-              <!-- Right: Rich Capsule CTA Button -->
-              <span 
-                class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold text-obsidian-deep transition-all shadow-md group-hover:shadow-lg group-hover:scale-[1.02]" 
-                style="background-color: ${{lightColor}};"
-              >
-                <span>进入故事线</span>
-                <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                </svg>
-              </span>
+              <!-- Right: Dual-wing CTAs -->
+              <div class="flex items-center gap-2 shrink-0">
+                ${{genealogyCta}}
+                <span 
+                  class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl text-xs font-bold text-obsidian-deep transition-all shadow-md group-hover:shadow-lg group-hover:scale-[1.02]" 
+                  style="background-color: ${{lightColor}};"
+                >
+                  <span>故事线</span>
+                  <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                  </svg>
+                </span>
+              </div>
 
             </div>
 
@@ -763,7 +825,7 @@ def generate_dashboard_html(stories):
     }}
 
     function navigateTo(url) {{
-      if (url && url !== '#' && url !== 'undefined') window.location.href = url;
+        if (url && url !== '#' && url !== 'undefined' && url !== 'null') window.location.href = url;
     }}
 
     // Detail Drawer
@@ -791,7 +853,7 @@ def generate_dashboard_html(stories):
         </div>
       `).join('');
 
-      document.getElementById('drawer-link').href = story.relativeLink || '#';
+      document.getElementById('drawer-link').href = story.relativeLink || story.genealogyLink || '#';
 
       const drawer = document.getElementById('detail-drawer');
       drawer.classList.remove('pointer-events-none', 'opacity-0');
@@ -925,26 +987,55 @@ def generate_dashboard_html(stories):
 """
     return html
 
-def update_dashboard(storylines_dir="./storylines", output_path=None):
+def build_dashboard_payload(storylines_dir="./storylines", output_path=None, link_overrides=None):
+    """Render the dashboard in memory without touching the storylines directory."""
+    storylines_path = Path(storylines_dir).resolve()
+    out_file = Path(output_path).resolve() if output_path else storylines_path / "index.html"
+    stories = scan_stories(storylines_path, link_overrides=link_overrides)
+    return {
+        "root": storylines_path,
+        "out_file": out_file,
+        "html": generate_dashboard_html(stories),
+        "manifest_file": storylines_path / "manifest.json",
+        "manifest": json.dumps(stories, ensure_ascii=False, indent=2),
+        "stories": stories,
+    }
+
+
+def update_dashboard(storylines_dir="./storylines", output_path=None, link_overrides=None):
     """
     Scans storylines_dir and compiles/writes clean index.html in storylines_dir.
     """
-    storylines_path = Path(storylines_dir).resolve()
-    if not storylines_path.exists():
-        storylines_path.mkdir(parents=True, exist_ok=True)
+    payload = build_dashboard_payload(storylines_dir, output_path, link_overrides)
+    storylines_path = payload["root"]
+    out_file = payload["out_file"]
+    stories = payload["stories"]
 
-    out_file = Path(output_path).resolve() if output_path else storylines_path / "index.html"
-    
-    stories = scan_stories(storylines_path)
-    html_content = generate_dashboard_html(stories)
+    from storyline_cli import _commit_staged_files
 
-    out_file.parent.mkdir(parents=True, exist_ok=True)
-    with open(out_file, "w", encoding="utf-8") as f:
-        f.write(html_content)
-
-    manifest_file = storylines_path / "manifest.json"
-    with open(manifest_file, "w", encoding="utf-8") as mf:
-        json.dump(stories, mf, ensure_ascii=False, indent=2)
+    staged = []
+    try:
+        for target, text in (
+            (out_file, payload["html"]),
+            (payload["manifest_file"], payload["manifest"]),
+        ):
+            target.parent.mkdir(parents=True, exist_ok=True)
+            fd, name = tempfile.mkstemp(
+                prefix=f".{target.name}.", suffix=".tmp", dir=str(target.parent)
+            )
+            os.close(fd)
+            staged_path = Path(name)
+            with open(staged_path, "w", encoding="utf-8") as handle:
+                handle.write(text)
+            staged.append((staged_path, target))
+        _commit_staged_files(staged)
+    finally:
+        for staged_path, _ in staged:
+            if staged_path.exists():
+                try:
+                    staged_path.unlink()
+                except OSError:
+                    pass
 
     print("Dashboard updated successfully!")
     print(f"   Dashboard File: {out_file}")

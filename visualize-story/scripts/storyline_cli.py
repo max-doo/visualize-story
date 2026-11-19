@@ -8,7 +8,10 @@ narrative multi-track storyline visualization projects (with Chapter Companion &
 
 import sys
 import json
+import re
 import argparse
+import os
+import tempfile
 from pathlib import Path
 
 for _stream in (sys.stdout, sys.stderr):
@@ -22,6 +25,133 @@ from parse_ledger import parse_plot_ledger_markdown
 from background_presets import DEFAULT_BACKGROUND_PRESET, VALID_BACKGROUND_PRESETS
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+
+
+def _load_story_json(data_path):
+    path = Path(data_path)
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _write_story_json(data_path, dataset):
+    """Atomically replace the dataset so a failed write cannot truncate it."""
+    path = Path(data_path)
+    fd, staged_name = tempfile.mkstemp(
+        prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent)
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(dataset, f, ensure_ascii=False, indent=2)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(staged_name, path)
+    except BaseException:
+        try:
+            os.unlink(staged_name)
+        except OSError:
+            pass
+        raise
+
+
+def _commit_staged_files(pairs):
+    """Commit staged files with rollback, keeping the previous build intact on failure."""
+    backups = []
+    committed = []
+    try:
+        for _, target in pairs:
+            if not target.exists():
+                continue
+            if not target.is_file():
+                raise OSError(f"Publish target is not a regular file: {target}")
+            if not os.access(target, os.W_OK):
+                raise PermissionError(f"Publish target is read-only: {target}")
+            backup = target.with_name(f".{target.name}.rollback-{os.getpid()}")
+            if backup.exists():
+                backup.unlink()
+            os.replace(target, backup)
+            backups.append((target, backup))
+
+        for staged, target in pairs:
+            os.replace(staged, target)
+            committed.append(target)
+    except OSError:
+        for target in reversed(committed):
+            try:
+                target.unlink()
+            except OSError:
+                pass
+        for target, backup in reversed(backups):
+            if backup.exists():
+                try:
+                    os.replace(backup, target)
+                except OSError:
+                    pass
+        raise
+    else:
+        for _, backup in backups:
+            try:
+                backup.unlink()
+            except OSError:
+                pass
+
+
+def _ensure_genealogy_namespace(dataset):
+    genealogy = dataset.setdefault("genealogy", {})
+    genealogy.setdefault("version", "3.2")
+    genealogy.setdefault("dualTrackSystem", "custom")
+    genealogy.setdefault("generations", [])
+    genealogy.setdefault("unions", {})
+    genealogy.setdefault("metanarrativeEdges", [])
+    genealogy.setdefault("twinLinks", [])
+    genealogy.setdefault("characterOverrides", {})
+    genealogy.setdefault("disambiguationHub", [])
+    return genealogy
+
+
+def _extract_genealogy_ledger_block(content):
+    """Extract the single JSON code block from the ledger's machine snapshot."""
+    blocks = re.findall(r"```json\s*\n(.*?)```", content, re.DOTALL | re.IGNORECASE)
+    candidates = []
+    for block in blocks:
+        try:
+            parsed = json.loads(block)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict) and (
+            "unions" in parsed or "characterOverrides" in parsed
+        ):
+            candidates.append(parsed)
+    if not candidates:
+        raise ValueError(
+            "No genealogy JSON snapshot found. Add a '## 机器可读快照' section "
+            "with one ```json block containing the genealogy object."
+        )
+    return candidates[-1]
+
+
+def _compile_genealogy_dataset(dataset):
+    from genealogy_compiler import compile_genealogy, verify_layout
+
+    layout = compile_genealogy(dataset)
+    issues = verify_layout(dataset, layout)
+    if issues:
+        raise ValueError("Layout verification failed:\n" + "\n".join(f"  - {x}" for x in issues))
+    dataset.setdefault("genealogy", {})["layout"] = layout
+    return layout
+
+
+def _genealogy_output_path(data_path, output=None):
+    from build_storyline import resolve_output_path
+
+    data_path = Path(data_path).resolve()
+    dataset = _load_story_json(data_path)
+    _, slug = resolve_output_path(data_path, dataset, None, None)
+    if output:
+        out = Path(output)
+        if out.is_dir() or not out.suffix:
+            return out.resolve() / f"{slug}_genealogy.html"
+        return out.resolve()
+    return data_path.parent / f"{slug}_genealogy.html"
 
 def cmd_init(args):
     """Scaffolds a new narrative storyline project with template files."""
@@ -140,7 +270,7 @@ def cmd_init(args):
 * **[Beat 01]**
   * **叙事序 (`syuzhetOrder`)**：1 | **故事客观序 (`fabulaOrder`)**：1
   * **时间刻度**：第 1 章
-  * **核心动作与不可逆转折**：主角因冲突踏上旅程，旧生活格局彻底打破
+  * **核心动作与持久改变**：主角因冲突踏上旅程，旧生活格局彻底改变
   * **价值负荷转换**：`+ ➔ -`
   * **涉及人物 ID**：`[char_protagonist]`
   * **视觉信物**：🗝️ 初始信物
@@ -238,6 +368,8 @@ def cmd_add_character(args):
         "bio": args.bio or f"{args.name}生平简介。",
         "relations": rels
     }
+    if args.totem_icon:
+        new_char["totemIcon"] = args.totem_icon
 
     data.setdefault("characters", {})[cid] = new_char
     with open(data_path, "w", encoding="utf-8") as f:
@@ -275,6 +407,8 @@ def cmd_add_node(args):
         "quote": args.quote or "",
         "characters": chars
     }
+    if args.totem_icon:
+        new_node["totemIcon"] = args.totem_icon
 
     # Optional Git lifecycle
     if getattr(args, 'spawn_track', None) is not None:
@@ -457,6 +591,253 @@ def cmd_import_ledger(args):
         kept = [k for k in ('id', 'topologyType', 'subtitle', 'background', 'chapters', 'bookDossier') if k in dataset]
         print(f"   Preserved from existing dataset: {', '.join(kept)}")
 
+
+def cmd_genealogy_init(args):
+    """Creates or updates the genealogy namespace without touching storyline fields."""
+    data_path = Path(args.data)
+    dataset = _load_story_json(data_path)
+    genealogy = _ensure_genealogy_namespace(dataset)
+
+    genealogy["version"] = "3.2"
+    if args.dual_track:
+        genealogy["dualTrackSystem"] = args.dual_track
+
+    if args.generations is not None:
+        existing = {
+            int(item.get("index")): item.get("label", "")
+            for item in genealogy.get("generations", [])
+            if isinstance(item, dict) and isinstance(item.get("index"), int)
+        }
+        generation_rows = []
+        for index in range(0, args.generations + 1):
+            label = existing.get(index) or (
+                "超验先知与亡灵" if index == 0 else f"第 {index} 代"
+            )
+            generation_rows.append({"index": index, "label": label})
+        genealogy["generations"] = generation_rows
+
+    if getattr(args, "title", None):
+        genealogy["title"] = args.title
+
+    _write_story_json(data_path, dataset)
+    print(f"Genealogy namespace initialized in {data_path}")
+    print(
+        f"   dualTrackSystem: {genealogy.get('dualTrackSystem')} | "
+        f"generations: {len(genealogy.get('generations', []))} | "
+        f"characters: {len(genealogy.get('characterOverrides', {}))}"
+    )
+
+
+def cmd_genealogy_import(args):
+    """Imports the machine-readable snapshot from a kinship ledger and validates it."""
+    from validate_genealogy import validate_genealogy_dataset
+
+    data_path = Path(args.data)
+    ledger_path = Path(args.ledger)
+    if not ledger_path.exists():
+        print(f"Ledger not found: {ledger_path}")
+        sys.exit(1)
+
+    dataset = _load_story_json(data_path)
+    content = ledger_path.read_text(encoding="utf-8")
+    imported = _extract_genealogy_ledger_block(content)
+
+    genealogy = _ensure_genealogy_namespace(dataset)
+    preserved_layout = genealogy.get("layout")
+    imported.pop("layout", None)
+    genealogy.update(imported)
+    if preserved_layout is not None:
+        genealogy.pop("layout", None)
+
+    ok, errors, warnings = validate_genealogy_dataset(dataset, strict=False)
+    for warning in warnings:
+        print(f"WARN  {warning}")
+    if not ok:
+        for error in errors:
+            print(f"ERROR {error}")
+        print("Import aborted; story_data.json was not modified.")
+        sys.exit(1)
+
+    _write_story_json(data_path, dataset)
+    print(f"Imported genealogy ledger: {ledger_path}")
+    print(
+        f"   characters: {len(genealogy.get('characterOverrides', {}))} | "
+        f"unions: {len(genealogy.get('unions', {}))} | "
+        f"metanarrative edges: {len(genealogy.get('metanarrativeEdges', []))} | "
+        f"disambiguation groups: {len(genealogy.get('disambiguationHub', []))}"
+    )
+    if preserved_layout is not None:
+        print("   Previous layout was invalidated; run genealogy-compile next.")
+
+
+def cmd_genealogy_validate(args):
+    """Validates the genealogy namespace, optionally requiring compiled geometry."""
+    from validate_genealogy import validate_genealogy_file
+
+    ok, errors, warnings = validate_genealogy_file(args.data, strict=args.strict)
+    for warning in warnings:
+        print(f"WARN  {warning}")
+    if errors:
+        for error in errors:
+            print(f"ERROR {error}")
+        print(f"\nGenealogy validation FAILED ({len(errors)} error(s)).")
+        sys.exit(1)
+    print(f"Genealogy validation PASSED ({len(warnings)} warning(s)).")
+
+
+def cmd_genealogy_compile(args):
+    """Runs the offline layout compiler and writes genealogy.layout."""
+    from validate_genealogy import validate_genealogy_dataset
+
+    data_path = Path(args.data)
+    dataset = _load_story_json(data_path)
+    if not dataset.get("genealogy"):
+        print("Dataset has no genealogy namespace; run genealogy-init first.")
+        sys.exit(1)
+
+    try:
+        layout = _compile_genealogy_dataset(dataset)
+    except (ValueError, ImportError) as exc:
+        print(f"Compile failed: {exc}")
+        sys.exit(1)
+
+    ok, errors, warnings = validate_genealogy_dataset(dataset, strict=True)
+    if not ok:
+        for error in errors:
+            print(f"ERROR {error}")
+        print("Compile aborted; story_data.json was not modified.")
+        sys.exit(1)
+
+    _write_story_json(data_path, dataset)
+    canvas = layout.get("canvas", {})
+    print(f"Genealogy compiled: {data_path}")
+    print(
+        f"   canvas: {canvas.get('width')}x{canvas.get('height')} | "
+        f"cards: {len(layout.get('nodes', {}))} | "
+        f"unions: {len(layout.get('unions', {}))} | "
+        f"jumps: {len(layout.get('jumps', []))}"
+    )
+    stats = layout.get("stats", {})
+    print(
+        f"   overlaps: cards {stats.get('cardOverlaps', '?')} / buses {stats.get('busOverlaps', '?')} | "
+        f"crossings: {stats.get('crossings', '?')} | warnings: {len(warnings)}"
+    )
+
+
+def cmd_genealogy_build(args):
+    """Compiles (when needed) and builds the standalone genealogy workbench."""
+    import shutil
+    import tempfile
+
+    from validate_genealogy import validate_genealogy_dataset
+    from build_genealogy import build_genealogy_html, resolve_output_path as resolve_genealogy_path
+
+    data_path = Path(args.data).resolve()
+    dataset = _load_story_json(data_path)
+    if not dataset.get("genealogy"):
+        print("Dataset has no genealogy namespace; run genealogy-init first.")
+        sys.exit(1)
+
+    if not args.skip_validation:
+        ok, errors, warnings = validate_genealogy_dataset(dataset, strict=False)
+        if not ok:
+            for error in errors:
+                print(f"ERROR {error}")
+            print("Build aborted; fix validation errors first.")
+            sys.exit(1)
+
+    layout_missing = not (dataset.get("genealogy") or {}).get("layout")
+    if not args.no_compile and layout_missing:
+        try:
+            _compile_genealogy_dataset(dataset)
+            print("Auto-compiled missing genealogy layout.")
+        except (ValueError, ImportError) as exc:
+            print(f"Auto-compile failed: {exc}")
+            sys.exit(1)
+
+    if not args.skip_validation:
+        ok, errors, warnings = validate_genealogy_dataset(dataset, strict=True)
+        if not ok:
+            for error in errors:
+                print(f"ERROR {error}")
+            print("Build aborted; fix validation errors first.")
+            sys.exit(1)
+    output = args.output
+    if output is None:
+        from build_storyline import resolve_output_path
+
+        _, slug = resolve_output_path(data_path, dataset, None, None)
+        output = data_path.parent / f"{slug}_genealogy.html"
+
+    out_path, _ = resolve_genealogy_path(dataset, data_path, output)
+    staging_dir = None
+    staged_json = None
+    try:
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        staging_dir = Path(
+            tempfile.mkdtemp(prefix=".build-staging-", dir=str(out_path.parent))
+        )
+        staging_output = staging_dir / out_path.name
+        build_genealogy_html(
+            dataset,
+            output_path=staging_output,
+            template_path=args.template,
+            update_dashboard_flag=False,
+            storyline_url=getattr(args, "storyline_url", None),
+            quiet=True,
+        )
+
+        commit_pairs = [(staging_output, out_path)]
+        layout = (dataset.get("genealogy") or {}).get("layout")
+        if layout_missing and layout:
+            fd, staged_name = tempfile.mkstemp(
+                prefix=f".{data_path.name}.",
+                suffix=".tmp",
+                dir=str(data_path.parent),
+            )
+            os.close(fd)
+            staged_json = Path(staged_name)
+            with open(staged_json, "w", encoding="utf-8") as handle:
+                json.dump(dataset, handle, ensure_ascii=False, indent=2)
+            commit_pairs.append((staged_json, data_path))
+
+        _commit_staged_files(commit_pairs)
+        if not args.no_dashboard:
+            from build_genealogy import update_dashboard_if_needed
+
+            update_dashboard_if_needed(out_path)
+    except (ValueError, FileNotFoundError, OSError, RuntimeError) as exc:
+        if staging_dir is not None:
+            shutil.rmtree(staging_dir, ignore_errors=True)
+            staging_dir = None
+        if staged_json is not None:
+            try:
+                staged_json.unlink()
+            except OSError:
+                pass
+            staged_json = None
+        print(f"❌ Build failed: {exc}")
+        sys.exit(1)
+    finally:
+        if staging_dir is not None:
+            shutil.rmtree(staging_dir, ignore_errors=True)
+        if staged_json is not None:
+            try:
+                staged_json.unlink()
+            except OSError:
+                pass
+
+    print(f"Genealogy workbench: {out_path}")
+    layout = (dataset.get("genealogy") or {}).get("layout") or {}
+    canvas = layout.get("canvas") or {}
+    print(
+        f"   canvas: {canvas.get('width')}x{canvas.get('height')} | "
+        f"cards: {len(layout.get('nodes', {}))} | "
+        f"unions: {len(layout.get('unions', {}))} | "
+        f"jumps: {len(layout.get('jumps', []))}"
+    )
+
+
 def cmd_validate(args):
     """Validates dataset JSON against SOP V3.1."""
     is_valid, errors, warnings = validate_file(args.data, strict=args.strict)
@@ -474,6 +855,187 @@ def cmd_validate(args):
 
 def cmd_build(args):
     """Compiles dataset JSON into standalone HTML."""
+    with_genealogy = bool(getattr(args, "with_genealogy", False))
+    data_path = Path(args.data).resolve()
+
+    if with_genealogy:
+        import copy
+        import os
+        import shutil
+        import tempfile
+
+        from validate_genealogy import validate_genealogy_dataset
+        from build_genealogy import build_genealogy_html
+        from build_storyline import normalize_story_dataset, resolve_output_path
+
+        dataset = _load_story_json(data_path)
+        if not dataset.get("genealogy"):
+            print("❌ --with-genealogy requires a genealogy namespace; run genealogy-init first.")
+            sys.exit(1)
+
+        story_out, slug = resolve_output_path(
+            data_path, dataset, args.output, getattr(args, "story_name", None)
+        )
+        genealogy_output = story_out.parent / f"{slug}_genealogy.html"
+        layout_missing = not (dataset.get("genealogy") or {}).get("layout")
+        skip_validation = bool(getattr(args, "skip_validation", False))
+        root = data_path.parent.parent
+        dashboard_enabled = not getattr(args, "no_dashboard", False)
+        link_overrides = {}
+        if dashboard_enabled:
+            try:
+                link_overrides = {
+                    data_path.parent.name: {
+                        "relativeLink": Path(os.path.relpath(story_out, root)).as_posix(),
+                        "genealogyLink": Path(
+                            os.path.relpath(genealogy_output, root)
+                        ).as_posix(),
+                        "htmlFile": story_out.name,
+                        "genealogyFile": genealogy_output.name,
+                    }
+                }
+            except ValueError:
+                dashboard_enabled = False
+                print(
+                    "⚠️  Output is on a different drive than the dashboard; "
+                    "skipping dashboard refresh."
+                )
+
+        staging_dir = None
+        staged_json = None
+        created_parent = False
+        try:
+            ok, errors, warnings = validate_genealogy_dataset(dataset, strict=False)
+            if not ok:
+                for error in errors:
+                    print(f"   ERROR {error}")
+                raise ValueError("Genealogy validation failed.")
+
+            if layout_missing:
+                _compile_genealogy_dataset(dataset)
+                print("   Auto-compiled genealogy layout.")
+
+            ok, errors, warnings = validate_genealogy_dataset(dataset, strict=True)
+            if not ok:
+                for error in errors:
+                    print(f"   ERROR {error}")
+                raise ValueError("Genealogy validation failed.")
+            for warning in warnings[:5]:
+                print(f"   WARN {warning}")
+
+            # Validate the storyline stage in memory before touching the disk, so a
+            # later failure cannot leave a half-written build behind.
+            if not skip_validation:
+                is_valid, errors, warnings = validate_dataset(
+                    normalize_story_dataset(copy.deepcopy(dataset)),
+                    strict=bool(getattr(args, "strict", False)),
+                )
+                if not is_valid:
+                    raise ValueError(
+                        "Storyline validation failed:\n"
+                        + "\n".join(f"  - {error}" for error in errors)
+                    )
+
+            if not story_out.parent.exists():
+                story_out.parent.mkdir(parents=True, exist_ok=True)
+                created_parent = True
+            staging_dir = Path(
+                tempfile.mkdtemp(prefix=".build-staging-", dir=str(story_out.parent))
+            )
+            staging_story = staging_dir / story_out.name
+            staging_genealogy = staging_dir / genealogy_output.name
+            build_dataset = copy.deepcopy(dataset)
+
+            build_genealogy_html(
+                build_dataset,
+                output_path=staging_genealogy,
+                update_dashboard_flag=False,
+                storyline_url=story_out.name,
+                quiet=True,
+            )
+            build_storyline_html(
+                build_dataset,
+                output_path=staging_story,
+                template_path=args.template,
+                skip_validation=skip_validation,
+                story_name=slug,
+                update_dashboard_flag=False,
+                strict=bool(getattr(args, "strict", False)),
+                background_preset=getattr(args, "background", None),
+                link_genealogy=True,
+                quiet=True,
+            )
+
+            commit_pairs = [
+                (staging_story, story_out),
+                (staging_genealogy, genealogy_output),
+            ]
+            if dashboard_enabled:
+                from build_dashboard import build_dashboard_payload
+
+                dashboard = build_dashboard_payload(root, link_overrides=link_overrides)
+                staging_index = staging_dir / ".dashboard-index.html"
+                staging_manifest = staging_dir / ".dashboard-manifest.json"
+                staging_index.write_text(dashboard["html"], encoding="utf-8")
+                staging_manifest.write_text(dashboard["manifest"], encoding="utf-8")
+                commit_pairs.append((staging_index, dashboard["out_file"]))
+                commit_pairs.append(
+                    (staging_manifest, dashboard["manifest_file"])
+                )
+            if layout_missing:
+                fd, staged_name = tempfile.mkstemp(
+                    prefix=f".{data_path.name}.",
+                    suffix=".tmp",
+                    dir=str(data_path.parent),
+                )
+                os.close(fd)
+                staged_json = Path(staged_name)
+                with open(staged_json, "w", encoding="utf-8") as handle:
+                    json.dump(dataset, handle, ensure_ascii=False, indent=2)
+                commit_pairs.append((staged_json, data_path))
+
+            _commit_staged_files(commit_pairs)
+
+            layout = dataset["genealogy"]["layout"]
+            print("Build SUCCESS!")
+            print(f"   Storyline:   {story_out} ({story_out.stat().st_size:,} bytes)")
+            print(f"   Genealogy:   {genealogy_output} ({genealogy_output.stat().st_size:,} bytes)")
+            print(
+                f"   Genealogy:   {len(layout.get('nodes', {}))} nodes | "
+                f"{len(layout.get('unions', {}))} unions | "
+                f"{len(layout.get('metanarrativeEdges', {}))} fate links | "
+                f"{len(layout.get('twinLinks', {}))} twin links"
+            )
+            if dashboard_enabled:
+                print(f"   Dashboard:   {root / 'index.html'}")
+        except (ValueError, FileNotFoundError, OSError, RuntimeError) as exc:
+            if staging_dir is not None:
+                shutil.rmtree(staging_dir, ignore_errors=True)
+                staging_dir = None
+            if staged_json is not None:
+                try:
+                    staged_json.unlink()
+                except OSError:
+                    pass
+                staged_json = None
+            if created_parent:
+                try:
+                    story_out.parent.rmdir()
+                except OSError:
+                    pass
+            print(f"❌ Genealogy build failed: {exc}")
+            sys.exit(1)
+        finally:
+            if staging_dir is not None:
+                shutil.rmtree(staging_dir, ignore_errors=True)
+            if staged_json is not None:
+                try:
+                    staged_json.unlink()
+                except OSError:
+                    pass
+
+        return
+
     try:
         build_storyline_html(
             args.data,
@@ -484,6 +1046,7 @@ def cmd_build(args):
             update_dashboard_flag=not getattr(args, 'no_dashboard', False),
             strict=getattr(args, 'strict', False),
             background_preset=getattr(args, 'background', None),
+            link_genealogy=False,
         )
     except (ValueError, FileNotFoundError) as exc:
         print(f"❌ Build failed: {exc}")
@@ -534,6 +1097,7 @@ def main():
     p_char.add_argument("--faction", default="主要阵营", help="Faction or role")
     p_char.add_argument("--arc", default="", help="McKee character arc formula")
     p_char.add_argument("--totem", default="", help="Symbolic totem")
+    p_char.add_argument("--totem-icon", default="", help="Optional built-in icon name for the totem")
     p_char.add_argument("--tags", default="", help="Comma-separated destiny tags")
     p_char.add_argument("--quote", default="", help="Classic verbatim quote")
     p_char.add_argument("--bio", default="", help="Biographical narrative role")
@@ -554,6 +1118,7 @@ def main():
     p_node.add_argument("--title", required=True, help="Full title")
     p_node.add_argument("--value-charge", default="+ ➔ -", help="Value charge polarity change")
     p_node.add_argument("--totem", default="", help="Totem or MacGuffin")
+    p_node.add_argument("--totem-icon", default="", help="Optional built-in icon name for the totem")
     p_node.add_argument("--summary", required=True, help="Detailed causal summary")
     p_node.add_argument("--quote", default="", help="Verbatim quote")
     p_node.add_argument("--characters", default="", help="Comma-separated character IDs")
@@ -599,6 +1164,37 @@ def main():
     p_imp.add_argument("--out", "-o", required=True, help="Output story JSON path")
     p_imp.add_argument("--topology", choices=["dual-helix", "orthogonal", "git-polyphony", "layered-spacetime"], default=None, help="Override topologyType parsed from the ledger")
 
+    # genealogy-init
+    p_gin = subparsers.add_parser("genealogy-init", help="Initialize the genealogy namespace in a story dataset")
+    p_gin.add_argument("--data", "-d", required=True, help="Path to story JSON")
+    p_gin.add_argument("--dual-track", default=None, help="Dual-track archetype system name (e.g. buendia)")
+    p_gin.add_argument("--generations", type=int, default=None, help="Highest generation index (7 creates 0..7)")
+    p_gin.add_argument("--title", default=None, help="Genealogy workbench title")
+
+    # genealogy-import
+    p_gim = subparsers.add_parser("genealogy-import", help="Import a kinship ledger machine snapshot")
+    p_gim.add_argument("--data", "-d", required=True, help="Path to story JSON")
+    p_gim.add_argument("--ledger", "-l", required=True, help="Path to kinship_ledger.md")
+
+    # genealogy-compile
+    p_gc = subparsers.add_parser("genealogy-compile", help="Run the offline genealogy layout compiler")
+    p_gc.add_argument("--data", "-d", required=True, help="Path to story JSON")
+
+    # genealogy-validate
+    p_gv = subparsers.add_parser("genealogy-validate", help="Validate the genealogy namespace")
+    p_gv.add_argument("--data", "-d", required=True, help="Path to story JSON")
+    p_gv.add_argument("--strict", action="store_true", help="Require compiled layout")
+
+    # genealogy-build
+    p_gb = subparsers.add_parser("genealogy-build", help="Build the standalone genealogy workbench")
+    p_gb.add_argument("--data", "-d", required=True, help="Path to story JSON")
+    p_gb.add_argument("--output", "-o", default=None, help="Output HTML path or directory")
+    p_gb.add_argument("--template", "-t", default=None, help="Custom genealogy template path")
+    p_gb.add_argument("--skip-validation", action="store_true", help="Skip genealogy validation")
+    p_gb.add_argument("--no-compile", action="store_true", help="Do not auto-compile a missing layout")
+    p_gb.add_argument("--no-dashboard", action="store_true", help="Skip dashboard refresh")
+    p_gb.add_argument("--storyline-url", default=None, help="Override the relative link back to the storyline page")
+
     # validate
     p_val = subparsers.add_parser("validate", help="Validate a story JSON dataset against SOP V3.1")
     p_val.add_argument("--data", "-d", required=True, help="Path to story JSON")
@@ -614,6 +1210,7 @@ def main():
     p_bld.add_argument("--strict", action="store_true", help="Enforce strict SOP V3.1 presence of chapters and bookDossier")
     p_bld.add_argument("--no-dashboard", action="store_true", help="Skip auto-updating storylines/index.html dashboard")
     p_bld.add_argument("--background", choices=VALID_BACKGROUND_PRESETS, default=None, help="Override the story background preset")
+    p_bld.add_argument("--with-genealogy", action="store_true", help="Also compile and build the genealogy workbench (dual-wing build)")
 
     # dashboard
     p_dash = subparsers.add_parser("dashboard", help="Generate or refresh storylines homepage dashboard (index.html)")
@@ -635,6 +1232,11 @@ def main():
         "add-chapter": cmd_add_chapter,
         "set-dossier": cmd_set_dossier,
         "import-ledger": cmd_import_ledger,
+        "genealogy-init": cmd_genealogy_init,
+        "genealogy-import": cmd_genealogy_import,
+        "genealogy-compile": cmd_genealogy_compile,
+        "genealogy-validate": cmd_genealogy_validate,
+        "genealogy-build": cmd_genealogy_build,
         "validate": cmd_validate,
         "build": cmd_build,
         "dashboard": cmd_dashboard
