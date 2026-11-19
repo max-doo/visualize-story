@@ -134,6 +134,7 @@ def cmd_init(args):
 
 ## 2. 按篇章/纪元划分的核事件流水账 (Chronological & Narrative Beat Sheet)
 ### 纪元 Ⅰ：初章纪元（对应原著范围：Ch.01 - Ch.05）
+> **分卷梗概**：本卷 200~300 字中观流变梗概，写清起承转合与阵营消长。
 * **[Beat 01]**
   * **叙事序 (`syuzhetOrder`)**：1 | **故事客观序 (`fabulaOrder`)**：1
   * **时间刻度**：第 1 章
@@ -142,7 +143,7 @@ def cmd_init(args):
   * **涉及人物 ID**：`[char_protagonist]`
   * **视觉信物**：🗝️ 初始信物
   * **原著金句**：“一切伟大事物的开端，往往都裹挟在看似微不足道的偶然之中。”
-  * **因果钩子**：触发后续主线任务
+  * **因果钩子**：setup `hk_ch01_01` 主角踏上旅程时埋下的首个悬念
   * **LOD**：1
 """
     with open(ledger_file, "w", encoding="utf-8") as f:
@@ -189,15 +190,29 @@ def cmd_add_era(args):
     with open(data_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    new_era = {
-        "roman": args.roman or "Ⅰ",
-        "name": args.name,
-        "sub": args.sub or ""
-    }
-    data.setdefault("eras", []).append(new_era)
+    roman = args.roman or "Ⅰ"
+    eras = data.setdefault("eras", [])
+    existing = [i for i, era in enumerate(eras) if era.get("roman") == roman]
+    if existing:
+        era = eras[existing[0]]
+        era["name"] = args.name
+        if args.sub is not None:
+            era["sub"] = args.sub
+        if getattr(args, "synopsis", None):
+            era["synopsis"] = args.synopsis
+        print(f"Updated era: {roman} {era['name']}")
+    else:
+        new_era = {
+            "roman": roman,
+            "name": args.name,
+            "sub": args.sub or ""
+        }
+        if getattr(args, "synopsis", None):
+            new_era["synopsis"] = args.synopsis
+        eras.append(new_era)
+        print(f"Added era: {new_era['roman']} {new_era['name']}")
     with open(data_path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
-    print(f"Added era: {new_era['roman']} {new_era['name']}")
 
 def cmd_add_character(args):
     """Adds or updates a character in dataset JSON."""
@@ -346,7 +361,11 @@ def cmd_add_chapter(args):
                         hk_dict["relatedHookId"] = parts[3]
                     hooks.append(hk_dict)
     else:
-        hooks = existing_hooks
+        node_hooks = []
+        for node in data.get("nodes", []):
+            if node.get("id") in node_ids:
+                node_hooks.extend(node.get("hooks") or [])
+        hooks = node_hooks if args.nodes is not None else existing_hooks
 
     new_chapter = dict(old)
     new_chapter.update({
@@ -499,7 +518,8 @@ def main():
     p_era.add_argument("--data", "-d", required=True, help="Path to story JSON")
     p_era.add_argument("--roman", required=True, help="Roman numeral (Ⅰ, Ⅱ, Ⅲ...)")
     p_era.add_argument("--name", "-n", required=True, help="Era name")
-    p_era.add_argument("--sub", default="", help="Sub caption / chapter range")
+    p_era.add_argument("--sub", default=None, help="Sub caption / chapter range (omit to keep existing)")
+    p_era.add_argument("--synopsis", default=None, help="200~300 character volume synopsis for Summary LOD 2")
 
     # add-character
     p_char = subparsers.add_parser("add-character", help="Add or update a character in story dataset")

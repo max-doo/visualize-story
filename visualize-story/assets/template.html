@@ -524,23 +524,19 @@
        ========================================================================== -->
   <header style="z-index: 45;" class="h-16 shrink-0 bg-obsidian-deep/95 border-b border-obsidian-border px-4 sm:px-6 flex items-center justify-between z-[45] relative backdrop-blur-md">
     
-    <!-- Left: Classical Gold Stamp & Book Title (Clean and compact) -->
-    <div class="flex items-center gap-2.5 z-10 shrink-0 max-w-[240px]">
-      <a href="../index.html" title="返回故事大盘看板" class="hidden sm:flex items-center justify-center w-8 h-8 rounded-lg border border-obsidian-border hover:border-amber-500/40 bg-obsidian-surface/80 hover:bg-obsidian-card text-slate-400 hover:text-amber-300 transition-all text-xs font-mono shrink-0">
-        ◂
+    <!-- Left: Sleek Pill Back Button & Pure Title (Refined Plan B) -->
+    <div class="flex items-center gap-3 z-10 shrink-0 max-w-[360px]">
+      <a href="../index.html" title="返回故事大盘看板" class="hidden sm:flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-white/10 hover:border-amber-400/40 bg-white/[0.04] hover:bg-amber-500/10 text-slate-300 hover:text-amber-200 shadow-sm transition-all duration-200 shrink-0 text-xs font-serif group">
+        <svg class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5 text-slate-400 group-hover:text-amber-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>返回</span>
       </a>
-      <div class="w-9 h-9 rounded-lg border border-gold/60 p-0.5 shadow-[0_0_14px_rgba(212,168,83,0.35)] bg-gradient-to-br from-gold/25 to-black/70 flex items-center justify-center shrink-0">
-        <div id="header-stamp-char" class="w-full h-full border border-gold/40 rounded flex items-center justify-center font-serif font-black text-gold text-lg">
-          史
-        </div>
-      </div>
-      <div class="min-w-0 overflow-hidden">
-        <div class="flex items-baseline gap-2">
-          <h1 id="header-title" class="font-serif font-black text-sm tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] truncate">
-            多轨交叉故事线
-          </h1>
-        </div>
-        <p id="header-tagline" class="text-[10px] font-mono text-slate-400/90 tracking-wide truncate">
+      <div class="min-w-0 overflow-hidden flex flex-col justify-center">
+        <h1 id="header-title" class="font-serif font-black text-xl tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] truncate select-none">
+          多轨交叉故事线
+        </h1>
+        <p id="header-tagline" class="text-[11px] font-mono text-slate-400/80 tracking-wide truncate mt-0.5">
           竖向多轨交叉叙事图谱 · 典藏流光版
         </p>
       </div>
@@ -1195,12 +1191,11 @@
       const totalTracksSpan = Math.max(0, (N - 1) * trackGap);
       const center = Math.round(stageWidth / 2);
       let startTrackX = Math.round(center - totalTracksSpan / 2);
-      // Ensure Track 0 never starts before 480px, guaranteeing ample space after [交汇点] (~365px)
-      startTrackX = Math.max(480, startTrackX);
+      // Shifted Track 0 & Time Ruler to the right to grant generous breathing space for title & filters
+      startTrackX = Math.max(640, startTrackX);
 
       // Position Time Ruler in the golden pocket between Left Rail (ends at 192px) and Track 0
-      // Left Rail ends at 192px. Ruler width is 160px. Leaves at least 58px on left, 70px on right.
-      const rulerLeft = Math.max(250, Math.min(300, Math.round((192 + startTrackX - 160) / 2)));
+      const rulerLeft = Math.max(380, Math.min(420, Math.round((192 + startTrackX - 160) / 2)));
 
       return { stageWidth, trackGap, center, startTrackX, rulerLeft };
     }
@@ -1618,6 +1613,17 @@
           if (!volumeMap.has(vol)) volumeMap.set(vol, []);
           volumeMap.get(vol).push(ch);
         });
+        const eraCandidates = STORY_DATA.eras || [];
+        const findVolumeSynopsis = (volName) => {
+          const era = eraCandidates.find(e => e && e.synopsis && (
+            (e.name && volName.includes(e.name)) ||
+            (e.roman && volName.includes(e.roman))
+          ));
+          if (era) return era.synopsis;
+          const volNo = /vol[.\s]*0*(\d+)/i.exec(volName);
+          const byOrder = volNo ? eraCandidates[parseInt(volNo[1], 10) - 1] : null;
+          return byOrder && byOrder.synopsis ? byOrder.synopsis : '';
+        };
 
         container.innerHTML = `
           <div class="space-y-4">
@@ -1629,6 +1635,7 @@
               const startVal = volChaps[0]?.valueChargeShift?.split('➔')[0]?.trim() || '+';
               const endVal = volChaps[volChaps.length - 1]?.valueChargeShift?.split('➔')[1]?.trim() || '-';
               const allNodeIds = volChaps.flatMap(c => c.nodeIds || []);
+              const volSynopsis = findVolumeSynopsis(volName);
               const isVolMasked = state.spoilerChapter !== null && !state.dossierSpoilerUnlocked && (volChaps[0]?.chapterIndex || 0) > state.spoilerChapter;
               const firstChapId = volChaps[0]?.id;
               return `
@@ -1656,11 +1663,17 @@
                     </span>
                   </div>
 
-                  <p class="font-serif text-xs text-parchment/85 leading-relaxed">
-                    本卷涵盖第 ${volChaps[0]?.chapterIndex} 至第 ${volChaps[volChaps.length - 1]?.chapterIndex} 章，
-                    记录了 ${volChaps.map(c => `《${c.title}》`).join('、')} 等关键叙事节点。
-                    ${volChaps[0]?.proseStory?.slice(0, 110)}...
-                  </p>
+                  ${volSynopsis ? `
+                    <p class="font-serif text-xs text-parchment/85 leading-relaxed">
+                      ${volSynopsis}
+                    </p>
+                  ` : `
+                    <p class="font-serif text-xs text-parchment/85 leading-relaxed">
+                      本卷涵盖第 ${volChaps[0]?.chapterIndex} 至第 ${volChaps[volChaps.length - 1]?.chapterIndex} 章，
+                      记录了 ${volChaps.map(c => `《${c.title}》`).join('、')} 等关键叙事节点。
+                      ${volChaps[0]?.proseStory?.slice(0, 110)}...
+                    </p>
+                  `}
 
                   <div class="pt-2 border-t border-white/5 flex items-center justify-between text-xs gap-2">
                     <span class="text-slate-400 font-mono text-[11px]">${volChaps.length} 个章节 · ${allNodeIds.length} 处事件</span>
@@ -2369,6 +2382,7 @@
           roman: era.roman || ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ'][idx] || `${idx + 1}`,
           name: era.name,
           sub: era.sub || '',
+          synopsis: era.synopsis || '',
           startRow: era.startRow !== undefined ? era.startRow : startRow,
           endRow: era.endRow !== undefined ? era.endRow : endRow,
           color: era.color || 'border-amber-500/40 text-amber-300 bg-amber-500/5'

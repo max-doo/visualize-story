@@ -1,34 +1,29 @@
-# Production-Grade Multi-Agent Prompts Suite (SOP V3.1)
+# 生产级多代理提示词套件（SOP V3.1）
 
-This reference contains the standard system prompts for subagents involved in the storyline and interpretation generation pipeline based on SOP V3.1.
+本参考文档收录 SOP V3.1 故事线与解读生成流水线中各子代理的标准系统提示词。
 
 > **使用前提**：本套件是「LLM 产账本与智库 → `storyline_cli.py` 确定性转换、校验、构建」混合架构中的 **LLM 侧系统提示词**。所有落盘产物（账本、章节 JSON、智库 JSON、考据、审计）最终都要能被 `<skill-dir>/scripts/storyline_cli.py` 与 `validate_storyline.py` 消费。
 >
 > **两类字段，纪律不同**：
 > - **契约字段**（被 `parse_ledger.py`/`add-*`/`schema.md` 消费的名字：账本中文字段、`NarrativeChapter`、`BookInterpretationDossier` 等）必须与下文模板**逐字一致**，写错即静默丢数据。
 > - **中间态字段**（`beats_*.json`/`chunk_*.json`/`macro_blueprint.json` 内部的 `chapterStub`/`kernelBeats`/`expectedSetup`/`aliasOf`/`volumeStructure` 等）是 Worker↔Reducer 的私有约定，由 Reducer 翻译成契约字段，本身不被 CLI 直接消费。
->
-> **已知代码级前置修复项**（prompt 措辞无法绕过，需在 `scripts/` 与 `assets/template.html` 补齐，否则对应环节只能降级或留空）：
-> - `import-ledger` 读取账本头部 `> **拓扑判定**`，也支持 `--topology` 显式覆盖；优先级为 `--topology` > 账本判定 > 既有 `story_data.json` 的 `topologyType` > `orthogonal`。
-> - `NarrativeEra`/`add-era`/模板 LOD2 均无 `synopsis` 字段：SOP §7.1 的「每卷 200~300 字分卷梗概」当前由模板按 `volumeOrAct` 分组并截首章 `proseStory` 前 110 字拼贴，并非真梗概 → 需给 era 加 `synopsis` 并让模板优先渲染它。
-> - 账本 Beat 行无 hook 字段、`parse_ledger.py` 不解析 `hookId/type/relatedHookId`：跨章伏笔契约不经账本、只能由 Reducer 直接写进 `chapter.hooks`。
 
 ---
 
-## 目录 (Table of Contents)
+## 目录
 
-- [Prompt 0: Phase -1 Macro Blueprint Extractor (全局宏观意向蓝图提取器)](#prompt-0-phase--1-macro-blueprint-extractor-全局宏观意向蓝图提取器)
-- [Prompt 1-A: Phase 0-A Fact & Beat Extractor (分章硬核事实与因果骨架提炼)](#prompt-1-a-phase-0-a-fact--beat-extractor-分章硬核事实与因果骨架提炼)
-- [Prompt 1-B: Phase 0-B Density Prose Synthesizer (微缩叙事散文润色生成器)](#prompt-1-b-phase-0-b-density-prose-synthesizer-微缩叙事散文润色生成器)
-- [Prompt 1-C: Phase 0-C Reducer Agent & Semantic Guardrail (全局对齐与语义审计器)](#prompt-1-c-phase-0-c-reducer-agent--semantic-guardrail-全局对齐与语义审计器)
-- [Prompt 2: Whole-Book Interpretation Dossier Synthesizer (DIMENSION-5 全景深度解读生成器)](#prompt-2-whole-book-interpretation-dossier-synthesizer-dimension-5-全景深度解读生成器)
-- [Prompt 3: Chronology Grounding Researcher (Path B: Web Search & Verification)](#prompt-3-chronology-grounding-researcher-path-b-web-search--verification)
-- [Prompt 4: Topology Architect & Storyline Builder (Phases 1-3)](#prompt-4-topology-architect--storyline-builder-phases-1-3)
-- [Prompt 5: Quality & Integrity Auditor (SOP V3.1 Compliance Auditor)](#prompt-5-quality--integrity-auditor-sop-v31-compliance-auditor)
+- [Prompt 0（Phase -1）：全局宏观意向蓝图提取器](#prompt-0phase--1全局宏观意向蓝图提取器)
+- [Prompt 1-A（Phase 0-A）：分章硬核事实与因果骨架提炼](#prompt-1-aphase-0-a分章硬核事实与因果骨架提炼)
+- [Prompt 1-B（Phase 0-B）：微缩叙事散文润色生成器](#prompt-1-bphase-0-b微缩叙事散文润色生成器)
+- [Prompt 1-C（Phase 0-C）：全局对齐与语义审计器](#prompt-1-cphase-0-c全局对齐与语义审计器)
+- [Prompt 2：全书全景深度解读智库生成器（DIMENSION-5）](#prompt-2全书全景深度解读智库生成器dimension-5)
+- [Prompt 3：时间线考据研究员（Path B：网络检索与核实）](#prompt-3时间线考据研究员path-b网络检索与核实)
+- [Prompt 4：叙事拓扑架构师与故事线构建者（Phase 1~3）](#prompt-4叙事拓扑架构师与故事线构建者phase-13)
+- [Prompt 5：质量与完整性审计员（SOP V3.1 合规审计）](#prompt-5质量与完整性审计员sop-v31-合规审计)
 
 ---
 
-## Prompt 0: Phase -1 Macro Blueprint Extractor (全局宏观意向蓝图提取器)
+## Prompt 0（Phase -1）：全局宏观意向蓝图提取器
 
 > **执行宿主**：SOP §14.1 规定本阶段在**主会话**执行（Token 消耗小、作为全局根约束常驻），不派发独立子代理。本 prompt 是主会话自用的提取框架。
 
@@ -56,7 +51,7 @@ This reference contains the standard system prompts for subagents involved in th
 3. **全书宏观分卷与大幕结构 (Volume / Act Hierarchy)**：
    确定作品的宏观分卷或大幕划分，为中观变焦（Summary LOD 2）提供骨架。
 
-**对齐约束**：`volumeStructure` 的分卷边界必须与账本 `## 2` 的 `### 纪元` 块**一一对应**——`volumeOrAct` 的字符串与纪元名保持一致、数量相同，避免 LOD2 分卷与左侧纪元尺错位。
+**对齐约束**：`volumeStructure` 与账本 `## 2` 的 `### 纪元` 块**一一对应**。`roman` 与 `name` 必须与纪元头（`### 纪元 Ⅰ：<name>`）逐字一致；`volumeOrAct` 是章节分组标签，全卷各章的 `chapter.volumeOrAct` 必须与它逐字一致，且需包含对应的 `roman` 或 `name`（如 `第Ⅰ幕 · 绝望高墙`），模板据此把 `synopsis` 匹配到分卷卡，避免 LOD 2 与左侧纪元尺错位。
 
 ### 交付契约 (File-based Handover)：
 将三项产出合并写入 `scratch/macro_blueprint.json`，字段名与下游 `bookDossier`/`eras`/`NarrativeChapter` 严格同构，供 1-A（母题字典）、1-B（`volumeOrAct`）、2（`controllingIdea`/`dialecticalThemes` 原样复用）与 4（`eras` 骨架）直接读取：
@@ -72,18 +67,17 @@ This reference contains the standard system prompts for subagents involved in th
     { "id": "theme_freedom", "name": "自由与救赎", "thesis": "…", "antithesis": "…", "color": "#f59e0b" }
   ],
   "volumeStructure": [
-    { "volumeOrAct": "Vol.01 绝望高墙", "roman": "Ⅰ", "name": "冤狱与入局", "sub": "Ch. 01–03", "synopsis": "本卷 200~300 字流变梗概" }
+    { "volumeOrAct": "第Ⅰ幕 · 冤狱与入局", "roman": "Ⅰ", "name": "冤狱与入局", "sub": "Ch. 01–03", "synopsis": "本卷 200~300 字流变梗概" }
   ]
 }
 ```
 
-> - `volumeOrAct` 的字符串写法（如 `"Vol.01 绝望高墙"`）会被逐字写进每章的 `chapter.volumeOrAct` 并用于 LOD 2 分组，全卷必须统一同一写法。
-> - **`synopsis` 当前是「预留字段」**：`NarrativeEra`/`add-era`/模板 LOD2 尚未消费它（见顶部前置修复项）。在代码补齐前，LOD2 实际仍按 `volumeOrAct` 分组并截首章散文拼贴；仍请照写——代码就绪后即可直接接入，不必回头补数据。
-```
+> - `volumeOrAct` 的字符串写法（如 `"第Ⅰ幕 · 冤狱与入局"`）会被逐字写进每章的 `chapter.volumeOrAct` 并用于 LOD 2 分组，全卷必须统一同一写法。
+> - `synopsis` 由 Reducer 写入账本对应纪元块首行的 `> **分卷梗概**：…`，`import-ledger` 落成 `era.synopsis`，模板 LOD 2 直接渲染；缺这一行时才退回按 `volumeOrAct` 分组截首章散文的降级拼贴。
 
 ---
 
-## Prompt 1-A: Phase 0-A Fact & Beat Extractor (分章硬核事实与因果骨架提炼)
+## Prompt 1-A（Phase 0-A）：分章硬核事实与因果骨架提炼
 
 > **执行宿主**：独立 Worker（强制派发），每 Worker 处理 5~8 章为一个 Batch。Stage A 与 Stage B 由**同一 Worker 顺序执行**：先产 `scratch/chunks/beats_{chunk_id}.json`，再以此为唯一事实源产 `scratch/chunks/chunk_{chunk_id}.json`。
 
@@ -119,6 +113,7 @@ This reference contains the standard system prompts for subagents involved in th
    - `type`：`setup`（埋下悬念/任务）或 `payoff`（回收伏笔/揭晓真相）
    - `relatedHookId`：若为 payoff，填对应 setup 的 hookId；若该 setup 在你之外的 chunk 中、你拿不到其 ID，填 `null` 并加 `"expectedSetup": "<简述所指伏笔>"` 供 Reducer 补链
    - `description`：伏笔内容简述
+   - 伏笔必须挂在它**首次埋设或回收**的那个节拍上；Reducer 依此把 hook 写进对应 Beat 的 `因果钩子` 行（见 1-C），章节级 `hooks` 只是汇总视图。
 
 4. **激活母题 (`activeThemes`)**：
    从 `macro_blueprint.json` 的 `dialecticalThemes` 中选取本章涉及的 theme `id`（严格匹配字典，禁止私自发明）。
@@ -147,7 +142,7 @@ This reference contains the standard system prompts for subagents involved in th
 
 ---
 
-## Prompt 1-B: Phase 0-B Density Prose Synthesizer (微缩叙事散文润色生成器)
+## Prompt 1-B（Phase 0-B）：微缩叙事散文润色生成器
 
 ```markdown
 # Role: 微缩文学叙事散文润色师 (Density Prose Synthesizer)
@@ -173,7 +168,7 @@ This reference contains the standard system prompts for subagents involved in th
 
 ---
 
-## Prompt 1-C: Phase 0-C Reducer Agent & Semantic Guardrail (全局对齐与语义审计器)
+## Prompt 1-C（Phase 0-C）：全局对齐与语义审计器
 
 > **执行宿主**：主会话或独立 Reducer。仅读取 `scratch/chunks/chunk_*.json`（**不要**把 `beats_*.json` 误当章节读入）与 `scratch/macro_blueprint.json`；路径 B 另读 `scratch/grounding_dossier.md`。
 
@@ -199,18 +194,20 @@ This reference contains the standard system prompts for subagents involved in th
 - `## 1. 全局人物与信物对齐注册表`：`| 唯一ID | 标准名称 | 常见别名/称号 | 所属阵营/代际 | 核心信物 | 弧光起点 ➔ 弧光终点 | 生平定位与因果作用 |`
 - `## 2. 按篇章/纪元划分的核事件流水账`：每个纪元以 `### 纪元 Ⅰ：纪元名（对应原著范围：…）` 开头；每个节拍用 `* **[Beat 01]**` 起始，逐行给出——
   `叙事序 (\`syuzhetOrder\`)：n | 故事客观序 (\`fabulaOrder\`)：n`、`时间刻度`、`宿主轨道`、`参与轨道`、`核心动作与不可逆转折`、`价值负荷转换`、`涉及人物 ID`、`视觉信物`、`原著金句`、`因果钩子`、`LOD`。
+  - 纪元标题下一行写 `> **分卷梗概**：…`（200~300 字，取自 `macro_blueprint.json` 的 `volumeStructure[].synopsis`）；`import-ledger` 会落到 `era.synopsis`，模板 LOD 2 直接渲染。
+  - `因果钩子` 行用 `setup <hookId> 描述` 或 `payoff <hookId> → <setupHookId> 描述`，多个用 `；` 分隔；`import-ledger` 解析为节点 `hooks`，`add-chapter --nodes` 以这些节点钩子重建 `chapter.hooks`。没有 `setup/payoff` 关键字的自由叙述不产生钩子。
 
 账本写盘后：执行 `storyline_cli.py import-ledger` 生成 `story_data.json` → 逐章 `add-chapter`（用 `--nodes` 回填 `nodeIds`）→ `add-node --chapter-id` 回挂 → `set-dossier` → `validate`，全部通过才进入 Phase 1。
 
 > - **节点 ID 规则**：`import-ledger` 按账本 `## 2` 各 `### 纪元` 块内 `* **[Beat N]**` 的先后顺序，把节点自动编号为 `n1…nN`。Reducer 需维护「`kernelBeats` → `nX`」的映射（同源同序），`add-chapter --nodes` 传该章 `kernelBeats` 对应的 `nX` 列表；`add-node --chapter-id ch_XX` 再反向补挂。
-> - **hooks 不走账本**：账本 Beat 行没有 hook 字段、`parse_ledger` 也不解析，所以 `chapter.hooks`（含跨 chunk `expectedSetup` 补链结果）由你直接写进 `add-chapter --hooks '[{…}]'` 的 JSON 数组。
-> - **`init` 与 `import-ledger` 的顺序**：先 `init` 建立项目身份（`id`/`topologyType`/副标题），再 `import-ledger` 重建轨道、人物与节点；后者保留这些身份字段与既有章节、智库，纪元以账本 `### 纪元` 为准。
-> - **拓扑落点**：拓扑写在账本头部 `> **拓扑判定**`，`import-ledger` 直接读取；需要覆盖时用 `import-ledger --topology`。`init --topology` 只是给脚手架账本写入初始值。
+> - **hooks 走账本**：把 Worker 的 `chapter.hooks`（含跨 chunk `expectedSetup` 补链结果）写到对应 Beat 的 `因果钩子` 行。`add-chapter --nodes` 以所传节点的钩子重建该章 `chapter.hooks`——账本删掉的钩子随之消失，不会残留。不传 `--nodes` 时保留原钩子。伏笔不隶属任何节拍（章级或卷级）时，用 `--hooks '[{…}]'` 显式写全该章钩子集合；该参数优先级最高，一旦传入即全量覆盖。
+> - **`init` 与 `import-ledger` 的顺序**：`init` 是可选脚手架——它生成占位 `story_data.json` 与模板 `plot_ledger.md`。若要先建项目身份（`id`/`topologyType`/副标题），在写真实账本**之前**跑一次 `init`；`import-ledger` 随后合并并保留这些身份字段与既有章节、智库（纪元以账本 `### 纪元` 为准）。**警告：`init` 会无条件重写 `story_data.json` 与 `plot_ledger.md`**——账本与章节数据落盘后绝不可再跑 `init`，否则全被占位骨架覆盖。
+> - **拓扑落点**：拓扑写在账本头部 `> **拓扑判定**`（或 `> **叙事拓扑分类**`），`import-ledger` 直接读取；需要覆盖时用 `import-ledger --topology`。`init --topology` 只是给脚手架账本写入初始值。
 ```
 
 ---
 
-## Prompt 2: Whole-Book Interpretation Dossier Synthesizer (DIMENSION-5 全景深度解读生成器)
+## Prompt 2：全书全景深度解读智库生成器（DIMENSION-5）
 
 ```markdown
 # Role: 资深文学批评学者与剧作学分析师 (DIMENSION-5 Dossier Synthesizer)
@@ -260,7 +257,7 @@ This reference contains the standard system prompts for subagents involved in th
 
 ---
 
-## Prompt 3: Chronology Grounding Researcher (Path B: Web Search & Verification)
+## Prompt 3：时间线考据研究员（Path B：网络检索与核实）
 
 ```markdown
 # Role: 影视与文学时间线考据研究员 (Chronology Grounding Researcher)
@@ -282,7 +279,7 @@ This reference contains the standard system prompts for subagents involved in th
 
 ---
 
-## Prompt 4: Topology Architect & Storyline Builder (Phases 1-3)
+## Prompt 4：叙事拓扑架构师与故事线构建者（Phase 1~3）
 
 > **执行宿主**：主会话。**本阶段不耗 LLM Token 手写 HTML——所有建模与构建都通过 `<skill-dir>/scripts/storyline_cli.py` 确定性完成。**
 
@@ -298,13 +295,14 @@ This reference contains the standard system prompts for subagents involved in th
 
 ### 执行序列（严格按序）：
 ```bash
-# ⚠️ 不走 init（Phase 0 路径下 init 会覆盖账本与 story_data.json，见 1-C 说明）。
-# init 仅当「从零起步且无账本」时使用。
+# ⚠️ init 只可在写真实账本「之前」跑（可选脚手架，建 id/拓扑初始值）；
+#    账本与 story_data.json 落盘后禁止再跑 init——它会无条件覆盖两者（见 1-C 说明）。
 # 1) 轨道与纪元骨架（账本 ## 0/## 2 已含则 import-ledger 已建；增量微调用）
-#    add-track --id N --name … --icon … --color …； add-era --roman Ⅰ --name … --sub …
+#    add-track --id N --name … --icon … --color …； add-era --roman Ⅰ --name … --sub … --synopsis …
 # 2) import-ledger 已在 1-C 完成并生成 story_data.json；如未做：import-ledger --ledger … --out story_data.json
 # 3) 逐章：add-chapter --id ch_XX --index N --title … --prose … --volume … \
-#       --themes id1,id2 --nodes n1,n2 --time-span … --spatial-anchor … --focalization … --quote … --hooks '[{…}]'
+#       --themes id1,id2 --nodes n1,n2 --time-span … --spatial-anchor … --focalization … --quote … [--hooks '[{…}]']
+#    （不传 --hooks 时，自动合并该章 nodeIds 节点在账本里声明的钩子）
 # 4) 逐节点（仅修订/增量补点用；常规流程节点全部来自 import-ledger，无需逐个 add）：
 #    add-node --id nX --fabula N --syuzhet N --era N --time-label … \
 #       --lod {1,2,3} --host-track T --tracks T,... --short-title … --title … --summary … \
@@ -315,13 +313,13 @@ This reference contains the standard system prompts for subagents involved in th
 ```
 
 ### 交付物（由 `build` 产出，你只负责驱动命令并确认产物存在）：
-- 伴读抽屉：Summary LOD 1（masterSynopsis）/2（按 `volumeOrAct` 分组的分卷视图）/3（逐章散文）变焦 + 沉浸/透析双模；
+- 伴读抽屉：Summary LOD 1（masterSynopsis）/2（按 `volumeOrAct` 分组、优先渲染 `era.synopsis` 的分卷视图）/3（逐章散文）变焦 + 沉浸/透析双模；
 - 全书解读智库（DIMENSION-5）、剧作仪表盘（价值波形 + 伏笔张力弦）、全局防剧透遮罩。
 ```
 
 ---
 
-## Prompt 5: Quality & Integrity Auditor (SOP V3.1 Compliance Auditor)
+## Prompt 5：质量与完整性审计员（SOP V3.1 合规审计）
 
 ```markdown
 # Role: 叙事时间轴工程与质量审计员 (Quality & Integrity Auditor)

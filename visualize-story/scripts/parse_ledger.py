@@ -27,8 +27,26 @@ def parse_plot_ledger_markdown(markdown_text, base=None, topology_override=None)
         if first_h1:
             title = first_h1.group(1).strip()
 
-    topology_match = re.search(r'>\s*\*\*拓扑判定\*\*\s*[：:]\s*([a-z-]+)', markdown_text)
-    ledger_topology = topology_match.group(1).strip() if topology_match else None
+    # Topology: accept both '拓扑判定' / '叙事拓扑分类' keys and any of these value shapes:
+    #   'git-polyphony'  /  'Type A 单核/双螺旋拓扑 (Dual-Helix)'  /  'Type D … (`layered-spacetime`)'  /  '双螺旋'
+    _TOPO_ALIASES = {
+        'dual-helix': 'dual-helix', '双螺旋': 'dual-helix', '单核': 'dual-helix',
+        'orthogonal': 'orthogonal', '正交': 'orthogonal',
+        'git-polyphony': 'git-polyphony', '复调': 'git-polyphony', '群像': 'git-polyphony',
+        'layered-spacetime': 'layered-spacetime', '多层时空': 'layered-spacetime', '嵌套': 'layered-spacetime'
+    }
+    ledger_topology = None
+    _topo_m = re.search(r'>\s*\*\*(?:拓扑判定|叙事拓扑分类)\*\*\s*[：:]\s*([^\n\r]+)', markdown_text)
+    if _topo_m:
+        seg = _topo_m.group(1).strip().lower()
+        canon = re.search(r'`?([a-z]+-[a-z]+)`?', seg)  # e.g. `layered-spacetime` or (dual-helix)
+        if canon and canon.group(1) in _TOPO_ALIASES:
+            ledger_topology = canon.group(1)
+        else:
+            for kw, val in _TOPO_ALIASES.items():
+                if kw in seg:
+                    ledger_topology = val
+                    break
 
     # 2. Extract Tracks (if Section 0 exists, else default orthogonal tracks)
     tracks = []
@@ -109,7 +127,18 @@ def parse_plot_ledger_markdown(markdown_text, base=None, topology_override=None)
             name = era_header.group(2).strip()
             sub = era_header.group(3).strip() if era_header.group(3) else ''
             era_idx = len(eras)
-            eras.append({'roman': roman, 'name': name, 'sub': sub})
+            era_obj = {'roman': roman, 'name': name, 'sub': sub}
+            syn_m = re.search(r'(?:分卷梗概|卷梗概)[*`\s]*[：:]\s*([^\n\r]+)', block)
+            if syn_m:
+                syn = re.sub(r'^[>*\s：:]+', '', syn_m.group(1))
+                syn = re.sub(r'[*`]+$', '', syn).strip()
+                if syn:
+                    era_obj['synopsis'] = syn
+            if 'synopsis' not in era_obj and base:
+                prior = next((e for e in base.get('eras') or [] if e.get('roman') == roman), None)
+                if prior and prior.get('synopsis'):
+                    era_obj['synopsis'] = prior['synopsis']
+            eras.append(era_obj)
         else:
             # Fallback era
             if not eras:
@@ -181,6 +210,32 @@ def parse_plot_ledger_markdown(markdown_text, base=None, topology_override=None)
             if quote_m:
                 quote = clean_val(quote_m.group(1))
 
+            hooks = []
+            hook_line_m = re.search(r'因果钩子[*`\s]*[：:]\s*([^\n\r]+)', b_text)
+            if hook_line_m:
+                seen_hook_ids = set()
+                for entry in re.split(r'[；;]', hook_line_m.group(1)):
+                    hook_m = re.match(
+                        r'\s*(setup|payoff)\s*[：:]?\s*`?([A-Za-z][\w\-]*)`?'
+                        r'(?:\s*(?:->|→|➔)\s*`?([A-Za-z][\w\-]*)`?)?'
+                        r'\s*[：:，,\-—]?\s*(.*)$',
+                        entry, re.I)
+                    if not hook_m:
+                        continue
+                    hook_id = hook_m.group(2).strip()
+                    if hook_id in seen_hook_ids:
+                        continue
+                    seen_hook_ids.add(hook_id)
+                    hook = {
+                        'hookId': hook_id,
+                        'type': hook_m.group(1).lower(),
+                        'description': clean_val(hook_m.group(4)) or '伏笔钩子'
+                    }
+                    related_id = (hook_m.group(3) or '').strip()
+                    if related_id:
+                        hook['relatedHookId'] = related_id
+                    hooks.append(hook)
+
             lod_m = re.search(r'LOD[*`\s]*[：:]\s*([123])', b_text, re.I)
             if lod_m:
                 lod = int(lod_m.group(1))
@@ -249,6 +304,8 @@ def parse_plot_ledger_markdown(markdown_text, base=None, topology_override=None)
                 'quote': quote,
                 'characters': beat_chars
             }
+            if hooks:
+                node_data['hooks'] = hooks
 
             spawn_m = re.search(r'(?:分支诞生|spawnTracks)[*`\s]*[：:]\s*(\d+)(?:[,\s]+母轨[：:\s]*(\d+))?(?:[,\s]+名称[：:\s]*([^\n\r]+))?', b_text)
             if spawn_m:
@@ -286,6 +343,8 @@ def parse_plot_ledger_markdown(markdown_text, base=None, topology_override=None)
         dataset['chapters'] = base['chapters']
         nodes_by_id = {n['id']: n for n in nodes}
         for ch in base['chapters']:
+            # Drop nodeIds that no longer exist after re-import (dangling refs fail validation).
+            ch['nodeIds'] = [nid for nid in ch.get('nodeIds', []) if nid in nodes_by_id]
             for nid in ch.get('nodeIds', []):
                 if nid in nodes_by_id:
                     nodes_by_id[nid]['chapterId'] = ch.get('id')

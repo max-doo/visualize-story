@@ -1,9 +1,9 @@
 ---
 name: visualize-story
-description: Generates interactive multi-track storyline web applications (single-file HTML) for novels, films, and series, including chapter companion synopses and whole-book interpretation dossiers. Use when the user wants to visualize plotlines, multi-perspective storylines, fabula vs. syuzhet order, character arcs, or chapter-by-chapter reading guides, including Chinese requests using 故事线、时间轴、多线叙事、人物关系、章节伴读 or 剧情梳理. Do not use for simple plot summaries, single-chapter factual Q&A, or short text reviews.
+description: 为长篇小说、电影与剧集生成可交互的多轨故事线网页应用（storyline / single-file HTML），包含章节伴读梗概与全书深度解读智库。当用户希望可视化情节线、多视角故事线、故事时间与叙事顺序（fabula / syuzhet）、人物弧光或逐章阅读指南时使用，包括「故事线、时间轴、多线叙事、人物关系、章节伴读、剧情梳理」等中文请求。不用于简单剧情概括、单章事实问答或短篇书评。
 ---
 
-# Visualize Story (SOP V3.1)
+# 故事线可视化 Visualize Story（SOP V3.1）
 
 把一部作品（小说、电影、剧集）转成零依赖的单文件 HTML 交互图谱：多轨时间轴、章节伴读、全书智库与防剧透阅读进度。
 
@@ -18,6 +18,7 @@ description: Generates interactive multi-track storyline web applications (singl
 
 ## 主流程
 
+0. **读 SOP 对应章节（每次拆解必做）**：判定规则以 `references/sop.md` 为准，本文只做索引。Phase -1/0 → §三、§四；Phase 1 → §五 加 `topology_guide.md`；Phase 2 → §六；Phase 3 → §七~§十一；派发子代理前 → §十四。仅执行增量命令（改配色、补章节、重建产物）时不必重读。跳过不会报错，只会产出切片粒度、节点配额与交汇判定失准的账本。
 1. **Phase -1 宏观蓝图（主会话）**：提炼一句话控制观念、3~5 组二元母题、分卷或大幕结构；此后作为全局约束，不得逐章漂移。
 2. **Phase 0 事实底座**：按「输入路由」选择处理方式，产出 `plot_ledger.md`，再用 `import-ledger` 转为 JSON。
 3. **Phase 1 拓扑选型**：双螺旋（1~2 轨）、正交主副线（3~5 轨）、复调群像分流（5~15 轨，同屏活跃 ≤6）、多层嵌套（3~6 轨）。
@@ -38,7 +39,7 @@ description: Generates interactive multi-track storyline web applications (singl
 | 内部标识 | 对外称谓 |
 | :--- | :--- |
 | `git-polyphony` | 复调群像分流拓扑 / 群像复调拓扑 |
-| Dynamic track lifecycle | 群像阵营生灭机制 / 多线分流与合流 |
+| 动态轨道生命周期（Dynamic track lifecycle） | 群像阵营生灭机制 / 多线分流与合流 |
 | `spawnTracks` | 支线分流 / 新势力独立 / 视角诞生 |
 | `mergeTracks` | 多线并轨 / 阵营合流 / 聚义会师 |
 | `terminateTracks` | 阵营覆灭 / 中途湮灭 / 命运终局 |
@@ -59,13 +60,13 @@ python <skill-dir>/scripts/storyline_cli.py validate --strict --data storylines/
 python <skill-dir>/scripts/storyline_cli.py build --strict --data storylines/my_story/story_data.json
 ```
 
-`import-ledger` 重建轨道、人物与节点；拓扑取 `--topology` > 账本头部「拓扑判定」> 既有 JSON，项目 `id`、副标题、章节与智库在 `--out` 已存在时保留，纪元以账本为准。章节与智库需用 `add-chapter`、`set-dossier` 补齐。`add-chapter` 更新已有章节时，省略的可选参数保留原值，显式传空（如 `--nodes ""`）才清空。`validate --strict` 是交付门槛：缺章节或智库、引用不存在的人物或主题都会判失败；构建阶段用 `build --strict` 执行同一套校验。增量修改轨道、纪元、人物、节点用 `add-track`、`add-era`、`add-character`、`add-node`；完整参数见 `<子命令> --help`。`dashboard` 可单独重建总览页。
+`import-ledger` 重建轨道、人物与节点；拓扑取 `--topology` > 账本头部「拓扑判定/叙事拓扑分类」> 既有 JSON，项目 `id`、副标题、章节与智库在 `--out` 已存在时保留，纪元以账本为准。账本的纪元「分卷梗概」与 Beat「因果钩子」分别落入 `era.synopsis` 与节点 `hooks`，`add-chapter --nodes` 以所传节点钩子重建章节钩子（不传 `--nodes` 保留原值，显式 `--hooks` 全量覆盖）。章节与智库首次用 `add-chapter`、`set-dossier` 补齐，重复 `import-ledger` 自动保留。`add-chapter` 更新已有章节时，省略的可选参数保留原值，显式传空（如 `--nodes ""`）才清空。`validate --strict` 是交付门槛：缺章节或智库、引用不存在的人物或主题都会判失败；构建阶段用 `build --strict` 执行同一套校验。增量修改轨道、纪元、人物、节点用 `add-track`、`add-era`、`add-character`、`add-node`；完整参数见 `<子命令> --help`。`dashboard` 可单独重建总览页。
 
 ## 参考路由
 
 | 文件 | 何时读 |
 | :--- | :--- |
-| `references/sop.md` | 需要理论依据、阶段细节、UI 规范或派发协议时 |
+| `references/sop.md` | 每次拆解必读，判定规则的唯一来源。先看文首目录，按「主流程」第 0 步取对应章节 |
 | `references/schema.md` | 手写或修改 JSON 字段、排查校验报错时 |
 | `references/topology_guide.md` | 选型拿不准，或需要动态轨道生灭规则、交集判定与坐标算法时 |
 | `references/prompts.md` | 执行对应阶段时取用：蓝图→0，分章抽取→1-A/1-B，汇总→1-C，智库→2，考据→3，建模构建→4，审计→5 |

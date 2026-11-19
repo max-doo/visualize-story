@@ -1,64 +1,64 @@
-# Narrative Topology Architecture & Git Lifecycle Guide (SOP V3.1)
+# 叙事拓扑架构与分支生命周期指南（SOP V3.1）
 
-This guide provides deep technical specifications for the 4 narrative topologies, Git-branch dynamic lifecycle modeling, and multi-track intersection algorithms used in the Narrative Storyline engine based on SOP V3.1.
-
----
-
-## 目录 (Table of Contents)
-
-- [1. The 4 Narrative Topology Models](#1-the-4-narrative-topology-models)
-  - [Type A: Dual-Helix (单核/双螺旋拓扑)](#type-a-dual-helix-单核双螺旋拓扑)
-  - [Type B: Orthogonal A/B/C Plot (正交主副线拓扑)](#type-b-orthogonal-abc-plot-正交主副线拓扑)
-  - [Type C: Git-Polyphony (复调群像分流拓扑)](#type-c-git-polyphony-复调群像分流拓扑)
-  - [Type D: Layered Spacetime (多层时空/嵌套拓扑)](#type-d-layered-spacetime-多层时空嵌套拓扑)
-- [2. Git-Branch Dynamic Track Lifecycle (解决超多轨道排布难题)](#2-git-branch-dynamic-track-lifecycle-解决超多轨道排布难题)
-  - [2.1 Lifecycle State Machine: Spawn, Merge, Terminate](#21-lifecycle-state-machine-spawn-merge-terminate)
-  - [2.2 Canvas Coordinate & SVG Truncation Rules](#22-canvas-coordinate--svg-truncation-rules)
-- [3. Intersecting Nodes & `hostTrack` Selection Priority Algorithm](#3-intersecting-nodes--hosttrack-selection-priority-algorithm)
-- [4. JSON Configuration Syntax & Examples](#4-json-configuration-syntax--examples)
+本指南给出叙事故事线引擎（Narrative Storyline）中四种叙事拓扑的深度技术规范、分支式动态生命周期建模与多轨交汇算法，对应 SOP V3.1。
 
 ---
 
-## 1. The 4 Narrative Topology Models
+## 目录
 
-### Type A: Dual-Helix (单核/双螺旋拓扑)
-* **Target Works**: Character-driven monologues, road movies, intimate survival/escape stories.
-  * *Examples*: 《肖申克的救赎》《老人与海》《1917》《荒野猎人》
-* `Track 0 (A-Plot)`: External physical action / survival / mission progression line.
-* `Track 1 (B-Plot)`: Internal belief / psychological transformation / core relationship line.
-* **Canvas Feature**: Clean, parallel twin tracks that periodically twist together at core epiphany moments (McKee Value Charge shift).
-
-### Type B: Orthogonal A/B/C Plot (正交主副线拓扑)
-* **Target Works**: Family epics, multi-generational chronicles, classic feature films.
-  * *Examples*: 《百年孤独》《教父》《霸王别姬》《大话西游》
-* `Track 0`: Macro-environmental / historical / town destiny track.
-* `Track 1`: Core causal / family curse / political conflict track.
-* `Track 2`: Adversarial battle / power struggle track.
-* `Track 3`: Micro-human desire / psychological loneliness / forbidden romance track.
-* **Canvas Feature**: High-density crossover curves showing macro events triggering micro human tragedies.
-
-### Type C: Git-Polyphony (复调群像分流拓扑)
-* **Target Works**: Multi-POV fantasy epics, military chronicles, multi-strand crime narratives.
-  * *Examples*: 《权力的游戏》《三国演义》《水浒传》《三体》《低俗小说》
-* **Canvas Feature**: Sub-factions branch off and collapse; tracks do not all extend from beginning to end.
-* **User-Facing Labels**: 对外称谓与禁用词见 `SKILL.md` 的「输出红线」，本节不再重复。
-
-### Type D: Layered Spacetime (多层时空/嵌套拓扑)
-* **Target Works**: Time travel, non-linear multi-era mysteries, nested dream levels, parallel dimensions.
-  * *Examples*: 《漫长的季节》《盗梦空间》《信条》《暗黑》《瞬息全宇宙》
-* `Track 0`: Past / origin era (e.g. 1997年桦钢余晖线).
-* `Track 1`: Turning point era (e.g. 1998年碎尸惨剧线).
-* `Track 2`: Present / revelation era (e.g. 2016年老年追凶线).
-* **Canvas Feature**: Cross-track curves represent clues spanning across decades or cross-dimensional kicks.
+- [一、 四种叙事拓扑模型](#一-四种叙事拓扑模型)
+  - [A 型：单核 / 双螺旋拓扑（Dual-Helix）](#a-型单核--双螺旋拓扑dual-helix)
+  - [B 型：正交主副线拓扑（Orthogonal A/B/C Plot）](#b-型正交主副线拓扑orthogonal-abc-plot)
+  - [C 型：复调群像分流拓扑（Git-Polyphony）](#c-型复调群像分流拓扑git-polyphony)
+  - [D 型：多层时空 / 嵌套拓扑（Layered Spacetime）](#d-型多层时空--嵌套拓扑layered-spacetime)
+- [二、 分支式轨道动态生命周期（Git-Branch Dynamic Track Lifecycle）](#二-分支式轨道动态生命周期git-branch-dynamic-track-lifecycle)
+  - [2.1 生命周期状态机：分叉、合流、覆灭](#21-生命周期状态机分叉合流覆灭)
+  - [2.2 画布坐标与 SVG 截断规则](#22-画布坐标与-svg-截断规则)
+- [三、 交汇节点与 `hostTrack` 归属优先级算法](#三-交汇节点与-hosttrack-归属优先级算法)
+- [四、 JSON 配置语法与示例](#四-json-配置语法与示例)
 
 ---
 
-## 2. Git-Branch Dynamic Track Lifecycle (解决超多轨道排布难题)
+## 一、 四种叙事拓扑模型
 
-When dealing with large ensemble narratives (Type C, total tracks $>5$), drawing every track continuously from top to bottom creates visual clutter. The Git-branch lifecycle allows tracks to spawn, merge, or terminate dynamically:
+### A 型：单核 / 双螺旋拓扑（Dual-Helix）
+* **适用作品**：人物驱动的独角戏、公路片、密闭空间下的生存或逃亡故事。
+  * *示例*：《肖申克的救赎》《老人与海》《1917》《荒野猎人》
+* 轨道 0（A 线 / A-Plot）：外部物理行动、生存或任务推进线。
+* 轨道 1（B 线 / B-Plot）：内在信念、心理转变或核心关系线。
+* **画布特征**：两条干净的平行轨道，在核心顿悟时刻（麦基价值负荷翻转）周期性绞合成螺旋。
+
+### B 型：正交主副线拓扑（Orthogonal A/B/C Plot）
+* **适用作品**：家族史诗、跨代纪事、经典剧情长片。
+  * *示例*：《百年孤独》《教父》《霸王别姬》《大话西游》
+* 轨道 0：宏观环境、历史或城镇命运线。
+* 轨道 1：核心因果、家族诅咒或政治冲突线。
+* 轨道 2：对抗性战争或权力斗争线。
+* 轨道 3：微观人性欲望、心理孤独或禁忌之恋线。
+* **画布特征**：高密度交叉曲线，呈现宏观事件如何触发个体的微观悲剧。
+
+### C 型：复调群像分流拓扑（Git-Polyphony）
+* **适用作品**：多视点奇幻史诗、军事纪事、多线并置的犯罪叙事。
+  * *示例*：《权力的游戏》《三国演义》《水浒传》《三体》《低俗小说》
+* **画布特征**：子阵营分出与收束，轨道并非全部贯穿首尾。
+* **对外称谓**：面向读者的称谓与禁用词见 `SKILL.md` 的「输出红线」，本节不再重复。
+
+### D 型：多层时空 / 嵌套拓扑（Layered Spacetime）
+* **适用作品**：时间旅行、非线性多时代悬案、嵌套梦境层级、平行维度。
+  * *示例*：《漫长的季节》《盗梦空间》《信条》《暗黑》《瞬息全宇宙》
+* 轨道 0：过去 / 起源时代（如 1997 年桦钢余晖线）。
+* 轨道 1：转折时代（如 1998 年碎尸惨剧线）。
+* 轨道 2：现在 / 揭示时代（如 2016 年老年追凶线）。
+* **画布特征**：跨轨曲线表示跨越数十年乃至跨维度的线索传导（kick）。
+
+---
+
+## 二、 分支式轨道动态生命周期（Git-Branch Dynamic Track Lifecycle）
+
+面对大规模群像叙事（C 型，轨道总数大于 5），若让每条轨道都从顶部贯穿到底部，画面会迅速拥挤。分支式生命周期允许轨道动态分叉、合流或中途覆灭：
 
 ```
-[Git-Branch Dynamic Lifecycle Diagram]
+[分支式动态生命周期示意]
 
 主轨 A (史塔克)  ●━━━━━━━●━━━━━━━┳━━━━━━━●━━━━━━━━━━━━━━━┳━━━━━━━●
                                  ┃ (分叉 Spawn)          ┃ (合流 Merge)
@@ -67,53 +67,53 @@ When dealing with large ensemble narratives (Type C, total tracks $>5$), drawing
 分支 C (守夜人)  ●━━━━━━━●━━━━━━━●━━━━━━━●━━━━━━━━━━━━━━━┛
 ```
 
-### 2.1 Lifecycle State Machine: Spawn, Merge, Terminate
+### 2.1 生命周期状态机：分叉、合流、覆灭
 
-1. **分叉诞生 (`spawnTracks`)**:
-   - A sub-faction or independent force branches off from a mother track at a specific event.
-   - *Example*: Robb Stark declaring independence after Ned Stark's execution.
-   - *Rendering Rule*: The branch track line does NOT render above this node. An S-curve branches out from the host node to the child track coordinate.
+1. **分叉诞生（`spawnTracks`）**：
+   - 某个子阵营或独立势力在特定事件处从母轨分出。
+   - *示例*：奈德·史塔克被处决后，罗柏·史塔克宣布北境独立。
+   - *渲染规则*：支线在此节点之上不绘制；从宿主节点向子轨道坐标拉出一条 S 型曲线。
 
-2. **合流并轨 (`mergeTracks`)**:
-   - Two independent tracks merge into a unified force.
-   - *Example*: Jon Snow's Night's Watch joining Stark forces in the Battle of the Bastards; Liangshan outlaws merging at Chapter 71.
-   - *Rendering Rule*: The child track converges into the parent track and stops independent drawing downstream.
+2. **合流并轨（`mergeTracks`）**：
+   - 两条独立轨道合并为同一股力量。
+   - *示例*：琼恩·雪诺率守夜人加入史塔克军（私生子之战）；梁山好汉在第七十一回聚义。
+   - *渲染规则*：子轨道汇入母轨，此后不再独立绘制。
 
-3. **中途覆灭 (`terminateTracks`)**:
-   - A faction is wiped out or a protagonist is killed.
-   - *Example*: The Red Wedding terminates the Northern army line; Vincent Vega being shot in Pulp Fiction.
-   - *Rendering Rule*: Draws an explicit `✕ 覆灭` termination badge below the node and halts track line rendering further down, reclaiming canvas whitespace.
+3. **中途覆灭（`terminateTracks`）**：
+   - 阵营被歼灭，或核心人物死亡。
+   - *示例*：血色婚礼终结北境军线；《低俗小说》中文森特·维加被枪杀。
+   - *渲染规则*：在节点下方绘制明确的 `✕ 覆灭` 终止标记，并停止该轨道向下绘制，回收画布空白。
 
-### 2.2 Canvas Coordinate & SVG Truncation Rules
+### 2.2 画布坐标与 SVG 截断规则
 
-* Each track $i$ possesses a fixed horizontal pixel coordinate $X_i$.
-* Top boundary $Y_{\text{start}}$: If `spawnTracks` is defined, $Y_{\text{start}} = Y_{\text{spawn\_node}}$, otherwise $0$.
-* Bottom boundary $Y_{\text{end}}$: If `terminateTracks` is defined, $Y_{\text{end}} = Y_{\text{terminate\_node}}$, otherwise canvas total height.
-* Tracks outside their active $[Y_{\text{start}}, Y_{\text{end}}]$ span are suppressed from rendering.
-
----
-
-## 3. Intersecting Nodes & `hostTrack` Selection Priority Algorithm
-
-When a narrative event involves multiple tracks ($T = \{t_1, t_2, \dots, t_k\}$), the node circle is physically anchored to a single `hostTrack` on the canvas column $X_{\text{host}}$. Non-host tracks curve into this circle using cubic Bezier curves (`C` path commands).
-
-`hostTrack` is deterministically resolved using this priority order:
-
-1. **Lifecycle Transition Priority (最高优先级)**:
-   - If the node triggers `terminateTracks` (extinction) or `spawnTracks` (birth), anchor on the track undergoing the lifecycle change or its parent track.
-2. **Maximum Value Reversal Priority (最大处境转折优先)**:
-   - Compare the McKee value shift of all participating factions.
-   - Select the track that suffers the most immediate, severe, and irreversible consequence (e.g. death, betrayal, decisive victory).
-3. **Primary Action Track Priority (主线基准优先)**:
-   - Default to the lower-index protagonist track ($t_0 < t_1$).
+* 第 $i$ 条轨道拥有固定的水平像素坐标 $X_i$。
+* 上边界 $Y_{\text{start}}$：若定义了 `spawnTracks`，则 $Y_{\text{start}} = Y_{\text{spawn\_node}}$，否则为 $0$。
+* 下边界 $Y_{\text{end}}$：若定义了 `terminateTracks`，则 $Y_{\text{end}} = Y_{\text{terminate\_node}}$，否则为画布总高度。
+* 轨道只在其活动区间 $[Y_{\text{start}}, Y_{\text{end}}]$ 内渲染，区间之外不绘制。
 
 ---
 
-## 4. JSON Configuration Syntax & Examples
+## 三、 交汇节点与 `hostTrack` 归属优先级算法
 
-In `nodes` array within `story_data.json`:
+当叙事事件涉及多条轨道（$T = \{t_1, t_2, \dots, t_k\}$）时，节点圆点只锚定在一条宿主轨道 `hostTrack` 的画布列 $X_{\text{host}}$ 上；其余轨道以三次贝塞尔曲线（SVG `C` 路径命令）弯入该圆点。
 
-### 4.1 Branch Spawn Example (`spawnTracks`)
+`hostTrack` 按以下优先级确定性判定：
+
+1. **生命周期变更优先（最高优先级）**：
+   - 若节点触发 `terminateTracks`（覆灭）或 `spawnTracks`（诞生），锚定在发生生命周期变更的轨道或其母轨上。
+2. **最大处境转折优先**：
+   - 比较所有参与阵营的麦基价值负荷变化。
+   - 选择承受最直接、最严重且不可逆后果的轨道（如死亡、背叛、决定性胜利）。
+3. **主线基准优先**：
+   - 默认取序号较小的主角轨（$t_0 < t_1$）。
+
+---
+
+## 四、 JSON 配置语法与示例
+
+以下片段位于 `story_data.json` 的 `nodes` 数组内。
+
+### 4.1 支线分叉示例（`spawnTracks`）
 
 ```json
 {
@@ -141,7 +141,7 @@ In `nodes` array within `story_data.json`:
 }
 ```
 
-### 4.2 Track Termination Example (`terminateTracks`)
+### 4.2 轨道覆灭示例（`terminateTracks`）
 
 ```json
 {

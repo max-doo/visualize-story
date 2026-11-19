@@ -6,7 +6,7 @@
 
 ---
 
-## 目录 (Table of Contents)
+## 目录
 
 - [一、 Skill 全局架构总览（End-to-End Agentic Pipeline）](#一-skill-全局架构总览end-to-end-agentic-pipeline)
 - [二、 理论底座：叙事学与剧作论的工程化映射](#二-理论底座叙事学与剧作论的工程化映射)
@@ -171,6 +171,8 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 1. **全局人物与信物对齐注册表 (Entity Registry)**；
 2. **按篇章/纪元划分的核事件流水账 (Chronological & Narrative Beat Sheet)**。
 
+每个 `### 纪元` 块在标题下一行给出 `> **分卷梗概**：…`（200~300 字），`import-ledger` 解析为 `era.synopsis`，供 Summary LOD 2 直接渲染。节拍的 `因果钩子` 行采用 `setup <hookId> 描述` 或 `payoff <hookId> → <setupHookId> 描述`（多个用 `；` 分隔），解析为节点 `hooks`，`add-chapter --nodes` 以所传节点的钩子重建章节钩子；无 `setup/payoff` 关键字的自由叙述不产生钩子。
+
 ---
 
 ## 五、 叙事拓扑建模（Phase 1）：四大拓扑选型与复调群像分流决策
@@ -261,7 +263,7 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 
 为保持系统内部严格的单一事实来源（SSOT），所有与 TypeScript 接口、JSON Schema、字段强制约束及健康度评分相关的规范，均收拢于专门契约文档中：
 
-👉 **请统一参阅：[Narrative Storyline Dataset Schema (schema.md)](schema.md)**
+👉 **请统一参阅：[叙事故事线数据集契约（schema.md）](schema.md)**
 
 该契约文档定义了：
 - `NarrativeStorylineDatasetV3` 顶层数据结构；
