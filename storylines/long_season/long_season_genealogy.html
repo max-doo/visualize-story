@@ -25,6 +25,17 @@
     --font-sans: "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     --font-serif: "Noto Serif SC", "Songti SC", "SimSun", ui-serif, Georgia, serif;
     --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  
+    /* ==========================================================================
+       UNIFIED TYPOGRAPHY SYSTEM (Strict Floor: 12px)
+       ========================================================================== */
+    --font-2xl: 24px;   /* Display / Page Titles */
+    --font-xl: 20px;    /* Major Modal Titles / Section Titles */
+    --font-lg: 18px;    /* Drawer Headings / Hero Character Names */
+    --font-md: 16px;    /* Subheads / Popover Headings */
+    --font-base: 14px;  /* Card Names / Main Body / Quotes / Bio */
+    --font-sm: 13px;    /* Secondary Details / Compact Body */
+    --font-xs: 12px;    /* HARD MINIMUM FLOOR: Badges, Metas, Parents, Tags, Legends, UI Controls */
   }
 
   * { box-sizing: border-box; }
@@ -150,7 +161,7 @@
     white-space: nowrap;
     color: rgba(148, 163, 184, 0.8);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--font-xs);
     letter-spacing: 0.04em;
   }
 
@@ -185,7 +196,7 @@
     border: 1px solid rgba(217, 180, 106, 0.24);
     background: rgba(217, 180, 106, 0.065);
     color: #d8c99f;
-    font-size: 11.5px;
+    font-size: var(--font-xs);
     letter-spacing: 0.02em;
     cursor: pointer;
     transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
@@ -209,7 +220,7 @@
     border-radius: 999px;
     background: rgba(0, 0, 0, 0.34);
     color: rgba(232, 214, 176, 0.66);
-    font-size: 9px;
+    font-size: var(--font-xs);
     font-variant-numeric: tabular-nums;
   }
 
@@ -241,7 +252,7 @@
     min-width: 45px;
     text-align: center;
     color: #d9c79c;
-    font-size: 11.5px;
+    font-size: var(--font-xs);
     font-variant-numeric: tabular-nums;
   }
   .reset-btn {
@@ -251,7 +262,7 @@
     border-radius: 8px;
     background: transparent;
     color: #bdb5a4;
-    font-size: 11.5px;
+    font-size: var(--font-xs);
     cursor: pointer;
     white-space: nowrap;
   }
@@ -273,13 +284,13 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     background: rgba(5, 6, 9, 0.8);
     color: #8d887b;
-    font-size: 11px;
+    font-size: var(--font-xs);
     letter-spacing: 0.03em;
   }
   .legend::-webkit-scrollbar { display: none; }
   .legend-item { display: inline-flex; align-items: center; gap: 7px; flex: none; }
   .legend-item svg { width: 34px; height: 13px; flex: none; overflow: visible; }
-  .legend-glyph { color: #d8c18d; font-size: 11px; }
+  .legend-glyph { color: #d8c18d; font-size: var(--font-xs); }
 
   .viewport {
     position: relative;
@@ -325,17 +336,145 @@
   .stage.is-interacting { will-change: transform; }
   .stage.is-settled { text-rendering: geometricPrecision; }
 
-  .generation-layer, .union-layer, .node-layer, .label-layer {
+  .generation-layer, .cluster-layer, .union-layer, .node-layer, .label-layer {
     position: absolute;
     left: 0;
     top: 0;
     pointer-events: none;
   }
   .generation-layer { z-index: 0; }
-  .graph-svg { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
-  .label-layer { z-index: 3; }
-  .union-layer { z-index: 4; }
-  .node-layer { z-index: 5; }
+  .cluster-layer { z-index: 1; pointer-events: none; }
+  .graph-svg { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; pointer-events: none; }
+  .label-layer { z-index: 4; }
+  .union-layer { z-index: 5; }
+  .node-layer { z-index: 6; }
+
+  /* V4.1 Faction Cluster Hulls */
+  .cluster-hull {
+    position: absolute;
+    border-radius: 18px;
+    border: 1px solid var(--cluster-border, rgba(255, 255, 255, 0.15));
+    background: var(--cluster-bg, rgba(255, 255, 255, 0.03));
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.3), 0 8px 32px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .cluster-badge {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--cluster-border, rgba(255, 255, 255, 0.25));
+    background: rgba(13, 16, 23, 0.95);
+    color: #f1f5f9;
+    font-size: var(--font-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  /* V4.1 Relation Label Pill */
+  .relation-label-pill {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    max-width: 320px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(15, 17, 23, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+    font-size: var(--font-xs);
+    line-height: 1.5;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 10;
+    user-select: none;
+    transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .relation-label-pill:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    border-color: rgba(217, 180, 106, 0.6);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(217, 180, 106, 0.3);
+    color: #fff;
+  }
+  .relation-label-pill .glyph {
+    margin-right: 4px;
+    font-size: var(--font-xs);
+  }
+  .relation-label-pill.is-muted { opacity: 0.1; }
+  .relation-label-pill.is-chain { opacity: 1; border-color: rgba(217, 180, 106, 0.6); color: #fff; }
+
+  /* V4.1 Narrative Event Node */
+  .narrative-event-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: rgba(30, 27, 45, 0.92);
+    border: 1px dashed rgba(167, 139, 250, 0.6);
+    border-radius: 8px;
+    color: #c4b5fd;
+    font-size: var(--font-xs);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    z-index: 8;
+    pointer-events: auto;
+    user-select: none;
+    transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .narrative-event-node:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    border-color: rgba(167, 139, 250, 0.95);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 12px rgba(167, 139, 250, 0.4);
+  }
+  .narrative-event-node .event-glyph {
+    font-size: 13px;
+  }
+  .narrative-event-node .event-title {
+    font-weight: 500;
+  }
+
+  /* V4.1 Group Hub Node */
+  .group-hub-node {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    border-radius: 50%;
+    border: 1.5px solid var(--hub-border, #2dd4bf);
+    background: rgba(15, 23, 42, 0.95);
+    color: #f8fafc;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.8), 0 0 16px var(--hub-glow, rgba(45, 212, 191, 0.35));
+    z-index: 7;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .group-hub-node:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 24px var(--hub-glow, rgba(45, 212, 191, 0.6));
+  }
+  .group-hub-node.is-muted { opacity: 0.14; }
+  .group-hub-node.is-chain {
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.9), 0 0 24px var(--hub-glow, rgba(45, 212, 191, 0.6));
+  }
 
   .gen-band {
     position: absolute;
@@ -350,7 +489,7 @@
     left: 22px;
     top: 11px;
     color: rgba(229, 220, 199, 0.3);
-    font-size: 10.5px;
+    font-size: var(--font-xs);
     letter-spacing: 0.18em;
   }
 
@@ -371,11 +510,14 @@
   .edge-prophecy { stroke: var(--violet); stroke-width: 1.75; stroke-dasharray: 3 9; stroke-linecap: butt; opacity: 0.8; }
   .edge-ghost { stroke: #8fb9c9; stroke-width: 1.55; stroke-dasharray: 2 7; opacity: 0.7; }
   .edge-adoptive { stroke: #e0c07c; stroke-width: 1.5; stroke-dasharray: 1 6; opacity: 0.64; }
-  .edge-alliance { stroke: var(--mint); stroke-width: 1.8; opacity: 0.78; }
-  .edge-conflict { stroke: var(--rose); stroke-width: 1.8; stroke-dasharray: 5 5; opacity: 0.82; }
-  .edge-influence { stroke: var(--violet); stroke-width: 1.6; stroke-dasharray: 2 6; opacity: 0.78; }
+  .edge-alliance { stroke: var(--mint); stroke-width: 1.8; opacity: 0.85; }
+  .edge-conflict { stroke: var(--rose); stroke-width: 1.8; stroke-dasharray: 5 4; opacity: 0.88; }
+  .edge-influence { stroke: var(--violet); stroke-width: 1.8; stroke-dasharray: 2 4; opacity: 0.85; }
+  .edge-neutral { stroke: #e0c07c; stroke-width: 1.2; opacity: 0.75; }
   .edge-relation { stroke: rgba(217, 180, 106, 0.55); stroke-width: 1.45; opacity: 0.7; }
   .edge-twin { stroke: rgba(238, 204, 154, 0.6); stroke-width: 1.2; stroke-dasharray: 2 5; opacity: 0.66; }
+  .edge-ambivalent-base { stroke: #2dd4bf; stroke-width: 1.8; opacity: 0.85; }
+  .edge-ambivalent-overlay { stroke: #f43f5e; stroke-width: 1.8; stroke-dasharray: 10 10; opacity: 0.95; }
 
   .link-path.is-muted { opacity: 0.09 !important; }
   .link-path.is-chain { opacity: 1 !important; }
@@ -392,7 +534,7 @@
     border: 1px solid rgba(217, 180, 106, 0.12);
     background: rgba(7, 8, 12, 0.76);
     color: #a9a193;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
     line-height: 1.55;
     white-space: nowrap;
     overflow: hidden;
@@ -416,7 +558,7 @@
     border: 1px solid var(--ring, rgba(217, 180, 106, 0.55));
     background: rgba(7, 9, 13, 0.95);
     color: #efe3c8;
-    font-size: 11px;
+    font-size: var(--font-xs);
     line-height: 1;
     cursor: pointer;
     box-shadow: 0 0 0 3px rgba(6, 7, 10, 0.78), 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -438,7 +580,7 @@
     border: 1px solid rgba(217, 180, 106, 0.13);
     background: rgba(8, 10, 14, 0.84);
     color: #a8a092;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
     line-height: 1.6;
     white-space: nowrap;
     overflow: hidden;
@@ -459,8 +601,8 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    padding: 8px 10px 7px;
+    gap: 2px;
+    padding: 6px 10px 6px;
     overflow: hidden;
     cursor: pointer;
     border-radius: 10px;
@@ -482,13 +624,13 @@
     flex: none;
     display: inline-flex;
     align-items: center;
-    height: 14px;
-    padding: 0 4px;
+    height: 18px;
+    padding: 0 5px;
     border-radius: 4px;
     border: 1px solid rgba(217, 180, 106, 0.26);
     background: rgba(217, 180, 106, 0.12);
     color: #e3c88e;
-    font-size: 8.5px;
+    font-size: var(--font-xs);
     line-height: 1;
     letter-spacing: 0.04em;
     font-variant-numeric: tabular-nums;
@@ -500,22 +642,23 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--parchment);
-    font-size: 13.5px;
+    font-size: var(--font-base);
     font-weight: 700;
     letter-spacing: 0.015em;
   }
   .card-totem {
     flex: none;
     color: #d9c396;
-    font-size: 13px;
+    font-size: var(--font-base);
     line-height: 1;
   }
   .card-parents {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: #948e80;
-    font-size: 9.5px;
+    color: #a8a294;
+    font-size: var(--font-xs);
+    line-height: 1.25;
   }
   .card-foot {
     display: flex;
@@ -528,8 +671,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: #8e887a;
-    font-size: 9px;
+    color: #a8a294;
+    font-size: var(--font-xs);
+    line-height: 1.25;
   }
   .track-tag {
     flex: none;
@@ -537,8 +681,9 @@
     align-items: center;
     gap: 4px;
     margin-left: auto;
-    color: #999182;
-    font-size: 8.5px;
+    color: #a8a294;
+    font-size: var(--font-xs);
+    line-height: 1.25;
     white-space: nowrap;
   }
   .track-dot {
@@ -579,7 +724,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: #c7beab;
-    font-size: 8.5px;
+    font-size: var(--font-xs);
   }
   .twin-line {
     display: flex;
@@ -594,7 +739,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: #9a9384;
-    font-size: 8.5px;
+    font-size: var(--font-xs);
     line-height: 1.4;
   }
   .far-glyph,
@@ -664,7 +809,7 @@
     -webkit-line-clamp: 2;
     overflow: hidden;
     color: #ded5c3;
-    font-size: calc(10px * var(--inv, 1));
+    font-size: calc(var(--font-xs) * var(--inv, 1));
     font-weight: 700;
     line-height: 1.12;
     padding-bottom: calc(2px * var(--inv, 1));
@@ -686,9 +831,9 @@
   .lod-far .union-node {
     width: calc(16px * var(--inv, 1));
     height: calc(16px * var(--inv, 1));
-    font-size: calc(8px * var(--inv, 1));
+    font-size: calc(var(--font-xs) * var(--inv, 1));
   }
-  .lod-far .gen-label { font-size: calc(9.5px * var(--inv, 1)); opacity: 0.68; }
+  .lod-far .gen-label { font-size: calc(var(--font-xs) * var(--inv, 1)); opacity: 0.68; }
 
   @media (hover: hover) {
     .lod-far .char-anchor-box:hover .card-inner {
@@ -706,10 +851,10 @@
     -webkit-line-clamp: 2;
     overflow: hidden;
     white-space: normal;
-    font-size: calc(10px * var(--inv, 1));
+    font-size: calc(var(--font-xs) * var(--inv, 1));
     line-height: 1.12;
   }
-  .lod-mid .card-parents { font-size: calc(8.5px * var(--inv, 1)); }
+  .lod-mid .card-parents { font-size: calc(var(--font-xs) * var(--inv, 1)); }
   .lod-mid .gen-badge,
   .lod-mid .card-totem,
   .lod-mid .card-foot { display: none; }
@@ -717,7 +862,7 @@
     min-height: calc(12px * var(--inv, 1));
     margin-top: 0;
   }
-  .lod-mid .twin-label { font-size: calc(8px * var(--inv, 1)); }
+  .lod-mid .twin-label { font-size: calc(var(--font-xs) * var(--inv, 1)); }
   .lod-full .card-long-name .card-head { align-items: flex-start; }
   .lod-full .card-long-name .gen-badge { display: none; }
   .lod-full .card-long-name .card-name {
@@ -727,7 +872,7 @@
     overflow: hidden;
     white-space: normal;
     line-height: 1.22;
-    font-size: 12.5px;
+    font-size: var(--font-sm);
     word-break: break-word;
   }
   .lod-full .card-long-name .card-epitaph { display: none; }
@@ -745,7 +890,7 @@
     line-height: 1.12;
   }
   .char-anchor-box.is-twin .card-parents {
-    font-size: 8.5px;
+    font-size: var(--font-xs);
     line-height: 1;
     padding: 1px 0;
   }
@@ -779,7 +924,7 @@
     z-index: 12;
     max-width: calc(100vw - 260px);
     color: rgba(230, 222, 204, 0.48);
-    font-size: 10.5px;
+    font-size: var(--font-xs);
     letter-spacing: 0.055em;
     pointer-events: none;
     transition: opacity 0.8s ease;
@@ -840,7 +985,7 @@
   .pop-title .pop-en {
     margin: 2px 0 0;
     color: #8d8779;
-    font-size: 10.5px;
+    font-size: var(--font-xs);
   }
   .pop-close {
     position: absolute;
@@ -874,7 +1019,7 @@
     border: 1px solid rgba(212, 168, 83, 0.2);
     background: rgba(212, 168, 83, 0.08);
     color: #cdbf9d;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
   }
   .pop-tag.twin-tag {
     border-color: rgba(240, 204, 132, 0.26);
@@ -884,13 +1029,13 @@
   .pop-section-title {
     margin-bottom: 5px;
     color: #7f796d;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
     letter-spacing: 0.14em;
   }
   .pop-line {
     margin: 0;
     color: #b6ad9b;
-    font-size: 11px;
+    font-size: var(--font-xs);
     line-height: 1.6;
   }
   .pop-meta {
@@ -898,20 +1043,20 @@
     gap: 7px;
     margin: 8px 0 0;
     color: #b6ad9b;
-    font-size: 11px;
+    font-size: var(--font-xs);
     line-height: 1.6;
   }
   .pop-meta-label {
     flex: none;
     color: #7f796d;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
     line-height: 1.9;
     letter-spacing: 0.12em;
   }
   .pop-bio {
     margin: 0;
     color: #bdb3a0;
-    font-size: 11px;
+    font-size: var(--font-base);
     line-height: 1.75;
   }
   .pop-line b {
@@ -926,7 +1071,7 @@
     border-radius: 0 6px 6px 0;
     background: rgba(212, 168, 83, 0.05);
     color: #d8cdb6;
-    font-size: 11.5px;
+    font-size: var(--font-sm);
     line-height: 1.7;
   }
   .pop-quote {
@@ -934,7 +1079,7 @@
     padding: 0 0 0 10px;
     border-left: 1px solid rgba(183, 155, 240, 0.35);
     color: #fde9bd;
-    font-size: 11px;
+    font-size: var(--font-base);
     font-style: italic;
     line-height: 1.75;
   }
@@ -949,11 +1094,11 @@
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.035);
     color: #cfc5b0;
-    font-size: 10px;
+    font-size: var(--font-xs);
     cursor: pointer;
   }
   .pop-link:hover { background: rgba(212, 168, 83, 0.14); border-color: rgba(212, 168, 83, 0.34); color: #f5e6c4; }
-  .pop-empty { color: #7f796d; font-size: 10.5px; }
+  .pop-empty { color: #a8a294; font-size: var(--font-xs); }
 
   .char-modal {
     position: fixed;
@@ -1036,7 +1181,7 @@
     background: rgba(245, 158, 11, 0.2);
     color: var(--gold);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--font-xs);
     font-weight: 700;
   }
   .char-faction[hidden] { display: none; }
@@ -1187,7 +1332,7 @@
   .char-count {
     color: #94a3b8;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--font-xs);
   }
 
   .disambig-panel {
@@ -1207,7 +1352,7 @@
   .disambig-panel-title {
     padding: 4px 7px 6px;
     color: #8c8678;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
     letter-spacing: 0.12em;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     margin-bottom: 4px;
@@ -1224,7 +1369,7 @@
     background: transparent;
     color: #d8d0bf;
     text-align: left;
-    font-size: 11px;
+    font-size: var(--font-xs);
     cursor: pointer;
   }
   .disambig-item:hover { background: rgba(217, 180, 106, 0.12); }
@@ -1236,7 +1381,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: #867f71;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
   }
 
   .sr-only {
@@ -1268,10 +1413,10 @@
       padding: 6px 12px;
       overflow: visible;
       white-space: normal;
-      font-size: 10px;
+      font-size: var(--font-xs);
     }
     .minimap { right: 12px; bottom: 12px; }
-    .hint { left: 12px; bottom: 14px; max-width: calc(100vw - 190px); font-size: 9.5px; }
+    .hint { left: 12px; bottom: 14px; max-width: calc(100vw - 190px); font-size: var(--font-xs); }
   }
   @media (max-width: 560px) {
     .topbar { padding: 0 8px; gap: 6px; }
@@ -1279,12 +1424,12 @@
     .brand-mark { display: none; }
     .brand-text h1 { max-width: 30vw; font-size: 13px; }
     .disambig { max-width: min(32vw, 120px); gap: 4px; }
-    .disambig-btn { height: 26px; max-width: min(32vw, 120px); padding: 0 6px; font-size: 10px; gap: 4px; }
+    .disambig-btn { height: 26px; max-width: min(32vw, 120px); padding: 0 6px; font-size: var(--font-xs); gap: 4px; }
     .top-controls { gap: 6px; }
     .zoom-group { padding: 1px; }
     .icon-btn { width: 26px; height: 26px; }
     .zoom-level { display: none; }
-    .reset-btn { height: 26px; padding: 0 7px; font-size: 10.5px; }
+    .reset-btn { height: 26px; padding: 0 7px; font-size: var(--font-xs); }
     .char-card-scroll { padding: 20px 16px; gap: 15px; }
     .char-card-meta { flex-wrap: wrap; }
     .char-card-name { font-size: 20px; }
@@ -1302,14 +1447,13 @@
 <body>
 <div class="app">
   <header class="topbar">
-    <a class="nav-link" id="storyline-link" href="#" title="返回故事线" aria-label="返回故事线" hidden>
+    <a class="nav-link" id="storyline-link" href="#" title="回到故事线" aria-label="回到故事线" target="_self">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 6h16M4 12h10M4 18h14" vector-effect="non-scaling-stroke"/>
+        <path d="M19 12H5M12 19l-7-7 7-7" vector-effect="non-scaling-stroke"/>
       </svg>
-      <span>故事线</span>
+      <span>回到故事线</span>
     </a>
     <div class="brand">
-      <div class="brand-mark" id="brand-mark" aria-hidden="true">谱</div>
       <div class="brand-text">
         <h1 id="page-title">人物关系图谱</h1>
         <p id="page-subtitle">人物关系 · 因缘联结 · 命运回响</p>
@@ -1368,6 +1512,7 @@
   <main class="viewport" id="viewport" data-story="long_season" role="region" aria-label="人物关系画布">
     <div class="stage" id="stage">
       <div class="generation-layer" id="generation-layer"></div>
+      <div class="cluster-layer" id="cluster-layer"></div>
       <svg class="graph-svg" id="graph-svg" width="800" height="600" role="img" aria-labelledby="graph-title">
         <title id="graph-title">人物关系与因缘连线</title>
         <defs>
@@ -1383,6 +1528,22 @@
             <feTurbulence type="fractalNoise" baseFrequency="0.014 0.085" numOctaves="1" seed="7" result="noise"/>
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
           </filter>
+          <!-- V4.1 Tone Arrow Markers -->
+          <marker id="arrow-influence" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
+          </marker>
+          <marker id="arrow-conflict" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f43f5e" />
+          </marker>
+          <marker id="arrow-alliance" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2dd4bf" />
+          </marker>
+          <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e0c07c" />
+          </marker>
+          <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e2e8f0" />
+          </marker>
         </defs>
         <g id="edge-layer"></g>
       </svg>
@@ -1433,7 +1594,7 @@
 </div>
 
 <script>
-window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节》","subtitle":"多层时空交叉叙事时间轴与人物命运图鉴","topologyType":"layered-spacetime","defaultChronology":"fabula","background":{"preset":"noir"},"storylineUrl":"long_season_storyline.html"},"characters":{"char_wangxiang":{"id":"char_wangxiang","name":"王响","en":"Wang Xiang","faction":"桦钢老劳模 / 执念追凶者","arc":"痛失爱子，执念十八年终释怀。","totem":"蒸汽火车与红色毛衣","tags":["全国劳模","执念父亲","时代弃儿","终局释怀"],"quote":"“往前看，别回头！”","bio":"原桦钢第一炼钢厂专列火车司机，曾荣获全国劳模，视工厂荣誉高于一切。1998年遭遇工厂下岗浪潮、儿子王阳溺死小凉河、妻子罗美素悬梁自尽的三重灭顶之灾，靠收养弃婴王北苟延残喘。十八年来被困在漫长的秋天里，因一辆套牌出租车重燃追凶之火，与龚彪、马德胜联手破案，终于在玉米地尽头知晓儿子牺牲真相，向过去的自己高呼“往前看，别回头”。","relations":{"parents":[],"partners":["char_gongbiao","char_luomeisu","char_madesheng","char_shenmo","char_wangyang","char_xingsan"],"children":[],"siblings":[],"others":[]},"symbol":"蒸汽火车与红色毛衣","totemSymbol":"蒸汽火车与红色毛衣","signatureQuote":"“往前看，别回头！”","lifespan":"痛失爱子，执念十八年终释怀。","epitaph":"痛失爱子，执念十八年终释怀。"},"char_gongbiao":{"id":"char_gongbiao","name":"龚彪","en":"Gong Biao","faction":"九十年代大学生 / 倒霉乐天派","arc":"背锅半生，彩票中奖后车坠河。","totem":"绿化出租车与保温杯","tags":["统招大学生","倒霉乐天派","接盘侠","豁达老男孩"],"quote":"“彪子这辈子，该爱的爱了，该乐的乐了，痛快！”","bio":"1990年代桦钢总务科统招大学生，性格大大咧咧、心宽体胖，拜王响为师。因追求厂长宋玉坤的情妇黄丽茹而替厂长背锅成为首批下岗人员。此后开出租车度日，身患糖尿病。2016年用私房钱高价买二手车遭遇套牌，拉开追凶序幕。在与黄丽茹和平离婚并意外中得彩票特等奖后，狂喜中因车祸坠河身亡，用荒诞洒脱的微笑为自己的人生画上句点。","relations":{"parents":[],"partners":["char_madesheng","char_wangxiang"],"children":[],"siblings":[],"others":[]},"symbol":"绿化出租车与保温杯","totemSymbol":"绿化出租车与保温杯","signatureQuote":"“彪子这辈子，该爱的爱了，该乐的乐了，痛快！”","lifespan":"背锅半生，彩票中奖后车坠河。","epitaph":"背锅半生，彩票中奖后车坠河。"},"char_madesheng":{"id":"char_madesheng","name":"马德胜","en":"Ma Desheng","faction":"前刑警队长 / 执着神探","arc":"怒脱警服，脑梗后仍破悬案。","totem":"警徽与拉丁舞服","tags":["桦林神探","拉丁舞王","警魂不灭","破局奇兵"],"quote":"“这辈子就这一个案子没破，我咽不下这口气！”","bio":"1998年桦林市公安局刑警支队长，业务精湛、脾气火爆。在侦办桦钢碎尸案时因怀疑沈栋梁并触碰官僚利益，遭遇局长严令压制，盛怒之下痛殴沈栋梁并辞职脱下警服。晚年孤独生活，靠跳拉丁舞消磨时光。被王响拉入追凶三人组后重拾刑警敏锐，在突发脑梗神志恍惚的濒危时刻，凭肌肉记忆在大板上拼出“断指狸猫换太子”的关键盲点，终告破世纪悬案。","relations":{"parents":[],"partners":["char_gongbiao","char_shendongliang","char_shenmo","char_wangxiang"],"children":[],"siblings":[],"others":[]},"symbol":"警徽与拉丁舞服","totemSymbol":"警徽与拉丁舞服","signatureQuote":"“这辈子就这一个案子没破，我咽不下这口气！”","lifespan":"怒脱警服，脑梗后仍破悬案。","epitaph":"怒脱警服，脑梗后仍破悬案。"},"char_wangyang":{"id":"char_wangyang","name":"王阳","en":"Wang Yang","faction":"桦钢子弟 / 青年诗人","arc":"为救沈墨跃入冰河，溺亡。","totem":"录音机与《漫长的》诗集","tags":["纯情诗人","绝境少年","舍己救赎","不朽亡魂"],"quote":"“打个响指吧，他说。我们打个共鸣的响指。”","bio":"王响与罗美素之子，高考落榜，性格叛逆敏感，热爱写现代诗。因与父亲冲突离家，在维多利亚娱乐城打工时与弹钢琴的沈墨相爱。在沈墨遭受凌辱并绝地复仇时，选择拼死保护沈墨，协助掩盖罪证。在约好私奔的暴雨夜，因顾念父母而在铁桥头犹豫，目睹绝望跳河的沈墨后毫不犹豫舍命跳入小凉河将沈墨托上岸，自己力竭沉底溺亡，成为全剧所有悲剧的情感核心。","relations":{"parents":[],"partners":["char_luomeisu","char_shenmo","char_wangxiang","char_xingsan"],"children":[],"siblings":[],"others":["char_fuweijun"]},"symbol":"录音机与《漫长的》诗集","totemSymbol":"录音机与《漫长的》诗集","signatureQuote":"“打个响指吧，他说。我们打个共鸣的响指。”","lifespan":"为救沈墨跃入冰河，溺亡。","epitaph":"为救沈墨跃入冰河，溺亡。"},"char_shenmo":{"id":"char_shenmo","name":"沈墨","en":"Shen Mo","faction":"医学生 / 喋血复仇者 / 幸存幽灵","arc":"手刃宿怨，终局伏法。","totem":"断指与钢琴","tags":["复仇夜叉","偷天换日","宿命孤魂","悲剧源泉"],"quote":"“算了吧？怎么算啊！你告诉我到底该怎么算？！”","bio":"桦林医学院大学生，童年父母双亡，被大爷沈栋梁收养并长期遭受性侵与精神残害。在维多利亚兼职谋求独立时，先后被大爷毁掉尊严、被闺蜜殷红下药送给港商卢文仲强暴。万念俱灰下黑化复仇，手刃卢文仲，并将企图敲诈的殷红残忍反杀碎尸，自断小指制造假死顶替殷红身份外逃近二十年。2016年重返桦林手刃沈栋梁夫妇，向王响坦白王阳死亡真相后伏法认罪。","relations":{"parents":[],"partners":["char_fuweijun","char_madesheng","char_shendongliang","char_wangxiang","char_wangyang","char_yinhong"],"children":[],"siblings":[],"others":[]},"symbol":"断指与钢琴","totemSymbol":"断指与钢琴","signatureQuote":"“算了吧？怎么算啊！你告诉我到底该怎么算？！”","lifespan":"手刃宿怨，终局伏法。","epitaph":"手刃宿怨，终局伏法。"},"char_fuweijun":{"id":"char_fuweijun","name":"傅卫军","en":"Fu Weijun","faction":"聋哑混混 / 录像厅老板","arc":"替姐顶罪，病死狱中。","totem":"助听器与录音带","tags":["无声守护","铁血手足","顶罪死士","无悔牺牲"],"quote":"（手语）：【只要姐姐能活下去，我什么都愿意做。】","bio":"沈墨的亲胞弟，天生聋哑，在福利院孤独长大，在桦林经营一家录像厅。表面上是街头斗殴凶狠的混混头目，内心对姐姐沈墨怀有极致纯粹的守护执念，暗恋殷红。在沈墨遭受暴行后义无反顾协助姐姐诱杀卢文仲并处理尸体。为确保沈墨能以“殷红”身份逃出生天，故意持卢文仲存折在银行暴露被捕，独自顶下所有碎尸死罪，多年后病死狱中至死未泄密。","relations":{"parents":[],"partners":["char_shenmo","char_yinhong"],"children":[],"siblings":[],"others":["char_wangyang"]},"symbol":"助听器与录音带","totemSymbol":"助听器与录音带","signatureQuote":"（手语）：【只要姐姐能活下去，我什么都愿意做。】","lifespan":"替姐顶罪，病死狱中。","epitaph":"替姐顶罪，病死狱中。"},"char_yinhong":{"id":"char_yinhong","name":"殷红","en":"Yin Hong","faction":"夜总会陪酒女 / 背叛牺牲者","arc":"下药背叛，反遭碎尸灭迹。","totem":"迷药水与廉价发卡","tags":["风尘堕落","人性幽微","背叛闺蜜","碎尸残躯"],"quote":"“沈墨，在这个泥潭里，谁比谁干净啊？大家都一样！”","bio":"维多利亚娱乐城资深陪酒女，身世凄苦但性格市侩功利，渴望攒钱上岸开店。傅卫军对其暗生情愫，沈墨真诚待她为姐妹。但出于对沈墨清高纯洁的嫉妒与港商卢文仲十万元巨款的诱惑，在酒中掺入迷药亲手将沈墨送入地狱。事后在得知卢文仲失踪后企图敲诈沈墨索要钱财，反被沈墨痛下杀手杀死并分尸，其身份被沈墨彻底窃取取代。","relations":{"parents":[],"partners":["char_fuweijun","char_shenmo"],"children":[],"siblings":[],"others":[]},"symbol":"迷药水与廉价发卡","totemSymbol":"迷药水与廉价发卡","signatureQuote":"“沈墨，在这个泥潭里，谁比谁干净啊？大家都一样！”","lifespan":"下药背叛，反遭碎尸灭迹。","epitaph":"下药背叛，反遭碎尸灭迹。"},"char_xingsan":{"id":"char_xingsan","name":"邢三","en":"Xing San","faction":"原保卫科长 / 倒卖黑市假牌者","arc":"构陷他人，病中挂尿袋苟活。","totem":"假枪套与透析尿袋","tags":["厂区恶霸","贼喊捉贼","时代弃犬","凄凉残喘"],"quote":"“王响，你瞅瞅我现在这副德行，你还恨我啥啊？”","bio":"原桦钢保卫科长，善于阿谀奉承、狐假虎威，暗中组织盗卖钢厂钢材物资。被王响撞破盗窃后反咬一口，构陷王阳偷盗致使王阳被迫外出打工。桦钢破产后邢三下岗沦落，2016年身患严重糖尿病和尿毒症晚期，腹部挂着透析尿袋在旧货黑市倒卖套牌车牌谋生。被王响三人擒获后痛哭流涕交代买牌女子形迹，成为揭开真凶性别的突破口。","relations":{"parents":[],"partners":["char_wangxiang","char_wangyang"],"children":[],"siblings":[],"others":["char_gongbiao"]},"symbol":"假枪套与透析尿袋","totemSymbol":"假枪套与透析尿袋","signatureQuote":"“王响，你瞅瞅我现在这副德行，你还恨我啥啊？”","lifespan":"构陷他人，病中挂尿袋苟活。","epitaph":"构陷他人，病中挂尿袋苟活。"},"char_shendongliang":{"id":"char_shendongliang","name":"沈栋梁","en":"Shen Dongliang","faction":"禽兽养父 / 桦钢职工 / 恶之源头","arc":"作恶一生，病榻上被空气针处决。","totem":"指甲刀与镇静剂","tags":["禽兽养父","精神控制","罪恶深渊","终遭天谴"],"quote":"“墨墨，大爷供你念大学，大爷这辈子都是为了你好。”","bio":"沈墨的大伯（养父），原松城桦钢系统职工。表面上是热心抚养烈士遗孤的慈祥长辈，背地里却是一个长期性侵、精神虐待沈墨的变态恶魔。在沈墨考入大学后如影随形赶往桦林，以散发传单摧毁沈墨名誉的极端手段企图永远禁锢沈墨，是诱发全剧所有血案的万恶之源。2016年中风瘫痪在床，被潜回桦林的沈墨用注射器向静脉推注空气处决暴毙。","relations":{"parents":[],"partners":["char_madesheng","char_shenmo"],"children":[],"siblings":[],"others":[]},"symbol":"指甲刀与镇静剂","totemSymbol":"指甲刀与镇静剂","signatureQuote":"“墨墨，大爷供你念大学，大爷这辈子都是为了你好。”","lifespan":"作恶一生，病榻上被空气针处决。","epitaph":"作恶一生，病榻上被空气针处决。"},"char_luomeisu":{"id":"char_luomeisu","name":"罗美素","en":"Luo Meisu","faction":"传统母亲 / 桦钢家属","arc":"闻子死讯，绝望自尽。","totem":"红色毛线球与药罐","tags":["慈爱母亲","患病之躯","爱子心切","绝望悬梁"],"quote":"“阳儿，天冷了，妈给你织了件红毛衣，穿上喜庆避邪。”","bio":"王响的结发妻子、王阳的母亲。患有严重心脏病与糖尿病，性格絮叨脆弱，一生为丈夫和儿子操劳。通宵为王阳编织了一件鲜艳的红色毛线衣，却成为日后凶案唯一的遗留物证。1998年得知儿子王阳溺死小凉河后精神崩溃，在绝望中反锁房门悬梁自尽，以最决绝的方式追随儿子而去，给王响留下一生无法愈合的剧痛。","relations":{"parents":[],"partners":["char_wangxiang","char_wangyang"],"children":[],"siblings":[],"others":[]},"symbol":"红色毛线球与药罐","totemSymbol":"红色毛线球与药罐","signatureQuote":"“阳儿，天冷了，妈给你织了件红毛衣，穿上喜庆避邪。”","lifespan":"闻子死讯，绝望自尽。","epitaph":"闻子死讯，绝望自尽。"}},"genealogy":{"version":"3.3","mode":"network","dualTrackSystem":"custom","bandLabel":"层","bandBadgePrefix":"L","bands":[{"index":0,"label":"桦钢与家庭"},{"index":1,"label":"追凶三人组"},{"index":2,"label":"罪案核心"}],"trackLabels":{"family":"家庭","investigation":"追凶","crime":"罪案","authority":"厂区","victim":"受害者"},"trackColors":{"family":"#f59e0b","investigation":"#38bdf8","crime":"#ef4444","authority":"#a78bfa","victim":"#f472b6"},"characterOverrides":{"char_wangxiang":{"generation":0,"gender":"male","birthOrder":1,"apparentTrack":"family","soulTrack":"family","totemSymbol":"蒸汽火车与红色毛衣","epitaph":"痛失爱子，执念十八年终释怀。"},"char_luomeisu":{"generation":0,"gender":"female","birthOrder":2,"apparentTrack":"family","soulTrack":"family","totemSymbol":"红色毛线球与药罐","epitaph":"闻子死讯，绝望自尽。"},"char_wangyang":{"generation":0,"gender":"male","birthOrder":3,"apparentTrack":"family","soulTrack":"family","totemSymbol":"录音机与《漫长的》诗集","epitaph":"为救沈墨跃入冰河，溺亡。"},"char_gongbiao":{"generation":1,"gender":"male","birthOrder":1,"apparentTrack":"investigation","soulTrack":"investigation","totemSymbol":"绿化出租车与保温杯","epitaph":"背锅半生，彩票中奖后车坠河。"},"char_madesheng":{"generation":1,"gender":"male","birthOrder":2,"apparentTrack":"investigation","soulTrack":"investigation","totemSymbol":"警徽与拉丁舞服","epitaph":"怒脱警服，脑梗后仍破悬案。"},"char_xingsan":{"generation":1,"gender":"male","birthOrder":3,"apparentTrack":"authority","soulTrack":"authority","totemSymbol":"假枪套与透析尿袋","epitaph":"构陷他人，病中挂尿袋苟活。"},"char_shenmo":{"generation":2,"gender":"female","birthOrder":1,"apparentTrack":"crime","soulTrack":"crime","totemSymbol":"断指与钢琴","epitaph":"手刃宿怨，终局伏法。"},"char_fuweijun":{"generation":2,"gender":"male","birthOrder":2,"apparentTrack":"crime","soulTrack":"crime","totemSymbol":"助听器与录音带","epitaph":"替姐顶罪，病死狱中。"},"char_shendongliang":{"generation":2,"gender":"male","birthOrder":4,"apparentTrack":"crime","soulTrack":"crime","totemSymbol":"指甲刀与镇静剂","epitaph":"作恶一生，病榻上被空气针处决。"},"char_yinhong":{"generation":2,"gender":"female","birthOrder":3,"apparentTrack":"victim","soulTrack":"victim","totemSymbol":"迷药水与廉价发卡","epitaph":"下药背叛，反遭碎尸灭迹。"}},"unions":{"u_char_wangxiang_char_luomeisu":{"id":"u_char_wangxiang_char_luomeisu","generation":0,"nature":"marriage","spouses":["char_wangxiang","char_luomeisu"],"children":[],"label":"丧子后家破人亡","credibility":"canonical"},"u_char_wangxiang_char_wangyang":{"id":"u_char_wangxiang_char_wangyang","generation":0,"nature":"kinship","spouses":["char_wangxiang","char_wangyang"],"children":[],"label":"父子","credibility":"canonical"},"u_char_luomeisu_char_wangyang":{"id":"u_char_luomeisu_char_wangyang","generation":0,"nature":"kinship","spouses":["char_luomeisu","char_wangyang"],"children":[],"label":"母子","credibility":"canonical"},"u_char_wangxiang_char_gongbiao":{"id":"u_char_wangxiang_char_gongbiao","generation":1,"nature":"mentorship","spouses":["char_wangxiang","char_gongbiao"],"children":[],"label":"师徒与同事","credibility":"canonical"},"u_char_wangxiang_char_madesheng":{"id":"u_char_wangxiang_char_madesheng","generation":1,"nature":"ally","spouses":["char_wangxiang","char_madesheng"],"children":[],"label":"十八年追凶同盟","credibility":"canonical"},"u_char_gongbiao_char_madesheng":{"id":"u_char_gongbiao_char_madesheng","generation":1,"nature":"ally","spouses":["char_gongbiao","char_madesheng"],"children":[],"label":"出租车追凶搭档","credibility":"canonical"},"u_char_xingsan_char_wangxiang":{"id":"u_char_xingsan_char_wangxiang","generation":1,"nature":"rivalry","spouses":["char_xingsan","char_wangxiang"],"children":[],"label":"假牌构陷旧怨","credibility":"canonical"},"u_char_xingsan_char_wangyang":{"id":"u_char_xingsan_char_wangyang","generation":1,"nature":"betrayal","spouses":["char_xingsan","char_wangyang"],"children":[],"label":"贼喊捉贼构陷","credibility":"canonical"},"u_char_shenmo_char_fuweijun":{"id":"u_char_shenmo_char_fuweijun","generation":2,"nature":"kinship","spouses":["char_shenmo","char_fuweijun"],"children":[],"label":"姐弟无声守护","credibility":"canonical"},"u_char_shenmo_char_wangyang":{"id":"u_char_shenmo_char_wangyang","generation":2,"nature":"devotion","spouses":["char_shenmo","char_wangyang"],"children":[],"label":"绝境相恋","credibility":"canonical"},"u_char_shenmo_char_yinhong":{"id":"u_char_shenmo_char_yinhong","generation":2,"nature":"betrayal","spouses":["char_shenmo","char_yinhong"],"children":[],"label":"闺蜜下药背叛","credibility":"canonical"},"u_char_yinhong_char_fuweijun":{"id":"u_char_yinhong_char_fuweijun","generation":2,"nature":"crime","spouses":["char_yinhong","char_fuweijun"],"children":[],"label":"碎尸灭迹","credibility":"canonical"},"u_char_shendongliang_char_shenmo":{"id":"u_char_shendongliang_char_shenmo","generation":2,"nature":"abuse","spouses":["char_shendongliang","char_shenmo"],"children":[],"label":"养父侵害","credibility":"canonical"},"u_char_shendongliang_char_madesheng":{"id":"u_char_shendongliang_char_madesheng","generation":2,"nature":"investigation","spouses":["char_shendongliang","char_madesheng"],"children":[],"label":"旧案追查","credibility":"canonical"},"u_char_wangxiang_char_shenmo":{"id":"u_char_wangxiang_char_shenmo","generation":2,"nature":"investigation","spouses":["char_wangxiang","char_shenmo"],"children":[],"label":"十八年追凶目标","credibility":"canonical"},"u_char_madesheng_char_shenmo":{"id":"u_char_madesheng_char_shenmo","generation":2,"nature":"investigation","spouses":["char_madesheng","char_shenmo"],"children":[],"label":"悬案真相对峙","credibility":"canonical"}},"metanarrativeEdges":[],"twinLinks":[],"disambiguationHub":[],"uiLabels":{"pageTitle":"人物关系图谱","pageSubtitle":"桦钢余晖 · 碎尸悬案 · 十八年追凶","documentTitleSuffix":"人物关系与命运网络","graphTitle":"人物关系与追凶网络，共{characters}位人物、{relations}段关系","emptyText":"暂无可展示的人物关系","navLabel":"关系图谱","entryTitle":"打开人物关系图谱","dashboardCta":"图谱","fallbackModalTitle":"人物关系图谱 · 全景矩阵"},"natureLabels":{"marriage":"婚姻","kinship":"亲子","mentorship":"师徒","ally":"同盟","rivalry":"对立","betrayal":"背叛","devotion":"羁绊","crime":"罪案","abuse":"侵害","investigation":"追查"},"natureGlyphs":{"marriage":"⚭","kinship":"◇","mentorship":"✦","ally":"≡","rivalry":"⚔","betrayal":"✕","devotion":"♥","crime":"◈","abuse":"▲","investigation":"⌕"},"natureTones":{"marriage":"alliance","kinship":"alliance","mentorship":"influence","ally":"alliance","rivalry":"conflict","betrayal":"conflict","devotion":"alliance","crime":"conflict","abuse":"conflict","investigation":"alliance"},"generations":[{"index":0,"label":"桦钢与家庭"},{"index":1,"label":"追凶三人组"},{"index":2,"label":"罪案核心"}]},"layout":{"version":"3.2","mode":"network","bandLabel":"层","bandBadgePrefix":"L","canvas":{"width":1012,"height":662,"minZoom":0.18,"maxZoom":2.2,"defaultZoom":0.82},"generations":[{"index":0,"label":"桦钢与家庭","y":106,"height":110},{"index":1,"label":"追凶三人组","y":278,"height":110},{"index":2,"label":"罪案核心","y":450,"height":110}],"nodes":{"char_fuweijun":{"x":324,"y":464,"w":160,"h":82,"generation":2,"flankSide":"center","cardTone":"#ef4444"},"char_gongbiao":{"x":324,"y":292,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#38bdf8"},"char_luomeisu":{"x":528,"y":120,"w":160,"h":82,"generation":0,"flankSide":"center","cardTone":"#f59e0b"},"char_madesheng":{"x":120,"y":292,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#38bdf8"},"char_shendongliang":{"x":528,"y":464,"w":160,"h":82,"generation":2,"flankSide":"center","cardTone":"#ef4444"},"char_shenmo":{"x":120,"y":464,"w":160,"h":82,"generation":2,"flankSide":"center","cardTone":"#ef4444"},"char_wangxiang":{"x":324,"y":120,"w":160,"h":82,"generation":0,"flankSide":"center","cardTone":"#f59e0b"},"char_wangyang":{"x":120,"y":120,"w":160,"h":82,"generation":0,"flankSide":"center","cardTone":"#f59e0b"},"char_xingsan":{"x":528,"y":292,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#a78bfa"},"char_yinhong":{"x":732,"y":464,"w":160,"h":82,"generation":2,"flankSide":"center","cardTone":"#f472b6"}},"unions":{"u_char_gongbiao_char_madesheng":{"nodeX":302,"nodeY":394,"busY":394,"subTrack":0,"spousePaths":[{"id":"char_gongbiao","pathD":"M 404 374 L 404 394 L 302 394"},{"id":"char_madesheng","pathD":"M 200 374 L 200 394 L 302 394"}],"busPath":"M 302 394","dropPaths":{},"labelPos":{"x":376,"y":444}},"u_char_luomeisu_char_wangyang":{"nodeX":404,"nodeY":222,"busY":222,"subTrack":0,"spousePaths":[{"id":"char_luomeisu","pathD":"M 608 202 L 608 222 L 404 222"},{"id":"char_wangyang","pathD":"M 200 202 L 200 222 L 404 222"}],"busPath":"M 404 222","dropPaths":{},"labelPos":{"x":459,"y":246}},"u_char_madesheng_char_shenmo":{"nodeX":302,"nodeY":419,"busY":419,"subTrack":0,"spousePaths":[{"id":"char_madesheng","pathD":"M 200 374 L 200 419 L 302 419"},{"id":"char_shenmo","pathD":"M 200 464 L 200 419 L 302 419"}],"busPath":"M 302 419","dropPaths":{},"labelPos":{"x":372,"y":393}},"u_char_shendongliang_char_madesheng":{"nodeX":302,"nodeY":419,"busY":419,"subTrack":0,"spousePaths":[{"id":"char_shendongliang","pathD":"M 608 464 L 608 419 L 302 419"},{"id":"char_madesheng","pathD":"M 200 374 L 200 419 L 302 419"}],"busPath":"M 302 419","dropPaths":{},"labelPos":{"x":362,"y":419}},"u_char_shendongliang_char_shenmo":{"nodeX":404,"nodeY":566,"busY":566,"subTrack":0,"spousePaths":[{"id":"char_shendongliang","pathD":"M 608 546 L 608 566 L 404 566"},{"id":"char_shenmo","pathD":"M 200 546 L 200 566 L 404 566"}],"busPath":"M 404 566","dropPaths":{},"labelPos":{"x":404,"y":590}},"u_char_shenmo_char_fuweijun":{"nodeX":302,"nodeY":566,"busY":566,"subTrack":0,"spousePaths":[{"id":"char_shenmo","pathD":"M 200 546 L 200 566 L 302 566"},{"id":"char_fuweijun","pathD":"M 404 546 L 404 566 L 302 566"}],"busPath":"M 302 566","dropPaths":{},"labelPos":{"x":302,"y":590}},"u_char_shenmo_char_wangyang":{"nodeX":302,"nodeY":419,"busY":419,"subTrack":0,"spousePaths":[{"id":"char_shenmo","pathD":"M 200 464 L 200 419 L 302 419"},{"id":"char_wangyang","pathD":"M 200 202 L 200 247 L 60 247 L 60 419 L 302 419"}],"busPath":"M 302 419","dropPaths":{},"labelPos":{"x":242,"y":393}},"u_char_shenmo_char_yinhong":{"nodeX":506,"nodeY":566,"busY":566,"subTrack":0,"spousePaths":[{"id":"char_shenmo","pathD":"M 200 546 L 200 566 L 506 566"},{"id":"char_yinhong","pathD":"M 812 546 L 812 566 L 506 566"}],"busPath":"M 506 566","dropPaths":{},"labelPos":{"x":506,"y":590}},"u_char_wangxiang_char_gongbiao":{"nodeX":302,"nodeY":247,"busY":247,"subTrack":0,"spousePaths":[{"id":"char_wangxiang","pathD":"M 404 202 L 404 247 L 302 247"},{"id":"char_gongbiao","pathD":"M 404 292 L 404 247 L 302 247"}],"busPath":"M 302 247","dropPaths":{},"labelPos":{"x":367,"y":247}},"u_char_wangxiang_char_luomeisu":{"nodeX":506,"nodeY":222,"busY":222,"subTrack":0,"spousePaths":[{"id":"char_wangxiang","pathD":"M 404 202 L 404 222 L 506 222"},{"id":"char_luomeisu","pathD":"M 608 202 L 608 222 L 506 222"}],"busPath":"M 506 222","dropPaths":{},"labelPos":{"x":580,"y":246}},"u_char_wangxiang_char_madesheng":{"nodeX":302,"nodeY":247,"busY":247,"subTrack":0,"spousePaths":[{"id":"char_wangxiang","pathD":"M 404 202 L 404 247 L 302 247"},{"id":"char_madesheng","pathD":"M 200 292 L 200 247 L 302 247"}],"busPath":"M 302 247","dropPaths":{},"labelPos":{"x":228,"y":221}},"u_char_wangxiang_char_shenmo":{"nodeX":302,"nodeY":419,"busY":419,"subTrack":0,"spousePaths":[{"id":"char_wangxiang","pathD":"M 404 202 L 404 247 L 60 247 L 60 419 L 302 419"},{"id":"char_shenmo","pathD":"M 200 464 L 200 419 L 302 419"}],"busPath":"M 302 419","dropPaths":{},"labelPos":{"x":228,"y":419}},"u_char_wangxiang_char_wangyang":{"nodeX":302,"nodeY":222,"busY":222,"subTrack":0,"spousePaths":[{"id":"char_wangxiang","pathD":"M 404 202 L 404 222 L 302 222"},{"id":"char_wangyang","pathD":"M 200 202 L 200 222 L 302 222"}],"busPath":"M 302 222","dropPaths":{},"labelPos":{"x":357,"y":272}},"u_char_xingsan_char_wangxiang":{"nodeX":506,"nodeY":247,"busY":247,"subTrack":0,"spousePaths":[{"id":"char_xingsan","pathD":"M 608 292 L 608 247 L 506 247"},{"id":"char_wangxiang","pathD":"M 404 202 L 404 247 L 506 247"}],"busPath":"M 506 247","dropPaths":{},"labelPos":{"x":576,"y":221}},"u_char_xingsan_char_wangyang":{"nodeX":302,"nodeY":247,"busY":247,"subTrack":0,"spousePaths":[{"id":"char_xingsan","pathD":"M 608 292 L 608 247 L 302 247"},{"id":"char_wangyang","pathD":"M 200 202 L 200 247 L 302 247"}],"busPath":"M 302 247","dropPaths":{},"labelPos":{"x":232,"y":247}},"u_char_yinhong_char_fuweijun":{"nodeX":608,"nodeY":566,"busY":566,"subTrack":0,"spousePaths":[{"id":"char_yinhong","pathD":"M 812 546 L 812 566 L 608 566"},{"id":"char_fuweijun","pathD":"M 404 546 L 404 566 L 608 566"}],"busPath":"M 608 566","dropPaths":{},"labelPos":{"x":608,"y":590}}},"metanarrativeEdges":{},"twinLinks":{},"jumps":[],"stats":{"cardOverlaps":0,"busOverlaps":0,"unresolvedLeafDrift":0,"crossGenerationRoutes":8,"crossings":0,"leafAnchored":10}}};
+window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节》","subtitle":"多层时空交叉叙事时间轴与人物命运图鉴","topologyType":"layered-spacetime","defaultChronology":"fabula","background":{"preset":"noir"},"storylineUrl":"long_season_storyline.html"},"characters":{"char_wangxiang":{"id":"char_wangxiang","name":"王响","en":"Wang Xiang","faction":"桦钢老劳模 / 执念追凶者","arc":"痛失爱子，执念十八年终释怀 · 往前看，别回头","totem":"🚂 蒸汽火车与红色毛衣","tags":["全国劳模","执念父亲","时代弃儿","终局释怀"],"quote":"“往前看，别回头！”","bio":"原桦钢第一炼钢厂专列火车司机，曾荣获全国劳模，视工厂荣誉高于一切。1998年遭遇工厂下岗浪潮、儿子王阳溺死小凉河、妻子罗美素悬梁自尽的三重灭顶之灾，靠收养弃婴王北苟延残喘。十八年来被困在漫长的秋天里，因一辆套牌出租车重燃追凶之火，与龚彪、马德胜联手破案，终于在玉米地尽头知晓儿子牺牲真相，向过去的自己高呼“往前看，别回头”。","relations":{"parents":[],"partners":["char_gongbiao","char_luomeisu","char_shenmo","char_wangyang","char_xingsan"],"children":[],"siblings":[],"others":[]},"symbol":"🚂 蒸汽火车与红色毛衣","totemSymbol":"🚂 蒸汽火车与红色毛衣","signatureQuote":"“往前看，别回头！”","lifespan":"痛失爱子，执念十八年终释怀 · 往前看，别回头","epitaph":"痛失爱子，执念十八年终释怀 · 往前看，别回头"},"char_gongbiao":{"id":"char_gongbiao","name":"龚彪","en":"Gong Biao","faction":"九十年代大学生 / 倒霉乐天派","arc":"乐天知命，至死笑对荒诞人间","totem":"🚕 泡水出租车与信鸽","tags":["统招大学生","倒霉乐天派","接盘侠","豁达老男孩"],"quote":"“彪子这辈子，该爱的爱了，该乐的乐了，痛快！”","bio":"1990年代桦钢总务科统招大学生，性格大大咧咧、心宽体胖，拜王响为师。因追求厂长宋玉坤的情妇黄丽茹而替厂长背锅成为首批下岗人员。此后开出租车度日，身患糖尿病。2016年用私房钱高价买二手车遭遇套牌，拉开追凶序幕。在与黄丽茹和平离婚并意外中得彩票特等奖后，狂喜中因车祸坠河身亡，用荒诞洒脱的微笑为自己的人生画上句点。","relations":{"parents":[],"partners":["char_wangxiang"],"children":[],"siblings":[],"others":[]},"symbol":"🚕 泡水出租车与信鸽","totemSymbol":"🚕 泡水出租车与信鸽","signatureQuote":"“彪子这辈子，该爱的爱了，该乐的乐了，痛快！”","lifespan":"乐天知命，至死笑对荒诞人间","epitaph":"乐天知命，至死笑对荒诞人间"},"char_madesheng":{"id":"char_madesheng","name":"马德胜","en":"Ma Desheng","faction":"前刑警队长 / 执着神探","arc":"脱下警服仍未放下真相，脑梗终破沉冤","totem":"💃 拉丁舞鞋与警徽","tags":["桦林神探","拉丁舞王","警魂不灭","破局奇兵"],"quote":"“这辈子就这一个案子没破，我咽不下这口气！”","bio":"1998年桦林市公安局刑警支队长，业务精湛、脾气火爆。在侦办桦钢碎尸案时因怀疑沈栋梁并触碰官僚利益，遭遇局长严令压制，盛怒之下痛殴沈栋梁并辞职脱下警服。晚年孤独生活，靠跳拉丁舞消磨时光。被王响拉入追凶三人组后重拾刑警敏锐，在突发脑梗神志恍惚的濒危时刻，凭肌肉记忆在大板上拼出“断指狸猫换太子”的关键盲点，终告破世纪悬案。","relations":{"parents":[],"partners":["char_shendongliang","char_shenmo"],"children":[],"siblings":[],"others":[]},"symbol":"💃 拉丁舞鞋与警徽","totemSymbol":"💃 拉丁舞鞋与警徽","signatureQuote":"“这辈子就这一个案子没破，我咽不下这口气！”","lifespan":"脱下警服仍未放下真相，脑梗终破沉冤","epitaph":"脱下警服仍未放下真相，脑梗终破沉冤"},"char_wangyang":{"id":"char_wangyang","name":"王阳","en":"Wang Yang","faction":"桦钢子弟 / 青年诗人","arc":"打个响指吧，他说 · 永远停在十九岁的秋天","totem":"🌊 凉水河与未寄出的诗集","tags":["纯情诗人","绝境少年","舍己救赎","不朽亡魂"],"quote":"“打个响指吧，他说。我们打个共鸣的响指。”","bio":"王响与罗美素之子，高考落榜，性格叛逆敏感，热爱写现代诗。因与父亲冲突离家，在维多利亚娱乐城打工时与弹钢琴的沈墨相爱。在沈墨遭受凌辱并绝地复仇时，选择拼死保护沈墨，协助掩盖罪证。在约好私奔的暴雨夜，因顾念父母而在铁桥头犹豫，目睹绝望跳河的沈墨后毫不犹豫舍命跳入小凉河将沈墨托上岸，自己力竭沉底溺亡，成为全剧所有悲剧的情感核心。","relations":{"parents":[],"partners":["char_luomeisu","char_shenmo","char_wangxiang","char_xingsan"],"children":[],"siblings":[],"others":["char_fuweijun"]},"symbol":"🌊 凉水河与未寄出的诗集","totemSymbol":"🌊 凉水河与未寄出的诗集","signatureQuote":"“打个响指吧，他说。我们打个共鸣的响指。”","lifespan":"打个响指吧，他说 · 永远停在十九岁的秋天","epitaph":"打个响指吧，他说 · 永远停在十九岁的秋天"},"char_shenmo":{"id":"char_shenmo","name":"沈墨","en":"Shen Mo","faction":"医学生 / 喋血复仇者 / 幸存幽灵","arc":"身处深渊，以血洗血的复仇之花","totem":"🎹 碎裂琴键与手术刀","tags":["复仇夜叉","偷天换日","宿命孤魂","悲剧源泉"],"quote":"“算了吧？怎么算啊！你告诉我到底该怎么算？！”","bio":"桦林医学院大学生，童年父母双亡，被大爷沈栋梁收养并长期遭受性侵与精神残害。在维多利亚兼职谋求独立时，先后被大爷毁掉尊严、被闺蜜殷红下药送给港商卢文仲强暴。万念俱灰下黑化复仇，手刃卢文仲，并将企图敲诈的殷红残忍反杀碎尸，自断小指制造假死顶替殷红身份外逃近二十年。2016年重返桦林手刃沈栋梁夫妇，向王响坦白王阳死亡真相后伏法认罪。","relations":{"parents":[],"partners":["char_fuweijun","char_madesheng","char_shendongliang","char_wangxiang","char_wangyang","char_yinhong"],"children":[],"siblings":[],"others":[]},"symbol":"🎹 碎裂琴键与手术刀","totemSymbol":"🎹 碎裂琴键与手术刀","signatureQuote":"“算了吧？怎么算啊！你告诉我到底该怎么算？！”","lifespan":"身处深渊，以血洗血的复仇之花","epitaph":"身处深渊，以血洗血的复仇之花"},"char_fuweijun":{"id":"char_fuweijun","name":"傅卫军","en":"Fu Weijun","faction":"聋哑混混 / 录像厅老板","arc":"无声守护，替姐赴死的无悔之刃","totem":"助听器与铁棍录音带","tags":["无声守护","铁血手足","顶罪死士","无悔牺牲"],"quote":"（手语）：【只要姐姐能活下去，我什么都愿意做。】","bio":"沈墨的亲胞弟，天生聋哑，在福利院孤独长大，在桦林经营一家录像厅。表面上是街头斗殴凶狠的混混头目，内心对姐姐沈墨怀有极致纯粹的守护执念，暗恋殷红。在沈墨遭受暴行后义无反顾协助姐姐诱杀卢文仲并处理尸体。为确保沈墨能以“殷红”身份逃出生天，故意持卢文仲存折在银行暴露被捕，独自顶下所有碎尸死罪，多年后病死狱中至死未泄密。","relations":{"parents":[],"partners":["char_shenmo","char_yinhong"],"children":[],"siblings":[],"others":["char_wangyang"]},"symbol":"助听器与铁棍录音带","totemSymbol":"助听器与铁棍录音带","signatureQuote":"（手语）：【只要姐姐能活下去，我什么都愿意做。】","lifespan":"无声守护，替姐赴死的无悔之刃","epitaph":"无声守护，替姐赴死的无悔之刃"},"char_yinhong":{"id":"char_yinhong","name":"殷红","en":"Yin Hong","faction":"夜总会陪酒女 / 背叛牺牲者","arc":"贪嗔痴念，引狼入室终害己","totem":"🍺 假发与维多利亚筹码","tags":["风尘堕落","人性幽微","背叛闺蜜","碎尸残躯"],"quote":"“沈墨，在这个泥潭里，谁比谁干净啊？大家都一样！”","bio":"维多利亚娱乐城资深陪酒女，身世凄苦但性格市侩功利，渴望攒钱上岸开店。傅卫军对其暗生情愫，沈墨真诚待她为姐妹。但出于对沈墨清高纯洁的嫉妒与港商卢文仲十万元巨款的诱惑，在酒中掺入迷药亲手将沈墨送入地狱。事后在得知卢文仲失踪后企图敲诈沈墨索要钱财，反被沈墨痛下杀手杀死并分尸，其身份被沈墨彻底窃取取代。","relations":{"parents":[],"partners":["char_fuweijun","char_shenmo"],"children":[],"siblings":[],"others":[]},"symbol":"🍺 假发与维多利亚筹码","totemSymbol":"🍺 假发与维多利亚筹码","signatureQuote":"“沈墨，在这个泥潭里，谁比谁干净啊？大家都一样！”","lifespan":"贪嗔痴念，引狼入室终害己","epitaph":"贪嗔痴念，引狼入室终害己"},"char_xingsan":{"id":"char_xingsan","name":"邢三","en":"Xing San","faction":"原保卫科长 / 倒卖黑市假牌者","arc":"得势专横，落魄垂死，时代的弃儿","totem":"🧳 倒卖钢材的公文包与透析袋","tags":["厂区恶霸","贼喊捉贼","时代弃犬","凄凉残喘"],"quote":"“王响，你瞅瞅我现在这副德行，你还恨我啥啊？”","bio":"原桦钢保卫科长，善于阿谀奉承、狐假虎威，暗中组织盗卖钢厂钢材物资。被王响撞破盗窃后反咬一口，构陷王阳偷盗致使王阳被迫外出打工。桦钢破产后邢三下岗沦落，2016年身患严重糖尿病和尿毒症晚期，腹部挂着透析尿袋在旧货黑市倒卖套牌车牌谋生。被王响三人擒获后痛哭流涕交代买牌女子形迹，成为揭开真凶性别的突破口。","relations":{"parents":[],"partners":["char_wangxiang","char_wangyang"],"children":[],"siblings":[],"others":["char_gongbiao"]},"symbol":"🧳 倒卖钢材的公文包与透析袋","totemSymbol":"🧳 倒卖钢材的公文包与透析袋","signatureQuote":"“王响，你瞅瞅我现在这副德行，你还恨我啥啊？”","lifespan":"得势专横，落魄垂死，时代的弃儿","epitaph":"得势专横，落魄垂死，时代的弃儿"},"char_shendongliang":{"id":"char_shendongliang","name":"沈栋梁","en":"Shen Dongliang","faction":"禽兽养父 / 桦钢职工 / 恶之源头","arc":"毁人一生，罪恶源头终遭天谴","totem":"✂️ 阴暗黑房与恶魔之爪","tags":["禽兽养父","精神控制","罪恶深渊","终遭天谴"],"quote":"“墨墨，大爷供你念大学，大爷这辈子都是为了你好。”","bio":"沈墨的大伯（养父），原松城桦钢系统职工。表面上是热心抚养烈士遗孤的慈祥长辈，背地里却是一个长期性侵、精神虐待沈墨的变态恶魔。在沈墨考入大学后如影随形赶往桦林，以散发传单摧毁沈墨名誉的极端手段企图永远禁锢沈墨，是诱发全剧所有血案的万恶之源。2016年中风瘫痪在床，被潜回桦林的沈墨用注射器向静脉推注空气处决暴毙。","relations":{"parents":[],"partners":["char_madesheng","char_shenmo"],"children":[],"siblings":[],"others":[]},"symbol":"✂️ 阴暗黑房与恶魔之爪","totemSymbol":"✂️ 阴暗黑房与恶魔之爪","signatureQuote":"“墨墨，大爷供你念大学，大爷这辈子都是为了你好。”","lifespan":"毁人一生，罪恶源头终遭天谴","epitaph":"毁人一生，罪恶源头终遭天谴"},"char_luomeisu":{"id":"char_luomeisu","name":"罗美素","en":"Luo Meisu","faction":"传统母亲 / 桦钢家属","arc":"心碎随儿去，空留一张遗照","totem":"🧶 织了一半的红色毛衣与药罐","tags":["慈爱母亲","患病之躯","爱子心切","绝望悬梁"],"quote":"“阳儿，天冷了，妈给你织了件红毛衣，穿上喜庆避邪。”","bio":"王响的结发妻子、王阳的母亲。患有严重心脏病与糖尿病，性格絮叨脆弱，一生为丈夫和儿子操劳。通宵为王阳编织了一件鲜艳的红色毛线衣，却成为日后凶案唯一的遗留物证。1998年得知儿子王阳溺死小凉河后精神崩溃，在绝望中反锁房门悬梁自尽，以最决绝的方式追随儿子而去，给王响留下一生无法愈合的剧痛。","relations":{"parents":[],"partners":["char_wangxiang","char_wangyang"],"children":[],"siblings":[],"others":[]},"symbol":"🧶 织了一半的红色毛衣与药罐","totemSymbol":"🧶 织了一半的红色毛衣与药罐","signatureQuote":"“阳儿，天冷了，妈给你织了件红毛衣，穿上喜庆避邪。”","lifespan":"心碎随儿去，空留一张遗照","epitaph":"心碎随儿去，空留一张遗照"}},"genealogy":{"version":"4.1","mode":"network","storylineUrl":"long_season_storyline.html","dualTrackSystem":"custom","bandLabel":"层","bandBadgePrefix":"L","bands":[{"index":0,"label":"桦钢与家庭"},{"index":1,"label":"追凶三人组"},{"index":2,"label":"罪案核心"}],"trackLabels":{"family":"家庭","investigation":"追凶","crime":"罪案","authority":"厂区","victim":"受害者"},"trackColors":{"family":"#f59e0b","investigation":"#38bdf8","crime":"#ef4444","authority":"#a78bfa","victim":"#f472b6"},"characterOverrides":{"char_wangxiang":{"generation":0,"gender":"male","birthOrder":2,"apparentTrack":"factory_family","soulTrack":"factory_family","totemSymbol":"🚂 蒸汽火车与红色毛衣","epitaph":"痛失爱子，执念十八年终释怀 · 往前看，别回头","clusterAffiliations":[{"clusterId":"c_family","role":"patriarch","primary":true},{"clusterId":"c_trio","role":"investigation_leader","primary":false}]},"char_luomeisu":{"generation":0,"gender":"female","birthOrder":1,"apparentTrack":"factory_family","soulTrack":"factory_family","totemSymbol":"🧶 织了一半的红色毛衣与药罐","epitaph":"心碎随儿去，空留一张遗照","clusterAffiliations":[{"clusterId":"c_family","role":"mother","primary":true}]},"char_wangyang":{"generation":0,"gender":"male","birthOrder":3,"apparentTrack":"factory_family","soulTrack":"factory_family","totemSymbol":"🌊 凉水河与未寄出的诗集","epitaph":"打个响指吧，他说 · 永远停在十九岁的秋天","clusterAffiliations":[{"clusterId":"c_family","role":"son","primary":true}]},"char_gongbiao":{"generation":1,"gender":"male","birthOrder":1,"apparentTrack":"investigation","soulTrack":"investigation","totemSymbol":"🚕 泡水出租车与信鸽","epitaph":"乐天知命，至死笑对荒诞人间","clusterAffiliations":[{"clusterId":"c_trio","role":"member","primary":true}]},"char_madesheng":{"generation":1,"gender":"male","birthOrder":2,"apparentTrack":"investigation","soulTrack":"investigation","totemSymbol":"💃 拉丁舞鞋与警徽","epitaph":"脱下警服仍未放下真相，脑梗终破沉冤","clusterAffiliations":[{"clusterId":"c_trio","role":"member","primary":true}]},"char_xingsan":{"generation":1,"gender":"male","birthOrder":5,"apparentTrack":"crime","soulTrack":"crime","totemSymbol":"🧳 倒卖钢材的公文包与透析袋","epitaph":"得势专横，落魄垂死，时代的弃儿","clusterAffiliations":[{"clusterId":"c_crime","role":"opportunist","primary":true}]},"char_shenmo":{"generation":2,"gender":"female","birthOrder":1,"apparentTrack":"crime","soulTrack":"crime","totemSymbol":"🎹 碎裂琴键与手术刀","epitaph":"身处深渊，以血洗血的复仇之花","clusterAffiliations":[{"clusterId":"c_crime","role":"core","primary":true}]},"char_fuweijun":{"generation":2,"gender":"male","birthOrder":2,"apparentTrack":"crime","soulTrack":"crime","totemSymbol":"助听器与铁棍录音带","epitaph":"无声守护，替姐赴死的无悔之刃","clusterAffiliations":[{"clusterId":"c_crime","role":"protector","primary":true}]},"char_shendongliang":{"generation":2,"gender":"male","birthOrder":4,"apparentTrack":"crime","soulTrack":"crime","totemSymbol":"✂️ 阴暗黑房与恶魔之爪","epitaph":"毁人一生，罪恶源头终遭天谴","clusterAffiliations":[{"clusterId":"c_crime","role":"abuser","primary":true}]},"char_yinhong":{"generation":2,"gender":"female","birthOrder":3,"apparentTrack":"crime","soulTrack":"crime","totemSymbol":"🍺 假发与维多利亚筹码","epitaph":"贪嗔痴念，引狼入室终害己","clusterAffiliations":[{"clusterId":"c_crime","role":"victim","primary":true}]}},"unions":{"u_trio_investigation":{"id":"u_trio_investigation","nature":"investigation_trio","tone":"alliance","glyph":"🚕","label":"十八年执念·出租车追凶同盟","participants":["char_wangxiang","char_gongbiao","char_madesheng"],"spouses":["char_wangxiang","char_gongbiao"],"isHyperedge":true,"credibility":"canonical","children":[]},"u_char_wangxiang_char_luomeisu":{"id":"u_char_wangxiang_char_luomeisu","nature":"marriage","tone":"neutral","label":"夫妻 · 丧子后家破人亡","participants":["char_wangxiang","char_luomeisu"],"spouses":["char_wangxiang","char_luomeisu"],"children":[],"credibility":"canonical"},"u_wangxiang_wangyang":{"id":"u_wangxiang_wangyang","nature":"kinship","tone":"influence","glyph":"🌧️","directed":true,"source":"char_wangxiang","target":"char_wangyang","label":"父子 · 难以逾越的代沟与执念","participants":["char_wangxiang","char_wangyang"],"spouses":["char_wangxiang","char_wangyang"],"children":[],"credibility":"canonical"},"u_luomeisu_wangyang":{"id":"u_luomeisu_wangyang","nature":"kinship","tone":"alliance","glyph":"🧶","directed":true,"source":"char_luomeisu","target":"char_wangyang","label":"母子 · 慈母护佑心碎随儿去","participants":["char_luomeisu","char_wangyang"],"spouses":["char_luomeisu","char_wangyang"],"children":[],"credibility":"canonical"},"u_shenmo_fuweijun":{"id":"u_shenmo_fuweijun","nature":"kinship","tone":"alliance","glyph":"🤝","label":"姐弟情深 · 命运相依生死不离","participants":["char_shenmo","char_fuweijun"],"spouses":["char_shenmo","char_fuweijun"],"children":[],"credibility":"canonical"},"u_shendongliang_shenmo":{"id":"u_shendongliang_shenmo","nature":"abuse","tone":"conflict","glyph":"✂️","directed":true,"source":"char_shendongliang","target":"char_shenmo","label":"养育阴影 · 兽行控制","participants":["char_shendongliang","char_shenmo"],"spouses":["char_shendongliang","char_shenmo"],"children":[],"credibility":"canonical"},"u_shenmo_wangyang":{"id":"u_shenmo_wangyang","nature":"devotion","tone":"ambivalent","glyph":"🥀","label":"纯真爱恋 · 宿命共赴凉水河","participants":["char_shenmo","char_wangyang"],"spouses":["char_shenmo","char_wangyang"],"children":[],"credibility":"canonical"},"u_shenmo_yinhong":{"id":"u_shenmo_yinhong","nature":"betrayal","tone":"conflict","glyph":"🩸","directed":true,"source":"char_yinhong","target":"char_shenmo","label":"闺蜜下药出卖 · 碎尸替死","participants":["char_shenmo","char_yinhong"],"spouses":["char_shenmo","char_yinhong"],"children":[],"credibility":"canonical"},"u_yinhong_fuweijun":{"id":"u_yinhong_fuweijun","nature":"crime","tone":"ambivalent","glyph":"💔","label":"暗生情愫 · 欺骗幻灭","participants":["char_yinhong","char_fuweijun"],"spouses":["char_yinhong","char_fuweijun"],"children":[],"credibility":"canonical"},"u_wangxiang_shenmo":{"id":"u_wangxiang_shenmo","nature":"investigation","tone":"influence","glyph":"🔍","directed":true,"source":"char_wangxiang","target":"char_shenmo","label":"十八年后出租车重逢 · 终得真相","participants":["char_wangxiang","char_shenmo"],"spouses":["char_wangxiang","char_shenmo"],"children":[],"credibility":"canonical"},"u_xingsan_wangxiang":{"id":"u_xingsan_wangxiang","nature":"rivalry","tone":"conflict","glyph":"🧳","directed":true,"source":"char_xingsan","target":"char_wangxiang","label":"保卫科威逼 · 倒卖倾轧","participants":["char_xingsan","char_wangxiang"],"spouses":["char_xingsan","char_wangxiang"],"children":[],"credibility":"canonical"},"u_xingsan_wangyang":{"id":"u_xingsan_wangyang","nature":"betrayal","tone":"conflict","glyph":"⚖️","directed":true,"source":"char_xingsan","target":"char_wangyang","label":"搜查陷害 · 构陷诗集","participants":["char_xingsan","char_wangyang"],"spouses":["char_xingsan","char_wangyang"],"children":[],"credibility":"canonical"},"u_shendongliang_madesheng":{"id":"u_shendongliang_madesheng","nature":"investigation","tone":"conflict","glyph":"🚨","directed":true,"source":"char_madesheng","target":"char_shendongliang","label":"警务追查 · 怒脱警服","participants":["char_shendongliang","char_madesheng"],"spouses":["char_shendongliang","char_madesheng"],"children":[],"credibility":"canonical"},"u_madesheng_shenmo":{"id":"u_madesheng_shenmo","nature":"investigation","tone":"influence","glyph":"⚖️","directed":true,"source":"char_madesheng","target":"char_shenmo","label":"悬案真相对峙 · 法律与宿命","participants":["char_madesheng","char_shenmo"],"spouses":["char_madesheng","char_shenmo"],"children":[],"credibility":"canonical"}},"metanarrativeEdges":[],"twinLinks":[],"disambiguationHub":[],"uiLabels":{"pageTitle":"人物关系图谱","pageSubtitle":"桦钢余晖 · 碎尸悬案 · 十八年追凶","documentTitleSuffix":"人物关系与命运网络","graphTitle":"人物关系与追凶网络，共{characters}位人物、{relations}段关系","emptyText":"暂无可展示的人物关系","navLabel":"关系图谱","entryTitle":"打开人物关系图谱","dashboardCta":"图谱","fallbackModalTitle":"人物关系图谱 · 全景矩阵"},"natureLabels":{"marriage":"婚姻","kinship":"亲子","mentorship":"师徒","ally":"同盟","rivalry":"对立","betrayal":"背叛","devotion":"羁绊","crime":"罪案","abuse":"侵害","investigation":"追查"},"natureGlyphs":{"marriage":"⚭","kinship":"◇","mentorship":"✦","ally":"≡","rivalry":"⚔","betrayal":"✕","devotion":"♥","crime":"◈","abuse":"▲","investigation":"⌕"},"natureTones":{"marriage":"alliance","kinship":"alliance","mentorship":"influence","ally":"alliance","rivalry":"conflict","betrayal":"conflict","devotion":"alliance","crime":"conflict","abuse":"conflict","investigation":"alliance"},"generations":[{"index":0,"label":"桦钢与家庭"},{"index":1,"label":"追凶三人组"},{"index":2,"label":"罪案核心"}],"layoutMode":"clustered","clusters":[{"id":"c_family","label":"桦钢与家庭","hullColor":"rgba(245, 158, 11, 0.08)","borderColor":"rgba(245, 158, 11, 0.35)","members":["char_luomeisu","char_wangxiang","char_wangyang"]},{"id":"c_trio","label":"追凶三人组","hullColor":"rgba(45, 212, 191, 0.08)","borderColor":"rgba(45, 212, 191, 0.35)","members":["char_gongbiao","char_madesheng"]},{"id":"c_crime","label":"罪案核心与宿命","hullColor":"rgba(244, 63, 94, 0.08)","borderColor":"rgba(244, 63, 94, 0.35)","members":["char_shenmo","char_fuweijun","char_yinhong","char_shendongliang","char_xingsan"]}],"objectsAndEvents":[{"id":"obj_fall_water","type":"event","label":"王阳溺亡之夜","summary":"1997年深秋凉水河大桥，青春与命运的休止符","glyph":"🌊","anchorCluster":"c_crime","relatedEntities":["char_wangyang","char_shenmo","char_fuweijun"]}]},"layout":{"version":"4.1","layoutMode":"clustered","canvas":{"width":1674,"height":974,"minZoom":0.18,"maxZoom":2.2,"defaultZoom":1.0},"generations":[{"index":0,"label":"桦钢与家庭","y":80,"height":312},{"index":1,"label":"追凶三人组","y":80,"height":166},{"index":2,"label":"罪案核心与宿命","y":542,"height":312}],"nodes":{"char_luomeisu":{"x":96,"y":128,"w":210,"h":82,"generation":0,"clusterId":"c_family","flankSide":"center","cardTone":"#94a3b8"},"char_wangxiang":{"x":476,"y":128,"w":210,"h":82,"generation":0,"clusterId":"c_family","flankSide":"center","cardTone":"#94a3b8"},"char_wangyang":{"x":286,"y":274,"w":210,"h":82,"generation":0,"clusterId":"c_family","flankSide":"center","cardTone":"#94a3b8"},"char_gongbiao":{"x":928,"y":128,"w":210,"h":82,"generation":1,"clusterId":"c_trio","flankSide":"center","cardTone":"#38bdf8"},"char_madesheng":{"x":1308,"y":128,"w":210,"h":82,"generation":1,"clusterId":"c_trio","flankSide":"center","cardTone":"#38bdf8"},"char_shenmo":{"x":322,"y":590,"w":210,"h":82,"generation":2,"clusterId":"c_crime","flankSide":"center","cardTone":"#ef4444"},"char_fuweijun":{"x":702,"y":590,"w":210,"h":82,"generation":2,"clusterId":"c_crime","flankSide":"center","cardTone":"#ef4444"},"char_yinhong":{"x":1082,"y":590,"w":210,"h":82,"generation":2,"clusterId":"c_crime","flankSide":"center","cardTone":"#ef4444"},"char_shendongliang":{"x":512,"y":736,"w":210,"h":82,"generation":2,"clusterId":"c_crime","flankSide":"center","cardTone":"#ef4444"},"char_xingsan":{"x":892,"y":736,"w":210,"h":82,"generation":2,"clusterId":"c_crime","flankSide":"center","cardTone":"#ef4444"}},"unions":{"u_trio_investigation":{"nodeX":1193,"nodeY":169,"busY":169,"subTrack":0,"spousePaths":[{"id":"char_wangxiang","pathD":"M 686 169 L 686 234 L 1193 234 L 1193 169"},{"id":"char_gongbiao","pathD":"M 1138 169 L 1193 169"},{"id":"char_madesheng","pathD":"M 1308 169 L 1193 169"}],"busPath":null,"dropPaths":{},"labelPos":{"x":1193,"y":199},"isHyperedge":true,"glyph":"🚕","tone":"alliance","directed":false,"source":null,"target":null},"u_char_wangxiang_char_luomeisu":{"nodeX":391,"nodeY":169,"busY":169,"subTrack":0,"spousePaths":[{"id":"char_luomeisu","pathD":"M 306 169 L 391 169"},{"id":"char_wangxiang","pathD":"M 476 169 L 391 169"}],"busPath":null,"dropPaths":{},"labelPos":{"x":391,"y":169},"isHyperedge":false,"glyph":"","tone":"neutral","directed":false,"source":null,"target":null},"u_wangxiang_wangyang":{"nodeX":486,"nodeY":242,"busY":242,"subTrack":0,"spousePaths":[{"id":"char_wangxiang","pathD":"M 581 210 L 581 242 L 486 242"},{"id":"char_wangyang","pathD":"M 391 274 L 391 242 L 486 242"}],"busPath":null,"dropPaths":{},"labelPos":{"x":486,"y":226},"isHyperedge":false,"glyph":"🌧️","tone":"influence","directed":true,"source":"char_wangxiang","target":"char_wangyang"},"u_luomeisu_wangyang":{"nodeX":296,"nodeY":242,"busY":242,"subTrack":0,"spousePaths":[{"id":"char_luomeisu","pathD":"M 201 210 L 201 242 L 296 242"},{"id":"char_wangyang","pathD":"M 391 274 L 391 242 L 296 242"}],"busPath":null,"dropPaths":{},"labelPos":{"x":296,"y":258},"isHyperedge":false,"glyph":"🧶","tone":"alliance","directed":true,"source":"char_luomeisu","target":"char_wangyang"},"u_shenmo_fuweijun":{"nodeX":617,"nodeY":631,"busY":631,"subTrack":0,"spousePaths":[{"id":"char_shenmo","pathD":"M 532 631 L 617 631"},{"id":"char_fuweijun","pathD":"M 702 631 L 617 631"}],"busPath":null,"dropPaths":{},"labelPos":{"x":617,"y":631},"isHyperedge":false,"glyph":"🤝","tone":"alliance","directed":false,"source":null,"target":null},"u_shendongliang_shenmo":{"nodeX":522,"nodeY":704,"busY":704,"subTrack":0,"spousePaths":[{"id":"char_shenmo","pathD":"M 427 672 L 427 704 L 522 704"},{"id":"char_shendongliang","pathD":"M 617 736 L 617 704 L 522 704"}],"busPath":null,"dropPaths":{},"labelPos":{"x":522,"y":704},"isHyperedge":false,"glyph":"✂️","tone":"conflict","directed":true,"source":"char_shendongliang","target":"char_shenmo"},"u_shenmo_wangyang":{"nodeX":409,"nodeY":482,"busY":482,"subTrack":0,"spousePaths":[{"id":"char_shenmo","pathD":"M 427 590 L 427 482 L 409 482"},{"id":"char_wangyang","pathD":"M 391 356 L 391 482 L 409 482"}],"busPath":null,"dropPaths":{},"labelPos":{"x":409,"y":482},"isHyperedge":false,"glyph":"🥀","tone":"ambivalent","directed":false,"source":null,"target":null},"u_shenmo_yinhong":{"nodeX":807,"nodeY":696,"busY":696,"subTrack":0,"spousePaths":[{"id":"char_shenmo","pathD":"M 427 672 L 427 696 L 807 696"},{"id":"char_yinhong","pathD":"M 1187 672 L 1187 696 L 807 696"}],"busPath":null,"dropPaths":{},"labelPos":{"x":807,"y":696},"isHyperedge":false,"glyph":"🩸","tone":"conflict","directed":true,"source":"char_yinhong","target":"char_shenmo"},"u_yinhong_fuweijun":{"nodeX":997,"nodeY":631,"busY":631,"subTrack":0,"spousePaths":[{"id":"char_fuweijun","pathD":"M 912 631 L 997 631"},{"id":"char_yinhong","pathD":"M 1082 631 L 997 631"}],"busPath":null,"dropPaths":{},"labelPos":{"x":997,"y":631},"isHyperedge":false,"glyph":"💔","tone":"ambivalent","directed":false,"source":null,"target":null},"u_wangxiang_shenmo":{"nodeX":504,"nodeY":452,"busY":452,"subTrack":0,"spousePaths":[{"id":"char_wangxiang","pathD":"M 581 210 L 581 452 L 504 452"},{"id":"char_shenmo","pathD":"M 427 590 L 427 452 L 504 452"}],"busPath":null,"dropPaths":{},"labelPos":{"x":504,"y":452},"isHyperedge":false,"glyph":"🔍","tone":"influence","directed":true,"source":"char_wangxiang","target":"char_shenmo"},"u_xingsan_wangxiang":{"nodeX":789,"nodeY":482,"busY":482,"subTrack":0,"spousePaths":[{"id":"char_xingsan","pathD":"M 997 736 L 997 482 L 789 482"},{"id":"char_wangxiang","pathD":"M 581 210 L 581 482 L 789 482"}],"busPath":null,"dropPaths":{},"labelPos":{"x":789,"y":482},"isHyperedge":false,"glyph":"🧳","tone":"conflict","directed":true,"source":"char_xingsan","target":"char_wangxiang"},"u_xingsan_wangyang":{"nodeX":694,"nodeY":512,"busY":512,"subTrack":0,"spousePaths":[{"id":"char_xingsan","pathD":"M 997 736 L 997 512 L 694 512"},{"id":"char_wangyang","pathD":"M 391 356 L 391 512 L 694 512"}],"busPath":null,"dropPaths":{},"labelPos":{"x":694,"y":512},"isHyperedge":false,"glyph":"⚖️","tone":"conflict","directed":true,"source":"char_xingsan","target":"char_wangyang"},"u_shendongliang_madesheng":{"nodeX":1015,"nodeY":422,"busY":422,"subTrack":0,"spousePaths":[{"id":"char_shendongliang","pathD":"M 617 736 L 617 422 L 1015 422"},{"id":"char_madesheng","pathD":"M 1413 210 L 1413 422 L 1015 422"}],"busPath":null,"dropPaths":{},"labelPos":{"x":1015,"y":422},"isHyperedge":false,"glyph":"🚨","tone":"conflict","directed":true,"source":"char_madesheng","target":"char_shendongliang"},"u_madesheng_shenmo":{"nodeX":920,"nodeY":452,"busY":452,"subTrack":0,"spousePaths":[{"id":"char_madesheng","pathD":"M 1413 210 L 1413 452 L 920 452"},{"id":"char_shenmo","pathD":"M 427 590 L 427 452 L 920 452"}],"busPath":null,"dropPaths":{},"labelPos":{"x":920,"y":452},"isHyperedge":false,"glyph":"⚖️","tone":"influence","directed":true,"source":"char_madesheng","target":"char_shenmo"}},"clusters":[{"id":"c_family","label":"桦钢与家庭","x":60,"y":80,"w":662,"h":312,"hullColor":"rgba(245, 158, 11, 0.08)","borderColor":"rgba(245, 158, 11, 0.35)","members":["char_luomeisu","char_wangxiang","char_wangyang"]},{"id":"c_trio","label":"追凶三人组","x":892,"y":80,"w":662,"h":166,"hullColor":"rgba(45, 212, 191, 0.08)","borderColor":"rgba(45, 212, 191, 0.35)","members":["char_gongbiao","char_madesheng"]},{"id":"c_crime","label":"罪案核心与宿命","x":286,"y":542,"w":1042,"h":312,"hullColor":"rgba(244, 63, 94, 0.08)","borderColor":"rgba(244, 63, 94, 0.35)","members":["char_shenmo","char_fuweijun","char_yinhong","char_shendongliang","char_xingsan"]}],"events":[{"id":"obj_fall_water","label":"王阳溺亡之夜","summary":"1997年深秋凉水河大桥，青春与命运的休止符","glyph":"🌊","x":542,"y":526}],"metanarrativeEdges":{},"twinLinks":{},"jumps":[],"stats":{"cardOverlaps":0,"busOverlaps":0,"unresolvedLeafDrift":0,"crossGenerationRoutes":0,"crossings":0,"leafAnchored":0}}};
 (function () {
   'use strict';
 
@@ -1584,7 +1745,8 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
     alliance: 'rgba(45, 212, 191, 0.72)',
     conflict: 'rgba(244, 63, 94, 0.78)',
     influence: 'rgba(167, 139, 250, 0.72)',
-    neutral: 'rgba(217, 180, 106, 0.6)'
+    neutral: 'rgba(217, 180, 106, 0.6)',
+    ambivalent: 'rgba(45, 212, 191, 0.85)'
   };
   const NATURE_GLYPH = Object.assign({}, NATURE_GLYPH_BASE, GENEALOGY.natureGlyphs || {});
   const NATURE_COLOR = Object.assign({}, NATURE_COLOR_BASE, GENEALOGY.natureColors || {});
@@ -1600,6 +1762,7 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
   const graphTitle = document.getElementById('graph-title');
   const edgeLayer = document.getElementById('edge-layer');
   const generationLayer = document.getElementById('generation-layer');
+  const clusterLayer = document.getElementById('cluster-layer');
   const unionLayer = document.getElementById('union-layer');
   const nodeLayer = document.getElementById('node-layer');
   const labelLayer = document.getElementById('label-layer');
@@ -1674,10 +1837,18 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
     || (IS_KINDSHIP ? STORY.subtitle : '')
     || UI.pageSubtitle;
   emptyState.textContent = UI.emptyText;
-  brandMark.textContent = Array.from(String(STORY.title || '谱').replace(/[《》〈〉\s]/g, ''))[0] || '谱';
-  const storylineUrl = String(STORY.storylineUrl || '');
+  if (brandMark) {
+    brandMark.textContent = Array.from(String(STORY.title || '谱').replace(/[《》〈〉\s]/g, ''))[0] || '谱';
+  }
+  const storylineUrl = String(
+    STORY.storylineUrl
+    || (STORY.id ? `${STORY.id}_storyline.html` : '')
+    || (typeof location !== 'undefined' && location.pathname && location.pathname.endsWith('_genealogy.html')
+        ? location.pathname.split('/').pop().replace('_genealogy.html', '_storyline.html') : '')
+  );
   if (storylineLink && storylineUrl && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(storylineUrl)) {
     storylineLink.href = storylineUrl;
+    storylineLink.target = '_self';
     storylineLink.hidden = false;
   }
 
@@ -1762,7 +1933,8 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
   function buildRelationIndex() {
     Object.keys(UNIONS).forEach((uid) => {
       const union = UNIONS[uid] || {};
-      (union.spouses || []).forEach((sid) => {
+      const members = union.participants || union.spouses || [];
+      members.forEach((sid) => {
         if (!unionsBySpouse.has(sid)) unionsBySpouse.set(sid, []);
         unionsBySpouse.get(sid).push(union);
       });
@@ -1780,22 +1952,46 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
     });
   }
 
-  function buildGenerations() {
-    const list = Array.isArray(LAYOUT.generations) ? LAYOUT.generations : (GENEALOGY.generations || []);
-    list.forEach((gen) => {
-      const y = num(gen.y, NaN);
-      const h = num(gen.height, NaN);
-      if (!Number.isFinite(y) || !Number.isFinite(h)) return;
-      const band = mk('div', 'gen-band');
-      band.style.top = `${y}px`;
-      band.style.height = `${h}px`;
-      const mark = IS_KINDSHIP
-        ? (gen.index === 0 ? '序' : numberMark(gen.index))
-        : `${BAND_PREFIX}${gen.index}`;
-      const label = mk('span', 'gen-label', `${mark} · ${gen.label || ''}`);
-      band.appendChild(label);
-      generationLayer.appendChild(band);
+  function buildClusters() {
+    if (!clusterLayer) return;
+    const clusters = Array.isArray(LAYOUT.clusters) ? LAYOUT.clusters : (GENEALOGY.clusters || []);
+    clusters.forEach((c) => {
+      const hull = mk('div', 'cluster-hull');
+      hull.style.left = `${num(c.x, 0)}px`;
+      hull.style.top = `${num(c.y, 0)}px`;
+      hull.style.width = `${num(c.w, 0)}px`;
+      hull.style.height = `${num(c.h, 0)}px`;
+      if (c.hullColor) hull.style.setProperty('--cluster-bg', c.hullColor);
+      if (c.borderColor) hull.style.setProperty('--cluster-border', c.borderColor);
+
+      if (c.label) {
+        const badge = mk('span', 'cluster-badge', c.label);
+        hull.appendChild(badge);
+      }
+      clusterLayer.appendChild(hull);
     });
+  }
+
+  function buildGenerations() {
+    buildClusters();
+    const hasClusters = Boolean(LAYOUT.clusters && LAYOUT.clusters.length);
+    if (!hasClusters) {
+      const list = Array.isArray(LAYOUT.generations) ? LAYOUT.generations : (GENEALOGY.generations || []);
+      list.forEach((gen) => {
+        const y = num(gen.y, NaN);
+        const h = num(gen.height, NaN);
+        if (!Number.isFinite(y) || !Number.isFinite(h)) return;
+        const band = mk('div', 'gen-band');
+        band.style.top = `${y}px`;
+        band.style.height = `${h}px`;
+        const mark = IS_KINDSHIP
+          ? (gen.index === 0 ? '序' : numberMark(gen.index))
+          : `${BAND_PREFIX}${gen.index}`;
+        const label = mk('span', 'gen-label', `${mark} · ${gen.label || ''}`);
+        band.appendChild(label);
+        generationLayer.appendChild(band);
+      });
+    }
 
     stage.style.width = `${CW}px`;
     stage.style.height = `${CH}px`;
@@ -1804,6 +2000,10 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
     svg.setAttribute('viewBox', `0 0 ${CW} ${CH}`);
     generationLayer.style.width = `${CW}px`;
     generationLayer.style.height = `${CH}px`;
+    if (clusterLayer) {
+      clusterLayer.style.width = `${CW}px`;
+      clusterLayer.style.height = `${CH}px`;
+    }
     unionLayer.style.width = `${CW}px`;
     unionLayer.style.height = `${CH}px`;
     nodeLayer.style.width = `${CW}px`;
@@ -1842,18 +2042,35 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
     }).join('');
   }
 
-  function edgeStyleForNature(nature) {
-    if (nature === 'illicit_liaison') return { cls: 'edge-illicit', filter: 'wave-mint' };
-    if (nature === 'incestuous_passion') return { cls: 'edge-incest', filter: 'glow-rose' };
-    if (nature === 'spiritual_pact') return { cls: 'edge-prophecy', filter: '' };
-    if (nature === 'adoptive') return { cls: 'edge-adoptive', filter: '' };
-    const tone = NATURE_TONE[nature];
-    if (tone === 'alliance') return { cls: 'edge-alliance', filter: '' };
-    if (tone === 'conflict') return { cls: 'edge-conflict', filter: '' };
-    if (tone === 'influence') return { cls: 'edge-influence', filter: '' };
-    if (tone === 'neutral') return { cls: 'edge-relation', filter: '' };
-    if (!IS_KINDSHIP) return { cls: 'edge-relation', filter: '' };
-    return { cls: 'edge-marriage', filter: '' };
+  function edgeStyleForNature(nature, unionLayout, unionData) {
+    const tone = (unionLayout && unionLayout.tone) || (unionData && unionData.tone) || (unionData && unionData.defaultTone) || NATURE_TONE[nature];
+    if (tone === 'ambivalent') return { cls: 'edge-ambivalent', filter: '', tone: 'ambivalent' };
+    if (tone === 'alliance') return { cls: 'edge-alliance', filter: '', tone: 'alliance' };
+    if (tone === 'conflict') return { cls: 'edge-conflict', filter: '', tone: 'conflict' };
+    if (tone === 'influence') return { cls: 'edge-influence', filter: '', tone: 'influence' };
+    if (tone === 'neutral') return { cls: 'edge-neutral', filter: '', tone: 'neutral' };
+    if (nature === 'illicit_liaison') return { cls: 'edge-illicit', filter: 'wave-mint', tone: 'alliance' };
+    if (nature === 'incestuous_passion') return { cls: 'edge-incest', filter: 'glow-rose', tone: 'conflict' };
+    if (nature === 'spiritual_pact') return { cls: 'edge-prophecy', filter: '', tone: 'influence' };
+    if (nature === 'adoptive') return { cls: 'edge-adoptive', filter: '', tone: 'neutral' };
+    if (!IS_KINDSHIP) return { cls: 'edge-relation', filter: '', tone: 'neutral' };
+    return { cls: 'edge-marriage', filter: '', tone: 'neutral' };
+  }
+
+  function reverseSvgPath(d) {
+    if (!d) return d;
+    const nums = (d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+    if (nums.length < 4 || nums.length % 2 !== 0) return d;
+    const pts = [];
+    for (let i = 0; i < nums.length; i += 2) {
+      pts.push([nums[i], nums[i + 1]]);
+    }
+    pts.reverse();
+    let res = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      res += ` L ${pts[i][0]} ${pts[i][1]}`;
+    }
+    return res;
   }
 
   function addEdge(d, cls, meta) {
@@ -1913,16 +2130,35 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
       const layout = UNIONS_LAYOUT[uid] || {};
       const union = UNIONS[uid] || {};
       const nature = union.nature || 'formal_marriage';
-      const style = edgeStyleForNature(nature);
+      const style = edgeStyleForNature(nature, layout, union);
+      const isDirected = Boolean(layout.directed || union.directed);
+      const targetId = layout.target || union.target;
       const spousePaths = normalizePaths(layout.spousePaths);
       spousePaths.forEach((entry) => {
-        const meta = { kind: 'spouse', from: entry.id || '', to: uid, union: uid, filter: style.filter };
-        addEdge(entry.pathD, style.cls, meta);
-        if (nature === 'formal_marriage') {
-          addEdge(entry.pathD, 'edge-marriage-echo', Object.assign({}, meta, { filter: '', transform: 'translate(0 2.2)' }));
+        const isTargetBranch = isDirected && targetId && (entry.id === targetId);
+        let pathD = entry.pathD;
+        if (isTargetBranch) {
+          pathD = reverseSvgPath(pathD);
         }
-        if (nature === 'incestuous_passion') {
-          addEdge(entry.pathD, 'edge-incest-glow', Object.assign({}, meta, { filter: 'glow-rose' }));
+        const meta = { kind: 'spouse', from: entry.id || '', to: uid, union: uid, filter: style.filter };
+        if (style.tone === 'ambivalent') {
+          addEdge(pathD, 'edge-ambivalent-base', meta);
+          const eOverlay = addEdge(pathD, 'edge-ambivalent-overlay', meta);
+          if (isTargetBranch && eOverlay && eOverlay.el) {
+            eOverlay.el.setAttribute('marker-end', 'url(#arrow-conflict)');
+          }
+        } else {
+          const edgeRecord = addEdge(pathD, style.cls, meta);
+          if (isTargetBranch && edgeRecord && edgeRecord.el) {
+            const markerTone = ['influence', 'conflict', 'alliance', 'neutral'].includes(style.tone) ? style.tone : 'default';
+            edgeRecord.el.setAttribute('marker-end', `url(#arrow-${markerTone})`);
+          }
+        }
+        if (nature === 'formal_marriage' && style.cls === 'edge-marriage') {
+          addEdge(pathD, 'edge-marriage-echo', Object.assign({}, meta, { filter: '', transform: 'translate(0 2.2)' }));
+        }
+        if (nature === 'incestuous_passion' && style.cls === 'edge-incest') {
+          addEdge(pathD, 'edge-incest-glow', Object.assign({}, meta, { filter: 'glow-rose' }));
         }
       });
       if (layout.busPath) {
@@ -1959,7 +2195,30 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
 
   function addLabel(pos, text, glyph, meta, className) {
     if (!pos || !text) return;
-    const label = mk('div', className);
+    const isInteractivePill = Boolean(meta && meta.union && className.includes('relation-label-pill'));
+    const label = mk(isInteractivePill ? 'button' : 'div', className);
+    if (isInteractivePill) {
+      label.type = 'button';
+      label.dataset.union = meta.union;
+      label.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') {
+          state.activeSpotlightId = null;
+          spotlight('union', meta.union, false);
+        }
+      });
+      label.addEventListener('pointerleave', (event) => {
+        if (event.pointerType !== 'mouse' || state.sticky) return;
+        if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === meta.union) clearSpotlight();
+      });
+      label.addEventListener('click', (event) => {
+        event.stopPropagation();
+        spotlight('union', meta.union, false);
+        togglePopover({ kind: 'union', id: meta.union, anchor: label });
+      });
+      if (!unionNodes.has(meta.union)) {
+        unionNodes.set(meta.union, label);
+      }
+    }
     if (glyph) {
       const symbol = mk('span', 'glyph', glyph);
       label.appendChild(symbol);
@@ -1979,53 +2238,132 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
       const x = num(layout.nodeX, NaN);
       const y = num(layout.nodeY, NaN);
       if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-      const marker = mk('button', 'union-node', NATURE_GLYPH[nature] || '·');
-      marker.type = 'button';
-      marker.dataset.union = uid;
-      marker.style.left = `${x}px`;
-      marker.style.top = `${y}px`;
-      marker.style.setProperty('--ring', natureColor(nature));
-      const spouseNames = (union.spouses || []).map(nameOf).join(' 与 ');
-      marker.setAttribute(
-        'aria-label',
-        `${spouseNames} · ${NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系')}，按回车查看`
-      );
-      marker.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'mouse') {
-          state.activeSpotlightId = null;
-          spotlight('union', uid, false);
-        }
-      });
-      marker.addEventListener('pointerleave', (event) => {
-        if (event.pointerType !== 'mouse' || state.sticky) return;
-        if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
-      });
-      marker.addEventListener('focus', () => spotlight('union', uid, false));
-      marker.addEventListener('blur', () => {
-        if (state.sticky) return;
-        if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
-      });
-      marker.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
+      const isHyper = Boolean(layout.isHyperedge || union.isHyperedge);
+      const tone = (layout && layout.tone) || (union && union.tone) || (union && union.defaultTone) || NATURE_TONE[nature] || 'neutral';
+      const toneColor = TONE_COLOR[tone] || natureColor(nature);
+      const glyph = layout.glyph || union.glyph || NATURE_GLYPH[nature] || (isHyper ? '⬡' : '·');
+
+      const isV4 = Boolean(LAYOUT.clusters || isHyper);
+      const hasLabel = Boolean(layout.labelPos && union.label);
+
+      if (isHyper) {
+        const marker = mk('button', 'union-node group-hub-node');
+        marker.type = 'button';
+        marker.dataset.union = uid;
+        marker.style.left = `${x}px`;
+        marker.style.top = `${y}px`;
+        marker.style.setProperty('--hub-border', toneColor);
+        marker.style.setProperty('--hub-glow', `${toneColor}66`);
+        marker.textContent = glyph;
+        const parties = union.participants || union.spouses || [];
+        const spouseNames = parties.map(nameOf).join(' 与 ');
+        marker.setAttribute(
+          'aria-label',
+          `${spouseNames || union.label || '群聚中枢'} · ${NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系')}，按回车查看`
+        );
+        marker.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse') {
+            state.activeSpotlightId = null;
+            spotlight('union', uid, false);
+          }
+        });
+        marker.addEventListener('pointerleave', (event) => {
+          if (event.pointerType !== 'mouse' || state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('focus', () => spotlight('union', uid, false));
+        marker.addEventListener('blur', () => {
+          if (state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('click', (event) => {
+          event.stopPropagation();
           spotlight('union', uid, false);
           togglePopover({ kind: 'union', id: uid, anchor: marker });
-        }
-      });
-      unionNodes.set(uid, marker);
-      unionLayer.appendChild(marker);
+        });
+        marker.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            spotlight('union', uid, false);
+            togglePopover({ kind: 'union', id: uid, anchor: marker });
+          }
+        });
+        unionNodes.set(uid, marker);
+        unionLayer.appendChild(marker);
+      } else if (!hasLabel || !isV4) {
+        const marker = mk('button', 'union-node');
+        marker.type = 'button';
+        marker.dataset.union = uid;
+        marker.style.left = `${x}px`;
+        marker.style.top = `${y}px`;
+        marker.style.setProperty('--ring', toneColor);
+        marker.textContent = glyph;
+        const parties = union.participants || union.spouses || [];
+        const spouseNames = parties.map(nameOf).join(' 与 ');
+        marker.setAttribute(
+          'aria-label',
+          `${spouseNames || union.label || '结合'} · ${NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系')}，按回车查看`
+        );
+        marker.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse') {
+            state.activeSpotlightId = null;
+            spotlight('union', uid, false);
+          }
+        });
+        marker.addEventListener('pointerleave', (event) => {
+          if (event.pointerType !== 'mouse' || state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('focus', () => spotlight('union', uid, false));
+        marker.addEventListener('blur', () => {
+          if (state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('click', (event) => {
+          event.stopPropagation();
+          spotlight('union', uid, false);
+          togglePopover({ kind: 'union', id: uid, anchor: marker });
+        });
+        marker.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            spotlight('union', uid, false);
+            togglePopover({ kind: 'union', id: uid, anchor: marker });
+          }
+        });
+        unionNodes.set(uid, marker);
+        unionLayer.appendChild(marker);
+      }
+
       if (layout.labelPos && union.label) {
-        const labelClass = nature === 'formal_marriage'
-          ? 'union-label'
-          : 'union-label union-label-secondary';
+        const labelClass = isV4
+          ? 'relation-label-pill'
+          : (nature === 'formal_marriage' ? 'union-label' : 'union-label union-label-secondary');
         addLabel(
           layout.labelPos,
           union.label,
-          NATURE_GLYPH[nature] || '',
+          glyph && glyph !== '·' ? glyph : '',
           { kind: 'union-label', union: uid, from: '', to: '' },
           labelClass
         );
       }
+    });
+  }
+
+  function buildEvents() {
+    const events = (LAYOUT && LAYOUT.events) || [];
+    events.forEach((evt) => {
+      const el = mk('div', 'narrative-event-node');
+      el.style.left = `${num(evt.x, 0)}px`;
+      el.style.top = `${num(evt.y, 0)}px`;
+      const gSpan = mk('span', 'event-glyph', evt.glyph || '🌊');
+      const tSpan = mk('span', 'event-title', evt.label || '');
+      el.appendChild(gSpan);
+      el.appendChild(tSpan);
+      if (evt.summary) {
+        el.title = `${evt.label}: ${evt.summary}`;
+      }
+      unionLayer.appendChild(el);
     });
   }
 
@@ -2251,7 +2589,8 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
     while (queue.length) {
       const current = queue.shift();
       (unionsByChild.get(current) || []).forEach((union) => {
-        (union.spouses || []).forEach((sid) => {
+        const parts = union.participants || union.spouses || [];
+        parts.forEach((sid) => {
           result.add(sid);
           if (!visited.has(sid)) {
             visited.add(sid);
@@ -2289,13 +2628,14 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
     if (twinPairs.has(id)) activeNodes.add(twinPairs.get(id));
     if (!IS_KINDSHIP) {
       (unionsBySpouse.get(id) || []).forEach((union) => {
-        (union.spouses || []).forEach((sid) => activeNodes.add(sid));
+        const parts = union.participants || union.spouses || [];
+        parts.forEach((sid) => activeNodes.add(sid));
       });
     }
     const activeUnions = new Set();
     Object.keys(UNIONS).forEach((uid) => {
       const union = UNIONS[uid] || {};
-      const spouses = union.spouses || [];
+      const spouses = union.participants || union.spouses || [];
       const children = union.children || [];
       const activeSpouses = spouses.filter((sid) => activeNodes.has(sid)).length;
       const activeChildren = children.filter((cid) => activeNodes.has(cid)).length;
@@ -2312,7 +2652,8 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
   function unionContext(uid) {
     const union = UNIONS[uid] || {};
     const activeNodes = new Set();
-    (union.spouses || []).forEach((sid) => {
+    const parts = union.participants || union.spouses || [];
+    parts.forEach((sid) => {
       activeNodes.add(sid);
       collectDescendants(sid).forEach((nid) => activeNodes.add(nid));
     });
@@ -2323,7 +2664,8 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
     const activeUnions = new Set([uid]);
     Object.keys(UNIONS).forEach((other) => {
       const item = UNIONS[other] || {};
-      const activeSpouses = (item.spouses || []).filter((sid) => activeNodes.has(sid)).length;
+      const otherParts = item.participants || item.spouses || [];
+      const activeSpouses = otherParts.filter((sid) => activeNodes.has(sid)).length;
       const activeChildren = (item.children || []).filter((cid) => activeNodes.has(cid)).length;
       if (!IS_KINDSHIP) {
         if (activeSpouses > 0) activeUnions.add(other);
@@ -2404,19 +2746,22 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
       entries.push({ id: otherId, label: label || '' });
     };
     (unionsByChild.get(id) || []).forEach((union) => {
-      (union.spouses || []).forEach((sid) => parents.add(sid));
+      const parts = union.participants || union.spouses || [];
+      parts.forEach((sid) => parents.add(sid));
       (union.children || []).forEach((cid) => { if (cid !== id) siblings.add(cid); });
     });
     (unionsBySpouse.get(id) || []).forEach((union) => {
-      (union.spouses || []).forEach((sid) => { if (sid !== id) spouses.add(sid); });
+      const parts = union.participants || union.spouses || [];
+      parts.forEach((sid) => { if (sid !== id) spouses.add(sid); });
       (union.children || []).forEach((cid) => children.add(cid));
-      const other = (union.spouses || []).find((sid) => sid !== id);
-      if (other) {
-        addEntry(
-          other,
-          NATURE_LABEL_DATA[union.nature] || (IS_KINDSHIP ? '结合' : '关系')
-        );
-      }
+      parts.forEach((sid) => {
+        if (sid !== id) {
+          addEntry(
+            sid,
+            union.label || NATURE_LABEL_DATA[union.nature] || (IS_KINDSHIP ? '结合' : '关系')
+          );
+        }
+      });
     });
     const character = CHARACTERS[id] || {};
     const override = OVERRIDES[id] || {};
@@ -2694,8 +3039,9 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
     const union = UNIONS[uid] || {};
     const nature = union.nature || 'formal_marriage';
     const generation = num(union.generation, 0);
-    const spouseNames = (union.spouses || []).map(nameOf);
-    const titleText = spouseNames.length ? spouseNames.join(' 与 ') : (union.label || UI.unionCard);
+    const parties = union.participants || union.spouses || [];
+    const spouseNames = parties.map(nameOf);
+    const titleText = union.label || (spouseNames.length ? spouseNames.join(' 与 ') : UI.unionCard);
     const natureLabel = NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系');
     const bandText = IS_KINDSHIP
       ? genText(generation)
@@ -2727,7 +3073,7 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
     const spouses = mk('div', 'pop-section');
     spouses.appendChild(mk('div', 'pop-section-title', UI.unionParties));
     const spouseRow = mk('div', 'pop-people');
-    (union.spouses || []).forEach((sid) => spouseRow.appendChild(personChip(sid)));
+    parties.forEach((sid) => spouseRow.appendChild(personChip(sid)));
     spouses.appendChild(spouseRow);
     popover.appendChild(spouses);
 
@@ -3340,6 +3686,7 @@ window.GENEALOGY_DATA = {"story":{"id":"long_season","title":"《漫长的季节
   buildGenerations();
   buildEdges();
   buildUnions();
+  buildEvents();
   buildCards();
   buildDisambiguation();
   bindViewportEngine();

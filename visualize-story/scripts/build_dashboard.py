@@ -572,17 +572,17 @@ def generate_dashboard_html(stories):
         </div>
 
         <div class="space-y-1.5">
-          <div class="text-[11px] text-slate-400 font-mono">核心控制思想</div>
+          <div class="text-xs text-slate-400 font-mono">核心控制思想</div>
           <p id="drawer-ci" class="text-xs text-slate-200 font-serif italic leading-relaxed"></p>
         </div>
 
         <div class="space-y-2">
-          <div class="text-[11px] text-slate-400 font-mono">大幕纪元</div>
+          <div class="text-xs text-slate-400 font-mono">大幕纪元</div>
           <div id="drawer-eras" class="grid grid-cols-2 gap-2"></div>
         </div>
 
         <div class="space-y-2">
-          <div class="text-[11px] text-slate-400 font-mono">主要人物</div>
+          <div class="text-xs text-slate-400 font-mono">主要人物</div>
           <div id="drawer-characters" class="space-y-1.5"></div>
         </div>
       </div>
@@ -688,7 +688,7 @@ def generate_dashboard_html(stories):
 
         // Track pills
         const trackPills = (story.tracks || []).slice(0, 4).map(t => `
-          <span class="inline-flex items-center space-x-1.5 px-2 py-0.5 rounded text-[11px] font-sans border" style="border-color: ${{t.color}}35; background-color: ${{t.color}}15; color: ${{t.color}};">
+          <span class="inline-flex items-center space-x-1.5 px-2 py-0.5 rounded text-xs font-sans border" style="border-color: ${{t.color}}35; background-color: ${{t.color}}15; color: ${{t.color}};">
             <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${{t.color}};"></span>
             <span class="truncate max-w-[120px]">${{t.name}}</span>
           </span>
@@ -696,7 +696,7 @@ def generate_dashboard_html(stories):
 
         // Character mini badges
         const charPills = (story.characters || []).slice(0, 4).map(c => `
-          <div class="flex items-center justify-center w-6 h-6 rounded-full border border-white/10 bg-obsidian-deep/90 text-[10px] font-serif text-slate-300 font-medium" title="${{c.name}} (${{c.faction || ''}})">
+          <div class="flex items-center justify-center w-6 h-6 rounded-full border border-white/10 bg-obsidian-deep/90 text-xs font-serif text-slate-300 font-medium" title="${{c.name}} (${{c.faction || ''}})">
             ${{c.name.charAt(0)}}
           </div>
         `).join('');
@@ -735,14 +735,14 @@ def generate_dashboard_html(stories):
               <div class="flex items-start justify-between">
                 <div>
                   <div class="flex items-center space-x-2">
-                    <span class="font-mono text-[10px] tracking-widest text-slate-400 font-semibold uppercase">${{archiveCode}}</span>
+                    <span class="font-mono text-xs tracking-widest text-slate-400 font-semibold uppercase">${{archiveCode}}</span>
                     <span class="text-slate-600">·</span>
-                    <span class="inline-flex items-center space-x-1.5 px-2 py-0.5 rounded text-[10px] border font-medium" style="border-color: ${{primaryColor}}45; background-color: ${{primaryColor}}18; color: ${{lightColor}};">
+                    <span class="inline-flex items-center space-x-1.5 px-2 py-0.5 rounded text-xs border font-medium" style="border-color: ${{primaryColor}}45; background-color: ${{primaryColor}}18; color: ${{lightColor}};">
                       <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background-color: ${{primaryColor}};"></span>
                       <span>${{story.topologyName}}</span>
                     </span>
                   </div>
-                  <div class="text-[11px] font-mono text-slate-400 mt-1">${{metaText}}</div>
+                  <div class="text-xs font-mono text-slate-400 mt-1">${{metaText}}</div>
                 </div>
 
                 <!-- Totem Visual Motif (Visual Anchor) -->
@@ -785,7 +785,7 @@ def generate_dashboard_html(stories):
                 </div>
                 <button 
                   onclick="event.stopPropagation(); openDetailDrawer('${{story.id}}')" 
-                  class="text-[11px] text-slate-400 hover:text-amber-300 transition-colors px-1.5 py-0.5 rounded hover:bg-white/5 flex shrink-0 items-center gap-0.5 ml-1 whitespace-nowrap"
+                  class="text-xs text-slate-400 hover:text-amber-300 transition-colors px-1.5 py-0.5 rounded hover:bg-white/5 flex shrink-0 items-center gap-0.5 ml-1 whitespace-nowrap"
                   title="查看详情"
                 >
                   <span>详情</span>
@@ -840,7 +840,7 @@ def generate_dashboard_html(stories):
       const erasContainer = document.getElementById('drawer-eras');
       erasContainer.innerHTML = (story.eras || []).map(e => `
         <div class="p-2 rounded bg-white/[0.03] border border-white/[0.05]">
-          <div class="text-[10px] text-amber-400/80 font-mono">${{e.roman || ''}}</div>
+          <div class="text-xs text-amber-400/80 font-mono">${{e.roman || ''}}</div>
           <div class="text-xs font-serif text-slate-200 truncate">${{e.name}}</div>
         </div>
       `).join('');
@@ -849,7 +849,7 @@ def generate_dashboard_html(stories):
       charsContainer.innerHTML = (story.characters || []).slice(0, 4).map(c => `
         <div class="p-2 rounded bg-white/[0.03] border border-white/[0.05] flex items-center justify-between text-xs">
           <span class="font-serif text-slate-200">${{c.name}}</span>
-          <span class="text-[11px] text-slate-400 font-serif">${{c.faction || ''}}</span>
+          <span class="text-xs text-slate-400 font-serif">${{c.faction || ''}}</span>
         </div>
       `).join('');
 

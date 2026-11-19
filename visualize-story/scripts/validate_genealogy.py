@@ -26,6 +26,20 @@ NATURES = {
     "adoptive",
 }
 
+TONES = {
+    "alliance",
+    "conflict",
+    "influence",
+    "neutral",
+    "ambivalent",
+}
+
+LAYOUT_MODES = {
+    "ranked",
+    "clustered",
+    "radial",
+}
+
 TRACKS = {
     "aureliano",
     "arcadio",
@@ -98,12 +112,51 @@ def validate_genealogy_dataset(dataset, strict=False):
         return False, ["Dataset is missing the genealogy namespace."], []
 
     version = str(genealogy.get("version"))
-    if version not in ("3.2", "3.3"):
-        errors.append("genealogy.version must be '3.2' or '3.3'.")
+    if version not in ("3.2", "3.3", "4.0", "4.1"):
+        errors.append("genealogy.version must be '3.2', '3.3', '4.0', or '4.1'.")
+    is_v4 = version in ("4.0", "4.1")
 
-    mode = genealogy.get("mode") or "kinship"
+    layout_mode = genealogy.get("layoutMode")
+    if layout_mode is not None:
+        if layout_mode not in LAYOUT_MODES:
+            errors.append(f"genealogy.layoutMode must be one of {sorted(LAYOUT_MODES)}.")
+    else:
+        layout_mode = "clustered" if "clusters" in genealogy else ("kinship" if genealogy.get("mode") == "kinship" else "ranked")
+
+    mode = genealogy.get("mode") or ("kinship" if layout_mode == "ranked" else "network")
     if mode not in ("kinship", "network"):
         errors.append("genealogy.mode must be 'kinship' or 'network'.")
+
+    # Clusters validation
+    clusters = genealogy.get("clusters")
+    cluster_ids = set()
+    referenced_characters = set()
+    if clusters is not None:
+        if not isinstance(clusters, list):
+            errors.append("genealogy.clusters must be an array.")
+        else:
+            for c_idx, cluster in enumerate(clusters):
+                if not isinstance(cluster, dict):
+                    errors.append(f"genealogy.clusters[{c_idx}] must be an object.")
+                    continue
+                cid = cluster.get("id")
+                if not isinstance(cid, str) or not cid.strip():
+                    errors.append(f"genealogy.clusters[{c_idx}] missing non-empty id.")
+                elif cid in cluster_ids:
+                    errors.append(f"Duplicate cluster id '{cid}'.")
+                else:
+                    cluster_ids.add(cid)
+                if not str(cluster.get("label") or "").strip():
+                    errors.append(f"Cluster '{cid or c_idx}' missing label.")
+                members = cluster.get("members")
+                if not isinstance(members, list):
+                    errors.append(f"Cluster '{cid or c_idx}' members must be an array.")
+                else:
+                    for mem in members:
+                        if mem not in chars:
+                            errors.append(f"Cluster '{cid}' references unknown character '{mem}'.")
+                        else:
+                            referenced_characters.add(mem)
 
     has_generations = isinstance(genealogy.get("generations"), list) and genealogy["generations"]
     has_bands = isinstance(genealogy.get("bands"), list) and genealogy["bands"]
@@ -116,25 +169,28 @@ def validate_genealogy_dataset(dataset, strict=False):
                 "the compiler ignores 'bands' when 'generations' is present."
             )
     generations = genealogy.get("generations") or genealogy.get("bands")
-    if not isinstance(generations, list) or not generations:
-        errors.append("genealogy.generations/bands must be a non-empty array.")
-        generations = []
     gen_indexes = []
-    for item in generations:
-        if not isinstance(item, dict):
-            errors.append("Each genealogy.generations entry must be an object.")
-            continue
-        index = item.get("index")
-        if not isinstance(index, int) or index < 0:
-            errors.append(f"Invalid generation index: {index!r}.")
-            continue
-        gen_indexes.append(index)
-        if not str(item.get("label") or "").strip():
-            warnings.append(f"Generation {index} has an empty label.")
-    if gen_indexes:
-        expected = list(range(min(gen_indexes), max(gen_indexes) + 1))
-        if sorted(set(gen_indexes)) != expected:
-            errors.append(f"Generation indexes must be continuous, got {sorted(set(gen_indexes))}.")
+    if generations is None and (layout_mode in ("clustered", "radial") or cluster_ids):
+        generations = []
+    else:
+        if not isinstance(generations, list) or not generations:
+            errors.append("genealogy.generations/bands must be a non-empty array.")
+            generations = []
+        for item in generations:
+            if not isinstance(item, dict):
+                errors.append("Each genealogy.generations entry must be an object.")
+                continue
+            index = item.get("index")
+            if not isinstance(index, int) or index < 0:
+                errors.append(f"Invalid generation index: {index!r}.")
+                continue
+            gen_indexes.append(index)
+            if not str(item.get("label") or "").strip():
+                warnings.append(f"Generation {index} has an empty label.")
+        if gen_indexes:
+            expected = list(range(min(gen_indexes), max(gen_indexes) + 1))
+            if sorted(set(gen_indexes)) != expected:
+                errors.append(f"Generation indexes must be continuous, got {sorted(set(gen_indexes))}.")
 
     overrides = genealogy.get("characterOverrides")
     if not isinstance(overrides, dict) or not overrides:
@@ -149,10 +205,14 @@ def validate_genealogy_dataset(dataset, strict=False):
             errors.append(f"Override '{cid}' must be an object.")
             continue
         generation = override.get("generation")
-        if not isinstance(generation, int) or generation < 0:
-            errors.append(f"Override '{cid}' has invalid generation {generation!r}.")
-        elif gen_indexes and generation not in gen_indexes:
-            errors.append(f"Override '{cid}' generation {generation} is not declared in generations.")
+        if generation is not None:
+            if not isinstance(generation, int) or generation < 0:
+                errors.append(f"Override '{cid}' has invalid generation {generation!r}.")
+            elif gen_indexes and generation not in gen_indexes:
+                errors.append(f"Override '{cid}' generation {generation} is not declared in generations.")
+        elif mode == "kinship" or (layout_mode == "ranked" and not is_v4):
+            errors.append(f"Override '{cid}' missing generation.")
+
         if mode == "kinship" and override.get("gender") not in ("male", "female", "other"):
             errors.append(f"Override '{cid}' has invalid gender.")
         micro = override.get("microParents")
@@ -181,6 +241,18 @@ def validate_genealogy_dataset(dataset, strict=False):
         if override.get("flankSide") not in (None, "left", "right", "center"):
             errors.append(f"Override '{cid}' has invalid flankSide.")
 
+        # Cluster affiliations validation
+        affiliations = override.get("clusterAffiliations")
+        if affiliations is not None:
+            if not isinstance(affiliations, list):
+                errors.append(f"Override '{cid}' clusterAffiliations must be an array.")
+            else:
+                for aff in affiliations:
+                    if not isinstance(aff, dict):
+                        errors.append(f"Override '{cid}' clusterAffiliations item must be an object.")
+                    elif cluster_ids and aff.get("clusterId") not in cluster_ids:
+                        errors.append(f"Override '{cid}' clusterAffiliations references unknown clusterId '{aff.get('clusterId')}'.")
+
     unions = genealogy.get("unions")
     if not isinstance(unions, dict) or not unions:
         errors.append("genealogy.unions must be a non-empty object.")
@@ -189,36 +261,98 @@ def validate_genealogy_dataset(dataset, strict=False):
     child_owner = {}
     child_to_parents = defaultdict(set)
     spouse_pair_seen = {}
-    referenced_characters = set()
     for uid, union in unions.items():
         if not isinstance(union, dict):
             errors.append(f"Union '{uid}' must be an object.")
             continue
         if union.get("id") != uid:
             errors.append(f"Union key '{uid}' does not match union.id {union.get('id')!r}.")
+
+        # Support participants and spouses
+        participants = union.get("participants")
         spouses = union.get("spouses")
-        if not isinstance(spouses, list) or len(spouses) != 2:
-            errors.append(f"Union '{uid}' must have exactly two spouses.")
-            spouses = []
-        elif spouses[0] == spouses[1]:
-            errors.append(f"Union '{uid}' cannot pair a character with themself.")
-        for sid in spouses:
-            if sid not in chars:
-                errors.append(f"Union '{uid}' references unknown spouse '{sid}'.")
+        members = []
+        if participants is not None:
+            if not isinstance(participants, list) or len(participants) < 2:
+                errors.append(f"Union '{uid}' participants must be an array of at least 2 members.")
+            elif len(set(participants)) != len(participants):
+                errors.append(f"Union '{uid}' participants cannot contain duplicates.")
             else:
-                referenced_characters.add(sid)
+                members = participants
+            for mid in (participants or []):
+                if mid not in chars:
+                    errors.append(f"Union '{uid}' references unknown participant '{mid}'.")
+                else:
+                    referenced_characters.add(mid)
+        elif spouses is not None:
+            if not isinstance(spouses, list) or len(spouses) != 2:
+                errors.append(f"Union '{uid}' must have exactly two spouses.")
+                spouses = []
+            elif spouses[0] == spouses[1]:
+                errors.append(f"Union '{uid}' cannot pair a character with themself.")
+            else:
+                members = spouses
+            for sid in spouses:
+                if sid not in chars:
+                    errors.append(f"Union '{uid}' references unknown spouse '{sid}'.")
+                else:
+                    referenced_characters.add(sid)
+        else:
+            errors.append(f"Union '{uid}' must provide participants or spouses.")
+
+        # Directed
+        directed = union.get("directed")
+        if directed is not None:
+            if not isinstance(directed, bool):
+                errors.append(f"Union '{uid}' directed must be a boolean.")
+            if directed:
+                source = union.get("source")
+                target = union.get("target")
+                if not source or source not in chars:
+                    errors.append(f"Directed union '{uid}' requires valid source in characters.")
+                if not target or target not in chars:
+                    errors.append(f"Directed union '{uid}' requires valid target in characters.")
+
+        # Tone
+        tone = union.get("tone") or union.get("defaultTone")
+        if tone is not None and tone not in TONES:
+            errors.append(f"Union '{uid}' has invalid tone '{tone}'. Must be one of {sorted(TONES)}.")
+
+        # Phases
+        phases = union.get("phases")
+        if phases is not None:
+            if not isinstance(phases, list):
+                errors.append(f"Union '{uid}' phases must be an array.")
+            else:
+                for p_idx, phase in enumerate(phases):
+                    if not isinstance(phase, dict):
+                        errors.append(f"Union '{uid}' phase {p_idx} must be an object.")
+                        continue
+                    p_tone = phase.get("tone")
+                    if p_tone is not None and p_tone not in TONES:
+                        errors.append(f"Union '{uid}' phase {p_idx} invalid tone '{p_tone}'.")
+
+        # Nature
         nature = union.get("nature")
         if mode == "kinship" and nature not in NATURES:
             errors.append(f"Union '{uid}' has invalid nature '{nature}'.")
-        elif mode == "network" and not (isinstance(nature, str) and nature.strip()):
+        elif not is_v4 and mode == "network" and not (isinstance(nature, str) and nature.strip()):
             errors.append(f"Union '{uid}' requires a non-empty nature.")
+        elif nature is not None and not (isinstance(nature, str) and nature.strip()):
+            errors.append(f"Union '{uid}' has invalid nature.")
+
         generation = union.get("generation")
-        if not isinstance(generation, int) or generation < 0:
-            errors.append(f"Union '{uid}' has invalid generation {generation!r}.")
+        if generation is not None:
+            if not isinstance(generation, int) or generation < 0:
+                errors.append(f"Union '{uid}' has invalid generation {generation!r}.")
+        elif layout_mode == "ranked" and mode == "kinship":
+            errors.append(f"Union '{uid}' missing generation.")
+
         if union.get("credibility") not in (None, *CREDIBILITY):
             errors.append(f"Union '{uid}' has invalid credibility.")
+
         children = union.get("children")
-        if children is None and mode == "network":
+        if children is None and (mode == "network" or layout_mode in ("clustered", "radial") or union.get("isHyperedge")):
             children = []
         if not isinstance(children, list):
             errors.append(f"Union '{uid}' children must be an array.")
@@ -228,36 +362,36 @@ def validate_genealogy_dataset(dataset, strict=False):
                 errors.append(f"Union '{uid}' references unknown child '{child}'.")
                 continue
             referenced_characters.add(child)
-            if child in spouses:
-                errors.append(f"Union '{uid}' lists spouse '{child}' as a child.")
+            if child in members:
+                errors.append(f"Union '{uid}' lists member '{child}' as a child.")
             if child in child_owner:
                 errors.append(
                     f"Child '{child}' is listed under both '{child_owner[child]}' and '{uid}'."
                 )
             child_owner[child] = uid
-            for sid in spouses:
+            for sid in members:
                 child_to_parents[child].add(sid)
 
-        if len(spouses) == 2:
-            pair_key = tuple(sorted(spouses))
+        if len(members) == 2:
+            pair_key = tuple(sorted(members))
             if pair_key in spouse_pair_seen:
                 warnings.append(
-                    f"Spouses {spouses} appear in multiple unions "
+                    f"Members {members} appear in multiple unions "
                     f"('{spouse_pair_seen[pair_key]}', '{uid}'); confirm this is intentional."
                 )
             else:
                 spouse_pair_seen[pair_key] = uid
 
-        if isinstance(generation, int):
-            spouse_generations = [
+        if isinstance(generation, int) and len(members) >= 2:
+            member_generations = [
                 (overrides.get(sid) or {}).get("generation")
-                for sid in spouses
+                for sid in members
                 if isinstance((overrides.get(sid) or {}).get("generation"), int)
             ]
-            if spouse_generations and generation < max(spouse_generations):
+            if member_generations and generation < max(member_generations):
                 errors.append(
                     f"Union '{uid}' generation {generation} is lower than spouse generation "
-                    f"{max(spouse_generations)}; use the higher spouse generation."
+                    f"{max(member_generations)}; use the higher spouse generation."
                 )
 
     for cid, override in overrides.items():
@@ -409,6 +543,24 @@ def validate_genealogy_dataset(dataset, strict=False):
                         f"Disambiguation member '{mid}' appears more than once across the hub."
                     )
                 seen_hub_members.add(mid)
+
+    objects_events = genealogy.get("objectsAndEvents")
+    if objects_events is not None:
+        if not isinstance(objects_events, list):
+            errors.append("genealogy.objectsAndEvents must be an array.")
+        else:
+            for obj_idx, obj in enumerate(objects_events):
+                if not isinstance(obj, dict):
+                    errors.append(f"objectsAndEvents[{obj_idx}] must be an object.")
+                    continue
+                oid = obj.get("id")
+                if not oid or not isinstance(oid, str):
+                    errors.append(f"objectsAndEvents[{obj_idx}] missing non-empty id.")
+                for reid in obj.get("relatedEntities") or []:
+                    if reid not in chars:
+                        errors.append(f"objectsAndEvents '{oid}' references unknown relatedEntity '{reid}'.")
+                    else:
+                        referenced_characters.add(reid)
 
     missing_overrides = sorted(cid for cid in referenced_characters if cid in chars and cid not in overrides)
     if missing_overrides:

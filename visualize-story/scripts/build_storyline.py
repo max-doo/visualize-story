@@ -262,6 +262,19 @@ def build_storyline_html(
     if remote_resource:
         raise ValueError('Built storyline still references a remote runtime resource')
 
+    # Typography Compliance Check (Strict Floor: 12px)
+    typo_violations = (
+        re.findall(r'text-\[(?:[0-9]|1[0-1])(?:\.[0-9]+)?px\]', injected_content) +
+        re.findall(r'font-size\s*:\s*(?:[0-9]|1[0-1])(?:\.[0-9]+)?px\b', injected_content) +
+        re.findall(r'font-size\s*:\s*calc\((?:[0-9]|1[0-1])(?:\.[0-9]+)?px\s*\*', injected_content) +
+        re.findall(r'font-size=[\"\'](?:[0-9]|1[0-1])[\"\']', injected_content)
+    )
+    if typo_violations:
+        raise ValueError(
+            f"Built storyline failed typography compliance check (floor 12px):\n"
+            f"  Found {len(typo_violations)} violation(s): {typo_violations[:5]}"
+        )
+
     # 8. Write Output File
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, 'w', encoding='utf-8', newline='\n') as f:

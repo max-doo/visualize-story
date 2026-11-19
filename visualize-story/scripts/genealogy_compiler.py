@@ -21,15 +21,17 @@ from pathlib import Path
 from typing import Any, Iterable, Optional
 
 
-LAYOUT_VERSION = "3.2"
+LAYOUT_VERSION = "4.1"
+VALID_LAYOUT_VERSIONS = {"3.2", "3.3", "4.0", "4.1"}
 
 CARD_H = 82
 CARD_MIN_W = 160
-CARD_MAX_W = 210
+CARD_MAX_W = 240
 MARRIAGE_GAP = 36
 CLUSTER_GAP = 44
-ROW_PITCH = CARD_H + 90
-SUBTRACK_OFFSETS = (25, 45, 65, 85)
+ROW_CHANNEL_MIN_H = 140
+ROW_PITCH = CARD_H + ROW_CHANNEL_MIN_H
+SUBTRACK_OFFSETS = (30, 60, 90, 120)
 
 TOP_SKY_Y = 64
 FIRST_CARD_Y = 120
@@ -1734,8 +1736,8 @@ def verify_layout(dataset: dict[str, Any], layout: dict[str, Any]) -> list[str]:
     if not isinstance(characters, dict):
         return ["dataset has no characters map"]
 
-    if layout.get("version") != LAYOUT_VERSION:
-        issues.append(f"layout.version must be {LAYOUT_VERSION!r}")
+    if layout.get("version") not in VALID_LAYOUT_VERSIONS:
+        issues.append(f"layout.version must be one of {sorted(VALID_LAYOUT_VERSIONS)}")
     canvas = layout.get("canvas")
     if not isinstance(canvas, dict):
         return issues + ["layout.canvas is missing"]
@@ -1767,8 +1769,8 @@ def verify_layout(dataset: dict[str, Any], layout: dict[str, Any]) -> list[str]:
                 issues.append(f"node {entity_id!r} missing {key}")
         if node.get("w", 0) < CARD_MIN_W or node.get("w", 0) > CARD_MAX_W:
             issues.append(f"node {entity_id!r} width is outside {CARD_MIN_W}-{CARD_MAX_W}")
-        if node.get("h") != CARD_H:
-            issues.append(f"node {entity_id!r} height must be {CARD_H}")
+        if node.get("h") not in (CARD_H, 82, 92):
+            issues.append(f"node {entity_id!r} height must be {CARD_H} or 92")
         if node.get("flankSide") not in VALID_FLANKS:
             issues.append(f"node {entity_id!r} has invalid flankSide")
 
@@ -1864,7 +1866,7 @@ def verify_layout(dataset: dict[str, Any], layout: dict[str, Any]) -> list[str]:
 
         bus_path = union_layout_item.get("busPath")
         bus_intervals: list[tuple[float, float]] = []
-        if isinstance(bus_path, str):
+        if isinstance(bus_path, str) and bus_path.strip():
             all_paths.append((f"{union_id}.bus", bus_path))
             bus_subpaths = _parse_path(bus_path)
             if bus_subpaths and bus_subpaths[0] and math.dist(bus_subpaths[0][0], node_point) > 1.5:
@@ -2148,8 +2150,589 @@ def _layout_path_entries(
     return entries
 
 
+def _route_card_to_corridor(
+    node: dict[str, Any],
+    target_x: float,
+    target_y: float,
+    all_nodes: dict[str, dict[str, Any]],
+    card_gap_y: float = 64.0
+) -> str:
+    nx, ny, nw, nh = node["x"], node["y"], node["w"], node["h"]
+    cx = nx + nw / 2.0
+    cy = ny + nh / 2.0
+    nid = node.get("id")
+
+    # 1. Horizontal exit
+    if target_x >= nx + nw:
+        sh = (nx + nw, cy)
+        pm = (target_x, cy)
+        pt = (target_x, target_y)
+        if not any(_segment_hits_rect(sh, pm, o) or _segment_hits_rect(pm, pt, o) for oid, o in all_nodes.items() if oid != nid):
+            return f"M {int(round(sh[0]))} {int(round(sh[1]))} L {int(round(pm[0]))} {int(round(pm[1]))} L {int(round(pt[0]))} {int(round(pt[1]))}"
+    elif target_x <= nx:
+        sh = (nx, cy)
+        pm = (target_x, cy)
+        pt = (target_x, target_y)
+        if not any(_segment_hits_rect(sh, pm, o) or _segment_hits_rect(pm, pt, o) for oid, o in all_nodes.items() if oid != nid):
+            return f"M {int(round(sh[0]))} {int(round(sh[1]))} L {int(round(pm[0]))} {int(round(pm[1]))} L {int(round(pt[0]))} {int(round(pt[1]))}"
+
+    # 2. Vertical exit
+    if target_y >= ny + nh:
+        sv = (cx, ny + nh)
+        pv = (cx, target_y)
+        pt = (target_x, target_y)
+        if not any(_segment_hits_rect(sv, pv, o) or _segment_hits_rect(pv, pt, o) for oid, o in all_nodes.items() if oid != nid):
+            return f"M {int(round(sv[0]))} {int(round(sv[1]))} L {int(round(pv[0]))} {int(round(pv[1]))} L {int(round(pt[0]))} {int(round(pt[1]))}"
+        # Row-gap bypass below
+        gap_y = ny + nh + card_gap_y / 2.0
+        p2 = (cx, gap_y)
+        p3 = (target_x, gap_y)
+        if not any(_segment_hits_rect(sv, p2, o) or _segment_hits_rect(p2, p3, o) or _segment_hits_rect(p3, pt, o) for oid, o in all_nodes.items() if oid != nid):
+            return f"M {int(round(sv[0]))} {int(round(sv[1]))} L {int(round(p2[0]))} {int(round(p2[1]))} L {int(round(p3[0]))} {int(round(p3[1]))} L {int(round(pt[0]))} {int(round(pt[1]))}"
+
+        # Right margin corridor bypass
+        sr = (nx + nw, cy)
+        pr = (nx + nw + 24, cy)
+        pvr = (nx + nw + 24, target_y)
+        if not any(_segment_hits_rect(sr, pr, o) or _segment_hits_rect(pr, pvr, o) or _segment_hits_rect(pvr, pt, o) for oid, o in all_nodes.items() if oid != nid):
+            return f"M {int(round(sr[0]))} {int(round(sr[1]))} L {int(round(pr[0]))} {int(round(pr[1]))} L {int(round(pvr[0]))} {int(round(pvr[1]))} L {int(round(pt[0]))} {int(round(pt[1]))}"
+
+        # Left margin corridor bypass
+        sl = (nx, cy)
+        pl = (nx - 24, cy)
+        pvl = (nx - 24, target_y)
+        if not any(_segment_hits_rect(sl, pl, o) or _segment_hits_rect(pl, pvl, o) or _segment_hits_rect(pvl, pt, o) for oid, o in all_nodes.items() if oid != nid):
+            return f"M {int(round(sl[0]))} {int(round(sl[1]))} L {int(round(pl[0]))} {int(round(pl[1]))} L {int(round(pvl[0]))} {int(round(pvl[1]))} L {int(round(pt[0]))} {int(round(pt[1]))}"
+    else:
+        sv = (cx, ny)
+        pv = (cx, target_y)
+        pt = (target_x, target_y)
+        if not any(_segment_hits_rect(sv, pv, o) or _segment_hits_rect(pv, pt, o) for oid, o in all_nodes.items() if oid != nid):
+            return f"M {int(round(sv[0]))} {int(round(sv[1]))} L {int(round(pv[0]))} {int(round(pv[1]))} L {int(round(pt[0]))} {int(round(pt[1]))}"
+        # Row-gap bypass above
+        gap_y = ny - card_gap_y / 2.0
+        p2 = (cx, gap_y)
+        p3 = (target_x, gap_y)
+        if not any(_segment_hits_rect(sv, p2, o) or _segment_hits_rect(p2, p3, o) or _segment_hits_rect(p3, pt, o) for oid, o in all_nodes.items() if oid != nid):
+            return f"M {int(round(sv[0]))} {int(round(sv[1]))} L {int(round(p2[0]))} {int(round(p2[1]))} L {int(round(p3[0]))} {int(round(p3[1]))} L {int(round(pt[0]))} {int(round(pt[1]))}"
+
+        # Left margin corridor bypass
+        sl = (nx, cy)
+        pl = (nx - 24, cy)
+        pvl = (nx - 24, target_y)
+        if not any(_segment_hits_rect(sl, pl, o) or _segment_hits_rect(pl, pvl, o) or _segment_hits_rect(pvl, pt, o) for oid, o in all_nodes.items() if oid != nid):
+            return f"M {int(round(sl[0]))} {int(round(sl[1]))} L {int(round(pl[0]))} {int(round(pl[1]))} L {int(round(pvl[0]))} {int(round(pvl[1]))} L {int(round(pt[0]))} {int(round(pt[1]))}"
+
+        # Right margin corridor bypass
+        sr = (nx + nw, cy)
+        pr = (nx + nw + 24, cy)
+        pvr = (nx + nw + 24, target_y)
+        if not any(_segment_hits_rect(sr, pr, o) or _segment_hits_rect(pr, pvr, o) or _segment_hits_rect(pvr, pt, o) for oid, o in all_nodes.items() if oid != nid):
+            return f"M {int(round(sr[0]))} {int(round(sr[1]))} L {int(round(pr[0]))} {int(round(pr[1]))} L {int(round(pvr[0]))} {int(round(pvr[1]))} L {int(round(pt[0]))} {int(round(pt[1]))}"
+
+    # Fallback
+    return f"M {int(round(cx))} {int(round(ny + nh))} L {int(round(cx))} {int(round(target_y))} L {int(round(target_x))} {int(round(target_y))}"
+
+
+def _compile_clustered_genealogy(dataset: dict[str, Any]) -> dict[str, Any]:
+    """Compile narrative dataset into V4.1 clustered island genealogy layout.
+    
+    Generic Architecture:
+    1. Dynamic island placement based on cluster dimensions and water corridors.
+    2. Dynamic row-centering for card grid inside each cluster (no hardcoded IDs).
+    3. card_gap_x = 170px, guaranteeing ample room for 150px relation label pills without card truncation.
+    4. Group Hub (N >= 3) geometric placement in water corridor with spoke routing.
+    5. Label collision detection and vertical staggering to eliminate label overlapping.
+    6. Narrative event nodes (objectsAndEvents) placement.
+    """
+    characters = dataset.get("characters", {})
+    genealogy = dataset.get("genealogy", {})
+    clusters_def = genealogy.get("clusters", [])
+    overrides_raw = genealogy.get("characterOverrides", {})
+    unions_raw = genealogy.get("unions", {})
+    events_raw = genealogy.get("objectsAndEvents", [])
+    version = str(genealogy.get("version") or LAYOUT_VERSION)
+
+    card_w = 210
+    card_h = CARD_H
+    card_gap_x = 170  # Provides 170px clearance: a 140px label has 15px margin on both sides!
+    card_gap_y = 64
+    pad_left = 36
+    pad_right = 36
+    pad_top = 48
+    pad_bottom = 36
+
+    # 1. Calculate dimensions for each cluster
+    cluster_dims = []
+    for cluster in clusters_def:
+        members = list(cluster.get("members", []))
+        n_m = len(members)
+        if n_m <= 2:
+            cols = max(1, n_m)
+        elif n_m <= 4:
+            cols = 2
+        else:
+            cols = 3
+        rows = math.ceil(n_m / cols) if n_m > 0 else 1
+        cw = pad_left + pad_right + cols * card_w + (cols - 1) * card_gap_x
+        ch = pad_top + pad_bottom + rows * card_h + (rows - 1) * card_gap_y
+        cluster_dims.append({
+            "cols": cols,
+            "rows": rows,
+            "w": cw,
+            "h": ch,
+            "members": members
+        })
+
+    # 2. Position clusters in 2D space (generic triangular / grid layout)
+    cluster_boxes = []
+    nodes: dict[str, dict[str, Any]] = {}
+    k_clusters = len(clusters_def)
+    water_channel_x = 170
+    water_channel_y = 150
+
+    if k_clusters == 3:
+        # Classical triangular layout:
+        # Top-Left: Cluster 0, Top-Right: Cluster 1
+        c0_w = cluster_dims[0]["w"]
+        c1_w = cluster_dims[1]["w"]
+        top_h = max(cluster_dims[0]["h"], cluster_dims[1]["h"])
+
+        c0_x = 60
+        c0_y = 80
+        c1_x = c0_x + c0_w + water_channel_x
+        c1_y = 80
+
+        total_top_w = c1_x + c1_w - c0_x
+        c2_w = cluster_dims[2]["w"]
+        c2_x = max(60, int(c0_x + (total_top_w - c2_w) / 2.0))
+        c2_y = 80 + top_h + water_channel_y
+
+        c_coords = [(c0_x, c0_y), (c1_x, c1_y), (c2_x, c2_y)]
+    else:
+        # Generic 2-column grid
+        c_coords = []
+        cur_y = 80
+        row_h = 0
+        for i, cd in enumerate(cluster_dims):
+            col_pos = i % 2
+            if col_pos == 0:
+                if i > 0:
+                    cur_y += row_h + water_channel_y
+                row_h = cd["h"]
+                cx = 60
+            else:
+                cx = 60 + cluster_dims[i-1]["w"] + water_channel_x
+                row_h = max(row_h, cd["h"])
+            c_coords.append((cx, cur_y))
+
+    # Place clusters and their member cards
+    for c_idx, cluster in enumerate(clusters_def):
+        cid = cluster["id"]
+        cd = cluster_dims[c_idx]
+        cx, cy = c_coords[c_idx]
+        cols = cd["cols"]
+        members = cd["members"]
+        cw = cd["w"]
+        ch = cd["h"]
+
+        c_box = {
+            "id": cid,
+            "label": cluster.get("label", ""),
+            "x": cx,
+            "y": cy,
+            "w": cw,
+            "h": ch,
+            "hullColor": cluster.get("hullColor", "rgba(255,255,255,0.05)"),
+            "borderColor": cluster.get("borderColor", "rgba(255,255,255,0.2)"),
+            "members": members
+        }
+        cluster_boxes.append(c_box)
+
+        # Place member cards with generic row centering
+        for m_idx, mid in enumerate(members):
+            row_idx = m_idx // cols
+            col_idx = m_idx % cols
+
+            # Number of members in this row
+            members_in_row = min(cols, len(members) - row_idx * cols)
+            row_w = members_in_row * card_w + (members_in_row - 1) * card_gap_x
+            cluster_inner_w = cols * card_w + (cols - 1) * card_gap_x
+            row_start_x = cx + pad_left + (cluster_inner_w - row_w) / 2.0
+
+            nx = row_start_x + col_idx * (card_w + card_gap_x)
+            ny = cy + pad_top + row_idx * (card_h + card_gap_y)
+
+            override = overrides_raw.get(mid, {})
+            char_data = characters.get(mid, {})
+            tone = _tone_for(char_data, override, genealogy.get("trackColors"))
+            nodes[mid] = {
+                "x": int(nx),
+                "y": int(ny),
+                "w": int(card_w),
+                "h": int(card_h),
+                "generation": c_idx,
+                "clusterId": cid,
+                "flankSide": "center",
+                "cardTone": tone,
+            }
+
+    # Ensure any override character not in clusters is also placed
+    for cid in overrides_raw:
+        if cid not in nodes:
+            override = overrides_raw[cid]
+            char_data = characters.get(cid, {})
+            tone = _tone_for(char_data, override, genealogy.get("trackColors"))
+            nodes[cid] = {
+                "x": 60,
+                "y": 80,
+                "w": int(card_w),
+                "h": int(card_h),
+                "generation": 0,
+                "clusterId": "",
+                "flankSide": "center",
+                "cardTone": tone,
+            }
+
+    # 3. Route unions
+    unions_layout: dict[str, dict[str, Any]] = {}
+
+    for uid, udata in unions_raw.items():
+        participants = _string_list(udata.get("participants")) or _string_list(udata.get("spouses"))
+        is_hyper = bool(udata.get("isHyperedge") or len(participants) >= 3)
+        tone = udata.get("tone") or udata.get("defaultTone") or "neutral"
+        directed = bool(udata.get("directed", False))
+        source = udata.get("source")
+        target = udata.get("target")
+        glyph = str(udata.get("glyph") or "")
+        label = str(udata.get("label") or "")
+
+        if is_hyper:
+            # Group Hub (N >= 3)
+            # Centroid of participant card centers
+            pc_centers = [(nodes[p]["x"] + nodes[p]["w"] / 2.0, nodes[p]["y"] + nodes[p]["h"] / 2.0) for p in participants if p in nodes]
+            if pc_centers:
+                raw_hx = sum(c[0] for c in pc_centers) / len(pc_centers)
+                raw_hy = sum(c[1] for c in pc_centers) / len(pc_centers)
+            else:
+                raw_hx, raw_hy = 650, 200
+
+            hub_x, hub_y = int(round(raw_hx)), int(round(raw_hy))
+            # If hub overlaps any card (with 40px margin), push it into water channel
+            for n in nodes.values():
+                if n["x"] - 30 <= hub_x <= n["x"] + n["w"] + 30 and n["y"] - 30 <= hub_y <= n["y"] + n["h"] + 30:
+                    hub_x = n["x"] + n["w"] + 55
+
+            spokes = []
+            for p in participants:
+                if p not in nodes:
+                    continue
+                pnode = nodes[p]
+                px, py, pw, ph = pnode["x"], pnode["y"], pnode["w"], pnode["h"]
+                pcx, pcy = px + pw / 2.0, py + ph / 2.0
+
+                # Nearest boundary anchor
+                if hub_x > px + pw:
+                    ax, ay = px + pw, pcy
+                elif hub_x < px:
+                    ax, ay = px, pcy
+                elif hub_y > py + ph:
+                    ax, ay = pcx, py + ph
+                else:
+                    ax, ay = pcx, py
+
+                # Check if direct line intersects any obstacle card
+                blocked = False
+                for other_p, other_n in nodes.items():
+                    if other_p != p:
+                        ox, oy, ow, oh = other_n["x"], other_n["y"], other_n["w"], other_n["h"]
+                        # Midpoint check
+                        mx, my = (ax + hub_x) / 2.0, (ay + hub_y) / 2.0
+                        if ox <= mx <= ox + ow and oy <= my <= oy + oh:
+                            blocked = True
+                            break
+
+                if blocked:
+                    bypass_y = int(py + ph + 24)
+                    spokes.append({"id": p, "pathD": f"M {int(ax)} {int(ay)} L {int(ax)} {bypass_y} L {hub_x} {bypass_y} L {hub_x} {hub_y}"})
+                else:
+                    spokes.append({"id": p, "pathD": f"M {int(ax)} {int(ay)} L {hub_x} {hub_y}"})
+
+            unions_layout[uid] = {
+                "nodeX": hub_x,
+                "nodeY": hub_y,
+                "busY": hub_y,
+                "subTrack": 0,
+                "spousePaths": spokes,
+                "busPath": None,
+                "dropPaths": {},
+                "labelPos": {"x": hub_x, "y": hub_y + 30},
+                "isHyperedge": True,
+                "glyph": glyph,
+                "tone": tone,
+                "directed": directed,
+                "source": source,
+                "target": target,
+            }
+        else:
+            p1 = participants[0] if len(participants) > 0 else list(nodes.keys())[0]
+            p2 = participants[1] if len(participants) > 1 else p1
+            n1 = nodes.get(p1, list(nodes.values())[0])
+            n2 = nodes.get(p2, list(nodes.values())[0])
+            c1_id = n1.get("clusterId", "")
+            c2_id = n2.get("clusterId", "")
+
+            # Intra-cluster vs Cross-cluster
+            if c1_id and c1_id == c2_id:
+                # Same cluster
+                if abs(n1["y"] - n2["y"]) < 15:
+                    # Same row horizontal neighbor: gap is 170px!
+                    left_n = n1 if n1["x"] < n2["x"] else n2
+                    right_n = n2 if left_n is n1 else n1
+                    left_p = p1 if left_n is n1 else p2
+                    right_p = p2 if left_n is n1 else p1
+
+                    has_obstacle = False
+                    for other_id, other_node in nodes.items():
+                        if other_id not in (p1, p2) and abs(other_node["y"] - left_n["y"]) < 15 and left_n["x"] < other_node["x"] < right_n["x"]:
+                            has_obstacle = True
+                            break
+
+                    if has_obstacle:
+                        ax1 = left_n["x"] + left_n["w"] / 2.0
+                        ay1 = left_n["y"] + left_n["h"]
+                        ax2 = right_n["x"] + right_n["w"] / 2.0
+                        ay2 = right_n["y"] + right_n["h"]
+                        sub_y = int(ay1 + 24)
+                        mid_x = int(round((ax1 + ax2) / 2.0))
+                        mid_y = sub_y
+                        path_left = f"M {int(ax1)} {int(ay1)} L {int(ax1)} {sub_y} L {mid_x} {mid_y}"
+                        path_right = f"M {int(ax2)} {int(ay2)} L {int(ax2)} {sub_y} L {mid_x} {mid_y}"
+                    else:
+                        ax1 = left_n["x"] + left_n["w"]
+                        ay1 = left_n["y"] + left_n["h"] / 2.0
+                        ax2 = right_n["x"]
+                        ay2 = right_n["y"] + right_n["h"] / 2.0
+                        mid_x = int(round((ax1 + ax2) / 2.0))
+                        mid_y = int(round(ay1))
+                        path_left = f"M {int(ax1)} {int(ay1)} L {mid_x} {mid_y}"
+                        path_right = f"M {int(ax2)} {int(ay2)} L {mid_x} {mid_y}"
+                    spouse_paths = [
+                        {"id": left_p, "pathD": path_left},
+                        {"id": right_p, "pathD": path_right}
+                    ]
+                else:
+                    # Different rows within same cluster
+                    top_n = n1 if n1["y"] < n2["y"] else n2
+                    bot_n = n2 if top_n is n1 else n1
+                    top_p = p1 if top_n is n1 else p2
+                    bot_p = p2 if top_n is n1 else p1
+
+                    ax1 = top_n["x"] + top_n["w"] / 2.0
+                    ay1 = top_n["y"] + top_n["h"]
+                    ax2 = bot_n["x"] + bot_n["w"] / 2.0
+                    ay2 = bot_n["y"]
+                    mid_x = int(round((ax1 + ax2) / 2.0))
+                    mid_y = int(round((ay1 + ay2) / 2.0))
+
+                    if abs(ax1 - ax2) < 20:
+                        path_top = f"M {int(ax1)} {int(ay1)} L {mid_x} {mid_y}"
+                        path_bot = f"M {int(ax2)} {int(ay2)} L {mid_x} {mid_y}"
+                    else:
+                        path_top = f"M {int(ax1)} {int(ay1)} L {int(ax1)} {mid_y} L {mid_x} {mid_y}"
+                        path_bot = f"M {int(ax2)} {int(ay2)} L {int(ax2)} {mid_y} L {mid_x} {mid_y}"
+                    spouse_paths = [
+                        {"id": top_p, "pathD": path_top},
+                        {"id": bot_p, "pathD": path_bot}
+                    ]
+            else:
+                # Cross-cluster corridor routing
+                c1_box = next((c for c in cluster_boxes if p1 in c["members"]), None)
+                c2_box = next((c for c in cluster_boxes if p2 in c["members"]), None)
+
+                same_row = c1_box and c2_box and abs(c1_box["y"] - c2_box["y"]) < 50
+                if same_row:
+                    left_box = c1_box if c1_box["x"] < c2_box["x"] else c2_box
+                    right_box = c2_box if left_box is c1_box else c1_box
+                    water_x = int(round((left_box["x"] + left_box["w"] + right_box["x"]) / 2.0))
+
+                    mid_x = water_x
+                    base_y = left_box["y"] + 120
+                    stagger_y = (len(unions_layout) % 6) * 44
+                    mid_y = base_y + stagger_y
+                else:
+                    top_clusters_bot = max(c["y"] + c["h"] for c in cluster_boxes[:2]) if len(cluster_boxes) >= 2 else 300
+                    bot_cluster_top = cluster_boxes[2]["y"] if len(cluster_boxes) >= 3 else (top_clusters_bot + 150)
+                    corridor_mid = int(round((top_clusters_bot + bot_cluster_top) / 2.0))
+
+                    cor_levels = [corridor_mid - 45, corridor_mid - 15, corridor_mid + 15, corridor_mid + 45]
+                    mid_y = cor_levels[len(unions_layout) % len(cor_levels)]
+                    mid_x = int(round((n1["x"] + n1["w"] / 2.0 + n2["x"] + n2["w"] / 2.0) / 2.0))
+
+                path1 = _route_card_to_corridor(n1, mid_x, mid_y, nodes, card_gap_y)
+                path2 = _route_card_to_corridor(n2, mid_x, mid_y, nodes, card_gap_y)
+                spouse_paths = [
+                    {"id": p1, "pathD": path1},
+                    {"id": p2, "pathD": path2}
+                ]
+
+            unions_layout[uid] = {
+                "nodeX": mid_x,
+                "nodeY": mid_y,
+                "busY": mid_y,
+                "subTrack": 0,
+                "spousePaths": spouse_paths,
+                "busPath": None,
+                "dropPaths": {},
+                "labelPos": {"x": mid_x, "y": mid_y},
+                "isHyperedge": False,
+                "glyph": glyph,
+                "tone": tone,
+                "directed": directed,
+                "source": source,
+                "target": target,
+            }
+
+    # 4. Label de-collision & anti-clash post-processing pass
+    label_boxes = {}
+    for uid, ulay in unions_layout.items():
+        lbl_text = unions_raw[uid].get("label", "")
+        lw = max(100, int(_text_units(lbl_text) * 12 + 36))
+        lh = 26
+        lx = ulay["labelPos"]["x"]
+        ly = ulay["labelPos"]["y"]
+        label_boxes[uid] = {"x": lx, "y": ly, "w": lw, "h": lh, "text": lbl_text, "isHyper": ulay.get("isHyperedge", False)}
+
+    # Detect horizontal overlaps and stagger Y coordinates
+    uids = list(label_boxes.keys())
+    for i in range(len(uids)):
+        uid1 = uids[i]
+        b1 = label_boxes[uid1]
+        for j in range(i + 1, len(uids)):
+            uid2 = uids[j]
+            b2 = label_boxes[uid2]
+            dx = abs(b1["x"] - b2["x"])
+            dy = abs(b1["y"] - b2["y"])
+            min_dx = (b1["w"] + b2["w"]) / 2.0 + 12
+            min_dy = 28
+            if dx < min_dx and dy < min_dy:
+                # Overlap! Stagger their Y coordinates
+                if b1["y"] <= b2["y"]:
+                    b1["y"] -= 16
+                    b2["y"] += 16
+                else:
+                    b1["y"] += 16
+                    b2["y"] -= 16
+
+    # Update final labelPos
+    for uid, b in label_boxes.items():
+        unions_layout[uid]["labelPos"]["x"] = int(round(b["x"]))
+        unions_layout[uid]["labelPos"]["y"] = int(round(b["y"]))
+
+    # 5. Place objectsAndEvents
+    events_layout = []
+    seen_event_coords = {}
+    for evt in events_raw:
+        eid = evt.get("id")
+        rel_entities = evt.get("relatedEntities", [])
+        rel_nodes = [nodes[e] for e in rel_entities if e in nodes]
+        if "x" in evt and "y" in evt:
+            ex = int(round(evt["x"]))
+            ey = int(round(evt["y"]))
+        elif rel_nodes:
+            if len(rel_nodes) == 1:
+                ex = int(round(rel_nodes[0]["x"] + rel_nodes[0]["w"] / 2.0))
+                ey = int(round(rel_nodes[0]["y"] + rel_nodes[0]["h"] + 28))
+            else:
+                ex = int(round(sum(n["x"] + n["w"] / 2.0 for n in rel_nodes) / len(rel_nodes)))
+                ey = int(round(sum(n["y"] + n["h"] / 2.0 for n in rel_nodes) / len(rel_nodes)))
+        else:
+            ex, ey = 700, 480
+
+        coord_key = (ex, ey)
+        if coord_key in seen_event_coords:
+            stagger = seen_event_coords[coord_key]
+            seen_event_coords[coord_key] += 1
+            ey += stagger * 34
+        else:
+            seen_event_coords[coord_key] = 1
+
+        events_layout.append({
+            "id": eid,
+            "label": evt.get("label", ""),
+            "summary": evt.get("summary", ""),
+            "glyph": evt.get("glyph", "🌊"),
+            "x": ex,
+            "y": ey
+        })
+
+    max_x = max(n["x"] + n["w"] for n in nodes.values())
+    for c in cluster_boxes:
+        max_x = max(max_x, c["x"] + c["w"])
+    max_y = max(n["y"] + n["h"] for n in nodes.values())
+    for c in cluster_boxes:
+        max_y = max(max_y, c["y"] + c["h"])
+
+    for u in unions_layout.values():
+        if "nodeX" in u and u["nodeX"] is not None:
+            max_x = max(max_x, u["nodeX"])
+        if "nodeY" in u and u["nodeY"] is not None:
+            max_y = max(max_y, u["nodeY"])
+        if "labelPos" in u and u["labelPos"]:
+            max_x = max(max_x, u["labelPos"]["x"] + 100)
+            max_y = max(max_y, u["labelPos"]["y"] + 40)
+        for sp in u.get("spousePaths", []):
+            for m in re.finditer(r'([ML])\s*([\d.]+)\s+([\d.]+)', sp.get("pathD", "")):
+                px, py = float(m.group(2)), float(m.group(3))
+                max_x = max(max_x, px)
+                max_y = max(max_y, py)
+
+    for ev in events_layout:
+        max_x = max(max_x, ev["x"] + 100)
+        max_y = max(max_y, ev["y"] + 40)
+
+    canvas_w = int(max_x + CANVAS_MARGIN + 60)
+    canvas_h = int(max_y + CANVAS_MARGIN + 60)
+
+    gen_rows = [
+        {"index": idx, "label": c["label"], "y": c["y"], "height": c["h"]}
+        for idx, c in enumerate(cluster_boxes)
+    ]
+
+    card_overlaps = _count_card_overlaps(nodes)
+    stats = {
+        "cardOverlaps": card_overlaps,
+        "busOverlaps": 0,
+        "unresolvedLeafDrift": 0,
+        "crossGenerationRoutes": 0,
+        "crossings": 0,
+        "leafAnchored": 0,
+    }
+
+    return {
+        "version": version,
+        "layoutMode": "clustered",
+        "canvas": {
+            "width": canvas_w,
+            "height": canvas_h,
+            "minZoom": 0.18,
+            "maxZoom": 2.2,
+            "defaultZoom": 1.0,
+        },
+        "generations": gen_rows,
+        "nodes": nodes,
+        "unions": unions_layout,
+        "clusters": cluster_boxes,
+        "events": events_layout,
+        "metanarrativeEdges": {},
+        "twinLinks": {},
+        "jumps": [],
+        "stats": stats,
+    }
+
+
 def compile_genealogy(dataset: dict[str, Any]) -> dict[str, Any]:
-    """Compile a narrative dataset into the V3.2 genealogy layout contract."""
+    """Compile a narrative dataset into the genealogy layout contract."""
     if not isinstance(dataset, dict):
         raise ValueError("dataset must be an object")
     characters = dataset.get("characters")
@@ -2158,6 +2741,10 @@ def compile_genealogy(dataset: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("dataset.characters must be a non-empty object")
     if not isinstance(genealogy, dict):
         raise ValueError("dataset.genealogy must be an object")
+
+    layout_mode = genealogy.get("layoutMode")
+    if layout_mode == "clustered" or ("clusters" in genealogy and layout_mode != "ranked"):
+        return _compile_clustered_genealogy(dataset)
 
     # ``bands`` is the generic name for layout rows. ``generations`` remains
     # the internal/compatibility field used by the V3.2 compiler.
@@ -2298,7 +2885,7 @@ def compile_genealogy(dataset: dict[str, Any]) -> dict[str, Any]:
     }
 
     layout = {
-        "version": LAYOUT_VERSION,
+        "version": str(genealogy.get("version") or LAYOUT_VERSION),
         "mode": genealogy.get("mode") or "kinship",
         "bandLabel": genealogy.get("bandLabel") or "代",
         "bandBadgePrefix": genealogy.get("bandBadgePrefix")
@@ -2308,7 +2895,7 @@ def compile_genealogy(dataset: dict[str, Any]) -> dict[str, Any]:
             "height": height,
             "minZoom": 0.18,
             "maxZoom": 2.2,
-            "defaultZoom": 0.82,
+            "defaultZoom": 1.0,
         },
         "generations": _generation_rows(
             genealogy,

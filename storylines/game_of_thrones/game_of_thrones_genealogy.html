@@ -1,0 +1,3716 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>《权力的游戏》 · 人物关系与命运网络</title>
+<style>
+  :root {
+    --bg: #05060a;
+    --deep: #06070b;
+    --surface: #10131d;
+    --card: #151926;
+    --ink: #ede5d5;
+    --parchment: #f4ede0;
+    --muted: #8e887a;
+    --gold: #d4a853;
+    --gold-bright: #fbbf24;
+    --gold-light: #fef08a;
+    --gold-dark: #855b1a;
+    --line: rgba(212, 168, 83, 0.16);
+    --border: rgba(255, 255, 255, 0.08);
+    --mint: #2dd4bf;
+    --rose: #f43f5e;
+    --violet: #b79bf0;
+    --font-sans: "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-serif: "Noto Serif SC", "Songti SC", "SimSun", ui-serif, Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  
+    /* ==========================================================================
+       UNIFIED TYPOGRAPHY SYSTEM (Strict Floor: 12px)
+       ========================================================================== */
+    --font-2xl: 24px;   /* Display / Page Titles */
+    --font-xl: 20px;    /* Major Modal Titles / Section Titles */
+    --font-lg: 18px;    /* Drawer Headings / Hero Character Names */
+    --font-md: 16px;    /* Subheads / Popover Headings */
+    --font-base: 14px;  /* Card Names / Main Body / Quotes / Bio */
+    --font-sm: 13px;    /* Secondary Details / Compact Body */
+    --font-xs: 12px;    /* HARD MINIMUM FLOOR: Badges, Metas, Parents, Tags, Legends, UI Controls */
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .brand-text h1,
+  .card-name,
+  .pop-title h2,
+  .pop-epitaph,
+  .pop-quote,
+  .edge-label,
+  .union-label,
+  .gen-label,
+  .disambig-panel-title {
+    font-family: var(--font-serif);
+  }
+
+  button { font: inherit; color: inherit; }
+  button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    position: relative;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 64px;
+    padding: 0 24px;
+    flex: none;
+    background: rgba(6, 7, 11, 0.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 10px;
+    flex: none;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: #cbd5e1;
+    font-family: var(--font-serif);
+    font-size: 12px;
+    line-height: 1;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-link[hidden] { display: none; }
+  .nav-link:hover {
+    border-color: rgba(251, 191, 36, 0.4);
+    background: rgba(245, 158, 11, 0.1);
+    color: var(--gold-light);
+  }
+  .nav-link svg { flex: none; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    border: 1px solid rgba(212, 168, 83, 0.42);
+    background: linear-gradient(150deg, rgba(212, 168, 83, 0.2), rgba(133, 91, 26, 0.08));
+    box-shadow: inset 0 0 18px rgba(212, 168, 83, 0.08), 0 0 24px rgba(212, 168, 83, 0.08);
+    color: var(--gold-light);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .brand-text { min-width: 0; }
+  .brand-text h1 {
+    margin: 0;
+    max-width: min(48vw, 620px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    color: var(--parchment);
+  }
+  .brand-text p {
+    margin: 3px 0 0;
+    max-width: min(50vw, 660px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: rgba(148, 163, 184, 0.8);
+    font-family: var(--font-mono);
+    font-size: var(--font-xs);
+    letter-spacing: 0.04em;
+  }
+
+  .top-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
+
+  .disambig {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 42vw;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    padding: 3px 1px;
+  }
+  .disambig::-webkit-scrollbar { display: none; }
+
+  .disambig-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    max-width: 172px;
+    padding: 0 10px;
+    flex: none;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 180, 106, 0.24);
+    background: rgba(217, 180, 106, 0.065);
+    color: #d8c99f;
+    font-size: var(--font-xs);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+  .disambig-btn:hover, .disambig-btn[aria-expanded="true"] {
+    background: rgba(217, 180, 106, 0.14);
+    border-color: rgba(217, 180, 106, 0.42);
+    color: #f0d9a5;
+  }
+  .disambig-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .disambig-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 15px;
+    height: 15px;
+    padding: 0 3px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.34);
+    color: rgba(232, 214, 176, 0.66);
+    font-size: var(--font-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zoom-group {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+    padding: 2px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.035);
+  }
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #cfc8b8;
+    cursor: pointer;
+    transition: background 0.16s ease, color 0.16s ease;
+  }
+  .icon-btn:hover { background: rgba(217, 180, 106, 0.12); color: #f2dfb4; }
+  .icon-btn:disabled { opacity: 0.32; cursor: default; }
+  .zoom-level {
+    min-width: 45px;
+    text-align: center;
+    color: #d9c79c;
+    font-size: var(--font-xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .reset-btn {
+    height: 30px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #bdb5a4;
+    font-size: var(--font-xs);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .reset-btn:hover { background: rgba(217, 180, 106, 0.12); color: #f2dfb4; }
+
+  .legend {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 38px;
+    padding: 0 22px;
+    flex: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(5, 6, 9, 0.8);
+    color: #8d887b;
+    font-size: var(--font-xs);
+    letter-spacing: 0.03em;
+  }
+  .legend::-webkit-scrollbar { display: none; }
+  .legend-item { display: inline-flex; align-items: center; gap: 7px; flex: none; }
+  .legend-item svg { width: 34px; height: 13px; flex: none; overflow: visible; }
+  .legend-glyph { color: #d8c18d; font-size: var(--font-xs); }
+
+  .viewport {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    background:
+      radial-gradient(1100px 640px at 14% -4%, rgba(212, 168, 83, 0.07), transparent 62%),
+      radial-gradient(900px 620px at 96% 104%, rgba(88, 132, 168, 0.06), transparent 64%),
+      var(--deep);
+  }
+  .viewport::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(235, 226, 205, 0.022) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(235, 226, 205, 0.022) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .viewport::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow: inset 0 0 150px 26px rgba(0, 0, 0, 0.52);
+  }
+  .viewport.is-grabbing { cursor: grabbing; }
+
+  .stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    transform-origin: 0 0;
+    backface-visibility: hidden;
+  }
+  .stage.is-interacting { will-change: transform; }
+  .stage.is-settled { text-rendering: geometricPrecision; }
+
+  .generation-layer, .cluster-layer, .union-layer, .node-layer, .label-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
+  }
+  .generation-layer { z-index: 0; }
+  .cluster-layer { z-index: 1; pointer-events: none; }
+  .graph-svg { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; pointer-events: none; }
+  .label-layer { z-index: 4; }
+  .union-layer { z-index: 5; }
+  .node-layer { z-index: 6; }
+
+  /* V4.1 Faction Cluster Hulls */
+  .cluster-hull {
+    position: absolute;
+    border-radius: 18px;
+    border: 1px solid var(--cluster-border, rgba(255, 255, 255, 0.15));
+    background: var(--cluster-bg, rgba(255, 255, 255, 0.03));
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.3), 0 8px 32px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .cluster-badge {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--cluster-border, rgba(255, 255, 255, 0.25));
+    background: rgba(13, 16, 23, 0.95);
+    color: #f1f5f9;
+    font-size: var(--font-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  /* V4.1 Relation Label Pill */
+  .relation-label-pill {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    max-width: 320px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(15, 17, 23, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+    font-size: var(--font-xs);
+    line-height: 1.5;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 10;
+    user-select: none;
+    transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .relation-label-pill:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    border-color: rgba(217, 180, 106, 0.6);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(217, 180, 106, 0.3);
+    color: #fff;
+  }
+  .relation-label-pill .glyph {
+    margin-right: 4px;
+    font-size: var(--font-xs);
+  }
+  .relation-label-pill.is-muted { opacity: 0.1; }
+  .relation-label-pill.is-chain { opacity: 1; border-color: rgba(217, 180, 106, 0.6); color: #fff; }
+
+  /* V4.1 Narrative Event Node */
+  .narrative-event-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: rgba(30, 27, 45, 0.92);
+    border: 1px dashed rgba(167, 139, 250, 0.6);
+    border-radius: 8px;
+    color: #c4b5fd;
+    font-size: var(--font-xs);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    z-index: 8;
+    pointer-events: auto;
+    user-select: none;
+    transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .narrative-event-node:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    border-color: rgba(167, 139, 250, 0.95);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 12px rgba(167, 139, 250, 0.4);
+  }
+  .narrative-event-node .event-glyph {
+    font-size: 13px;
+  }
+  .narrative-event-node .event-title {
+    font-weight: 500;
+  }
+
+  /* V4.1 Group Hub Node */
+  .group-hub-node {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    border-radius: 50%;
+    border: 1.5px solid var(--hub-border, #2dd4bf);
+    background: rgba(15, 23, 42, 0.95);
+    color: #f8fafc;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.8), 0 0 16px var(--hub-glow, rgba(45, 212, 191, 0.35));
+    z-index: 7;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .group-hub-node:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 24px var(--hub-glow, rgba(45, 212, 191, 0.6));
+  }
+  .group-hub-node.is-muted { opacity: 0.14; }
+  .group-hub-node.is-chain {
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.9), 0 0 24px var(--hub-glow, rgba(45, 212, 191, 0.6));
+  }
+
+  .gen-band {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px solid rgba(217, 180, 106, 0.065);
+    background: rgba(255, 255, 255, 0.008);
+  }
+  .gen-band:nth-child(even) { background: rgba(255, 255, 255, 0.016); }
+  .gen-label {
+    position: absolute;
+    left: 22px;
+    top: 11px;
+    color: rgba(229, 220, 199, 0.3);
+    font-size: var(--font-xs);
+    letter-spacing: 0.18em;
+  }
+
+  .link-path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.62;
+    transition: opacity 0.22s ease;
+  }
+  .edge-blood { stroke: rgba(217, 180, 106, 0.52); stroke-width: 1.55; }
+  .edge-marriage { stroke: rgba(241, 200, 124, 0.92); stroke-width: 2.15; opacity: 0.72; }
+  .edge-marriage-echo { stroke: rgba(241, 200, 124, 0.45); stroke-width: 1.05; opacity: 0.55; }
+  .edge-illicit { stroke: var(--mint); stroke-width: 2; stroke-dasharray: 3 7; opacity: 0.78; }
+  .edge-incest { stroke: var(--rose); stroke-width: 2.25; opacity: 0.92; }
+  .edge-incest-glow { stroke: var(--rose); stroke-width: 7; opacity: 0.2; }
+  .edge-prophecy { stroke: var(--violet); stroke-width: 1.75; stroke-dasharray: 3 9; stroke-linecap: butt; opacity: 0.8; }
+  .edge-ghost { stroke: #8fb9c9; stroke-width: 1.55; stroke-dasharray: 2 7; opacity: 0.7; }
+  .edge-adoptive { stroke: #e0c07c; stroke-width: 1.5; stroke-dasharray: 1 6; opacity: 0.64; }
+  .edge-alliance { stroke: var(--mint); stroke-width: 1.8; opacity: 0.85; }
+  .edge-conflict { stroke: var(--rose); stroke-width: 1.8; stroke-dasharray: 5 4; opacity: 0.88; }
+  .edge-influence { stroke: var(--violet); stroke-width: 1.8; stroke-dasharray: 2 4; opacity: 0.85; }
+  .edge-neutral { stroke: #e0c07c; stroke-width: 1.2; opacity: 0.75; }
+  .edge-relation { stroke: rgba(217, 180, 106, 0.55); stroke-width: 1.45; opacity: 0.7; }
+  .edge-twin { stroke: rgba(238, 204, 154, 0.6); stroke-width: 1.2; stroke-dasharray: 2 5; opacity: 0.66; }
+  .edge-ambivalent-base { stroke: #2dd4bf; stroke-width: 1.8; opacity: 0.85; }
+  .edge-ambivalent-overlay { stroke: #f43f5e; stroke-width: 1.8; stroke-dasharray: 10 10; opacity: 0.95; }
+
+  .link-path.is-muted { opacity: 0.09 !important; }
+  .link-path.is-chain { opacity: 1 !important; }
+  .link-path.is-chain.edge-marriage, .link-path.is-chain.edge-incest, .link-path.is-chain.edge-illicit {
+    filter: drop-shadow(0 0 5px currentColor);
+  }
+
+  .edge-label {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    max-width: 210px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 180, 106, 0.12);
+    background: rgba(7, 8, 12, 0.76);
+    color: #a9a193;
+    font-size: var(--font-xs);
+    line-height: 1.55;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 0.2s ease;
+  }
+  .edge-label .glyph { color: #e3caa0; margin-right: 4px; }
+  .edge-label.is-muted { opacity: 0.08; }
+  .edge-label.is-chain { opacity: 1; color: #ded4bf; border-color: rgba(217, 180, 106, 0.3); }
+
+  .union-node {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    border-radius: 50%;
+    border: 1px solid var(--ring, rgba(217, 180, 106, 0.55));
+    background: rgba(7, 9, 13, 0.95);
+    color: #efe3c8;
+    font-size: var(--font-xs);
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(6, 7, 10, 0.78), 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.18s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  }
+  .union-node:hover { transform: translate(-50%, -50%) scale(1.1); }
+  .union-node.is-muted { opacity: 0.14; }
+  .union-node.is-chain {
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(6, 7, 10, 0.8), 0 0 16px rgba(240, 200, 120, 0.32);
+  }
+
+  .union-label {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    max-width: 186px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 180, 106, 0.13);
+    background: rgba(8, 10, 14, 0.84);
+    color: #a8a092;
+    font-size: var(--font-xs);
+    line-height: 1.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: opacity 0.2s ease;
+  }
+  .union-label.is-muted { opacity: 0.1; }
+  .union-label.is-chain { opacity: 1; color: #ddd2bc; }
+  .union-label-secondary { opacity: 0; }
+  .union-label-secondary.is-chain { opacity: 0.96; }
+
+  .char-anchor-box {
+    position: absolute;
+    pointer-events: auto;
+  }
+  .card-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 10px 6px;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 168, 83, 0.22);
+    border-left: 2px solid var(--tone, var(--gold));
+    background:
+      linear-gradient(152deg, rgba(21, 25, 38, 0.97), rgba(9, 12, 18, 0.98)),
+      var(--card);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), inset 0 0 18px rgba(212, 168, 83, 0.025);
+    transition: transform 0.19s cubic-bezier(0.18, 0.9, 0.3, 1), box-shadow 0.19s ease, opacity 0.2s ease, border-color 0.19s ease;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .gen-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 4px;
+    border: 1px solid rgba(217, 180, 106, 0.26);
+    background: rgba(217, 180, 106, 0.12);
+    color: #e3c88e;
+    font-size: var(--font-xs);
+    line-height: 1;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--parchment);
+    font-size: var(--font-base);
+    font-weight: 700;
+    letter-spacing: 0.015em;
+  }
+  .card-totem {
+    flex: none;
+    color: #d9c396;
+    font-size: var(--font-base);
+    line-height: 1;
+  }
+  .card-parents {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #a8a294;
+    font-size: var(--font-xs);
+    line-height: 1.25;
+  }
+  .card-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    margin-top: auto;
+  }
+  .card-totem-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #a8a294;
+    font-size: var(--font-xs);
+    line-height: 1.25;
+  }
+  .track-tag {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    color: #a8a294;
+    font-size: var(--font-xs);
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .track-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--tone, var(--gold));
+    box-shadow: 0 0 6px var(--tone, var(--gold));
+  }
+  .twin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .twin-orb {
+    position: relative;
+    flex: none;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: conic-gradient(from 90deg, var(--apparent) 0 50%, var(--soul) 50% 100%);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 0 7px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+  .twin-orb::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: rgba(6, 7, 10, 0.8);
+  }
+  .twin-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #c7beab;
+    font-size: var(--font-xs);
+  }
+  .twin-line {
+    display: flex;
+    align-items: center;
+    min-height: 14px;
+    margin-top: 2px;
+    overflow: hidden;
+  }
+  .twin-line .twin-badge { flex: 0 0 auto; }
+  .card-epitaph {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #9a9384;
+    font-size: var(--font-xs);
+    line-height: 1.4;
+  }
+  .far-glyph,
+  .far-name { display: none; }
+
+  @media (hover: hover) {
+    .char-anchor-box:hover .card-inner {
+      transform: translateY(-4px);
+      border-color: rgba(235, 210, 158, 0.38);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(217, 180, 106, 0.12);
+    }
+  }
+  .card-inner:focus-visible {
+    outline: 2px solid var(--gold-bright);
+    outline-offset: 2px;
+    transform: translateY(-2px);
+  }
+  .char-anchor-box.is-chain .card-inner {
+    border-color: rgba(240, 204, 132, 0.46);
+    box-shadow: 0 0 0 1px rgba(240, 204, 132, 0.16), 0 0 22px rgba(217, 180, 106, 0.18);
+  }
+  .char-anchor-box.is-focus .card-inner {
+    border-color: rgba(246, 218, 160, 0.7);
+    box-shadow: 0 0 0 1px rgba(246, 218, 160, 0.34), 0 0 30px rgba(240, 200, 120, 0.3);
+  }
+  .char-anchor-box.is-muted .card-inner {
+    opacity: 0.14;
+    filter: saturate(0.55);
+  }
+  .char-anchor-box.is-pulse .card-inner { animation: card-pulse 1.1s ease-out; }
+  @keyframes card-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(240, 210, 150, 0.5); }
+    100% { box-shadow: 0 0 0 16px rgba(240, 210, 150, 0); }
+  }
+
+  .lod-far .card-inner {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(28px * var(--inv, 1));
+    height: calc(28px * var(--inv, 1));
+    padding: 0;
+    gap: 0;
+    border-width: calc(1.2px * var(--inv, 1));
+    border-radius: 50%;
+    justify-content: center;
+    overflow: visible;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 38% 30%, rgba(255, 245, 220, 0.2), transparent 42%), var(--card);
+  }
+  .lod-far .far-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tone, var(--gold));
+    font-size: calc(12px * var(--inv, 1));
+    line-height: 1;
+    text-shadow: 0 0 8px var(--tone, var(--gold));
+  }
+  .lod-far .far-name {
+    display: -webkit-box;
+    position: absolute;
+    left: 0;
+    top: calc(50% + 14px * var(--inv, 1));
+    width: 100%;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    color: #ded5c3;
+    font-size: calc(var(--font-xs) * var(--inv, 1));
+    font-weight: 700;
+    line-height: 1.12;
+    padding-bottom: calc(2px * var(--inv, 1));
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+  }
+  .lod-far .card-head { display: none; }
+  .lod-far .gen-badge,
+  .lod-far .card-parents,
+  .lod-far .card-foot,
+  .lod-far .twin-line,
+  .lod-far .card-epitaph,
+  .lod-far .edge-label,
+  .lod-far .union-label { display: none; }
+  .lod-far .link-path { opacity: 0.12; }
+  .lod-far .link-path.edge-blood { opacity: 0.42; }
+  .lod-far .link-path.edge-twin { opacity: 0.58; }
+  .lod-far .union-node {
+    width: calc(16px * var(--inv, 1));
+    height: calc(16px * var(--inv, 1));
+    font-size: calc(var(--font-xs) * var(--inv, 1));
+  }
+  .lod-far .gen-label { font-size: calc(var(--font-xs) * var(--inv, 1)); opacity: 0.68; }
+
+  @media (hover: hover) {
+    .lod-far .char-anchor-box:hover .card-inner {
+      transform: translate(-50%, calc(-50% - 4px));
+    }
+  }
+  .lod-mid .card-inner {
+    gap: calc(2px * var(--inv, 1));
+    padding: calc(6px * var(--inv, 1)) calc(9px * var(--inv, 1));
+  }
+  .lod-mid .card-epitaph { display: none; }
+  .lod-mid .card-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    white-space: normal;
+    font-size: calc(var(--font-xs) * var(--inv, 1));
+    line-height: 1.12;
+  }
+  .lod-mid .card-parents { font-size: calc(var(--font-xs) * var(--inv, 1)); }
+  .lod-mid .gen-badge,
+  .lod-mid .card-totem,
+  .lod-mid .card-foot { display: none; }
+  .lod-mid .twin-line {
+    min-height: calc(12px * var(--inv, 1));
+    margin-top: 0;
+  }
+  .lod-mid .twin-label { font-size: calc(var(--font-xs) * var(--inv, 1)); }
+  .lod-full .card-long-name .card-head { align-items: flex-start; }
+  .lod-full .card-long-name .gen-badge { display: none; }
+  .lod-full .card-long-name .card-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    white-space: normal;
+    line-height: 1.22;
+    font-size: var(--font-sm);
+    word-break: break-word;
+  }
+  .lod-full .card-long-name .card-epitaph { display: none; }
+  .char-anchor-box.is-twin .card-inner {
+    gap: 1px;
+    padding: 6px 9px 5px;
+  }
+  .char-anchor-box.is-twin .card-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.12;
+  }
+  .char-anchor-box.is-twin .card-parents {
+    font-size: var(--font-xs);
+    line-height: 1;
+    padding: 1px 0;
+  }
+  .char-anchor-box.is-twin .twin-line {
+    min-height: 12px;
+    margin-top: 0;
+  }
+  .char-anchor-box.is-twin .card-foot,
+  .char-anchor-box.is-twin .card-epitaph { display: none; }
+
+  .minimap {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    z-index: 20;
+    padding: 6px;
+    border: 1px solid rgba(217, 180, 106, 0.24);
+    border-radius: 10px;
+    background: rgba(8, 10, 14, 0.86);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: crosshair;
+  }
+  .minimap canvas { display: block; border-radius: 6px; }
+
+  .hint {
+    position: absolute;
+    left: 20px;
+    bottom: 18px;
+    z-index: 12;
+    max-width: calc(100vw - 260px);
+    color: rgba(230, 222, 204, 0.48);
+    font-size: var(--font-xs);
+    letter-spacing: 0.055em;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+  .hint.is-hidden { opacity: 0; }
+
+  .empty {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    display: none;
+    place-items: center;
+    color: #8e887a;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+  .empty.is-visible { display: grid; }
+
+  .popover {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 80;
+    width: 344px;
+    max-width: calc(100vw - 24px);
+    padding: 14px 15px 15px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: 14px;
+    border: 1px solid rgba(212, 168, 83, 0.36);
+    background: linear-gradient(158deg, rgba(21, 25, 38, 0.985), rgba(7, 9, 14, 0.99));
+    box-shadow: 0 26px 64px rgba(0, 0, 0, 0.62), inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+    color: var(--ink);
+    transform: translate3d(-200vw, 0, 0);
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(217, 180, 106, 0.36) transparent;
+  }
+  .popover.is-visible { opacity: 1; }
+  .popover::-webkit-scrollbar { width: 6px; }
+  .popover::-webkit-scrollbar-thumb { background: rgba(217, 180, 106, 0.32); border-radius: 3px; }
+  .pop-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding-right: 24px;
+  }
+  .pop-title { min-width: 0; flex: 1 1 auto; }
+  .pop-title h2 {
+    margin: 0;
+    color: var(--parchment);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+  }
+  .pop-title .pop-en {
+    margin: 2px 0 0;
+    color: #8d8779;
+    font-size: var(--font-xs);
+  }
+  .pop-close {
+    position: absolute;
+    right: 10px;
+    top: 9px;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #948e80;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .pop-close:hover { background: rgba(255, 255, 255, 0.06); color: #ece4d2; }
+  .pop-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 9px;
+  }
+  .pop-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 168, 83, 0.2);
+    background: rgba(212, 168, 83, 0.08);
+    color: #cdbf9d;
+    font-size: var(--font-xs);
+  }
+  .pop-tag.twin-tag {
+    border-color: rgba(240, 204, 132, 0.26);
+    color: #dfcfa8;
+  }
+  .pop-section { margin-top: 11px; }
+  .pop-section-title {
+    margin-bottom: 5px;
+    color: #7f796d;
+    font-size: var(--font-xs);
+    letter-spacing: 0.14em;
+  }
+  .pop-line {
+    margin: 0;
+    color: #b6ad9b;
+    font-size: var(--font-xs);
+    line-height: 1.6;
+  }
+  .pop-meta {
+    display: flex;
+    gap: 7px;
+    margin: 8px 0 0;
+    color: #b6ad9b;
+    font-size: var(--font-xs);
+    line-height: 1.6;
+  }
+  .pop-meta-label {
+    flex: none;
+    color: #7f796d;
+    font-size: var(--font-xs);
+    line-height: 1.9;
+    letter-spacing: 0.12em;
+  }
+  .pop-bio {
+    margin: 0;
+    color: #bdb3a0;
+    font-size: var(--font-base);
+    line-height: 1.75;
+  }
+  .pop-line b {
+    color: #d7c8a5;
+    font-weight: 500;
+    margin-right: 4px;
+  }
+  .pop-epitaph {
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border-left: 2px solid rgba(212, 168, 83, 0.42);
+    border-radius: 0 6px 6px 0;
+    background: rgba(212, 168, 83, 0.05);
+    color: #d8cdb6;
+    font-size: var(--font-sm);
+    line-height: 1.7;
+  }
+  .pop-quote {
+    margin: 10px 0 0;
+    padding: 0 0 0 10px;
+    border-left: 1px solid rgba(183, 155, 240, 0.35);
+    color: #fde9bd;
+    font-size: var(--font-base);
+    font-style: italic;
+    line-height: 1.75;
+  }
+  .pop-people {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .pop-link {
+    padding: 2px 7px;
+    border: 1px solid rgba(212, 168, 83, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #cfc5b0;
+    font-size: var(--font-xs);
+    cursor: pointer;
+  }
+  .pop-link:hover { background: rgba(212, 168, 83, 0.14); border-color: rgba(212, 168, 83, 0.34); color: #f5e6c4; }
+  .pop-empty { color: #a8a294; font-size: var(--font-xs); }
+
+  .char-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 96;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .char-modal[hidden] { display: none; }
+  .char-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 672px;
+    max-height: 90vh;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid rgba(212, 168, 83, 0.4);
+    background: rgba(18, 21, 32, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow:
+      0 25px 60px rgba(0, 0, 0, 0.9),
+      0 0 22px rgba(212, 168, 83, 0.14),
+      inset 0 1px 0 rgba(254, 240, 138, 0.2);
+  }
+  .char-card-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.4);
+    color: #94a3b8;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
+  .char-card-close:hover { color: #fff; background: rgba(0, 0, 0, 0.6); }
+  .char-card-scroll {
+    overflow-y: auto;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 168, 83, 0.36) transparent;
+  }
+  .char-card-header { padding-right: 34px; }
+  .char-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    min-width: 0;
+  }
+  .char-faction {
+    display: inline-flex;
+    align-items: center;
+    max-width: 62%;
+    padding: 2px 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 168, 83, 0.3);
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-size: var(--font-xs);
+    font-weight: 700;
+  }
+  .char-faction[hidden] { display: none; }
+  .char-lifespan {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #94a3b8;
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  .char-card-name {
+    margin: 0 0 4px;
+    color: var(--parchment);
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+  .char-latin {
+    margin: 0;
+    color: rgba(212, 168, 83, 0.8);
+    font-family: "Cinzel", var(--font-serif);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .char-symbol-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    background: rgba(245, 158, 11, 0.1);
+    color: #fcd34d;
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .char-symbol-badge svg { width: 14px; height: 14px; flex: none; }
+  .char-symbol-badge span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .char-quote-box {
+    padding: 8px 0 8px 16px;
+    border-left: 2px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    background: rgba(212, 168, 83, 0.05);
+  }
+  .char-quote-box[hidden] { display: none; }
+  .char-quote {
+    margin: 0;
+    color: #fef3c7;
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.75;
+  }
+  .char-section-label {
+    margin: 0 0 6px;
+    color: #94a3b8;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .char-bio {
+    margin: 0;
+    color: #cbd5e1;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.75;
+  }
+  .char-section[hidden] { display: none; }
+  .char-relations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .char-rel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .char-rel-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    color: #94a3b8;
+    font-size: 12px;
+  }
+  .char-rel-label svg { width: 14px; height: 14px; }
+  .char-rel-value {
+    min-width: 0;
+    max-width: 190px;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: var(--parchment);
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .char-rel-empty {
+    grid-column: 1 / -1;
+    color: #64748b;
+    font-size: 12px;
+  }
+  .char-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .char-focus-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--gold);
+    color: #020617;
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+    transition: background 0.2s ease;
+  }
+  .char-focus-btn:hover { background: #fcd34d; }
+  .char-count {
+    color: #94a3b8;
+    font-family: var(--font-mono);
+    font-size: var(--font-xs);
+  }
+
+  .disambig-panel {
+    position: fixed;
+    z-index: 90;
+    width: 276px;
+    max-width: calc(100vw - 24px);
+    max-height: min(62vh, 430px);
+    padding: 8px;
+    overflow: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(217, 180, 106, 0.28);
+    background: linear-gradient(160deg, rgba(18, 22, 30, 0.985), rgba(7, 9, 13, 0.99));
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6);
+    scrollbar-width: thin;
+  }
+  .disambig-panel-title {
+    padding: 4px 7px 6px;
+    color: #8c8678;
+    font-size: var(--font-xs);
+    letter-spacing: 0.12em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 4px;
+  }
+  .disambig-item {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #d8d0bf;
+    text-align: left;
+    font-size: var(--font-xs);
+    cursor: pointer;
+  }
+  .disambig-item:hover { background: rgba(217, 180, 106, 0.12); }
+  .disambig-item .member-label { flex: none; }
+  .disambig-item .member-summary {
+    min-width: 0;
+    max-width: 142px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #867f71;
+    font-size: var(--font-xs);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  @media (max-width: 820px) {
+    .topbar { height: 58px; padding: 0 12px; gap: 10px; }
+    .nav-link { width: 32px; padding: 0; justify-content: center; }
+    .nav-link span { display: none; }
+    .brand-mark { width: 32px; height: 32px; border-radius: 9px; font-size: 15px; }
+    .brand-text h1 { max-width: 38vw; font-size: 14px; }
+    .brand-text p { display: none; }
+    .disambig { max-width: 38vw; }
+    .disambig-btn { max-width: 130px; padding: 0 8px; }
+    .reset-btn { display: inline-flex; align-items: center; }
+    .legend {
+      height: auto;
+      min-height: 34px;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding: 6px 12px;
+      overflow: visible;
+      white-space: normal;
+      font-size: var(--font-xs);
+    }
+    .minimap { right: 12px; bottom: 12px; }
+    .hint { left: 12px; bottom: 14px; max-width: calc(100vw - 190px); font-size: var(--font-xs); }
+  }
+  @media (max-width: 560px) {
+    .topbar { padding: 0 8px; gap: 6px; }
+    .brand { gap: 7px; }
+    .brand-mark { display: none; }
+    .brand-text h1 { max-width: 30vw; font-size: 13px; }
+    .disambig { max-width: min(32vw, 120px); gap: 4px; }
+    .disambig-btn { height: 26px; max-width: min(32vw, 120px); padding: 0 6px; font-size: var(--font-xs); gap: 4px; }
+    .top-controls { gap: 6px; }
+    .zoom-group { padding: 1px; }
+    .icon-btn { width: 26px; height: 26px; }
+    .zoom-level { display: none; }
+    .reset-btn { height: 26px; padding: 0 7px; font-size: var(--font-xs); }
+    .char-card-scroll { padding: 20px 16px; gap: 15px; }
+    .char-card-meta { flex-wrap: wrap; }
+    .char-card-name { font-size: 20px; }
+    .char-faction { max-width: 100%; }
+    .char-relations { grid-template-columns: 1fr; }
+    .char-rel-value { max-width: 58%; }
+    .char-card-footer { flex-wrap: wrap; }
+    .legend { gap: 5px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="nav-link" id="storyline-link" href="#" title="回到故事线" aria-label="回到故事线" target="_self">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M12 19l-7-7 7-7" vector-effect="non-scaling-stroke"/>
+      </svg>
+      <span>回到故事线</span>
+    </a>
+    <div class="brand">
+      <div class="brand-text">
+        <h1 id="page-title">人物关系图谱</h1>
+        <p id="page-subtitle">人物关系 · 因缘联结 · 命运回响</p>
+      </div>
+    </div>
+    <div class="top-controls">
+      <div class="disambig" id="disambig" aria-label="同名人物速查"></div>
+      <div class="zoom-group" role="group" aria-label="视图缩放">
+        <button class="icon-btn" id="zoom-out" type="button" aria-label="缩小视图">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+        </button>
+        <span class="zoom-level" id="zoom-level">100%</span>
+        <button class="icon-btn" id="zoom-in" type="button" aria-label="放大视图">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 3v8M3 7h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+        </button>
+        <button class="reset-btn" id="reset-view" type="button">全貌</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="legend" id="legend" aria-label="关系图例">
+    <div class="legend-item">
+      <svg viewBox="0 0 34 13" aria-hidden="true"><path d="M1 6.5H30" stroke="rgba(217,180,106,.65)" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="31.5" cy="6.5" r="1.7" fill="#d9b46a"/></svg>
+      <span>直系血脉</span>
+    </div>
+    <div class="legend-item">
+      <svg viewBox="0 0 34 13" aria-hidden="true"><path d="M1 5.2H31M1 7.8H31" stroke="rgba(241,200,124,.85)" stroke-width="1.4" vector-effect="non-scaling-stroke"/></svg>
+      <span class="legend-glyph">⚭</span><span>明媒正娶</span>
+    </div>
+    <div class="legend-item">
+      <svg viewBox="0 0 34 13" aria-hidden="true"><path d="M1 6.5C4 2.5 7 10.5 10 6.5S16 2.5 19 6.5 25 10.5 28 6.5 32 3.5 33 6.5" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="3 4" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      <span class="legend-glyph">💔</span><span>私情暗线</span>
+    </div>
+    <div class="legend-item">
+      <svg viewBox="0 0 34 13" aria-hidden="true"><path d="M1 6.5H32" stroke="#f43f5e" stroke-width="3.4" opacity=".35" vector-effect="non-scaling-stroke"/><path d="M1 6.5H32" stroke="#f43f5e" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>
+      <span class="legend-glyph">⚡</span><span>宿命乱伦</span>
+    </div>
+    <div class="legend-item">
+      <svg viewBox="0 0 34 13" aria-hidden="true"><path d="M1 6.5H32" stroke="#b79bf0" stroke-width="1.6" stroke-dasharray="3 7" stroke-linecap="butt" vector-effect="non-scaling-stroke"/></svg>
+      <span class="legend-glyph">📜</span><span>先知预言</span>
+    </div>
+    <div class="legend-item">
+      <svg viewBox="0 0 34 13" aria-hidden="true"><path d="M2 9C9 1 25 1 32 9" stroke="rgba(238,204,154,.6)" stroke-width="1.2" stroke-dasharray="2 4" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      <span>双生镜像</span>
+    </div>
+    <div class="legend-item">
+      <svg viewBox="0 0 34 13" aria-hidden="true"><path d="M1 6.5H30" stroke="#e0c07c" stroke-width="1.5" stroke-dasharray="1 6" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      <span class="legend-glyph">◇</span><span>收养关系</span>
+    </div>
+    <div class="legend-item">
+      <svg viewBox="0 0 34 13" aria-hidden="true"><path d="M1 6.5H30" stroke="#8fb9c9" stroke-width="1.5" stroke-dasharray="2 7" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      <span class="legend-glyph">⚔</span><span>亡魂牵引</span>
+    </div>
+  </div>
+
+  <main class="viewport" id="viewport" data-story="game_of_thrones" role="region" aria-label="人物关系画布">
+    <div class="stage" id="stage">
+      <div class="generation-layer" id="generation-layer"></div>
+      <div class="cluster-layer" id="cluster-layer"></div>
+      <svg class="graph-svg" id="graph-svg" width="800" height="600" role="img" aria-labelledby="graph-title">
+        <title id="graph-title">人物关系与因缘连线</title>
+        <defs>
+          <filter id="glow-gold" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="2.2" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="glow-rose" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="wave-mint" x="-30%" y="-80%" width="160%" height="260%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.014 0.085" numOctaves="1" seed="7" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <!-- V4.1 Tone Arrow Markers -->
+          <marker id="arrow-influence" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
+          </marker>
+          <marker id="arrow-conflict" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f43f5e" />
+          </marker>
+          <marker id="arrow-alliance" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2dd4bf" />
+          </marker>
+          <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e0c07c" />
+          </marker>
+          <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e2e8f0" />
+          </marker>
+        </defs>
+        <g id="edge-layer"></g>
+      </svg>
+      <div class="label-layer" id="label-layer"></div>
+      <div class="union-layer" id="union-layer"></div>
+      <div class="node-layer" id="node-layer"></div>
+    </div>
+
+    <div class="empty" id="empty">暂无可展示的人物关系</div>
+    <aside class="minimap" id="minimap" role="button" tabindex="0" aria-label="全图导航，点击定位画面，按回车显示全貌">
+      <canvas id="minimap-canvas" aria-hidden="true"></canvas>
+    </aside>
+    <div class="hint" id="hint">滚轮缩放 · 拖拽平移 · 点击卡片查看名片</div>
+    <div class="popover" id="popover" role="dialog" aria-label="关系名片" hidden></div>
+    <div class="char-modal" id="character-card-modal" hidden>
+      <div class="char-card" role="dialog" aria-modal="true" aria-labelledby="char-card-name">
+        <button class="char-card-close" id="char-card-close" type="button" aria-label="关闭名片">×</button>
+        <div class="char-card-scroll">
+          <header class="char-card-header">
+            <div class="char-card-meta">
+              <span class="char-faction" id="char-card-faction"></span>
+              <span class="char-lifespan" id="char-card-lifespan"></span>
+            </div>
+            <h2 class="char-card-name" id="char-card-name"></h2>
+            <p class="char-latin" id="char-card-latin"></p>
+          </header>
+          <div id="char-card-symbol"></div>
+          <div class="char-quote-box" id="char-card-quote-box">
+            <p class="char-quote" id="char-card-quote"></p>
+          </div>
+          <section class="char-section" id="char-card-bio-section">
+            <h4 class="char-section-label" id="char-card-bio-title"></h4>
+            <p class="char-bio" id="char-card-bio"></p>
+          </section>
+          <section class="char-section" id="char-card-relations-section">
+            <h4 class="char-section-label" id="char-card-relations-title"></h4>
+            <div class="char-relations" id="char-card-relations"></div>
+          </section>
+          <footer class="char-card-footer">
+            <button class="char-focus-btn" id="char-card-focus" type="button"></button>
+            <span class="char-count" id="char-card-count"></span>
+          </footer>
+        </div>
+      </div>
+    </div>
+    <div class="sr-only" id="sr-status" aria-live="polite"></div>
+  </main>
+</div>
+
+<script>
+window.GENEALOGY_DATA = {"story":{"id":"game_of_thrones","title":"《权力的游戏》","subtitle":"乔治·R·R·马丁原著 · 电视剧全八季复调群像多轨时间轴与权力图鉴","topologyType":"git-polyphony","defaultChronology":"fabula","background":{"preset":"legend"},"storylineUrl":"game_of_thrones_storyline.html"},"characters":{"jon_snow":{"id":"jon_snow","name":"琼恩·雪诺","en":"Jon Snow / Aegon Targaryen（白狼主 / 守夜人第998任总司令 / 新北境之王）","faction":"史塔克家族 ➔ 守夜人军团 ➔ 生者同盟 / 坦格利安正统","arc":"雷加与莱安娜之正统王嗣，复活统帅抗异御鬼，弑爱救世自我放逐塞外。","totem":"瓦雷利亚半手剑龙爪","tags":["史塔克家族 ➔ 守夜人军团 ➔ 生者同盟 / 坦格利安正统"],"quote":"我的守望至此终结。","bio":"雷加·坦格利安与莱安娜·史塔克之子，艾德以私生子名义抚养成人。历经绝境长城、塞外卧底、艰难屯之战、遇刺复活、私生子之战与临冬城御鬼，最终为阻止丹妮莉丝的屠杀而弑爱，流放塞外。","relations":{"parents":[],"partners":["daenerys","eddard_stark","samwell_tarly"],"children":[],"siblings":[],"others":[]},"symbol":"瓦雷利亚半手剑龙爪","totemSymbol":"瓦雷利亚半手剑龙爪","signatureQuote":"我的守望至此终结。","lifespan":"雷加与莱安娜之正统王嗣，复活统帅抗异御鬼，弑爱救世自我放逐塞外。","epitaph":"雷加与莱安娜之正统王嗣，复活统帅抗异御鬼，弑爱救世自我放逐塞外。"},"daenerys":{"id":"daenerys","name":"丹妮莉丝·坦格利安","en":"Daenerys Targaryen（风暴降生 / 不焚者 / 龙之母 / 碎镣者）","faction":"坦格利安王朝 ➔ 厄索斯远征军 ➔ 龙石岛 / 维斯特洛争霸盟军","arc":"灰烬孵化三龙崛起，横扫奴隶湾碎镣称圣，终沦入狂王癫狂焚城受弑王座前。","totem":"黑龙卓耿与三枚龙蛋","tags":["坦格利安王朝 ➔ 厄索斯远征军 ➔ 龙石岛 / 维斯特洛争霸盟军"],"quote":"龙焰！（Dracarys!）","bio":"疯王伊里斯二世幼女。于卓戈火葬堆中浴火孵化三头幼龙，解放阿斯塔波与弥林奴隶，集结多斯拉克与无垢者大军回师维斯特洛。后因背叛、挚友被戮与偏执癫狂焚毁君临，终被琼恩刺杀于铁王座前。","relations":{"parents":[],"partners":["jon_snow","jorah_mormont","tyrion_lannister"],"children":[],"siblings":[],"others":[]},"symbol":"黑龙卓耿与三枚龙蛋","totemSymbol":"黑龙卓耿与三枚龙蛋","signatureQuote":"龙焰！（Dracarys!）","lifespan":"灰烬孵化三龙崛起，横扫奴隶湾碎镣称圣，终沦入狂王癫狂焚城受弑王座前。","epitaph":"灰烬孵化三龙崛起，横扫奴隶湾碎镣称圣，终沦入狂王癫狂焚城受弑王座前。"},"tyrion_lannister":{"id":"tyrion_lannister","name":"提利昂·兰尼斯特","en":"Tyrion Lannister（小恶魔 / 半人 / 兰尼斯特家族二子）","faction":"兰尼斯特家族 ➔ 龙石岛女王首相 ➔ 六国新朝首相","arc":"半人贤相黑水河破敌受构，弑父远遁辅佐龙母，终推选布兰开创推举制新朝。","totem":"盛满多恩红酒的银爵","tags":["兰尼斯特家族 ➔ 龙石岛女王首相 ➔ 六国新朝首相"],"quote":"我的罪在于身为侏儒！","bio":"兰尼斯特家族次子。虽身患侏儒之疾却拥有全境最敏锐的政治智慧。任君临代理首相策划黑水河野火大捷，后遭诬陷杀君受审，越狱弑父泰温。西渡投奔龙母任女王首相，终在大崩塌后推选布兰为王并再任首相。","relations":{"parents":[],"partners":["daenerys","jaime_lannister","tywin_lannister"],"children":[],"siblings":[],"others":[]},"symbol":"盛满多恩红酒的银爵","totemSymbol":"盛满多恩红酒的银爵","signatureQuote":"我的罪在于身为侏儒！","lifespan":"半人贤相黑水河破敌受构，弑父远遁辅佐龙母，终推选布兰开创推举制新朝。","epitaph":"半人贤相黑水河破敌受构，弑父远遁辅佐龙母，终推选布兰开创推举制新朝。"},"cersei_lannister":{"id":"cersei_lannister","name":"瑟曦·兰尼斯特","en":"Cersei Lannister（铁血太后 / 君临摄政女王 / 七国第一位加冕女王）","faction":"兰尼斯特家族 / 君临红堡政权","arc":"傲慢毒妇自食恶果游街受辱，圣堂野火尽灭政敌称王，君临焦土同葬地宫。","totem":"金高脚杯与哀思黑丝绒","tags":["兰尼斯特家族 / 君临红堡政权"],"quote":"在权力的游戏中，不赢即死。","bio":"泰温长女，劳勃一世王后。与胞弟詹姆长期乱伦生下三名子女。劳勃死后独揽君临大权，设计除掉乔佛里、艾德与政敌。引野火炸毁贝勒大圣堂自立为女王。丹妮莉丝破城之际与詹姆同葬于红堡地宫废墟。","relations":{"parents":[],"partners":["jaime_lannister","robert_baratheon"],"children":[],"siblings":[],"others":[]},"symbol":"金高脚杯与哀思黑丝绒","totemSymbol":"金高脚杯与哀思黑丝绒","signatureQuote":"在权力的游戏中，不赢即死。","lifespan":"傲慢毒妇自食恶果游街受辱，圣堂野火尽灭政敌称王，君临焦土同葬地宫。","epitaph":"傲慢毒妇自食恶果游街受辱，圣堂野火尽灭政敌称王，君临焦土同葬地宫。"},"jaime_lannister":{"id":"jaime_lannister","name":"詹姆·兰尼斯特","en":"Jaime Lannister（弑君者 / 御林铁卫队长 / 金手骑士）","faction":"兰尼斯特家族 ➔ 北境抗异联军 ➔ 红堡殉情","arc":"背负弑君恶名救全城生灵，断腕重生恪守骑士正道，终同葬于红堡乱石。","totem":"黄金义手与寡妇之嚎","tags":["兰尼斯特家族 ➔ 北境抗异联军 ➔ 红堡殉情"],"quote":"为了爱情所做的事。","bio":"泰温长子，七国第一剑士。因刺杀疯王背负“弑君者”骂名；将窥破乱伦秘密的布兰推下高塔。遭卡史塔克俘虏并被勇士团断去右手后心智蜕变。北上临冬城抵抗异鬼，最终难断对瑟曦的挚爱重返君临同葬黄泉。","relations":{"parents":[],"partners":["brienne_tarth","cersei_lannister","tyrion_lannister"],"children":[],"siblings":[],"others":[]},"symbol":"黄金义手与寡妇之嚎","totemSymbol":"黄金义手与寡妇之嚎","signatureQuote":"为了爱情所做的事。","lifespan":"背负弑君恶名救全城生灵，断腕重生恪守骑士正道，终同葬于红堡乱石。","epitaph":"背负弑君恶名救全城生灵，断腕重生恪守骑士正道，终同葬于红堡乱石。"},"arya_stark":{"id":"arya_stark","name":"艾莉亚·史塔克","en":"Arya Stark（无面者 / 缝衣针之主 / 刺杀夜王之刺客）","faction":"史塔克家族 ➔ 黑白之院刺客 ➔ 临冬城守护者 ➔ 西方未知之海探索者","arc":"千面受训的无面孤狼刺客，一击贯穿夜王拯救生者，终扬帆日落之西。","totem":"缝衣针与猫眼石匕首","tags":["史塔克家族 ➔ 黑白之院刺客 ➔ 临冬城守护者 ➔ 西方未知之海探索者"],"quote":"不是今天。（Not today.）","bio":"艾德次女。目睹父亲受刑后颠沛流离，受贾昆点化远赴布拉佛斯黑白之院受训成为无面者。回境后血洗孪河城为母兄复仇。临冬城决战中以瓦雷利亚钢匕首击碎夜王拯救生者，终扬帆航向日落之西。","relations":{"parents":[],"partners":["sandor_clegane"],"children":[],"siblings":[],"others":[]},"symbol":"缝衣针与猫眼石匕首","totemSymbol":"缝衣针与猫眼石匕首","signatureQuote":"不是今天。（Not today.）","lifespan":"千面受训的无面孤狼刺客，一击贯穿夜王拯救生者，终扬帆日落之西。","epitaph":"千面受训的无面孤狼刺客，一击贯穿夜王拯救生者，终扬帆日落之西。"},"sansa_stark":{"id":"sansa_stark","name":"珊莎·史塔克","en":"Sansa Stark（临冬城女爵 / 独立北境女王）","faction":"史塔克家族 ➔ 谷地 / 临冬城史塔克统治核心","arc":"从受虐玩物蜕变为铁腕女领主，智斩小指头平定叛乱，加冕独立北境女王。","totem":"冰原狼刺绣披风","tags":["史塔克家族 ➔ 谷地 / 临冬城史塔克统治核心"],"quote":"独狼死，群狼生。","bio":"艾德长女。曾天真向往君临繁华，惨遭乔佛里残虐、小指头利用及拉姆斯·波顿非人折磨。在苦难中淬炼出极高政治智慧，联合谷地骑士赢得私生子之战收复故土，最终力保北境独立加冕为北境女王。","relations":{"parents":[],"partners":["petyr_baelish","ramsay_bolton"],"children":[],"siblings":[],"others":[]},"symbol":"冰原狼刺绣披风","totemSymbol":"冰原狼刺绣披风","signatureQuote":"独狼死，群狼生。","lifespan":"从受虐玩物蜕变为铁腕女领主，智斩小指头平定叛乱，加冕独立北境女王。","epitaph":"从受虐玩物蜕变为铁腕女领主，智斩小指头平定叛乱，加冕独立北境女王。"},"bran_stark":{"id":"bran_stark","name":"布兰·史塔克","en":"Bran Stark / The Three-Eyed Raven（三眼乌鸦 / 临冬城幼子 / 六国之王“残缺者布兰”）","faction":"史塔克家族 ➔ 超验古神信使 ➔ 六国共主","arc":"坠塔残童化身超验全知信使，以身为饵诛灭夜王，终被推举为六国新君。","totem":"骨雕轮椅与乌鸦羽翎","tags":["史塔克家族 ➔ 超验古神信使 ➔ 六国共主"],"quote":"我是三眼乌鸦。","bio":"艾德次子。窥破詹姆瑟曦乱伦被推下塔楼致残，觉醒狼灵天赋。在阿多等人护送下越过长城抵达心树，传承三眼乌鸦的超验全知力量。临冬城大战中以自身为饵引出夜王，君临破灭后被大领主会议推选为六国之王。","relations":{"parents":[],"partners":["night_king","theon_greyjoy"],"children":[],"siblings":[],"others":[]},"symbol":"骨雕轮椅与乌鸦羽翎","totemSymbol":"骨雕轮椅与乌鸦羽翎","signatureQuote":"我是三眼乌鸦。","lifespan":"坠塔残童化身超验全知信使，以身为饵诛灭夜王，终被推举为六国新君。","epitaph":"坠塔残童化身超验全知信使，以身为饵诛灭夜王，终被推举为六国新君。"},"eddard_stark":{"id":"eddard_stark","name":"艾德·史塔克","en":"Eddard \"Ned\" Stark（临冬城公爵 / 北境守护者 / 劳勃之手）","faction":"史塔克家族 / 临冬城统治中枢","arc":"恪守古典正义与荣誉的北境守护，贝勒圣堂受斩引爆七国大战。","totem":"瓦雷利亚巨剑寒冰","tags":["史塔克家族 / 临冬城统治中枢"],"quote":"凛冬将至。","bio":"临冬城公爵兼北境守护，恪守荣誉与道义。应挚友劳勃之邀南下任首相，查明乔佛里等王嗣实为乱伦私生子。因轻信小指头与拒绝暗杀阴谋被捕，在贝勒大圣堂前遭乔佛里下令斩首，引爆五王之战。","relations":{"parents":[],"partners":["catelyn_stark","jon_snow","robert_baratheon"],"children":[],"siblings":[],"others":[]},"symbol":"瓦雷利亚巨剑寒冰","totemSymbol":"瓦雷利亚巨剑寒冰","signatureQuote":"凛冬将至。","lifespan":"恪守古典正义与荣誉的北境守护，贝勒圣堂受斩引爆七国大战。","epitaph":"恪守古典正义与荣誉的北境守护，贝勒圣堂受斩引爆七国大战。"},"catelyn_stark":{"id":"catelyn_stark","name":"凯特琳·史塔克","en":"Catelyn Tully Stark（临冬城女主人 / 徒利家族长女）","faction":"徒利家族 / 史塔克家族","arc":"坚毅护子的家族主母，孪河城惨遭割喉，见证少狼主军线彻底覆灭。","totem":"银鳟胸针与刺客短匕","tags":["徒利家族 / 史塔克家族"],"quote":"以徒利与史塔克之名。","bio":"奔流城公爵霍斯特·徒利长女，艾德之妻。为查刺杀布兰凶手逮捕提利昂激化狼狮冲突。辅佐长子罗柏南征，为换回女儿私放詹姆。在佛雷家族的孪河城惨遭割喉杀害，见证罗柏与北境主力全军覆没。","relations":{"parents":[],"partners":["eddard_stark"],"children":[],"siblings":[],"others":[]},"symbol":"银鳟胸针与刺客短匕","totemSymbol":"银鳟胸针与刺客短匕","signatureQuote":"以徒利与史塔克之名。","lifespan":"坚毅护子的家族主母，孪河城惨遭割喉，见证少狼主军线彻底覆灭。","epitaph":"坚毅护子的家族主母，孪河城惨遭割喉，见证少狼主军线彻底覆灭。"},"robb_stark":{"id":"robb_stark","name":"罗柏·史塔克","en":"Robb Stark（少狼主 / 首位新北境之王）","faction":"史塔克家族 / 北境封臣联军","arc":"首位新北境之王，百战百胜却因背弃婚约在血色婚礼中惨遭背刺陨命。","totem":"青铜符文北境王冠","tags":["史塔克家族 / 北境封臣联军"],"quote":"北境永不遗忘！","bio":"艾德长子。父亲遇害后起兵南下，被北境诸侯拥戴为北境之王。在呓语森林等战役中战无不胜生擒詹姆。后因背弃与佛雷家族的联姻迎娶塔莉莎，处决卡史塔克公爵，最终在血色婚礼中惨遭卢斯·波顿背叛刺死。","relations":{"parents":[],"partners":[],"children":[],"siblings":[],"others":[]},"symbol":"青铜符文北境王冠","totemSymbol":"青铜符文北境王冠","signatureQuote":"北境永不遗忘！","lifespan":"首位新北境之王，百战百胜却因背弃婚约在血色婚礼中惨遭背刺陨命。","epitaph":"首位新北境之王，百战百胜却因背弃婚约在血色婚礼中惨遭背刺陨命。"},"tywin_lannister":{"id":"tywin_lannister","name":"泰温·兰尼斯特","en":"Tywin Lannister（凯岩城公爵 / 西境守护 / 王国真正统治者）","faction":"兰尼斯特家族最高领袖","arc":"马基雅维利铁血族长，操控血色婚礼维系铁王座，马桶上遭次子十字弩射杀。","totem":"黄金雄狮印戒","tags":["兰尼斯特家族最高领袖"],"quote":"雄狮从不在意羊群的想法。","bio":"兰尼斯特家族族长，手段极其残酷且工于心计。五王之战中借血色婚礼反戈一击瓦解史塔克叛军。作为三朝首相维系铁王座统治，却极度厌恶并羞辱次子提利昂，最终在首相塔寝宫马桶上被提利昂用十字弩射杀。","relations":{"parents":[],"partners":["tyrion_lannister"],"children":[],"siblings":[],"others":[]},"symbol":"黄金雄狮印戒","totemSymbol":"黄金雄狮印戒","signatureQuote":"雄狮从不在意羊群的想法。","lifespan":"马基雅维利铁血族长，操控血色婚礼维系铁王座，马桶上遭次子十字弩射杀。","epitaph":"马基雅维利铁血族长，操控血色婚礼维系铁王座，马桶上遭次子十字弩射杀。"},"petyr_baelish":{"id":"petyr_baelish","name":"培提尔·贝里席","en":"Petyr Baelish（小指头 / 赫伦堡公爵 / 谷地摄政守护）","faction":"贝里席家族 ➔ 谷地摄政 ➔ 临冬城阴谋者","arc":"翻云覆雨挑起五王之战的阴谋巨枭，临冬城遭三眼全知戳破，割喉伏诛。","totem":"仿声鸟金胸针","tags":["贝里席家族 ➔ 谷地摄政 ➔ 临冬城阴谋者"],"quote":"混乱不是深坑，混乱是阶梯。","bio":"御前会议财政大臣。全剧动乱的真正始作俑者：毒杀琼恩·艾林嫁祸兰尼斯特、背叛艾德、挑起五王之战。弑杀莱莎·徒利窃取谷地大权，将珊莎送与拉姆斯。最终在临冬城被布兰看穿阴谋，遭珊莎审判、艾莉亚割喉。","relations":{"parents":[],"partners":["sansa_stark"],"children":[],"siblings":[],"others":[]},"symbol":"仿声鸟金胸针","totemSymbol":"仿声鸟金胸针","signatureQuote":"混乱不是深坑，混乱是阶梯。","lifespan":"翻云覆雨挑起五王之战的阴谋巨枭，临冬城遭三眼全知戳破，割喉伏诛。","epitaph":"翻云覆雨挑起五王之战的阴谋巨枭，临冬城遭三眼全知戳破，割喉伏诛。"},"varys":{"id":"varys","name":"瓦里斯","en":"Varys（八爪蜘蛛 / 御前情报总管 / 苍生守护者）","faction":"御前会议情报网 ➔ 丹妮莉丝辅弼军师","arc":"无孔不入的八爪蜘蛛情报总管，心怀苍生辅佐龙母，因死谏暴政遭龙焰处决。","totem":"密信卷轴与小小鸟","tags":["御前会议情报网 ➔ 丹妮莉丝辅弼军师"],"quote":"我忠于万民与苍生。","bio":"原厄索斯被阉割的流浪奴隶，凭无孔不入的“小小鸟”情报网成为御前情报总管。自称忠于天下苍生。暗助提利昂逃亡并拥立丹妮莉丝。在发现丹妮莉丝流露疯狂嗜杀征兆后试图鸩杀女王并联络雪诺，遭提利昂告发被龙焰处决。","relations":{"parents":[],"partners":[],"children":[],"siblings":[],"others":[]},"symbol":"密信卷轴与小小鸟","totemSymbol":"密信卷轴与小小鸟","signatureQuote":"我忠于万民与苍生。","lifespan":"无孔不入的八爪蜘蛛情报总管，心怀苍生辅佐龙母，因死谏暴政遭龙焰处决。","epitaph":"无孔不入的八爪蜘蛛情报总管，心怀苍生辅佐龙母，因死谏暴政遭龙焰处决。"},"stannis_baratheon":{"id":"stannis_baratheon","name":"史坦尼斯·拜拉席恩","en":"Stannis Baratheon（龙石岛公爵 / 铁血法定继承人）","faction":"拜拉席恩家族（龙石岛分支） / 光之王信徒","arc":"刚直严苛法理君王，盲信邪术火祭亲女导致全军哗变，雪原兵败受戮布蕾妮剑下。","totem":"燃烧之剑光明使者","tags":["拜拉席恩家族（龙石岛分支） / 光之王信徒"],"quote":"我拯救了王国，才去赢取王座。","bio":"劳勃一世二弟，法理上的铁王座合法继承人。为人铁面无私、执拗不阿。受红袍女梅丽珊卓蛊惑皈依光之王，借暗影妖法刺杀幼弟蓝礼。黑水河败北后北上援救长城黑城堡击溃野人。后为求胜火祭独女席琳招致众叛亲离，兵败临冬城被布蕾妮斩杀。","relations":{"parents":[],"partners":["davos_seaworth","melisandre"],"children":[],"siblings":[],"others":[]},"symbol":"燃烧之剑光明使者","totemSymbol":"燃烧之剑光明使者","signatureQuote":"我拯救了王国，才去赢取王座。","lifespan":"刚直严苛法理君王，盲信邪术火祭亲女导致全军哗变，雪原兵败受戮布蕾妮剑下。","epitaph":"刚直严苛法理君王，盲信邪术火祭亲女导致全军哗变，雪原兵败受戮布蕾妮剑下。"},"melisandre":{"id":"melisandre","name":"梅丽珊卓","en":"Melisandre（红袍女 / 亚夏的拉赫洛祭司）","faction":"缚影士 / 光之王神庙 ➔ 史坦尼斯国师 ➔ 雪诺同盟","arc":"亚夏缚影红袍女祭司，行暗影妖杀酿成惨剧，长城复活雪诺，拂晓化作飞灰。","totem":"红宝石项圈与圣火盆","tags":["缚影士 / 光之王神庙 ➔ 史坦尼斯国师 ➔ 雪诺同盟"],"quote":"黑夜漫长，充满恐惧。","bio":"厄索斯亚夏的光之王高级女祭司。盲信史坦尼斯为预言中的亚梭尔·亚亥，主导火祭异端与席琳惨剧。兵败后在长城神迹般复活琼恩·雪诺，促成冰与火会盟。临冬城决战以烈焰点亮战壕并启示艾莉亚，长夜终结后褪去魔力项圈于拂晓化为尘埃。","relations":{"parents":[],"partners":["stannis_baratheon"],"children":[],"siblings":[],"others":[]},"symbol":"红宝石项圈与圣火盆","totemSymbol":"红宝石项圈与圣火盆","signatureQuote":"黑夜漫长，充满恐惧。","lifespan":"亚夏缚影红袍女祭司，行暗影妖杀酿成惨剧，长城复活雪诺，拂晓化作飞灰。","epitaph":"亚夏缚影红袍女祭司，行暗影妖杀酿成惨剧，长城复活雪诺，拂晓化作飞灰。"},"theon_greyjoy":{"id":"theon_greyjoy","name":"席恩·葛雷乔伊","en":"Theon Greyjoy（臭佬 / 派克岛继承人）","faction":"葛雷乔伊家族 ➔ 史塔克养子 ➔ 波顿奴役 ➔ 史塔克守护者","arc":"背叛养育之城沦为受虐臭佬，终在神木林舍身独刺夜王赢得彻底救赎。","totem":"铁群岛战弓与海怪甲","tags":["葛雷乔伊家族 ➔ 史塔克养子 ➔ 波顿奴役 ➔ 史塔克守护者"],"quote":"我叫席恩·史塔克。","bio":"派克岛领主巴隆幼子，九岁起作为史塔克质子在临冬城长大。五王之战背叛罗柏袭占临冬城，后遭小剥皮拉姆斯残酷阉割与折磨，彻底丧失人格沦为“臭佬”。终在危难中觉醒救出珊莎，在神木林以肉身阻挡夜王壮烈牺牲，死前获雪诺与布兰认可为真正的史塔克。","relations":{"parents":[],"partners":["bran_stark"],"children":[],"siblings":[],"others":[]},"symbol":"铁群岛战弓与海怪甲","totemSymbol":"铁群岛战弓与海怪甲","signatureQuote":"我叫席恩·史塔克。","lifespan":"背叛养育之城沦为受虐臭佬，终在神木林舍身独刺夜王赢得彻底救赎。","epitaph":"背叛养育之城沦为受虐臭佬，终在神木林舍身独刺夜王赢得彻底救赎。"},"brienne_tarth":{"id":"brienne_tarth","name":"布蕾妮·塔斯","en":"Brienne of Tarth（美人布蕾妮 / 塔斯的贵女 / 七国首位女骑士）","faction":"塔斯家族 ➔ 蓝礼彩虹铁卫 ➔ 凯特琳效忠者 ➔ 史塔克骑士 ➔ 御林铁卫队长","arc":"恪守纯粹骑士道之女中豪杰，受詹姆册封，护卫珊莎，荣膺御林铁卫队长。","totem":"瓦雷利亚钢剑守誓剑","tags":["塔斯家族 ➔ 蓝礼彩虹铁卫 ➔ 凯特琳效忠者 ➔ 史塔克骑士 ➔ 御林铁卫队长"],"quote":"只要我一息尚存，必不负誓言。","bio":"塔斯岛暮临厅领主塞尔温独女。虽身材高大面容丑陋，却拥有全境最纯粹的骑士精神。历经蓝礼之死，立誓向凯特琳效忠营救其女。携詹姆赠予之“守誓剑”跋涉寻回珊莎，击溃猎狗。临冬城战前获詹姆破例册封为骑士，战后升任布兰御林铁卫队长，为詹姆写满白典。","relations":{"parents":[],"partners":["jaime_lannister"],"children":[],"siblings":[],"others":[]},"symbol":"瓦雷利亚钢剑守誓剑","totemSymbol":"瓦雷利亚钢剑守誓剑","signatureQuote":"只要我一息尚存，必不负誓言。","lifespan":"恪守纯粹骑士道之女中豪杰，受詹姆册封，护卫珊莎，荣膺御林铁卫队长。","epitaph":"恪守纯粹骑士道之女中豪杰，受詹姆册封，护卫珊莎，荣膺御林铁卫队长。"},"sandor_clegane":{"id":"sandor_clegane","name":"桑铎·克里冈","en":"Sandor Clegane（猎狗 / 兰尼斯特侍卫 ➔ 无旗兄弟会同盟）","faction":"兰尼斯特家族 ➔ 逃兵游侠 ➔ 临冬城保卫军","arc":"外表残暴内心残存良知的猎狗，护佑艾莉亚，红堡烈火与僵尸魔山同归于尽。","totem":"恶犬铁盔与巨重剑","tags":["兰尼斯特家族 ➔ 逃兵游侠 ➔ 临冬城保卫军"],"quote":"去他的国王，去他的骑士！","bio":"“魔山”格雷果·克里冈之弟，幼年被兄长按入火盆毁容致终生恐火。曾任乔佛里贴身铁卫，黑水河战役在漫天野火中崩溃脱逃。流浪中先后护卫珊莎与艾莉亚，与艾莉亚建立亦师亦友羁绊。临冬城战后随艾莉亚南下君临寻仇，在崩塌红堡与僵尸魔山决战，合抱跌入火海玉石俱焚。","relations":{"parents":[],"partners":["arya_stark"],"children":[],"siblings":[],"others":[]},"symbol":"恶犬铁盔与巨重剑","totemSymbol":"恶犬铁盔与巨重剑","signatureQuote":"去他的国王，去他的骑士！","lifespan":"外表残暴内心残存良知的猎狗，护佑艾莉亚，红堡烈火与僵尸魔山同归于尽。","epitaph":"外表残暴内心残存良知的猎狗，护佑艾莉亚，红堡烈火与僵尸魔山同归于尽。"},"samwell_tarly":{"id":"samwell_tarly","name":"山姆威尔·塔利","en":"Samwell Tarly（杀手山姆 / 守夜人学士 / 大学士）","faction":"塔利家族 ➔ 守夜人军团 ➔ 学城 ➔ 六国大学士","arc":"懦弱弃子首开斩鬼纪录，学城盗卷勘破龙晶与真名，升任六国大学士。","totem":"龙晶匕首与古卷","tags":["塔利家族 ➔ 守夜人军团 ➔ 学城 ➔ 六国大学士"],"quote":"我曾亲手杀死过异鬼。","bio":"角陵领主蓝道·塔利长子，因肥胖胆怯被父亲逼迫加入守夜人。与琼恩·雪诺结为莫逆之交。在塞外以龙晶匕首首开斩杀异鬼记录。赴学城盗取禁书考据出龙晶矿藏与琼恩身世。带回家族祖传巨剑“碎心”赠予乔拉。战后被布兰任命为六国大学士，记录《冰与火之歌》。","relations":{"parents":[],"partners":["jon_snow"],"children":[],"siblings":[],"others":[]},"symbol":"龙晶匕首与古卷","totemSymbol":"龙晶匕首与古卷","signatureQuote":"我曾亲手杀死过异鬼。","lifespan":"懦弱弃子首开斩鬼纪录，学城盗卷勘破龙晶与真名，升任六国大学士。","epitaph":"懦弱弃子首开斩鬼纪录，学城盗卷勘破龙晶与真名，升任六国大学士。"},"jorah_mormont":{"id":"jorah_mormont","name":"乔拉·莫尔蒙","en":"Jorah Mormont（安达尔人乔拉 / 熊岛流亡骑士）","faction":"莫尔蒙家族 ➔ 丹妮莉丝护卫与女王铁卫队长","arc":"流亡细作感佩神迹化为死士，身染灰吻灵药获救，临冬城战死女王怀中。","totem":"瓦雷利亚巨剑碎心","tags":["莫尔蒙家族 ➔ 丹妮莉丝护卫与女王铁卫队长"],"quote":"我曾背叛你，但至死忠诚于你。","bio":"守夜人老总司令杰奥·莫尔蒙之子，曾犯贩奴重罪被艾德判死刑流亡厄索斯。受雇于瓦里斯监视丹妮莉丝，后被其坚毅折服转为至死不渝的守护者。身份败露遭驱逐后仍九死一生寻回灵药治愈灰吻病回归。临冬城决战中持碎心巨剑力竭护卫丹妮莉丝，战死怀中。","relations":{"parents":[],"partners":["daenerys"],"children":[],"siblings":[],"others":[]},"symbol":"瓦雷利亚巨剑碎心","totemSymbol":"瓦雷利亚巨剑碎心","signatureQuote":"我曾背叛你，但至死忠诚于你。","lifespan":"流亡细作感佩神迹化为死士，身染灰吻灵药获救，临冬城战死女王怀中。","epitaph":"流亡细作感佩神迹化为死士，身染灰吻灵药获救，临冬城战死女王怀中。"},"davos_seaworth":{"id":"davos_seaworth","name":"戴佛斯·席渥斯","en":"Davos Seaworth（洋葱骑士 / 走私者 / 史坦尼斯之手 ➔ 雪诺军师 ➔ 海军大臣）","faction":"史坦尼斯政权 ➔ 雪诺同盟 ➔ 六国王朝内阁","arc":"跳蚤窝走私犯出身的耿直良相，忠心进谏反对邪术，扶助雪诺开创新朝，升任王国海军大臣。","totem":"断指骨护符与洋葱帆船","tags":["史坦尼斯政权 ➔ 雪诺同盟 ➔ 六国王朝内阁"],"quote":"我曾是个走私犯，但我不曾背弃过道义。","bio":"跳蚤窝出身的走私海盗。风息堡围城战冒死运入洋葱与咸鱼拯救史坦尼斯全军，获赐爵位但也遭依法切断左手四指。对史坦尼斯尽忠进谏，极力反对红袍女邪术。席琳惨剧后追随雪诺，力劝北境诸侯会盟。战后入阁布兰新政权担任王国海军大臣。","relations":{"parents":[],"partners":["stannis_baratheon"],"children":[],"siblings":[],"others":[]},"symbol":"断指骨护符与洋葱帆船","totemSymbol":"断指骨护符与洋葱帆船","signatureQuote":"我曾是个走私犯，但我不曾背弃过道义。","lifespan":"跳蚤窝走私犯出身的耿直良相，忠心进谏反对邪术，扶助雪诺开创新朝，升任王国海军大臣。","epitaph":"跳蚤窝走私犯出身的耿直良相，忠心进谏反对邪术，扶助雪诺开创新朝，升任王国海军大臣。"},"robert_baratheon":{"id":"robert_baratheon","name":"劳勃·拜拉席恩","en":"Robert Baratheon（劳勃一世 / 篡夺者 / 七国统治者）","faction":"拜拉席恩家族 / 铁王座统治者","arc":"掀翻旧朝的起义巨雄，登基后沉湎酒色破败荒废，狩猎遭下药被猪穿腹暴毙。","totem":"锻铁重战锤与鹿角金冠","tags":["拜拉席恩家族 / 铁王座统治者"],"quote":"只有傻子才会在野外迎战多斯拉克人。","bio":"拜拉席恩家族族长。因未婚妻莱安娜·史塔克被掳，联合艾德与艾林发动起义推翻坦格利安王朝登基。早年勇冠三军，中年登基后倦于政务、沉溺酒色，国库空虚债台高筑。打猎时遭瑟曦下药导致被野猪刺穿腹部重伤暴毙，引发维斯特洛天下大乱。","relations":{"parents":[],"partners":["cersei_lannister","eddard_stark"],"children":[],"siblings":[],"others":[]},"symbol":"锻铁重战锤与鹿角金冠","totemSymbol":"锻铁重战锤与鹿角金冠","signatureQuote":"只有傻子才会在野外迎战多斯拉克人。","lifespan":"掀翻旧朝的起义巨雄，登基后沉湎酒色破败荒废，狩猎遭下药被猪穿腹暴毙。","epitaph":"掀翻旧朝的起义巨雄，登基后沉湎酒色破败荒废，狩猎遭下药被猪穿腹暴毙。"},"joffrey_baratheon":{"id":"joffrey_baratheon","name":"乔佛里·拜拉席恩","en":"Joffrey Baratheon（乔佛里一世 / 残虐伪王）","faction":"兰尼斯特家族（伪拜拉席恩王嗣）","arc":"残暴骄横的悖伦伪君，贝勒圣堂处死艾德引爆战乱，紫色婚礼七窍流血暴毙。","totem":"黄金雕花猎弩","tags":["兰尼斯特家族（伪拜拉席恩王嗣）"],"quote":"所有人都是我的玩物！","bio":"瑟曦与詹姆乱伦所生之长子，对外宣称为劳勃一世法定继承人。生性极其残虐、虚荣懦弱。登基后违背承诺下令公开斩首艾德·史塔克，彻底撕裂七国。在与玛格丽·提利尔大婚庆典上饮下荆棘女王与小指头调配的“扼死者”毒酒，面色紫黑窒息暴毙。","relations":{"parents":[],"partners":[],"children":[],"siblings":[],"others":[]},"symbol":"黄金雕花猎弩","totemSymbol":"黄金雕花猎弩","signatureQuote":"所有人都是我的玩物！","lifespan":"残暴骄横的悖伦伪君，贝勒圣堂处死艾德引爆战乱，紫色婚礼七窍流血暴毙。","epitaph":"残暴骄横的悖伦伪君，贝勒圣堂处死艾德引爆战乱，紫色婚礼七窍流血暴毙。"},"night_king":{"id":"night_king","name":"夜王","en":"The Night King（极北异鬼统帅 / 死者军团之主）","faction":"异鬼 / 极北长夜死灵军团","arc":"数千年前先民遭改造的终极杀器，驾驭死者冰龙撕碎长城，神木林被刺化作碎冰。","totem":"极寒冰晶投枪","tags":["异鬼 / 极北长夜死灵军团"],"quote":"（极寒无声死寂）","bio":"数千年前森林之子为抵抗先民入侵，以龙晶刺入先民俘虏心脏创造出的人形兵器。彻底脱控后带来漫漫长夜。拥有将死者转化为尸鬼、掷冰枪击落巨龙并奴役死灵龙的毁灭力量。长驱直入临冬城试图彻底抹杀人类记忆（布兰），终在神木林被艾莉亚刺杀消散。","relations":{"parents":[],"partners":["bran_stark"],"children":[],"siblings":[],"others":[]},"symbol":"极寒冰晶投枪","totemSymbol":"极寒冰晶投枪","signatureQuote":"（极寒无声死寂）","lifespan":"数千年前先民遭改造的终极杀器，驾驭死者冰龙撕碎长城，神木林被刺化作碎冰。","epitaph":"数千年前先民遭改造的终极杀器，驾驭死者冰龙撕碎长城，神木林被刺化作碎冰。"},"ramsay_bolton":{"id":"ramsay_bolton","name":"拉姆斯·波顿","en":"Ramsay Bolton / Snow（小剥皮 / 恐怖堡私生子 / 临冬城窃据者）","faction":"波顿家族","arc":"灭绝人性的变态剥皮领主，夺临冬城残害生民，私生子战败遭自家恶犬分食。","totem":"剥皮弯刀与恶犬群","tags":["波顿家族"],"quote":"如果你以为这会有个好结局，那你就没认真看。","bio":"卢斯·波顿私生子。性格极度变态扭曲，以剥皮折磨为乐。将席恩折磨为“臭佬”，残害并强娶珊莎。血色婚礼后毒杀亲父与继母婴儿夺权。在“私生子之战”中射杀瑞肯·史塔克，终被雪诺击溃并由珊莎放其饥饿七日的猎犬活活咬死。","relations":{"parents":[],"partners":["sansa_stark"],"children":[],"siblings":[],"others":[]},"symbol":"剥皮弯刀与恶犬群","totemSymbol":"剥皮弯刀与恶犬群","signatureQuote":"如果你以为这会有个好结局，那你就没认真看。","lifespan":"灭绝人性的变态剥皮领主，夺临冬城残害生民，私生子战败遭自家恶犬分食。","epitaph":"灭绝人性的变态剥皮领主，夺临冬城残害生民，私生子战败遭自家恶犬分食。"},"margaery_tyrell":{"id":"margaery_tyrell","name":"玛格丽·提利尔","en":"Margaery Tyrell（高庭玫瑰 / 三朝王后）","faction":"提利尔家族 / 高庭势力","arc":"深得民心智勇兼备的三朝王后，察觉阴谋却受困圣堂，同遭野火烈焰汽化。","totem":"黄金高庭玫瑰胸针","tags":["提利尔家族 / 高庭势力"],"quote":"我不想当王后，我想当唯一的王后。","bio":"提利尔家族掌上明珠，“荆棘女王”奥莲娜悉心调教的政治新星。先后嫁与蓝礼、乔佛里与托曼，凭借善行救济赢得君临万民拥戴。虽察觉大麻雀宗教狂热与瑟曦阴谋，却受困于贝勒大圣堂，与全城贵族在瑟曦布置的野火浩劫中瞬间化为飞灰。","relations":{"parents":[],"partners":[],"children":[],"siblings":[],"others":[]},"symbol":"黄金高庭玫瑰胸针","totemSymbol":"黄金高庭玫瑰胸针","signatureQuote":"我不想当王后，我想当唯一的王后。","lifespan":"深得民心智勇兼备的三朝王后，察觉阴谋却受困圣堂，同遭野火烈焰汽化。","epitaph":"深得民心智勇兼备的三朝王后，察觉阴谋却受困圣堂，同遭野火烈焰汽化。"},"bronn":{"id":"bronn","name":"波隆","en":"Bronn of the Blackwater（黑水河的波隆爵士 / 高庭公爵 / 财政大臣）","faction":"佣兵 ➔ 兰尼斯特侍卫 ➔ 六国财政大臣","arc":"务实狡黠的市井草莽剑客，射伤巨龙战功赫赫，跃升为高庭公爵兼财政大臣。","totem":"巨弩屠龙机与弯刀","tags":["佣兵 ➔ 兰尼斯特侍卫 ➔ 六国财政大臣"],"quote":"杀一个人叫谋杀，杀千万人叫征服。","bio":"身手矫健、务实狡黠的雇佣骑士。在鹰巢城为提利昂比武获胜，黑水河战役一箭引爆野火重创敌船。后任詹姆副官并射伤巨龙卓耿。凭借高超生存哲学在各大家族覆灭的乱世中步步高升，终被布兰朝廷任命为高庭公爵兼财政大臣。","relations":{"parents":[],"partners":[],"children":[],"siblings":[],"others":[]},"symbol":"巨弩屠龙机与弯刀","totemSymbol":"巨弩屠龙机与弯刀","signatureQuote":"杀一个人叫谋杀，杀千万人叫征服。","lifespan":"务实狡黠的市井草莽剑客，射伤巨龙战功赫赫，跃升为高庭公爵兼财政大臣。","epitaph":"务实狡黠的市井草莽剑客，射伤巨龙战功赫赫，跃升为高庭公爵兼财政大臣。"}},"genealogy":{"version":"4.1","mode":"network","dualTrackSystem":"custom","title":"维斯特洛群雄图谱与命运羁绊","bandLabel":"阵营","bandBadgePrefix":"F","bands":[{"index":0,"label":"远古先知与极北长夜"},{"index":1,"label":"临冬史塔克与长城守夜"},{"index":2,"label":"君临红堡与狮鹿王廷"},{"index":3,"label":"真龙遗脉与狭海远征"},{"index":4,"label":"群雄列王与割据诸侯"}],"trackLabels":{"stark":"史塔克北境","lannister":"兰尼斯特中枢","targaryen":"坦格利安征服","baratheon":"拜拉席恩王权","night_watch":"守夜人长城","other_lords":"诸侯与刺客"},"trackColors":{"stark":"#64748b","lannister":"#e11d48","targaryen":"#f59e0b","baratheon":"#eab308","night_watch":"#06b6d4","other_lords":"#3b82f6"},"characterOverrides":{"night_king":{"generation":0,"apparentTrack":"other_lords","soulTrack":"other_lords","totemSymbol":"极寒冰晶投枪","signatureQuote":"（极寒无声死寂）","epitaph":"数千年前先民遭改造的终极杀器，驾驭死者冰龙撕碎长城，神木林被刺化作碎冰。"},"bran_stark":{"generation":0,"apparentTrack":"stark","soulTrack":"stark","totemSymbol":"骨雕轮椅与乌鸦羽翎","signatureQuote":"我是三眼乌鸦。","epitaph":"坠塔残童化身超验全知信使，以身为饵诛灭夜王，终被推举为六国新君。"},"eddard_stark":{"generation":1,"apparentTrack":"stark","soulTrack":"stark","totemSymbol":"瓦雷利亚巨剑寒冰","signatureQuote":"凛冬将至。","epitaph":"恪守古典正义与荣誉的北境守护，贝勒圣堂受斩引爆七国大战。"},"catelyn_stark":{"generation":1,"apparentTrack":"stark","soulTrack":"stark","totemSymbol":"银鳟胸针与刺客短匕","signatureQuote":"以徒利与史塔克之名。","epitaph":"坚毅护子的家族主母，孪河城惨遭割喉，见证少狼主军线彻底覆灭。"},"jon_snow":{"generation":1,"apparentTrack":"stark","soulTrack":"stark","totemSymbol":"瓦雷利亚半手剑龙爪","signatureQuote":"我的守望至此终结。","epitaph":"雷加与莱安娜之正统王嗣，复活统帅抗异御鬼，弑爱救世自我放逐塞外。"},"robb_stark":{"generation":1,"apparentTrack":"stark","soulTrack":"stark","totemSymbol":"青铜符文北境王冠","signatureQuote":"北境永不遗忘！","epitaph":"首位新北境之王，百战百胜却因背弃婚约在血色婚礼中惨遭背刺陨命。"},"sansa_stark":{"generation":1,"apparentTrack":"stark","soulTrack":"stark","totemSymbol":"冰原狼刺绣披风","signatureQuote":"独狼死，群狼生。","epitaph":"从受虐玩物蜕变为铁腕女领主，智斩小指头平定叛乱，加冕独立北境女王。"},"arya_stark":{"generation":1,"apparentTrack":"stark","soulTrack":"stark","totemSymbol":"缝衣针与猫眼石匕首","signatureQuote":"不是今天。（Not today.）","epitaph":"千面受训的无面孤狼刺客，一击贯穿夜王拯救生者，终扬帆日落之西。"},"samwell_tarly":{"generation":1,"apparentTrack":"night_watch","soulTrack":"night_watch","totemSymbol":"龙晶匕首与古卷","signatureQuote":"我曾亲手杀死过异鬼。","epitaph":"懦弱弃子首开斩鬼纪录，学城盗卷勘破龙晶与真名，升任六国大学士。"},"theon_greyjoy":{"generation":1,"apparentTrack":"stark","soulTrack":"stark","totemSymbol":"铁群岛战弓与海怪甲","signatureQuote":"我叫席恩·史塔克。","epitaph":"背叛养育之城沦为受虐臭佬，终在神木林舍身独刺夜王赢得彻底救赎。"},"tywin_lannister":{"generation":2,"apparentTrack":"lannister","soulTrack":"lannister","totemSymbol":"黄金雄狮印戒","signatureQuote":"雄狮从不在意羊群的想法。","epitaph":"马基雅维利铁血族长，操控血色婚礼维系铁王座，马桶上遭次子十字弩射杀。"},"cersei_lannister":{"generation":2,"apparentTrack":"lannister","soulTrack":"lannister","totemSymbol":"金高脚杯与哀思黑丝绒","signatureQuote":"在权力的游戏中，不赢即死。","epitaph":"傲慢毒妇自食恶果游街受辱，圣堂野火尽灭政敌称王，君临焦土同葬地宫。"},"jaime_lannister":{"generation":2,"apparentTrack":"lannister","soulTrack":"lannister","totemSymbol":"黄金义手与寡妇之嚎","signatureQuote":"为了爱情所做的事。","epitaph":"背负弑君恶名救全城生灵，断腕重生恪守骑士正道，终同葬于红堡乱石。"},"tyrion_lannister":{"generation":2,"apparentTrack":"lannister","soulTrack":"lannister","totemSymbol":"盛满多恩红酒的银爵","signatureQuote":"我的罪在于身为侏儒！","epitaph":"半人贤相黑水河破敌受构，弑父远遁辅佐龙母，终推选布兰开创推举制新朝。"},"joffrey_baratheon":{"generation":2,"apparentTrack":"lannister","soulTrack":"lannister","totemSymbol":"黄金雕花猎弩","signatureQuote":"所有人都是我的玩物！","epitaph":"残暴骄横的悖伦伪君，贝勒圣堂处死艾德引爆战乱，紫色婚礼七窍流血暴毙。"},"bronn":{"generation":2,"apparentTrack":"lannister","soulTrack":"lannister","totemSymbol":"巨弩屠龙机与弯刀","signatureQuote":"杀一个人叫谋杀，杀千万人叫征服。","epitaph":"务实狡黠的市井草莽剑客，射伤巨龙战功赫赫，跃升为高庭公爵兼财政大臣。"},"daenerys":{"generation":3,"apparentTrack":"targaryen","soulTrack":"targaryen","totemSymbol":"黑龙卓耿与三枚龙蛋","signatureQuote":"龙焰！（Dracarys!）","epitaph":"灰烬孵化三龙崛起，横扫奴隶湾碎镣称圣，终沦入狂王癫狂焚城受弑王座前。"},"jorah_mormont":{"generation":3,"apparentTrack":"targaryen","soulTrack":"targaryen","totemSymbol":"瓦雷利亚巨剑碎心","signatureQuote":"我曾背叛你，但至死忠诚于你。","epitaph":"流亡细作感佩神迹化为死士，身染灰吻灵药获救，临冬城战死女王怀中。"},"varys":{"generation":3,"apparentTrack":"targaryen","soulTrack":"targaryen","totemSymbol":"密信卷轴与小小鸟","signatureQuote":"我忠于万民与苍生。","epitaph":"无孔不入的八爪蜘蛛情报总管，心怀苍生辅佐龙母，因死谏暴政遭龙焰处决。"},"robert_baratheon":{"generation":4,"apparentTrack":"baratheon","soulTrack":"baratheon","totemSymbol":"锻铁重战锤与鹿角金冠","signatureQuote":"只有傻子才会在野外迎战多斯拉克人。","epitaph":"掀翻旧朝的起义巨雄，登基后沉湎酒色破败荒废，狩猎遭下药被猪穿腹暴毙。"},"stannis_baratheon":{"generation":4,"apparentTrack":"baratheon","soulTrack":"baratheon","totemSymbol":"燃烧之剑光明使者","signatureQuote":"我拯救了王国，才去赢取王座。","epitaph":"刚直严苛法理君王，盲信邪术火祭亲女导致全军哗变，雪原兵败受戮布蕾妮剑下。"},"melisandre":{"generation":4,"apparentTrack":"other_lords","soulTrack":"other_lords","totemSymbol":"红宝石项圈与圣火盆","signatureQuote":"黑夜漫长，充满恐惧。","epitaph":"亚夏缚影红袍女祭司，行暗影妖杀酿成惨剧，长城复活雪诺，拂晓化作飞灰。"},"petyr_baelish":{"generation":4,"apparentTrack":"other_lords","soulTrack":"other_lords","totemSymbol":"仿声鸟金胸针","signatureQuote":"混乱不是深坑，混乱是阶梯。","epitaph":"翻云覆雨挑起五王之战的阴谋巨枭，临冬城遭三眼全知戳破，割喉伏诛。"},"margaery_tyrell":{"generation":4,"apparentTrack":"other_lords","soulTrack":"other_lords","totemSymbol":"黄金高庭玫瑰胸针","signatureQuote":"我不想当王后，我想当唯一的王后。","epitaph":"深得民心智勇兼备的三朝王后，察觉阴谋却受困圣堂，同遭野火烈焰汽化。"},"brienne_tarth":{"generation":4,"apparentTrack":"other_lords","soulTrack":"other_lords","totemSymbol":"瓦雷利亚钢剑守誓剑","signatureQuote":"只要我一息尚存，必不负誓言。","epitaph":"恪守纯粹骑士道之女中豪杰，受詹姆册封，护卫珊莎，荣膺御林铁卫队长。"},"sandor_clegane":{"generation":4,"apparentTrack":"other_lords","soulTrack":"other_lords","totemSymbol":"恶犬铁盔与巨重剑","signatureQuote":"去他的国王，去他的骑士！","epitaph":"外表残暴内心残存良知的猎狗，护佑艾莉亚，红堡烈火与僵尸魔山同归于尽。"},"ramsay_bolton":{"generation":4,"apparentTrack":"other_lords","soulTrack":"other_lords","totemSymbol":"剥皮弯刀与恶犬群","signatureQuote":"如果你以为这会有个好结局，那你就没认真看。","epitaph":"灭绝人性的变态剥皮领主，夺临冬城残害生民，私生子战败遭自家恶犬分食。"},"davos_seaworth":{"generation":4,"apparentTrack":"other_lords","soulTrack":"other_lords","totemSymbol":"断指骨护符与洋葱帆船","signatureQuote":"我曾是个走私犯，但我不曾背弃过道义。","epitaph":"跳蚤窝走私犯出身的耿直良相，忠心进谏反对邪术，扶助雪诺开创新朝，升任王国海军大臣。"}},"unions":{"u_eddard_catelyn":{"id":"u_eddard_catelyn","generation":1,"nature":"marriage","spouses":["eddard_stark","catelyn_stark"],"children":[],"label":"北境与徒利联姻 · 冰原狼盟誓","credibility":"canonical"},"u_eddard_robert":{"id":"u_eddard_robert","generation":4,"nature":"alliance","spouses":["eddard_stark","robert_baratheon"],"children":[],"label":"篡夺者战争同盟 · 托孤重臣","credibility":"canonical"},"u_eddard_jon":{"id":"u_eddard_jon","generation":1,"nature":"guardianship","spouses":["eddard_stark","jon_snow"],"children":[],"label":"隐匿真名托孤抚养 · 寒冰下的守誓","credibility":"canonical"},"u_cersei_jaime":{"id":"u_cersei_jaime","generation":2,"nature":"incestuous_passion","spouses":["cersei_lannister","jaime_lannister"],"children":[],"label":"孪生双生悖德禁忌 · 红堡同穴","credibility":"canonical"},"u_robert_cersei":{"id":"u_robert_cersei","generation":4,"nature":"marriage","spouses":["robert_baratheon","cersei_lannister"],"children":[],"label":"铁王座政治联姻 · 同床异梦","credibility":"canonical"},"u_tywin_tyrion":{"id":"u_tywin_tyrion","generation":2,"nature":"patricide","spouses":["tywin_lannister","tyrion_lannister"],"children":[],"label":"家族父权压迫 · 弩箭弑亲终局","credibility":"canonical"},"u_tyrion_jaime":{"id":"u_tyrion_jaime","generation":2,"nature":"fraternal_bond","spouses":["jaime_lannister","tyrion_lannister"],"children":[],"label":"真挚手足深情 · 黑牢暗道纵囚","credibility":"canonical"},"u_daenerys_jon":{"id":"u_daenerys_jon","generation":3,"nature":"tragic_romance","spouses":["daenerys","jon_snow"],"children":[],"label":"冰与火生死同盟 · 铁王座前弑爱","credibility":"canonical"},"u_daenerys_jorah":{"id":"u_daenerys_jorah","generation":3,"nature":"devotion","spouses":["daenerys","jorah_mormont"],"children":[],"label":"放逐细作赎罪 · 碎心血盾至死相护","credibility":"canonical"},"u_daenerys_tyrion":{"id":"u_daenerys_tyrion","generation":3,"nature":"counsel","spouses":["daenerys","tyrion_lannister"],"children":[],"label":"女王首相盟约 · 破除旧制度轮子","credibility":"canonical"},"u_arya_sandor":{"id":"u_arya_sandor","generation":4,"nature":"mentorship","spouses":["arya_stark","sandor_clegane"],"children":[],"label":"恶犬与孤狼流亡羁绊 · 放弃复仇执念","credibility":"canonical"},"u_jaime_brienne":{"id":"u_jaime_brienne","generation":4,"nature":"chivalric_bond","spouses":["jaime_lannister","brienne_tarth"],"children":[],"label":"守誓之剑相赠 · 临冬城骑士破例册封","credibility":"canonical"},"u_sansa_littlefinger":{"id":"u_sansa_littlefinger","generation":4,"nature":"betrayal_reckoning","spouses":["sansa_stark","petyr_baelish"],"children":[],"label":"权谋操弄提线 · 临冬公审割喉断案","credibility":"canonical"},"u_sansa_ramsay":{"id":"u_sansa_ramsay","generation":4,"nature":"abusive_marriage","spouses":["sansa_stark","ramsay_bolton"],"children":[],"label":"地狱剥皮婚姻 · 恶犬分食噬骨血仇","credibility":"canonical"},"u_jon_samwell":{"id":"u_jon_samwell","generation":1,"nature":"sworn_brothers","spouses":["jon_snow","samwell_tarly"],"children":[],"label":"黑城堡莫逆之交 · 龙晶探秘与真名揭晓","credibility":"canonical"},"u_bran_nightking":{"id":"u_bran_nightking","generation":0,"nature":"existential_nemesis","spouses":["bran_stark","night_king"],"children":[],"label":"人类记忆全知载体 vs 永恒死寂湮灭天灾","credibility":"canonical"},"u_stannis_melisandre":{"id":"u_stannis_melisandre","generation":4,"nature":"zealotry","spouses":["stannis_baratheon","melisandre"],"children":[],"label":"光之王盲信魔约 · 席琳火祭与雪原覆灭","credibility":"canonical"},"u_theon_bran":{"id":"u_theon_bran","generation":1,"nature":"atonement","spouses":["theon_greyjoy","bran_stark"],"children":[],"label":"神木林舍身独刺夜王 · 浪子回头终成好人","credibility":"canonical"},"u_stannis_davos":{"id":"u_stannis_davos","generation":4,"nature":"alliance","spouses":["stannis_baratheon","davos_seaworth"],"children":[],"label":"风息堡洋葱解围之恩 · 耿直忠诚之手","credibility":"canonical"}},"metanarrativeEdges":[{"source":"jon_snow","target":"daenerys","type":"prophecy_oracle","label":"冰与火之歌双核救世预言","credibility":"canonical","id":"meta_1","visualStyle":{"strokePattern":"pulsing_solid","colorToken":"crimson","glowRadius":5}},{"source":"bran_stark","target":"night_king","type":"fatal_duel_ghost","label":"全人类远古记忆与终极湮灭死扣","credibility":"canonical","id":"meta_2","visualStyle":{"strokePattern":"dotted","colorToken":"violet","glowRadius":5}},{"source":"arya_stark","target":"melisandre","type":"prophecy_oracle","label":"闭合棕绿蓝三色眼眸终结长夜","credibility":"canonical","id":"meta_3","visualStyle":{"strokePattern":"dotted","colorToken":"violet","glowRadius":5}}],"generations":[{"index":0,"label":"远古先知与极北长夜"},{"index":1,"label":"临冬史塔克与长城守夜"},{"index":2,"label":"君临红堡与狮鹿王廷"},{"index":3,"label":"真龙遗脉与狭海远征"},{"index":4,"label":"群雄列王与割据诸侯"}]},"layout":{"version":"4.1","mode":"network","bandLabel":"阵营","bandBadgePrefix":"F","canvas":{"width":2037,"height":1206,"minZoom":0.18,"maxZoom":2.2,"defaultZoom":1.0},"generations":[{"index":0,"label":"远古先知与极北长夜","y":106,"height":110},{"index":1,"label":"临冬史塔克与长城守夜","y":328,"height":110},{"index":2,"label":"君临红堡与狮鹿王廷","y":550,"height":110},{"index":3,"label":"真龙遗脉与狭海远征","y":772,"height":110},{"index":4,"label":"群雄列王与割据诸侯","y":994,"height":110}],"nodes":{"arya_stark":{"x":120,"y":342,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#64748b"},"bran_stark":{"x":120,"y":120,"w":160,"h":82,"generation":0,"flankSide":"center","cardTone":"#64748b"},"brienne_tarth":{"x":324,"y":1008,"w":160,"h":82,"generation":4,"flankSide":"center","cardTone":"#3b82f6"},"bronn":{"x":1140,"y":564,"w":160,"h":82,"generation":2,"flankSide":"center","cardTone":"#e11d48"},"catelyn_stark":{"x":732,"y":342,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#64748b"},"cersei_lannister":{"x":732,"y":564,"w":160,"h":82,"generation":2,"flankSide":"center","cardTone":"#e11d48"},"daenerys":{"x":528,"y":786,"w":165,"h":82,"generation":3,"flankSide":"center","cardTone":"#f59e0b"},"davos_seaworth":{"x":1553,"y":1008,"w":160,"h":82,"generation":4,"flankSide":"center","cardTone":"#3b82f6"},"eddard_stark":{"x":1140,"y":342,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#64748b"},"jaime_lannister":{"x":324,"y":564,"w":160,"h":82,"generation":2,"flankSide":"center","cardTone":"#e11d48"},"joffrey_baratheon":{"x":936,"y":564,"w":160,"h":82,"generation":2,"flankSide":"center","cardTone":"#e11d48"},"jon_snow":{"x":528,"y":342,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#64748b"},"jorah_mormont":{"x":324,"y":786,"w":160,"h":82,"generation":3,"flankSide":"center","cardTone":"#f59e0b"},"margaery_tyrell":{"x":1757,"y":1008,"w":160,"h":82,"generation":4,"flankSide":"center","cardTone":"#3b82f6"},"melisandre":{"x":1349,"y":1008,"w":160,"h":82,"generation":4,"flankSide":"center","cardTone":"#3b82f6"},"night_king":{"x":324,"y":120,"w":160,"h":82,"generation":0,"flankSide":"center","cardTone":"#3b82f6"},"petyr_baelish":{"x":941,"y":1008,"w":160,"h":82,"generation":4,"flankSide":"center","cardTone":"#3b82f6"},"ramsay_bolton":{"x":1145,"y":1008,"w":160,"h":82,"generation":4,"flankSide":"center","cardTone":"#3b82f6"},"robb_stark":{"x":1548,"y":342,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#64748b"},"robert_baratheon":{"x":737,"y":1008,"w":160,"h":82,"generation":4,"flankSide":"center","cardTone":"#eab308"},"samwell_tarly":{"x":936,"y":342,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#06b6d4"},"sandor_clegane":{"x":120,"y":1008,"w":160,"h":82,"generation":4,"flankSide":"center","cardTone":"#3b82f6"},"sansa_stark":{"x":1344,"y":342,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#64748b"},"stannis_baratheon":{"x":528,"y":1008,"w":165,"h":82,"generation":4,"flankSide":"center","cardTone":"#eab308"},"theon_greyjoy":{"x":324,"y":342,"w":160,"h":82,"generation":1,"flankSide":"center","cardTone":"#64748b"},"tyrion_lannister":{"x":528,"y":564,"w":160,"h":82,"generation":2,"flankSide":"center","cardTone":"#e11d48"},"tywin_lannister":{"x":120,"y":564,"w":160,"h":82,"generation":2,"flankSide":"center","cardTone":"#e11d48"},"varys":{"x":120,"y":786,"w":160,"h":82,"generation":3,"flankSide":"center","cardTone":"#f59e0b"}},"unions":{"u_arya_sandor":{"nodeX":302,"nodeY":963,"busY":963,"subTrack":0,"spousePaths":[{"id":"arya_stark","pathD":"M 200 424 L 200 469 L 60 469 L 60 963 L 302 963"},{"id":"sandor_clegane","pathD":"M 200 1008 L 200 963 L 302 963"}],"busPath":"M 302 963","dropPaths":{},"labelPos":{"x":302,"y":937}},"u_bran_nightking":{"nodeX":302,"nodeY":222,"busY":222,"subTrack":0,"spousePaths":[{"id":"bran_stark","pathD":"M 200 202 L 200 222 L 302 222"},{"id":"night_king","pathD":"M 404 202 L 404 222 L 302 222"}],"busPath":"M 302 222","dropPaths":{},"labelPos":{"x":302,"y":246}},"u_cersei_jaime":{"nodeX":608,"nodeY":666,"busY":666,"subTrack":0,"spousePaths":[{"id":"cersei_lannister","pathD":"M 812 646 L 812 666 L 608 666"},{"id":"jaime_lannister","pathD":"M 404 646 L 404 666 L 608 666"}],"busPath":"M 608 666","dropPaths":{},"labelPos":{"x":714,"y":716}},"u_daenerys_jon":{"nodeX":506,"nodeY":741,"busY":741,"subTrack":0,"spousePaths":[{"id":"daenerys","pathD":"M 610 786 L 610 741 L 506 741"},{"id":"jon_snow","pathD":"M 608 424 L 608 469 L 60 469 L 60 741 L 506 741"}],"busPath":"M 506 741","dropPaths":{},"labelPos":{"x":506,"y":715}},"u_daenerys_jorah":{"nodeX":507,"nodeY":888,"busY":888,"subTrack":0,"spousePaths":[{"id":"daenerys","pathD":"M 610 868 L 610 888 L 507 888"},{"id":"jorah_mormont","pathD":"M 404 868 L 404 888 L 507 888"}],"busPath":"M 507 888","dropPaths":{},"labelPos":{"x":507,"y":912}},"u_daenerys_tyrion":{"nodeX":506,"nodeY":741,"busY":741,"subTrack":0,"spousePaths":[{"id":"daenerys","pathD":"M 610 786 L 610 741 L 506 741"},{"id":"tyrion_lannister","pathD":"M 608 646 L 608 741 L 506 741"}],"busPath":"M 506 741","dropPaths":{},"labelPos":{"x":617,"y":741}},"u_eddard_catelyn":{"nodeX":1016,"nodeY":444,"busY":444,"subTrack":0,"spousePaths":[{"id":"eddard_stark","pathD":"M 1220 424 L 1220 444 L 1016 444"},{"id":"catelyn_stark","pathD":"M 812 424 L 812 444 L 1016 444"}],"busPath":"M 1016 444","dropPaths":{},"labelPos":{"x":1122,"y":494}},"u_eddard_jon":{"nodeX":914,"nodeY":444,"busY":444,"subTrack":0,"spousePaths":[{"id":"eddard_stark","pathD":"M 1220 424 L 1220 444 L 914 444"},{"id":"jon_snow","pathD":"M 608 424 L 608 444 L 914 444"}],"busPath":"M 914 444","dropPaths":{},"labelPos":{"x":1030,"y":468}},"u_eddard_robert":{"nodeX":919,"nodeY":963,"busY":963,"subTrack":0,"spousePaths":[{"id":"eddard_stark","pathD":"M 1220 424 L 1220 469 L 1977 469 L 1977 963 L 919 963"},{"id":"robert_baratheon","pathD":"M 817 1008 L 817 963 L 919 963"}],"busPath":"M 919 963","dropPaths":{},"labelPos":{"x":919,"y":937}},"u_jaime_brienne":{"nodeX":302,"nodeY":963,"busY":963,"subTrack":0,"spousePaths":[{"id":"jaime_lannister","pathD":"M 404 646 L 404 691 L 60 691 L 60 963 L 302 963"},{"id":"brienne_tarth","pathD":"M 404 1008 L 404 963 L 302 963"}],"busPath":"M 302 963","dropPaths":{},"labelPos":{"x":419,"y":963}},"u_jon_samwell":{"nodeX":812,"nodeY":444,"busY":444,"subTrack":0,"spousePaths":[{"id":"jon_snow","pathD":"M 608 424 L 608 444 L 812 444"},{"id":"samwell_tarly","pathD":"M 1016 424 L 1016 444 L 812 444"}],"busPath":"M 812 444","dropPaths":{},"labelPos":{"x":812,"y":468}},"u_robert_cersei":{"nodeX":715,"nodeY":963,"busY":963,"subTrack":0,"spousePaths":[{"id":"robert_baratheon","pathD":"M 817 1008 L 817 963 L 715 963"},{"id":"cersei_lannister","pathD":"M 812 646 L 812 691 L 60 691 L 60 963 L 715 963"}],"busPath":"M 715 963","dropPaths":{},"labelPos":{"x":715,"y":937}},"u_sansa_littlefinger":{"nodeX":1123,"nodeY":963,"busY":963,"subTrack":0,"spousePaths":[{"id":"sansa_stark","pathD":"M 1424 424 L 1424 469 L 1977 469 L 1977 963 L 1123 963"},{"id":"petyr_baelish","pathD":"M 1021 1008 L 1021 963 L 1123 963"}],"busPath":"M 1123 963","dropPaths":{},"labelPos":{"x":1123,"y":937}},"u_sansa_ramsay":{"nodeX":1327,"nodeY":963,"busY":963,"subTrack":0,"spousePaths":[{"id":"sansa_stark","pathD":"M 1424 424 L 1424 469 L 1977 469 L 1977 963 L 1327 963"},{"id":"ramsay_bolton","pathD":"M 1225 1008 L 1225 963 L 1327 963"}],"busPath":"M 1327 963","dropPaths":{},"labelPos":{"x":1327,"y":937}},"u_stannis_davos":{"nodeX":1122,"nodeY":1110,"busY":1110,"subTrack":0,"spousePaths":[{"id":"stannis_baratheon","pathD":"M 610 1090 L 610 1110 L 1122 1110"},{"id":"davos_seaworth","pathD":"M 1633 1090 L 1633 1110 L 1122 1110"}],"busPath":"M 1122 1110","dropPaths":{},"labelPos":{"x":1239,"y":1134}},"u_stannis_melisandre":{"nodeX":1020,"nodeY":1110,"busY":1110,"subTrack":0,"spousePaths":[{"id":"stannis_baratheon","pathD":"M 610 1090 L 610 1110 L 1020 1110"},{"id":"melisandre","pathD":"M 1429 1090 L 1429 1110 L 1020 1110"}],"busPath":"M 1020 1110","dropPaths":{},"labelPos":{"x":1020,"y":1134}},"u_theon_bran":{"nodeX":302,"nodeY":297,"busY":297,"subTrack":0,"spousePaths":[{"id":"theon_greyjoy","pathD":"M 404 342 L 404 297 L 302 297"},{"id":"bran_stark","pathD":"M 200 202 L 200 297 L 302 297"}],"busPath":"M 302 297","dropPaths":{},"labelPos":{"x":302,"y":271}},"u_tyrion_jaime":{"nodeX":506,"nodeY":666,"busY":666,"subTrack":0,"spousePaths":[{"id":"jaime_lannister","pathD":"M 404 646 L 404 666 L 506 666"},{"id":"tyrion_lannister","pathD":"M 608 646 L 608 666 L 506 666"}],"busPath":"M 506 666","dropPaths":{},"labelPos":{"x":612,"y":690}},"u_tywin_tyrion":{"nodeX":404,"nodeY":666,"busY":666,"subTrack":0,"spousePaths":[{"id":"tywin_lannister","pathD":"M 200 646 L 200 666 L 404 666"},{"id":"tyrion_lannister","pathD":"M 608 646 L 608 666 L 404 666"}],"busPath":"M 404 666","dropPaths":{},"labelPos":{"x":404,"y":690}}},"metanarrativeEdges":{"meta_1":{"pathD":"M 608 342 L 608 297 L 60 297 L 60 64 L 60 64 L 60 741 L 610 741 L 610 786","channel":"top_sky","labelPos":{"x":60,"y":64}},"meta_2":{"pathD":"M 200 120 L 200 75 L 60 75 L 60 75 L 404 75 L 404 120","channel":"outer_left","labelPos":{"x":60,"y":75}},"meta_3":{"pathD":"M 200 342 L 200 297 L 60 297 L 60 64 L 1977 64 L 1977 963 L 1429 963 L 1429 1008","channel":"top_sky","labelPos":{"x":1018,"y":64}}},"twinLinks":{},"jumps":[],"stats":{"cardOverlaps":0,"busOverlaps":0,"unresolvedLeafDrift":5,"crossGenerationRoutes":9,"crossings":0,"leafAnchored":23}}};
+(function () {
+  'use strict';
+
+  const DATA = window.GENEALOGY_DATA;
+  if (!DATA) return;
+
+  const SVG_NS = ['ht', 'tp', ':', '//www.w3.org/2000/svg'].join('');
+  const STORY = DATA.story || {};
+  const GENEALOGY = DATA.genealogy || {};
+  const LAYOUT = DATA.layout || GENEALOGY.layout || {};
+  const MODE = GENEALOGY.mode === 'network' ? 'network' : 'kinship';
+  const IS_KINDSHIP = MODE === 'kinship';
+  const BAND_SUFFIX = String(GENEALOGY.bandLabel || (IS_KINDSHIP ? '代' : '层')).trim() || (IS_KINDSHIP ? '代' : '层');
+  const BAND_PREFIX = String(GENEALOGY.bandBadgePrefix || (IS_KINDSHIP ? 'G' : 'L')).trim() || (IS_KINDSHIP ? 'G' : 'L');
+  const CHARACTERS = toMap(DATA.characters);
+  const OVERRIDES = toMap(GENEALOGY.characterOverrides);
+  const UNIONS = toMap(GENEALOGY.unions);
+  const NODES = LAYOUT.nodes || {};
+  const UNIONS_LAYOUT = LAYOUT.unions || {};
+  const META_LAYOUT = LAYOUT.metanarrativeEdges || {};
+  const TWIN_LAYOUT = LAYOUT.twinLinks || {};
+  const META_DEFS = defsToMap(GENEALOGY.metanarrativeEdges);
+  const TWIN_DEFS = defsToMap(GENEALOGY.twinLinks);
+  const CANVAS = LAYOUT.canvas || {};
+  const CW = Math.max(1, Number(CANVAS.width) || 1200);
+  const CH = Math.max(1, Number(CANVAS.height) || 900);
+  const MIN_ZOOM = Number(CANVAS.minZoom) || 0.25;
+  const MAX_ZOOM = Math.max(MIN_ZOOM + 0.1, Number(CANVAS.maxZoom) || 2.4);
+  const DEFAULT_ZOOM = Number(CANVAS.defaultZoom) || 0;
+
+  const TRACK_LABEL = {
+    aureliano: '智识',
+    arcadio: '炽烈',
+    matriarch: '守护',
+    outsider: '外缘',
+    prophet: '先知',
+    destiny_climax: '终局'
+  };
+  const TRACK_TONE = {
+    aureliano: '#7dd3fc',
+    arcadio: '#f0b45c',
+    matriarch: '#e7a1b6',
+    outsider: '#7fd6c2',
+    prophet: '#b79bf0',
+    destiny_climax: '#f06a6a'
+  };
+  const TRACK_LABEL_DATA = GENEALOGY.trackLabels || STORY.trackLabels || {};
+  const NATURE_LABEL = {
+    formal_marriage: '明媒正娶',
+    illicit_liaison: '私情暗线',
+    incestuous_passion: '宿命乱伦',
+    spiritual_pact: '灵性契约',
+    adoptive: '收养关系',
+    command: '统属',
+    ally: '同盟',
+    investigation: '追查',
+    summon: '召唤',
+    rivalry: '对立',
+    peer: '同侪',
+    devotion: '羁绊',
+    cosmic: '降维',
+    mentorship: '点化',
+    protection: '守护',
+    marriage: '婚姻',
+    kinship: '亲属',
+    friendship: '挚友',
+    exploitation: '压榨',
+    murder: '灭口',
+    symbol: '信物',
+    betrayal: '背叛',
+    crime: '罪案',
+    abuse: '侵害'
+  };
+  const UI = Object.assign({
+    pageTitle: IS_KINDSHIP ? '人物谱系图' : '人物关系图谱',
+    pageSubtitle: IS_KINDSHIP
+      ? '家族血脉 · 因缘结合 · 宿命回响'
+      : '人物关系 · 阵营联结 · 命运交织',
+    documentTitleSuffix: IS_KINDSHIP
+      ? '家族谱系与宿命因缘'
+      : '人物关系与命运网络',
+    graphTitle: IS_KINDSHIP
+      ? '家族血脉与因缘连线，共{characters}位人物、{relations}段结合'
+      : '人物关系与命运网络，共{characters}位人物、{relations}段关系',
+    emptyText: IS_KINDSHIP ? '暂无可展示的家族谱系' : '暂无可展示的人物关系',
+    symbol: '象征',
+    lifespan: '生平',
+    bio: '简介',
+    parents: '父母',
+    siblings: '手足',
+    spouses: '伴侣',
+    children: '子女',
+    others: '关联',
+    relations: '关系',
+    unionParties: '关系双方',
+    noEpitaph: '命运尚未落笔。',
+    personCard: '人物名片',
+    unionCard: '关系名片',
+    closeCard: '关闭名片',
+    bioSection: '人物生平与宿命结局',
+    relationsSection: '核心关系与纽带',
+    focusAction: IS_KINDSHIP ? '在谱系中高亮' : '在关系中高亮'
+  }, GENEALOGY.uiLabels || {});
+  const NATURE_LABEL_DATA = Object.assign({}, NATURE_LABEL, GENEALOGY.natureLabels || {});
+  const REL_ICON_SVG = {
+    parents: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="6" r="3"/><circle cx="17" cy="8" r="2"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="m16 14 4-3 2 3"/></svg>',
+    siblings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    spouses: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M14 19a5 5 0 0 1 5-5h1a5 5 0 0 1 2 5v2"/><path d="m10 14 2-2 2 2"/></svg>',
+    children: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M6 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M12 14v4"/><path d="M9 16h6"/></svg>',
+    others: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
+  };
+  const SYMBOL_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/></svg>';
+  const NATURE_GLYPH_BASE = {
+    formal_marriage: '⚭',
+    illicit_liaison: '💔',
+    incestuous_passion: '⚡',
+    spiritual_pact: '📜',
+    adoptive: '◇',
+    command: '⌘',
+    ally: '◇',
+    investigation: '⌕',
+    summon: '☍',
+    rivalry: '⚔',
+    peer: '≡',
+    devotion: '♥',
+    cosmic: '◈',
+    mentorship: '✦',
+    protection: '◈',
+    marriage: '⚭',
+    kinship: '◇',
+    friendship: '♥',
+    exploitation: '▲',
+    murder: '✕',
+    symbol: '◈',
+    betrayal: '✕',
+    crime: '◈',
+    abuse: '▲'
+  };
+  const NATURE_COLOR_BASE = {
+    formal_marriage: 'rgba(241, 200, 124, 0.68)',
+    illicit_liaison: 'rgba(45, 212, 191, 0.72)',
+    incestuous_passion: 'rgba(244, 63, 94, 0.82)',
+    spiritual_pact: 'rgba(183, 155, 240, 0.72)',
+    adoptive: 'rgba(224, 192, 124, 0.6)'
+  };
+  const NATURE_TONE = GENEALOGY.natureTones || {};
+  const TONE_COLOR = {
+    alliance: 'rgba(45, 212, 191, 0.72)',
+    conflict: 'rgba(244, 63, 94, 0.78)',
+    influence: 'rgba(167, 139, 250, 0.72)',
+    neutral: 'rgba(217, 180, 106, 0.6)',
+    ambivalent: 'rgba(45, 212, 191, 0.85)'
+  };
+  const NATURE_GLYPH = Object.assign({}, NATURE_GLYPH_BASE, GENEALOGY.natureGlyphs || {});
+  const NATURE_COLOR = Object.assign({}, NATURE_COLOR_BASE, GENEALOGY.natureColors || {});
+
+  function natureColor(nature) {
+    return NATURE_COLOR[nature] || TONE_COLOR[NATURE_TONE[nature]] || TONE_COLOR.neutral;
+  }
+  const EMOJI_RE = /^[\u2600-\u27BF\u2B00-\u2BFF\u{1F000}-\u{1FAFF}](?:\uFE0F)?/u;
+
+  const viewport = document.getElementById('viewport');
+  const stage = document.getElementById('stage');
+  const svg = document.getElementById('graph-svg');
+  const graphTitle = document.getElementById('graph-title');
+  const edgeLayer = document.getElementById('edge-layer');
+  const generationLayer = document.getElementById('generation-layer');
+  const clusterLayer = document.getElementById('cluster-layer');
+  const unionLayer = document.getElementById('union-layer');
+  const nodeLayer = document.getElementById('node-layer');
+  const labelLayer = document.getElementById('label-layer');
+  const minimap = document.getElementById('minimap');
+  const minimapCanvas = document.getElementById('minimap-canvas');
+  const hint = document.getElementById('hint');
+  const popover = document.getElementById('popover');
+  const charModal = document.getElementById('character-card-modal');
+  const charCardClose = document.getElementById('char-card-close');
+  const charFaction = document.getElementById('char-card-faction');
+  const charLifespan = document.getElementById('char-card-lifespan');
+  const charName = document.getElementById('char-card-name');
+  const charLatin = document.getElementById('char-card-latin');
+  const charSymbol = document.getElementById('char-card-symbol');
+  const charQuoteBox = document.getElementById('char-card-quote-box');
+  const charQuote = document.getElementById('char-card-quote');
+  const charBioSection = document.getElementById('char-card-bio-section');
+  const charBioTitle = document.getElementById('char-card-bio-title');
+  const charBio = document.getElementById('char-card-bio');
+  const charRelationsSection = document.getElementById('char-card-relations-section');
+  const charRelationsTitle = document.getElementById('char-card-relations-title');
+  const charRelations = document.getElementById('char-card-relations');
+  const charFocus = document.getElementById('char-card-focus');
+  const charCount = document.getElementById('char-card-count');
+  const emptyState = document.getElementById('empty');
+  const srStatus = document.getElementById('sr-status');
+  const titleEl = document.getElementById('page-title');
+  const subtitleEl = document.getElementById('page-subtitle');
+  const brandMark = document.getElementById('brand-mark');
+  const storylineLink = document.getElementById('storyline-link');
+  const zoomLevel = document.getElementById('zoom-level');
+  const zoomInBtn = document.getElementById('zoom-in');
+  const zoomOutBtn = document.getElementById('zoom-out');
+  const resetBtn = document.getElementById('reset-view');
+  const disambig = document.getElementById('disambig');
+
+  const coarseMq = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false };
+  const state = {
+    x: 0,
+    y: 0,
+    zoom: 1,
+    spotlight: null,
+    sticky: false,
+    activeSpotlightId: null
+  };
+  const cached = {
+    vp: { w: 0, h: 0, left: 0, top: 0 },
+    mm: { left: 0, top: 0, w: 0, h: 0 }
+  };
+  const cards = new Map();
+  const unionNodes = new Map();
+  const edgeRegistry = [];
+  const labelRegistry = [];
+  const unionsByChild = new Map();
+  const unionsBySpouse = new Map();
+  const twinPairs = new Map();
+  let popoverState = null;
+  let characterModalState = null;
+  let openPanel = null;
+  let settleTimer = 0;
+  let minimapBase = null;
+  let minimapCtx = null;
+  let minimapW = 0;
+  let minimapH = 0;
+  let renderTicking = false;
+  let flyFrame = 0;
+  let initialFitDone = false;
+
+  document.title = `${STORY.title || UI.pageTitle} · ${UI.documentTitleSuffix}`;
+  titleEl.textContent = STORY.title || UI.pageTitle;
+  subtitleEl.textContent = (GENEALOGY.uiLabels || {}).pageSubtitle
+    || (IS_KINDSHIP ? STORY.subtitle : '')
+    || UI.pageSubtitle;
+  emptyState.textContent = UI.emptyText;
+  if (brandMark) {
+    brandMark.textContent = Array.from(String(STORY.title || '谱').replace(/[《》〈〉\s]/g, ''))[0] || '谱';
+  }
+  const storylineUrl = String(
+    STORY.storylineUrl
+    || (STORY.id ? `${STORY.id}_storyline.html` : '')
+    || (typeof location !== 'undefined' && location.pathname && location.pathname.endsWith('_genealogy.html')
+        ? location.pathname.split('/').pop().replace('_genealogy.html', '_storyline.html') : '')
+  );
+  if (storylineLink && storylineUrl && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(storylineUrl)) {
+    storylineLink.href = storylineUrl;
+    storylineLink.target = '_self';
+    storylineLink.hidden = false;
+  }
+
+  function toMap(value) {
+    if (!value) return {};
+    if (Array.isArray(value)) {
+      const out = {};
+      value.forEach((item) => {
+        if (item && item.id) out[item.id] = item;
+      });
+      return out;
+    }
+    return value;
+  }
+
+  function defsToMap(value) {
+    if (!value) return {};
+    if (Array.isArray(value)) {
+      const out = {};
+      value.forEach((item) => {
+        if (item && item.id) out[item.id] = item;
+      });
+      return out;
+    }
+    return value;
+  }
+
+  function mk(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function mkSvg(tag, attrs) {
+    const node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach((key) => node.setAttribute(key, attrs[key]));
+    }
+    return node;
+  }
+
+  function num(value, fallback) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  }
+
+  function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+  }
+
+  function clampZoom(value) {
+    return clamp(value, MIN_ZOOM, MAX_ZOOM);
+  }
+
+  function shortText(value, limit) {
+    const chars = Array.from(String(value || ''));
+    return chars.length > limit ? chars.slice(0, limit).join('') + '…' : chars.join('');
+  }
+
+  function nameOf(id) {
+    const character = CHARACTERS[id] || {};
+    const override = OVERRIDES[id] || {};
+    return character.name || override.name || id;
+  }
+
+  function trackLabel(key) {
+    return TRACK_LABEL_DATA[key] || TRACK_LABEL[key] || (key ? String(key).replace(/_/g, ' ') : '未标注');
+  }
+
+  function genLabel(index) {
+    const list = Array.isArray(LAYOUT.generations) ? LAYOUT.generations : (GENEALOGY.generations || []);
+    const item = list.find((entry) => Number(entry.index) === Number(index));
+    return item && item.label ? item.label : '';
+  }
+
+  function genText(index) {
+    if (IS_KINDSHIP && Number(index) === 0) return GENEALOGY.genZeroLabel || '序代';
+    return `第${index}${BAND_SUFFIX}`;
+  }
+
+  function buildRelationIndex() {
+    Object.keys(UNIONS).forEach((uid) => {
+      const union = UNIONS[uid] || {};
+      const members = union.participants || union.spouses || [];
+      members.forEach((sid) => {
+        if (!unionsBySpouse.has(sid)) unionsBySpouse.set(sid, []);
+        unionsBySpouse.get(sid).push(union);
+      });
+      (union.children || []).forEach((cid) => {
+        if (!unionsByChild.has(cid)) unionsByChild.set(cid, []);
+        unionsByChild.get(cid).push(union);
+      });
+    });
+    Object.keys(TWIN_DEFS).forEach((id) => {
+      const twin = TWIN_DEFS[id] || {};
+      if (twin.a && twin.b) {
+        twinPairs.set(twin.a, twin.b);
+        twinPairs.set(twin.b, twin.a);
+      }
+    });
+  }
+
+  function buildClusters() {
+    if (!clusterLayer) return;
+    const clusters = Array.isArray(LAYOUT.clusters) ? LAYOUT.clusters : (GENEALOGY.clusters || []);
+    clusters.forEach((c) => {
+      const hull = mk('div', 'cluster-hull');
+      hull.style.left = `${num(c.x, 0)}px`;
+      hull.style.top = `${num(c.y, 0)}px`;
+      hull.style.width = `${num(c.w, 0)}px`;
+      hull.style.height = `${num(c.h, 0)}px`;
+      if (c.hullColor) hull.style.setProperty('--cluster-bg', c.hullColor);
+      if (c.borderColor) hull.style.setProperty('--cluster-border', c.borderColor);
+
+      if (c.label) {
+        const badge = mk('span', 'cluster-badge', c.label);
+        hull.appendChild(badge);
+      }
+      clusterLayer.appendChild(hull);
+    });
+  }
+
+  function buildGenerations() {
+    buildClusters();
+    const hasClusters = Boolean(LAYOUT.clusters && LAYOUT.clusters.length);
+    if (!hasClusters) {
+      const list = Array.isArray(LAYOUT.generations) ? LAYOUT.generations : (GENEALOGY.generations || []);
+      list.forEach((gen) => {
+        const y = num(gen.y, NaN);
+        const h = num(gen.height, NaN);
+        if (!Number.isFinite(y) || !Number.isFinite(h)) return;
+        const band = mk('div', 'gen-band');
+        band.style.top = `${y}px`;
+        band.style.height = `${h}px`;
+        const mark = IS_KINDSHIP
+          ? (gen.index === 0 ? '序' : numberMark(gen.index))
+          : `${BAND_PREFIX}${gen.index}`;
+        const label = mk('span', 'gen-label', `${mark} · ${gen.label || ''}`);
+        band.appendChild(label);
+        generationLayer.appendChild(band);
+      });
+    }
+
+    stage.style.width = `${CW}px`;
+    stage.style.height = `${CH}px`;
+    svg.setAttribute('width', String(CW));
+    svg.setAttribute('height', String(CH));
+    svg.setAttribute('viewBox', `0 0 ${CW} ${CH}`);
+    generationLayer.style.width = `${CW}px`;
+    generationLayer.style.height = `${CH}px`;
+    if (clusterLayer) {
+      clusterLayer.style.width = `${CW}px`;
+      clusterLayer.style.height = `${CH}px`;
+    }
+    unionLayer.style.width = `${CW}px`;
+    unionLayer.style.height = `${CH}px`;
+    nodeLayer.style.width = `${CW}px`;
+    nodeLayer.style.height = `${CH}px`;
+    labelLayer.style.width = `${CW}px`;
+    labelLayer.style.height = `${CH}px`;
+  }
+
+  function numberMark(index) {
+    const marks = ['序', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+    return marks[index] || String(index);
+  }
+
+  function buildLegend() {
+    if (IS_KINDSHIP) return;
+    const legend = document.getElementById('legend');
+    if (!legend) return;
+    const items = Array.isArray(GENEALOGY.legend) && GENEALOGY.legend.length
+      ? GENEALOGY.legend
+      : [
+          { label: '同盟与联结', color: '#2dd4bf', dash: '', glyph: '◇' },
+          { label: '对立与冲突', color: '#f43f5e', dash: '5 5', glyph: '⚔' },
+          { label: '影响与传承', color: '#b79bf0', dash: '2 6', glyph: '✦' },
+          { label: '信物与象征', color: '#d9b46a', dash: '', glyph: '◈' }
+        ];
+    legend.innerHTML = items.map((item) => {
+      const dash = item.dash ? ` stroke-dasharray="${item.dash}"` : '';
+      return `
+        <div class="legend-item">
+          <svg viewBox="0 0 34 13" aria-hidden="true">
+            <path d="M1 6.5H32" stroke="${item.color || '#d9b46a'}" stroke-width="1.6"${dash} fill="none" vector-effect="non-scaling-stroke"/>
+          </svg>
+          ${item.glyph ? `<span class="legend-glyph">${item.glyph}</span>` : ''}
+          <span>${item.label || ''}</span>
+        </div>`;
+    }).join('');
+  }
+
+  function edgeStyleForNature(nature, unionLayout, unionData) {
+    const tone = (unionLayout && unionLayout.tone) || (unionData && unionData.tone) || (unionData && unionData.defaultTone) || NATURE_TONE[nature];
+    if (tone === 'ambivalent') return { cls: 'edge-ambivalent', filter: '', tone: 'ambivalent' };
+    if (tone === 'alliance') return { cls: 'edge-alliance', filter: '', tone: 'alliance' };
+    if (tone === 'conflict') return { cls: 'edge-conflict', filter: '', tone: 'conflict' };
+    if (tone === 'influence') return { cls: 'edge-influence', filter: '', tone: 'influence' };
+    if (tone === 'neutral') return { cls: 'edge-neutral', filter: '', tone: 'neutral' };
+    if (nature === 'illicit_liaison') return { cls: 'edge-illicit', filter: 'wave-mint', tone: 'alliance' };
+    if (nature === 'incestuous_passion') return { cls: 'edge-incest', filter: 'glow-rose', tone: 'conflict' };
+    if (nature === 'spiritual_pact') return { cls: 'edge-prophecy', filter: '', tone: 'influence' };
+    if (nature === 'adoptive') return { cls: 'edge-adoptive', filter: '', tone: 'neutral' };
+    if (!IS_KINDSHIP) return { cls: 'edge-relation', filter: '', tone: 'neutral' };
+    return { cls: 'edge-marriage', filter: '', tone: 'neutral' };
+  }
+
+  function reverseSvgPath(d) {
+    if (!d) return d;
+    const nums = (d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+    if (nums.length < 4 || nums.length % 2 !== 0) return d;
+    const pts = [];
+    for (let i = 0; i < nums.length; i += 2) {
+      pts.push([nums[i], nums[i + 1]]);
+    }
+    pts.reverse();
+    let res = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      res += ` L ${pts[i][0]} ${pts[i][1]}`;
+    }
+    return res;
+  }
+
+  function addEdge(d, cls, meta) {
+    if (!d) return null;
+    const path = mkSvg('path', {
+      d: String(d),
+      'class': `link-path ${cls}`,
+      'vector-effect': 'non-scaling-stroke'
+    });
+    if (meta.filter) path.setAttribute('filter', `url(#${meta.filter})`);
+    if (meta.transform) path.setAttribute('transform', meta.transform);
+    edgeLayer.appendChild(path);
+    const record = Object.assign({ el: path }, meta);
+    edgeRegistry.push(record);
+    return record;
+  }
+
+  function buildEdges() {
+    Object.keys(META_LAYOUT).forEach((id) => {
+      const layout = META_LAYOUT[id] || {};
+      if (!layout.pathD) return;
+      const def = META_DEFS[id] || {};
+      const type = def.type || '';
+      const pattern = def.visualStyle && def.visualStyle.strokePattern;
+      let style;
+      let glyph;
+      if (type === 'curse_ouroboros_loop' || pattern === 'pulsing_solid') {
+        style = { cls: 'edge-incest', filter: 'glow-rose' };
+        glyph = '⚡';
+      } else if (type === 'prophecy_oracle' || pattern === 'dotted') {
+        style = { cls: 'edge-prophecy', filter: '' };
+        glyph = '📜';
+      } else if (type === 'fatal_duel_ghost' || pattern === 'wavy_dash') {
+        style = { cls: 'edge-ghost', filter: '' };
+        glyph = '⚔';
+      } else {
+        style = { cls: 'edge-prophecy', filter: '' };
+        glyph = '📜';
+      }
+      const meta = {
+        kind: 'meta',
+        from: def.source || '',
+        to: def.target || '',
+        union: '',
+        filter: style.filter
+      };
+      addEdge(layout.pathD, style.cls, meta);
+      if (style.cls === 'edge-incest') {
+        addEdge(layout.pathD, 'edge-incest-glow', Object.assign({}, meta, { filter: 'glow-rose' }));
+      }
+      if (layout.labelPos) {
+        addLabel(layout.labelPos, def.label || '', glyph, meta, 'edge-label');
+      }
+    });
+
+    Object.keys(UNIONS_LAYOUT).forEach((uid) => {
+      const layout = UNIONS_LAYOUT[uid] || {};
+      const union = UNIONS[uid] || {};
+      const nature = union.nature || 'formal_marriage';
+      const style = edgeStyleForNature(nature, layout, union);
+      const isDirected = Boolean(layout.directed || union.directed);
+      const targetId = layout.target || union.target;
+      const spousePaths = normalizePaths(layout.spousePaths);
+      spousePaths.forEach((entry) => {
+        const isTargetBranch = isDirected && targetId && (entry.id === targetId);
+        let pathD = entry.pathD;
+        if (isTargetBranch) {
+          pathD = reverseSvgPath(pathD);
+        }
+        const meta = { kind: 'spouse', from: entry.id || '', to: uid, union: uid, filter: style.filter };
+        if (style.tone === 'ambivalent') {
+          addEdge(pathD, 'edge-ambivalent-base', meta);
+          const eOverlay = addEdge(pathD, 'edge-ambivalent-overlay', meta);
+          if (isTargetBranch && eOverlay && eOverlay.el) {
+            eOverlay.el.setAttribute('marker-end', 'url(#arrow-conflict)');
+          }
+        } else {
+          const edgeRecord = addEdge(pathD, style.cls, meta);
+          if (isTargetBranch && edgeRecord && edgeRecord.el) {
+            const markerTone = ['influence', 'conflict', 'alliance', 'neutral'].includes(style.tone) ? style.tone : 'default';
+            edgeRecord.el.setAttribute('marker-end', `url(#arrow-${markerTone})`);
+          }
+        }
+        if (nature === 'formal_marriage' && style.cls === 'edge-marriage') {
+          addEdge(pathD, 'edge-marriage-echo', Object.assign({}, meta, { filter: '', transform: 'translate(0 2.2)' }));
+        }
+        if (nature === 'incestuous_passion' && style.cls === 'edge-incest') {
+          addEdge(pathD, 'edge-incest-glow', Object.assign({}, meta, { filter: 'glow-rose' }));
+        }
+      });
+      if (layout.busPath) {
+        addEdge(layout.busPath, 'edge-blood', { kind: 'bus', from: uid, to: uid, union: uid, filter: '' });
+      }
+      const drops = layout.dropPaths || {};
+      Object.keys(drops).forEach((childId) => {
+        addEdge(drops[childId], 'edge-blood', { kind: 'drop', from: uid, to: childId, union: uid, filter: '' });
+      });
+    });
+
+    Object.keys(TWIN_LAYOUT).forEach((id) => {
+      const layout = TWIN_LAYOUT[id] || {};
+      if (!layout.pathD) return;
+      const def = TWIN_DEFS[id] || {};
+      const meta = { kind: 'twin', from: def.a || '', to: def.b || '', union: '', filter: '' };
+      const edge = addEdge(layout.pathD, 'edge-twin', meta);
+      // Twin identity stays on the two in-card orbs; the textual hint rides on
+      // the connector itself so it cannot cover either card.
+      if (edge && def.label) {
+        edge.el.setAttribute('aria-label', def.label);
+        const title = document.createElementNS(SVG_NS, 'title');
+        title.textContent = def.label;
+        edge.el.appendChild(title);
+      }
+    });
+  }
+
+  function normalizePaths(value) {
+    if (!value) return [];
+    if (Array.isArray(value)) return value.filter((item) => item && item.pathD);
+    return Object.keys(value).map((key) => ({ id: key, pathD: value[key] }));
+  }
+
+  function addLabel(pos, text, glyph, meta, className) {
+    if (!pos || !text) return;
+    const isInteractivePill = Boolean(meta && meta.union && className.includes('relation-label-pill'));
+    const label = mk(isInteractivePill ? 'button' : 'div', className);
+    if (isInteractivePill) {
+      label.type = 'button';
+      label.dataset.union = meta.union;
+      label.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') {
+          state.activeSpotlightId = null;
+          spotlight('union', meta.union, false);
+        }
+      });
+      label.addEventListener('pointerleave', (event) => {
+        if (event.pointerType !== 'mouse' || state.sticky) return;
+        if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === meta.union) clearSpotlight();
+      });
+      label.addEventListener('click', (event) => {
+        event.stopPropagation();
+        spotlight('union', meta.union, false);
+        togglePopover({ kind: 'union', id: meta.union, anchor: label });
+      });
+      if (!unionNodes.has(meta.union)) {
+        unionNodes.set(meta.union, label);
+      }
+    }
+    if (glyph) {
+      const symbol = mk('span', 'glyph', glyph);
+      label.appendChild(symbol);
+    }
+    label.appendChild(document.createTextNode(text));
+    label.style.left = `${num(pos.x, 0)}px`;
+    label.style.top = `${num(pos.y, 0)}px`;
+    labelRegistry.push(Object.assign({ el: label }, meta));
+    labelLayer.appendChild(label);
+  }
+
+  function buildUnions() {
+    Object.keys(UNIONS_LAYOUT).forEach((uid) => {
+      const layout = UNIONS_LAYOUT[uid] || {};
+      const union = UNIONS[uid] || {};
+      const nature = union.nature || 'formal_marriage';
+      const x = num(layout.nodeX, NaN);
+      const y = num(layout.nodeY, NaN);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      const isHyper = Boolean(layout.isHyperedge || union.isHyperedge);
+      const tone = (layout && layout.tone) || (union && union.tone) || (union && union.defaultTone) || NATURE_TONE[nature] || 'neutral';
+      const toneColor = TONE_COLOR[tone] || natureColor(nature);
+      const glyph = layout.glyph || union.glyph || NATURE_GLYPH[nature] || (isHyper ? '⬡' : '·');
+
+      const isV4 = Boolean(LAYOUT.clusters || isHyper);
+      const hasLabel = Boolean(layout.labelPos && union.label);
+
+      if (isHyper) {
+        const marker = mk('button', 'union-node group-hub-node');
+        marker.type = 'button';
+        marker.dataset.union = uid;
+        marker.style.left = `${x}px`;
+        marker.style.top = `${y}px`;
+        marker.style.setProperty('--hub-border', toneColor);
+        marker.style.setProperty('--hub-glow', `${toneColor}66`);
+        marker.textContent = glyph;
+        const parties = union.participants || union.spouses || [];
+        const spouseNames = parties.map(nameOf).join(' 与 ');
+        marker.setAttribute(
+          'aria-label',
+          `${spouseNames || union.label || '群聚中枢'} · ${NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系')}，按回车查看`
+        );
+        marker.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse') {
+            state.activeSpotlightId = null;
+            spotlight('union', uid, false);
+          }
+        });
+        marker.addEventListener('pointerleave', (event) => {
+          if (event.pointerType !== 'mouse' || state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('focus', () => spotlight('union', uid, false));
+        marker.addEventListener('blur', () => {
+          if (state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('click', (event) => {
+          event.stopPropagation();
+          spotlight('union', uid, false);
+          togglePopover({ kind: 'union', id: uid, anchor: marker });
+        });
+        marker.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            spotlight('union', uid, false);
+            togglePopover({ kind: 'union', id: uid, anchor: marker });
+          }
+        });
+        unionNodes.set(uid, marker);
+        unionLayer.appendChild(marker);
+      } else if (!hasLabel || !isV4) {
+        const marker = mk('button', 'union-node');
+        marker.type = 'button';
+        marker.dataset.union = uid;
+        marker.style.left = `${x}px`;
+        marker.style.top = `${y}px`;
+        marker.style.setProperty('--ring', toneColor);
+        marker.textContent = glyph;
+        const parties = union.participants || union.spouses || [];
+        const spouseNames = parties.map(nameOf).join(' 与 ');
+        marker.setAttribute(
+          'aria-label',
+          `${spouseNames || union.label || '结合'} · ${NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系')}，按回车查看`
+        );
+        marker.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse') {
+            state.activeSpotlightId = null;
+            spotlight('union', uid, false);
+          }
+        });
+        marker.addEventListener('pointerleave', (event) => {
+          if (event.pointerType !== 'mouse' || state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('focus', () => spotlight('union', uid, false));
+        marker.addEventListener('blur', () => {
+          if (state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('click', (event) => {
+          event.stopPropagation();
+          spotlight('union', uid, false);
+          togglePopover({ kind: 'union', id: uid, anchor: marker });
+        });
+        marker.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            spotlight('union', uid, false);
+            togglePopover({ kind: 'union', id: uid, anchor: marker });
+          }
+        });
+        unionNodes.set(uid, marker);
+        unionLayer.appendChild(marker);
+      }
+
+      if (layout.labelPos && union.label) {
+        const labelClass = isV4
+          ? 'relation-label-pill'
+          : (nature === 'formal_marriage' ? 'union-label' : 'union-label union-label-secondary');
+        addLabel(
+          layout.labelPos,
+          union.label,
+          glyph && glyph !== '·' ? glyph : '',
+          { kind: 'union-label', union: uid, from: '', to: '' },
+          labelClass
+        );
+      }
+    });
+  }
+
+  function buildEvents() {
+    const events = (LAYOUT && LAYOUT.events) || [];
+    events.forEach((evt) => {
+      const el = mk('div', 'narrative-event-node');
+      el.style.left = `${num(evt.x, 0)}px`;
+      el.style.top = `${num(evt.y, 0)}px`;
+      const gSpan = mk('span', 'event-glyph', evt.glyph || '🌊');
+      const tSpan = mk('span', 'event-title', evt.label || '');
+      el.appendChild(gSpan);
+      el.appendChild(tSpan);
+      if (evt.summary) {
+        el.title = `${evt.label}: ${evt.summary}`;
+      }
+      unionLayer.appendChild(el);
+    });
+  }
+
+  function buildCards() {
+    const entries = Object.keys(NODES)
+      .map((id) => ({ id, node: NODES[id] || {} }))
+      .filter((entry) => Number.isFinite(Number(entry.node.x)) && Number.isFinite(Number(entry.node.y)))
+      .sort((a, b) => {
+        const ga = num(a.node.generation, num((OVERRIDES[a.id] || {}).generation, 0));
+        const gb = num(b.node.generation, num((OVERRIDES[b.id] || {}).generation, 0));
+        return ga - gb || num(a.node.x, 0) - num(b.node.x, 0);
+      });
+
+    entries.forEach(({ id, node }) => {
+      const character = CHARACTERS[id] || {};
+      const override = OVERRIDES[id] || {};
+      const name = nameOf(id);
+      const x = num(node.x, 0);
+      const y = num(node.y, 0);
+      const w = Math.max(60, num(node.w, 190));
+      const h = Math.max(44, num(node.h, 82));
+      const generation = num(node.generation, num(override.generation, num(character.generation, 0)));
+      const track = override.apparentTrack
+        || character.apparentTrack
+        || (IS_KINDSHIP ? 'outsider' : '');
+      const soul = override.soulTrack || character.soulTrack || track;
+      const isTwin = Boolean(track && soul && track !== soul);
+      const tone = node.cardTone || character.color || TRACK_TONE[soul] || TRACK_TONE[track] || '#d9b46a';
+      const epitaph = override.epitaph || character.epitaph || character.arc || '';
+      const totem = override.totemSymbol || character.totemSymbol || '';
+      const glyphMatch = String(totem).match(EMOJI_RE);
+      const totemGlyph = glyphMatch ? glyphMatch[0] : '';
+      const totemText = String(totem).replace(EMOJI_RE, '').trim();
+      const twinLabel = isTwin ? `名${trackLabel(track)} · 骨${trackLabel(soul)}` : '';
+      const farGlyph = totemGlyph || Array.from(name)[0] || '◇';
+
+      const anchor = mk('div', 'char-anchor-box');
+      anchor.dataset.id = id;
+      if (isTwin) anchor.classList.add('is-twin');
+      anchor.style.left = `${x}px`;
+      anchor.style.top = `${y}px`;
+      anchor.style.width = `${w}px`;
+      anchor.style.height = `${h}px`;
+      anchor.style.setProperty('--tone', tone);
+
+      const inner = mk('div', 'card-inner');
+      if (Array.from(name).length >= 7) inner.classList.add('card-long-name');
+      inner.tabIndex = 0;
+      inner.setAttribute('role', 'button');
+      const ariaParts = [
+        name,
+        IS_KINDSHIP ? genText(generation) : (genLabel(generation) || genText(generation))
+      ];
+      if (isTwin) ariaParts.push(twinLabel);
+      ariaParts.push('按回车打开名片');
+      inner.setAttribute('aria-label', ariaParts.join('，'));
+      inner.title = name;
+      if (isTwin) {
+        inner.style.setProperty('--apparent', TRACK_TONE[track] || '#7dd3fc');
+        inner.style.setProperty('--soul', TRACK_TONE[soul] || '#f0b45c');
+      }
+
+      const head = mk('div', 'card-head');
+      head.appendChild(mk('span', 'gen-badge', `${BAND_PREFIX}${generation}`));
+      head.appendChild(mk('span', 'card-name', name));
+      if (totemGlyph) head.appendChild(mk('span', 'card-totem', totemGlyph));
+
+      const parentText = microParentsText(id, override);
+
+      const foot = mk('div', 'card-foot');
+      let twinLine = null;
+      if (isTwin) {
+        const twinBadge = mk('span', 'twin-badge');
+        twinBadge.title = twinLabel;
+        twinBadge.appendChild(mk('span', 'twin-orb'));
+        twinBadge.appendChild(mk('span', 'twin-label', twinLabel));
+        twinLine = mk('div', 'twin-line');
+        twinLine.appendChild(twinBadge);
+        if (totemText) foot.appendChild(mk('span', 'card-totem-text', shortText(totemText, 10)));
+      } else if (totemText) {
+        foot.appendChild(mk('span', 'card-totem-text', shortText(totemText, 10)));
+      }
+      if (track) {
+        const trackTag = mk('span', 'track-tag');
+        trackTag.appendChild(mk('span', 'track-dot'));
+        trackTag.appendChild(document.createTextNode(trackLabel(isTwin ? soul : track)));
+        if (!isTwin) foot.appendChild(trackTag);
+      }
+
+      inner.appendChild(head);
+      if (parentText) inner.appendChild(mk('div', 'card-parents', parentText));
+      if (twinLine) inner.appendChild(twinLine);
+      inner.appendChild(foot);
+      if (epitaph) inner.appendChild(mk('div', 'card-epitaph', shortText(epitaph, 28)));
+      inner.appendChild(mk('span', 'far-glyph', farGlyph));
+      anchor.appendChild(mk('span', 'far-name', name));
+      anchor.appendChild(inner);
+      nodeLayer.appendChild(anchor);
+      cards.set(id, anchor);
+
+      inner.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') {
+          state.activeSpotlightId = null;
+          spotlight('char', id, false);
+        }
+      });
+      inner.addEventListener('pointerleave', (event) => {
+        if (event.pointerType !== 'mouse' || state.sticky) return;
+        if (!state.spotlight || state.spotlight.kind !== 'char' || state.spotlight.id !== id) return;
+        if (popoverState && popoverState.kind === 'char' && popoverState.id === id) return;
+        clearSpotlight();
+      });
+      inner.addEventListener('focus', () => spotlight('char', id, false));
+      inner.addEventListener('blur', () => {
+        if (state.sticky) return;
+        if (!state.spotlight || state.spotlight.kind !== 'char' || state.spotlight.id !== id) return;
+        if (popoverState && popoverState.kind === 'char' && popoverState.id === id) return;
+        clearSpotlight();
+      });
+      inner.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          spotlight('char', id, false);
+          togglePopover({ kind: 'char', id, anchor });
+        }
+      });
+    });
+
+    const total = Object.keys(NODES).length;
+    graphTitle.textContent = String(UI.graphTitle)
+      .replace('{characters}', String(total))
+      .replace('{relations}', String(Object.keys(UNIONS).length));
+    if (!total) emptyState.classList.add('is-visible');
+  }
+
+  function microParentsText(id, override) {
+    const micro = override.microParents || {};
+    const father = micro.father || micro.fatherLabel || '';
+    const mother = micro.mother || micro.motherLabel || '';
+    if (IS_KINDSHIP && (father || mother)) {
+      const parts = [];
+      if (father) parts.push(`父 ${shortText(father, 8)}`);
+      if (mother) parts.push(`母 ${shortText(mother, 8)}`);
+      return parts.join(' · ');
+    }
+    if (!IS_KINDSHIP) return '';
+    const union = (unionsByChild.get(id) || [])[0];
+    if (!union) return '';
+    const parents = (union.spouses || []).slice(0, 2).map((sid) => shortText(nameOf(sid), 6));
+    if (!parents.length) return '';
+    return parents.length > 1 ? `父 ${parents[0]} · 母 ${parents[1]}` : `亲 ${parents[0]}`;
+  }
+
+  function buildDisambiguation() {
+    const groups = GENEALOGY.disambiguationHub;
+    if (!Array.isArray(groups) || !groups.length) return;
+    groups.forEach((group) => {
+      if (!group || !Array.isArray(group.members) || !group.members.length) return;
+      const button = mk('button', 'disambig-btn');
+      button.type = 'button';
+      button.setAttribute('aria-haspopup', 'menu');
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', `查看${group.groupName || '同名人物'}的同名人物`);
+      button.appendChild(mk('span', 'disambig-name', group.groupName || '同名人物'));
+      button.appendChild(mk('span', 'disambig-count', group.members.length));
+      button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (openPanel && openPanel.button === button) {
+          closePanel();
+        } else {
+          openDisambiguation(group, button);
+        }
+      });
+      disambig.appendChild(button);
+    });
+  }
+
+  function openDisambiguation(group, button) {
+    closePanel();
+    const panel = mk('div', 'disambig-panel');
+    panel.setAttribute('role', 'menu');
+    panel.appendChild(mk('div', 'disambig-panel-title', `${group.groupName || '同名人物'} · 同名人物`));
+    group.members.forEach((member) => {
+      if (!member || !member.id) return;
+      const item = mk('button', 'disambig-item');
+      item.type = 'button';
+      item.setAttribute('role', 'menuitem');
+      item.appendChild(mk('span', 'member-label', member.label || nameOf(member.id)));
+      if (member.summary) item.appendChild(mk('span', 'member-summary', member.summary));
+      item.addEventListener('click', () => {
+        closePanel();
+        focusCharacter(member.id, false);
+      });
+      panel.appendChild(item);
+    });
+    document.body.appendChild(panel);
+    const rect = button.getBoundingClientRect();
+    const pw = panel.offsetWidth;
+    const ph = panel.offsetHeight;
+    let left = rect.left;
+    left = clamp(left, 12, Math.max(12, window.innerWidth - pw - 12));
+    let top = rect.bottom + 8;
+    if (top + ph > window.innerHeight - 12) top = Math.max(12, rect.top - ph - 8);
+    panel.style.left = `${left}px`;
+    panel.style.top = `${top}px`;
+    button.setAttribute('aria-expanded', 'true');
+    openPanel = { el: panel, button };
+    const first = panel.querySelector('.disambig-item');
+    if (first) first.focus();
+  }
+
+  function closePanel() {
+    if (!openPanel) return;
+    openPanel.el.remove();
+    openPanel.button.setAttribute('aria-expanded', 'false');
+    openPanel = null;
+  }
+
+  function collectAncestors(id) {
+    const result = new Set();
+    const queue = [id];
+    const visited = new Set([id]);
+    while (queue.length) {
+      const current = queue.shift();
+      (unionsByChild.get(current) || []).forEach((union) => {
+        const parts = union.participants || union.spouses || [];
+        parts.forEach((sid) => {
+          result.add(sid);
+          if (!visited.has(sid)) {
+            visited.add(sid);
+            queue.push(sid);
+          }
+        });
+      });
+    }
+    return result;
+  }
+
+  function collectDescendants(id) {
+    const result = new Set();
+    const queue = [id];
+    const visited = new Set([id]);
+    while (queue.length) {
+      const current = queue.shift();
+      (unionsBySpouse.get(current) || []).forEach((union) => {
+        (union.children || []).forEach((cid) => {
+          result.add(cid);
+          if (!visited.has(cid)) {
+            visited.add(cid);
+            queue.push(cid);
+          }
+        });
+      });
+    }
+    return result;
+  }
+
+  function characterContext(id) {
+    const activeNodes = new Set([id]);
+    collectAncestors(id).forEach((nid) => activeNodes.add(nid));
+    collectDescendants(id).forEach((nid) => activeNodes.add(nid));
+    if (twinPairs.has(id)) activeNodes.add(twinPairs.get(id));
+    if (!IS_KINDSHIP) {
+      (unionsBySpouse.get(id) || []).forEach((union) => {
+        const parts = union.participants || union.spouses || [];
+        parts.forEach((sid) => activeNodes.add(sid));
+      });
+    }
+    const activeUnions = new Set();
+    Object.keys(UNIONS).forEach((uid) => {
+      const union = UNIONS[uid] || {};
+      const spouses = union.participants || union.spouses || [];
+      const children = union.children || [];
+      const activeSpouses = spouses.filter((sid) => activeNodes.has(sid)).length;
+      const activeChildren = children.filter((cid) => activeNodes.has(cid)).length;
+      if (!IS_KINDSHIP) {
+        if (activeSpouses > 0) activeUnions.add(uid);
+      } else {
+        if (activeChildren > 0 && activeSpouses > 0) activeUnions.add(uid);
+        else if (activeSpouses === spouses.length && activeSpouses > 0 && children.length === 0) activeUnions.add(uid);
+      }
+    });
+    return { activeNodes, activeUnions, focus: id };
+  }
+
+  function unionContext(uid) {
+    const union = UNIONS[uid] || {};
+    const activeNodes = new Set();
+    const parts = union.participants || union.spouses || [];
+    parts.forEach((sid) => {
+      activeNodes.add(sid);
+      collectDescendants(sid).forEach((nid) => activeNodes.add(nid));
+    });
+    (union.children || []).forEach((cid) => {
+      activeNodes.add(cid);
+      collectDescendants(cid).forEach((nid) => activeNodes.add(nid));
+    });
+    const activeUnions = new Set([uid]);
+    Object.keys(UNIONS).forEach((other) => {
+      const item = UNIONS[other] || {};
+      const otherParts = item.participants || item.spouses || [];
+      const activeSpouses = otherParts.filter((sid) => activeNodes.has(sid)).length;
+      const activeChildren = (item.children || []).filter((cid) => activeNodes.has(cid)).length;
+      if (!IS_KINDSHIP) {
+        if (activeSpouses > 0) activeUnions.add(other);
+      } else {
+        if (activeChildren > 0 && activeSpouses > 0) activeUnions.add(other);
+      }
+    });
+    return { activeNodes, activeUnions, focusUnion: uid };
+  }
+
+  function endpointActive(id, ctx) {
+    if (!id) return false;
+    if (UNIONS[id] || UNIONS_LAYOUT[id]) return ctx.activeUnions.has(id);
+    return ctx.activeNodes.has(id);
+  }
+
+  function edgeIsActive(record, ctx) {
+    if (record.kind === 'spouse') return ctx.activeNodes.has(record.from) && ctx.activeUnions.has(record.union);
+    if (record.kind === 'bus') return ctx.activeUnions.has(record.union);
+    if (record.kind === 'drop') return ctx.activeUnions.has(record.union) && ctx.activeNodes.has(record.to);
+    if (record.kind === 'meta') return endpointActive(record.from, ctx) && endpointActive(record.to, ctx);
+    if (record.kind === 'twin') return ctx.activeNodes.has(record.from) && ctx.activeNodes.has(record.to);
+    return false;
+  }
+
+  function spotlight(kind, id, sticky) {
+    if (!id) return;
+    state.spotlight = { kind, id };
+    state.sticky = Boolean(sticky);
+    const ctx = kind === 'union' ? unionContext(id) : characterContext(id);
+    cards.forEach((anchor, cid) => {
+      const active = ctx.activeNodes.has(cid);
+      anchor.classList.toggle('is-muted', !active);
+      anchor.classList.toggle('is-chain', active);
+      anchor.classList.toggle('is-focus', cid === id && kind === 'char');
+    });
+    unionNodes.forEach((marker, uid) => {
+      const active = ctx.activeUnions.has(uid);
+      marker.classList.toggle('is-muted', !active);
+      marker.classList.toggle('is-chain', active);
+      marker.classList.toggle('is-focus', uid === id && kind === 'union');
+    });
+    edgeRegistry.forEach((record) => {
+      const active = edgeIsActive(record, ctx);
+      record.el.classList.toggle('is-chain', active);
+      record.el.classList.toggle('is-muted', !active);
+    });
+    labelRegistry.forEach((record) => {
+      let active;
+      if (record.kind === 'union-label') active = ctx.activeUnions.has(record.union);
+      else active = edgeIsActive(record, ctx);
+      record.el.classList.toggle('is-chain', active);
+      record.el.classList.toggle('is-muted', !active);
+    });
+  }
+
+  function clearSpotlight() {
+    state.spotlight = null;
+    state.sticky = false;
+    state.activeSpotlightId = null;
+    cards.forEach((anchor) => anchor.classList.remove('is-muted', 'is-chain', 'is-focus'));
+    unionNodes.forEach((marker) => marker.classList.remove('is-muted', 'is-chain', 'is-focus'));
+    edgeRegistry.forEach((record) => record.el.classList.remove('is-muted', 'is-chain'));
+    labelRegistry.forEach((record) => record.el.classList.remove('is-muted', 'is-chain'));
+  }
+
+  function relationsFor(id) {
+    const parents = new Set();
+    const spouses = new Set();
+    const children = new Set();
+    const siblings = new Set();
+    const others = new Set();
+    const entries = [];
+    const entrySeen = new Set();
+    const addEntry = (otherId, label) => {
+      if (!otherId || otherId === id || entrySeen.has(otherId)) return;
+      entrySeen.add(otherId);
+      entries.push({ id: otherId, label: label || '' });
+    };
+    (unionsByChild.get(id) || []).forEach((union) => {
+      const parts = union.participants || union.spouses || [];
+      parts.forEach((sid) => parents.add(sid));
+      (union.children || []).forEach((cid) => { if (cid !== id) siblings.add(cid); });
+    });
+    (unionsBySpouse.get(id) || []).forEach((union) => {
+      const parts = union.participants || union.spouses || [];
+      parts.forEach((sid) => { if (sid !== id) spouses.add(sid); });
+      (union.children || []).forEach((cid) => children.add(cid));
+      parts.forEach((sid) => {
+        if (sid !== id) {
+          addEntry(
+            sid,
+            union.label || NATURE_LABEL_DATA[union.nature] || (IS_KINDSHIP ? '结合' : '关系')
+          );
+        }
+      });
+    });
+    const character = CHARACTERS[id] || {};
+    const override = OVERRIDES[id] || {};
+    [character.relations, override.relations].forEach((source) => {
+      if (!Array.isArray(source)) return;
+      source.forEach((otherId) => {
+        if (typeof otherId === 'string' && CHARACTERS[otherId]) addEntry(otherId, '关联');
+      });
+    });
+    const relationSources = [character.relations, override.relations]
+      .filter((source) => source && typeof source === 'object');
+    const collectExplicit = (target, keys) => {
+      relationSources.forEach((source) => {
+        keys.forEach((key) => {
+          const value = source[key];
+          if (!value) return;
+          (Array.isArray(value) ? value : [value]).forEach((otherId) => {
+            if (typeof otherId !== 'string' || !CHARACTERS[otherId] || otherId === id) return;
+            target.add(otherId);
+          });
+        });
+      });
+    };
+    collectExplicit(parents, ['parents', 'parent']);
+    collectExplicit(siblings, ['siblings', 'sibling']);
+    collectExplicit(spouses, ['spouses', 'spouse', 'partners', 'partner']);
+    collectExplicit(children, ['children', 'child']);
+    collectExplicit(others, ['others', 'other']);
+    const primary = new Set([...parents, ...spouses, ...children, ...siblings]);
+    primary.forEach((otherId) => others.delete(otherId));
+    const seen = new Set();
+    const unique = (values) => Array.from(values).filter((otherId) => {
+      if (seen.has(otherId)) return false;
+      seen.add(otherId);
+      return true;
+    });
+    return {
+      parents: unique(parents),
+      spouses: unique(spouses),
+      children: unique(children),
+      siblings: unique(siblings),
+      others: unique(others),
+      entries
+    };
+  }
+
+  function openPopover(kind, id, anchor) {
+    if (!anchor) return;
+    if (kind === 'char') {
+      openCharacterModal(id);
+      return;
+    }
+    popoverState = { kind, id, anchor };
+    popover.setAttribute('aria-label', UI.unionCard);
+    popover.hidden = false;
+    popover.classList.remove('is-visible');
+    popover.style.maxHeight = 'none';
+    popover.style.width = `${Math.min(344, Math.max(220, window.innerWidth - 24))}px`;
+    popover.textContent = '';
+    renderUnionPopover(id);
+    positionPopover();
+    requestAnimationFrame(() => { if (!popover.hidden) popover.classList.add('is-visible'); });
+    const closeButton = popover.querySelector('.pop-close');
+    if (closeButton) closeButton.focus();
+    announce(`已打开${UI.unionCard}`);
+  }
+
+  function togglePopover(info) {
+    if (info.kind === 'char') {
+      toggleCharacterModal(info.id);
+      return;
+    }
+    if (popoverState && popoverState.kind === info.kind && popoverState.id === info.id) {
+      closePopover();
+      return;
+    }
+    const anchor = info.anchor || (info.kind === 'char' ? cards.get(info.id) : unionNodes.get(info.id));
+    openPopover(info.kind, info.id, anchor);
+  }
+
+  function closePopover() {
+    if (!popoverState) return;
+    const previous = popoverState;
+    const hadFocus = popover.contains(document.activeElement);
+    popoverState = null;
+    popover.classList.remove('is-visible');
+    popover.hidden = true;
+    popover.style.transform = 'translate3d(-200vw, 0, 0)';
+    if (hadFocus) {
+      const card = cards.get(previous.id);
+      if (card) {
+        const focusTarget = card.querySelector('.card-inner');
+        if (focusTarget) focusTarget.focus();
+      }
+    }
+  }
+
+  function positionPopover() {
+    if (!popoverState || !popoverState.anchor) return;
+    popover.style.maxHeight = 'none';
+    const naturalW = popover.offsetWidth;
+    const naturalH = popover.offsetHeight;
+    const rect = popoverState.anchor.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const pad = 12;
+    const gap = 8;
+    const below = vh - pad - rect.bottom - gap;
+    const above = rect.top - pad - gap;
+    let place = 'below';
+    if (naturalH > below && (naturalH <= above || above > below)) place = 'above';
+    const available = Math.max(90, place === 'below' ? below : above);
+    const displayH = Math.min(naturalH, available);
+    if (naturalH > available) popover.style.maxHeight = `${available}px`;
+    let top = place === 'below' ? rect.bottom + gap : rect.top - gap - displayH;
+    top = clamp(top, pad, Math.max(pad, vh - pad - displayH));
+    let left = rect.left + rect.width / 2 - naturalW / 2;
+    left = clamp(left, pad, Math.max(pad, vw - pad - naturalW));
+    popover.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+  }
+
+  function openCharacterModal(id) {
+    if (!NODES[id]) return;
+    closePopover();
+    const anchor = cards.get(id);
+    const previousFocus = (anchor && anchor.querySelector('.card-inner')) || document.activeElement;
+    characterModalState = { id, previousFocus };
+    renderCharacterCard(id);
+    charModal.hidden = false;
+    charCardClose.focus();
+    if (syncBus) syncBus.post({ type: 'genealogy-focus', id });
+    announce(`已打开${nameOf(id)}的${UI.personCard}`);
+  }
+
+  function closeCharacterModal() {
+    if (!characterModalState) return;
+    const previousFocus = characterModalState.previousFocus;
+    characterModalState = null;
+    charModal.hidden = true;
+    if (previousFocus && document.contains(previousFocus) && typeof previousFocus.focus === 'function') {
+      previousFocus.focus();
+    }
+  }
+
+  function toggleCharacterModal(id) {
+    if (characterModalState && characterModalState.id === id) {
+      closeCharacterModal();
+      return;
+    }
+    openCharacterModal(id);
+  }
+
+  function renderCharacterCard(id) {
+    const character = CHARACTERS[id] || {};
+    const override = OVERRIDES[id] || {};
+    const node = NODES[id] || {};
+    const generation = num(node.generation, num(override.generation, num(character.generation, 0)));
+    const name = nameOf(id);
+    const latin = character.spanish || character.en || character.canonicalName || override.en || '';
+    const lifespan = override.lifespan || character.lifespan || character.arc || override.epitaph || character.epitaph || '';
+    const symbolRaw = override.totemSymbol || override.symbol || character.totemSymbol || character.symbol || '';
+    const symbolText = String(symbolRaw).replace(EMOJI_RE, '').trim();
+    const quoteRaw = override.signatureQuote || character.signatureQuote || character.quote || '';
+    const quoteText = String(quoteRaw).trim();
+    const alreadyQuoted = /^[“"「『]/.test(quoteText) || /[”"」』]$/.test(quoteText);
+    const bioText = override.bio || character.bio || '';
+    const relations = relationsFor(id);
+    const relationGroups = (IS_KINDSHIP
+      ? [
+          { key: 'parents', label: UI.parents, ids: relations.parents },
+          { key: 'siblings', label: UI.siblings, ids: relations.siblings },
+          { key: 'spouses', label: UI.spouses, ids: relations.spouses },
+          { key: 'children', label: UI.children, ids: relations.children },
+          { key: 'others', label: UI.others, ids: relations.others }
+        ]
+      : [
+          {
+            key: 'relations',
+            label: UI.relations,
+            ids: relations.entries.map((entry) => entry.id),
+            entries: relations.entries
+          }
+        ]
+    ).filter((group) => group.ids.length);
+
+    charFaction.textContent = character.faction || genLabel(generation) || genText(generation);
+    charFaction.hidden = !charFaction.textContent;
+    charLifespan.textContent = lifespan;
+    charLifespan.hidden = !lifespan;
+    charName.textContent = name;
+    charLatin.textContent = latin;
+    charLatin.hidden = !latin;
+
+    charSymbol.textContent = '';
+    charSymbol.hidden = !symbolText;
+    if (symbolText) {
+      const badge = mk('span', 'char-symbol-badge');
+      const icon = mk('span', 'char-symbol-icon');
+      icon.innerHTML = SYMBOL_ICON_SVG;
+      badge.appendChild(icon.firstElementChild);
+      badge.appendChild(mk('span', '', symbolText));
+      charSymbol.appendChild(badge);
+    }
+
+    charQuoteBox.hidden = !quoteText;
+    charQuote.textContent = quoteText ? (alreadyQuoted ? quoteText : `“${quoteText}”`) : '';
+
+    const hasBio = Boolean(String(bioText).trim());
+    charBioSection.hidden = !hasBio;
+    charBioTitle.textContent = UI.bioSection;
+    charBio.textContent = hasBio ? String(bioText).trim() : '';
+
+    charRelationsTitle.textContent = UI.relationsSection;
+    charRelations.textContent = '';
+    charRelationsSection.hidden = !relationGroups.length;
+    if (relationGroups.length) {
+      relationGroups.forEach((group) => {
+        const row = mk('div', 'char-rel');
+        const label = mk('span', 'char-rel-label');
+        const icon = mk('span', 'char-rel-icon');
+        icon.innerHTML = REL_ICON_SVG[group.key] || REL_ICON_SVG.others;
+        label.appendChild(icon.firstElementChild);
+        label.appendChild(document.createTextNode(group.label));
+        row.appendChild(label);
+        const value = group.entries
+          ? group.entries
+              .map((entry) => `${nameOf(entry.id)}${entry.label ? `（${entry.label}）` : ''}`)
+              .join('、')
+          : group.ids.map(nameOf).join('、');
+        row.appendChild(mk('span', 'char-rel-value', value));
+        charRelations.appendChild(row);
+      });
+    }
+
+    const relationCount = new Set([
+      ...relations.parents,
+      ...relations.siblings,
+      ...relations.spouses,
+      ...relations.children,
+      ...relations.others,
+      ...relations.entries.map((entry) => entry.id)
+    ]).size;
+    charCount.textContent = `共 ${relationCount} 位相关人物`;
+    charFocus.textContent = UI.focusAction;
+    charFocus.onclick = () => {
+      const focusId = characterModalState && characterModalState.id;
+      closeCharacterModal();
+      if (focusId) focusCharacter(focusId, false);
+    };
+  }
+
+  function appendPeopleSection(title, ids) {
+    if (!ids || !ids.length) return;
+    const section = mk('div', 'pop-section');
+    section.appendChild(mk('div', 'pop-section-title', title));
+    const row = mk('div', 'pop-people');
+    ids.forEach((personId) => row.appendChild(personChip(personId)));
+    section.appendChild(row);
+    popover.appendChild(section);
+  }
+
+  function personChip(id) {
+    const name = nameOf(id);
+    const available = Boolean(NODES[id]);
+    const chip = mk(available ? 'button' : 'span', available ? 'pop-link' : 'pop-empty', name);
+    if (available) {
+      chip.type = 'button';
+      chip.setAttribute('aria-label', `查看${name}的${UI.personCard}`);
+      chip.addEventListener('click', () => focusCharacter(id, true));
+    }
+    return chip;
+  }
+
+  function renderUnionPopover(uid) {
+    const union = UNIONS[uid] || {};
+    const nature = union.nature || 'formal_marriage';
+    const generation = num(union.generation, 0);
+    const parties = union.participants || union.spouses || [];
+    const spouseNames = parties.map(nameOf);
+    const titleText = union.label || (spouseNames.length ? spouseNames.join(' 与 ') : UI.unionCard);
+    const natureLabel = NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系');
+    const bandText = IS_KINDSHIP
+      ? genText(generation)
+      : (genLabel(generation) || genText(generation));
+
+    const head = mk('div', 'pop-head');
+    const title = mk('div', 'pop-title');
+    title.appendChild(mk('h2', '', titleText));
+    title.appendChild(mk('p', 'pop-en', `${natureLabel} · ${bandText}`));
+    head.appendChild(title);
+    const closeButton = mk('button', 'pop-close', '×');
+    closeButton.type = 'button';
+    closeButton.setAttribute('aria-label', UI.closeCard);
+    closeButton.addEventListener('click', closePopover);
+    head.appendChild(closeButton);
+    popover.appendChild(head);
+
+    const tags = mk('div', 'pop-tags');
+    tags.appendChild(mk('span', 'pop-tag', natureLabel));
+    tags.appendChild(mk('span', 'pop-tag', bandText));
+    if (union.credibility === 'disputed') tags.appendChild(mk('span', 'pop-tag', '说法存疑'));
+    if (union.credibility === 'alleged') tags.appendChild(mk('span', 'pop-tag', '传闻'));
+    popover.appendChild(tags);
+
+    if (union.label && spouseNames.length) {
+      popover.appendChild(mk('p', 'pop-line', union.label));
+    }
+
+    const spouses = mk('div', 'pop-section');
+    spouses.appendChild(mk('div', 'pop-section-title', UI.unionParties));
+    const spouseRow = mk('div', 'pop-people');
+    parties.forEach((sid) => spouseRow.appendChild(personChip(sid)));
+    spouses.appendChild(spouseRow);
+    popover.appendChild(spouses);
+
+    appendPeopleSection(UI.children, union.children || []);
+  }
+
+  function focusCharacter(id, openCard) {
+    const node = NODES[id];
+    if (!node) return;
+    closePopover();
+    closeCharacterModal();
+    spotlight('char', id, false);
+    announce(`已聚焦${nameOf(id)}`);
+    const centerX = num(node.x, 0) + num(node.w, 180) / 2;
+    const centerY = num(node.y, 0) + num(node.h, 80) / 2;
+    flyTo(centerX, centerY, Math.max(state.zoom, 0.98), () => {
+      pulseCard(id);
+      if (openCard) {
+        openCharacterModal(id);
+      }
+    });
+  }
+
+  function pulseCard(id) {
+    const anchor = cards.get(id);
+    if (!anchor) return;
+    anchor.classList.remove('is-pulse');
+    requestAnimationFrame(() => anchor.classList.add('is-pulse'));
+    window.setTimeout(() => anchor.classList.remove('is-pulse'), 1200);
+  }
+
+  function announce(text) {
+    srStatus.textContent = '';
+    window.setTimeout(() => { srStatus.textContent = text; }, 30);
+  }
+
+  function buildMinimap() {
+    const narrow = cached.vp.w && cached.vp.w < 720;
+    const maxWidth = narrow ? 132 : 176;
+    const maxHeight = narrow ? 150 : 180;
+    const scale = Math.min(maxWidth / CW, maxHeight / CH);
+    const width = Math.max(1, Math.round(CW * scale));
+    const height = Math.max(1, Math.round(CH * scale));
+    if (width === minimapW && height === minimapH && minimapBase) return;
+    minimapW = width;
+    minimapH = height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    minimapCanvas.width = Math.round(minimapW * dpr);
+    minimapCanvas.height = Math.round(minimapH * dpr);
+    minimapCanvas.style.width = `${minimapW}px`;
+    minimapCanvas.style.height = `${minimapH}px`;
+    minimapCtx = minimapCanvas.getContext('2d');
+    minimapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    minimapBase = document.createElement('canvas');
+    minimapBase.width = Math.round(minimapW * dpr);
+    minimapBase.height = Math.round(minimapH * dpr);
+    const baseCtx = minimapBase.getContext('2d');
+    baseCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    baseCtx.clearRect(0, 0, minimapW, minimapH);
+    baseCtx.fillStyle = 'rgba(7, 8, 12, 0.62)';
+    baseCtx.fillRect(0, 0, minimapW, minimapH);
+    const radius = Object.keys(NODES).length > 60 ? 1.15 : 1.7;
+    Object.keys(NODES).forEach((id) => {
+      const node = NODES[id] || {};
+      const character = CHARACTERS[id] || {};
+      const override = OVERRIDES[id] || {};
+      const track = override.soulTrack || override.apparentTrack || character.apparentTrack || '';
+      const tone = node.cardTone || character.color || TRACK_TONE[track] || '#d9b46a';
+      const x = (num(node.x, 0) + num(node.w, 0) / 2) / CW * minimapW;
+      const y = (num(node.y, 0) + num(node.h, 0) / 2) / CH * minimapH;
+      baseCtx.beginPath();
+      baseCtx.fillStyle = tone;
+      baseCtx.globalAlpha = 0.58;
+      baseCtx.arc(x, y, radius, 0, Math.PI * 2);
+      baseCtx.fill();
+    });
+    baseCtx.globalAlpha = 1;
+    const mmBox = minimapCanvas.getBoundingClientRect();
+    cached.mm.left = mmBox.left;
+    cached.mm.top = mmBox.top;
+    cached.mm.w = mmBox.width;
+    cached.mm.h = mmBox.height;
+  }
+
+  function drawMinimap() {
+    if (!minimapCtx || !minimapBase) return;
+    minimapCtx.clearRect(0, 0, minimapW, minimapH);
+    minimapCtx.drawImage(minimapBase, 0, 0, minimapW, minimapH);
+    const worldX = -state.x / state.zoom;
+    const worldY = -state.y / state.zoom;
+    const worldW = cached.vp.w / state.zoom;
+    const worldH = cached.vp.h / state.zoom;
+    let x = worldX / CW * minimapW;
+    let y = worldY / CH * minimapH;
+    let w = worldW / CW * minimapW;
+    let h = worldH / CH * minimapH;
+    x = clamp(x, 0, minimapW);
+    y = clamp(y, 0, minimapH);
+    w = clamp(w, 2, minimapW - x);
+    h = clamp(h, 2, minimapH - y);
+    minimapCtx.fillStyle = 'rgba(217, 180, 106, 0.12)';
+    minimapCtx.fillRect(x, y, w, h);
+    minimapCtx.strokeStyle = 'rgba(240, 212, 154, 0.86)';
+    minimapCtx.lineWidth = 1;
+    minimapCtx.strokeRect(x + 0.5, y + 0.5, Math.max(1, w - 1), Math.max(1, h - 1));
+  }
+
+  let syncBus = null;
+
+  function measureViewport() {
+    cached.vp.w = viewport.clientWidth;
+    cached.vp.h = viewport.clientHeight;
+    const box = viewport.getBoundingClientRect();
+    cached.vp.left = box.left;
+    cached.vp.top = box.top;
+    const mmBox = minimapCanvas.getBoundingClientRect();
+    cached.mm.left = mmBox.left;
+    cached.mm.top = mmBox.top;
+    cached.mm.w = mmBox.width;
+    cached.mm.h = mmBox.height;
+  }
+
+  function clampTranslation(x, y, zoom) {
+    const vw = cached.vp.w;
+    const vh = cached.vp.h;
+    const scaledW = CW * zoom;
+    const scaledH = CH * zoom;
+    const edge = 76;
+    let nextX = x;
+    let nextY = y;
+    if (scaledW + edge * 2 <= vw) nextX = clamp(nextX, edge, Math.max(edge, vw - edge - scaledW));
+    else nextX = clamp(nextX, vw - scaledW - edge, edge);
+    if (scaledH + edge * 2 <= vh) nextY = clamp(nextY, edge, Math.max(edge, vh - edge - scaledH));
+    else nextY = clamp(nextY, vh - scaledH - edge, edge);
+    return { x: nextX, y: nextY };
+  }
+
+  function fitView(animate) {
+    const availW = Math.max(120, cached.vp.w - 92);
+    const availH = Math.max(120, cached.vp.h - 116);
+    let zoom = clampZoom(Math.min(availW / CW, availH / CH));
+    if (DEFAULT_ZOOM > 0) zoom = clampZoom(Math.min(zoom, DEFAULT_ZOOM));
+    initialFitDone = true;
+    if (animate) {
+      flyTo(CW / 2, CH / 2, zoom);
+    } else {
+      state.zoom = zoom;
+      state.x = (cached.vp.w - CW * zoom) / 2;
+      state.y = (cached.vp.h - CH * zoom) / 2;
+      render();
+    }
+  }
+
+  function cancelFly() {
+    if (flyFrame) {
+      cancelAnimationFrame(flyFrame);
+      flyFrame = 0;
+      stage.classList.remove('is-interacting');
+      endGestureSoon();
+    }
+  }
+
+  function flyTo(worldX, worldY, zoom, done) {
+    cancelFly();
+    const targetZoom = clampZoom(zoom);
+    const target = clampTranslation(
+      cached.vp.w / 2 - worldX * targetZoom,
+      cached.vp.h / 2 - worldY * targetZoom,
+      targetZoom
+    );
+    const from = { x: state.x, y: state.y, zoom: state.zoom };
+    const start = performance.now();
+    const duration = 320;
+    beginGesture();
+    function step(now) {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      state.zoom = from.zoom + (targetZoom - from.zoom) * eased;
+      state.x = from.x + (target.x - from.x) * eased;
+      state.y = from.y + (target.y - from.y) * eased;
+      render();
+      if (progress < 1) {
+        flyFrame = requestAnimationFrame(step);
+      } else {
+        flyFrame = 0;
+        stage.classList.remove('is-interacting');
+        endGestureSoon();
+        if (typeof done === 'function') done();
+      }
+    }
+    flyFrame = requestAnimationFrame(step);
+  }
+
+  function render() {
+    stage.style.transform = `translate3d(${state.x}px, ${state.y}px, 0) scale(${state.zoom})`;
+    stage.style.setProperty('--inv', String(1 / Math.max(0.01, state.zoom)));
+    stage.classList.toggle('lod-far', state.zoom < 0.55);
+    stage.classList.toggle('lod-mid', state.zoom >= 0.55 && state.zoom < 0.95);
+    stage.classList.toggle('lod-full', state.zoom >= 0.95);
+    zoomLevel.textContent = `${Math.round(state.zoom * 100)}%`;
+    zoomOutBtn.disabled = state.zoom <= MIN_ZOOM + 0.001;
+    zoomInBtn.disabled = state.zoom >= MAX_ZOOM - 0.001;
+    drawMinimap();
+  }
+
+  function requestRender() {
+    if (renderTicking) return;
+    renderTicking = true;
+    requestAnimationFrame(() => {
+      renderTicking = false;
+      render();
+    });
+  }
+
+  function beginGesture() {
+    window.clearTimeout(settleTimer);
+    stage.classList.add('is-interacting');
+    stage.classList.remove('is-settled');
+  }
+
+  function endGestureSoon() {
+    window.clearTimeout(settleTimer);
+    settleTimer = window.setTimeout(() => {
+      stage.classList.remove('is-interacting');
+      stage.classList.add('is-settled');
+    }, 150);
+  }
+
+  function localPoint(event) {
+    return {
+      x: event.clientX - cached.vp.left,
+      y: event.clientY - cached.vp.top
+    };
+  }
+
+  function zoomAt(screenX, screenY, nextZoom) {
+    const zoom = clampZoom(nextZoom);
+    const worldX = (screenX - state.x) / state.zoom;
+    const worldY = (screenY - state.y) / state.zoom;
+    state.zoom = zoom;
+    const next = clampTranslation(screenX - worldX * zoom, screenY - worldY * zoom, zoom);
+    state.x = next.x;
+    state.y = next.y;
+    render();
+  }
+
+  function zoomBy(factor) {
+    cancelFly();
+    closePopover();
+    closeCharacterModal();
+    beginGesture();
+    zoomAt(cached.vp.w / 2, cached.vp.h / 2, state.zoom * factor);
+    endGestureSoon();
+  }
+
+  function handleTap(target, pointerType) {
+    const cardEl = target && target.closest ? target.closest('.char-anchor-box') : null;
+    const unionEl = target && target.closest ? target.closest('.union-node') : null;
+    if (!cardEl && !unionEl) {
+      clearSpotlight();
+      closePopover();
+      closeCharacterModal();
+      return;
+    }
+    const kind = cardEl ? 'char' : 'union';
+    const id = cardEl ? cardEl.dataset.id : unionEl.dataset.union;
+    if (!id) return;
+    const anchor = cardEl || unionEl;
+    const key = `${kind}:${id}`;
+    const touchLike = pointerType === 'touch' || coarseMq.matches;
+    if (touchLike) {
+      if (state.activeSpotlightId !== key) {
+        closePopover();
+        spotlight(kind, id, true);
+        state.activeSpotlightId = key;
+        announce(
+          kind === 'char'
+            ? `已高亮${nameOf(id)}的关系`
+            : `已高亮这一段${IS_KINDSHIP ? '结合' : '关系'}`
+        );
+        return;
+      }
+      state.sticky = true;
+      togglePopover({ kind, id, anchor });
+      return;
+    }
+    spotlight(kind, id, false);
+    togglePopover({ kind, id, anchor });
+  }
+
+  function bindViewportEngine() {
+    const pointers = new Map();
+    let gesture = null;
+    let pinch = null;
+
+    viewport.addEventListener('pointerdown', (event) => {
+      if (event.target.closest('.popover, .minimap')) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      hideHint();
+      cancelFly();
+      closePopover();
+      closePanel();
+      pointers.set(event.pointerId, {
+        x: event.clientX,
+        y: event.clientY,
+        startX: event.clientX,
+        startY: event.clientY,
+        pointerType: event.pointerType,
+        target: event.target
+      });
+      try { viewport.setPointerCapture(event.pointerId); } catch (_) {}
+      if (pointers.size === 1) {
+        gesture = {
+          id: event.pointerId,
+          startX: event.clientX,
+          startY: event.clientY,
+          baseX: state.x,
+          baseY: state.y,
+          startedAt: performance.now(),
+          moved: false,
+          target: event.target,
+          pointerType: event.pointerType
+        };
+        pinch = null;
+        viewport.classList.add('is-grabbing');
+      } else if (pointers.size === 2) {
+        const points = Array.from(pointers.values());
+        const dx = points[0].x - points[1].x;
+        const dy = points[0].y - points[1].y;
+        pinch = {
+          startDist: Math.max(1, Math.hypot(dx, dy)),
+          startCenterX: (points[0].x + points[1].x) / 2 - cached.vp.left,
+          startCenterY: (points[0].y + points[1].y) / 2 - cached.vp.top,
+          baseZoom: state.zoom,
+          baseX: state.x,
+          baseY: state.y
+        };
+        if (gesture) gesture.moved = true;
+        beginGesture();
+      }
+    });
+
+    viewport.addEventListener('pointermove', (event) => {
+      const record = pointers.get(event.pointerId);
+      if (!record) return;
+      record.x = event.clientX;
+      record.y = event.clientY;
+      if (event.cancelable) event.preventDefault();
+
+      if (pointers.size >= 2) {
+        const points = Array.from(pointers.values()).slice(0, 2);
+        const dx = points[0].x - points[1].x;
+        const dy = points[0].y - points[1].y;
+        const dist = Math.max(1, Math.hypot(dx, dy));
+        const centerX = (points[0].x + points[1].x) / 2 - cached.vp.left;
+        const centerY = (points[0].y + points[1].y) / 2 - cached.vp.top;
+        if (!pinch) {
+          pinch = {
+            startDist: dist,
+            startCenterX: centerX,
+            startCenterY: centerY,
+            baseZoom: state.zoom,
+            baseX: state.x,
+            baseY: state.y
+          };
+        }
+        const zoom = clampZoom(pinch.baseZoom * (dist / pinch.startDist));
+        const worldX = (pinch.startCenterX - pinch.baseX) / pinch.baseZoom;
+        const worldY = (pinch.startCenterY - pinch.baseY) / pinch.baseZoom;
+        state.zoom = zoom;
+        const next = clampTranslation(centerX - worldX * zoom, centerY - worldY * zoom, zoom);
+        state.x = next.x;
+        state.y = next.y;
+        if (gesture) gesture.moved = true;
+        beginGesture();
+        requestRender();
+        return;
+      }
+
+      if (!gesture || event.pointerId !== gesture.id) return;
+      const dx = event.clientX - gesture.startX;
+      const dy = event.clientY - gesture.startY;
+      if (!gesture.moved && Math.hypot(dx, dy) > 6) gesture.moved = true;
+      if (!gesture.moved) return;
+      const next = clampTranslation(gesture.baseX + dx, gesture.baseY + dy, state.zoom);
+      state.x = next.x;
+      state.y = next.y;
+      beginGesture();
+      requestRender();
+    });
+
+    function finishPointer(event, cancelled) {
+      pointers.delete(event.pointerId);
+      if (pinch) {
+        if (pointers.size < 2) {
+          pinch = null;
+          gesture = null;
+          viewport.classList.remove('is-grabbing');
+          endGestureSoon();
+        }
+        return;
+      }
+      if (!gesture || event.pointerId !== gesture.id) return;
+      const elapsed = performance.now() - gesture.startedAt;
+      const distance = Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY);
+      const isTap = !cancelled && !gesture.moved && elapsed < 350 && distance < 6;
+      const target = gesture.target;
+      const pointerType = gesture.pointerType;
+      gesture = null;
+      viewport.classList.remove('is-grabbing');
+      endGestureSoon();
+      if (isTap && target) handleTap(target, pointerType);
+    }
+
+    viewport.addEventListener('pointerup', (event) => finishPointer(event, false));
+    viewport.addEventListener('pointercancel', (event) => finishPointer(event, true));
+
+    viewport.addEventListener('wheel', (event) => {
+      if (event.target.closest('.popover')) return;
+      event.preventDefault();
+      hideHint();
+      cancelFly();
+      closePopover();
+      const point = localPoint(event);
+      const factor = Math.exp(-event.deltaY * 0.0012);
+      beginGesture();
+      zoomAt(point.x, point.y, state.zoom * factor);
+      endGestureSoon();
+    }, { passive: false });
+
+    minimap.addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      hideHint();
+      cancelFly();
+      closePopover();
+      closeCharacterModal();
+      const rect = cached.mm.w ? { left: cached.mm.left, top: cached.mm.top, width: cached.mm.w, height: cached.mm.h } : minimapCanvas.getBoundingClientRect();
+      const px = clamp(event.clientX - rect.left, 0, rect.width);
+      const py = clamp(event.clientY - rect.top, 0, rect.height);
+      const worldX = px / rect.width * CW;
+      const worldY = py / rect.height * CH;
+      const next = clampTranslation(cached.vp.w / 2 - worldX * state.zoom, cached.vp.h / 2 - worldY * state.zoom, state.zoom);
+      state.x = next.x;
+      state.y = next.y;
+      beginGesture();
+      render();
+      endGestureSoon();
+    });
+
+    minimap.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        fitView(true);
+      }
+    });
+
+    popover.addEventListener('pointerdown', (event) => event.stopPropagation());
+    charModal.addEventListener('pointerdown', (event) => {
+      event.stopPropagation();
+      if (event.target === charModal) closeCharacterModal();
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (openPanel && !openPanel.el.contains(event.target) && event.target !== openPanel.button) closePanel();
+      if (!popoverState) return;
+      if (popover.contains(event.target)) return;
+      if (event.target.closest('.char-anchor-box, .union-node, .disambig-btn, .disambig-panel')) return;
+      closePopover();
+    }, true);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      const hadPopover = Boolean(popoverState);
+      const hadCharacterModal = Boolean(characterModalState);
+      closePopover();
+      closeCharacterModal();
+      closePanel();
+      if (!hadPopover && !hadCharacterModal) clearSpotlight();
+    });
+  }
+
+  function bindChromeControls() {
+    zoomInBtn.addEventListener('click', () => zoomBy(1.22));
+    zoomOutBtn.addEventListener('click', () => zoomBy(1 / 1.22));
+    resetBtn.addEventListener('click', () => { closePopover(); closeCharacterModal(); fitView(true); });
+
+    const observer = window.ResizeObserver ? new ResizeObserver(handleResize) : null;
+    if (observer) observer.observe(viewport);
+    else window.addEventListener('resize', handleResize);
+  }
+
+  function handleResize() {
+    const oldW = cached.vp.w;
+    const oldH = cached.vp.h;
+    const centerWorldX = oldW ? (oldW / 2 - state.x) / state.zoom : CW / 2;
+    const centerWorldY = oldH ? (oldH / 2 - state.y) / state.zoom : CH / 2;
+    measureViewport();
+    if (!initialFitDone) {
+      fitView(false);
+    } else {
+      const next = clampTranslation(
+        cached.vp.w / 2 - centerWorldX * state.zoom,
+        cached.vp.h / 2 - centerWorldY * state.zoom,
+        state.zoom
+      );
+      state.x = next.x;
+      state.y = next.y;
+      render();
+    }
+    buildMinimap();
+    if (popoverState) positionPopover();
+  }
+
+  function showHint() {
+    hint.textContent = coarseMq.matches
+      ? '单指拖拽 · 双指缩放 · 轻点两次查看名片'
+      : '滚轮缩放 · 拖拽平移 · 点击卡片查看名片';
+    window.setTimeout(hideHint, 7000);
+  }
+
+  function hideHint() {
+    hint.classList.add('is-hidden');
+  }
+
+  class NarrativeSyncBus {
+    constructor(channelName) {
+      this.channelName = channelName;
+      this.listeners = [];
+      this.mode = 'none';
+      this.bc = null;
+      this.initSafeChannel();
+    }
+
+    initSafeChannel() {
+      let opaqueOrigin = true;
+      try {
+        opaqueOrigin = window.location.protocol === 'file:' || String(window.origin) === 'null';
+      } catch (_) {
+        opaqueOrigin = true;
+      }
+
+      if (!opaqueOrigin && typeof window.BroadcastChannel !== 'undefined') {
+        try {
+          this.bc = new window.BroadcastChannel(this.channelName);
+          this.bc.onmessage = (event) => this.dispatch(event.data);
+          this.mode = 'broadcast';
+          return;
+        } catch (_) {
+          this.bc = null;
+        }
+      }
+
+      try {
+        if (window.opener && !window.opener.closed) {
+          window.addEventListener('message', (event) => {
+            if (event && event.data) this.dispatch(event.data);
+          });
+          this.mode = 'opener';
+          return;
+        }
+      } catch (_) {}
+
+      try {
+        window.addEventListener('storage', (event) => {
+          if (event.key !== `__sync_${this.channelName}` || !event.newValue) return;
+          try { this.dispatch(JSON.parse(event.newValue)); } catch (_) {}
+        });
+        this.mode = 'storage';
+      } catch (_) {
+        this.mode = 'none';
+      }
+    }
+
+    post(message) {
+      try {
+        if (this.mode === 'broadcast' && this.bc) {
+          this.bc.postMessage(message);
+        } else if (this.mode === 'opener' && window.opener) {
+          window.opener.postMessage(message, '*');
+        } else if (this.mode === 'storage') {
+          localStorage.setItem(`__sync_${this.channelName}`, JSON.stringify(Object.assign({}, message, { _t: Date.now() })));
+        }
+      } catch (_) {}
+    }
+
+    on(listener) {
+      if (typeof listener === 'function') this.listeners.push(listener);
+    }
+
+    dispatch(data) {
+      if (!data || typeof data !== 'object') return;
+      this.listeners.forEach((listener) => {
+        try { listener(data); } catch (_) {}
+      });
+    }
+  }
+
+  function initSyncBus() {
+    syncBus = new NarrativeSyncBus('visualize_story_genealogy');
+    syncBus.on((message) => {
+      if (message.type === 'genealogy-focus' && NODES[message.id]) {
+        focusCharacter(message.id, false);
+      }
+    });
+  }
+
+  buildLegend();
+  buildRelationIndex();
+  buildGenerations();
+  buildEdges();
+  buildUnions();
+  buildEvents();
+  buildCards();
+  buildDisambiguation();
+  bindViewportEngine();
+  bindChromeControls();
+  initSyncBus();
+  document.body.appendChild(popover);
+  document.body.appendChild(charModal);
+  charCardClose.addEventListener('click', closeCharacterModal);
+  measureViewport();
+  buildMinimap();
+  fitView(false);
+  render();
+  showHint();
+
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialFocus = urlParams.get('focus');
+    if (initialFocus && (NODES[initialFocus] || CHARACTERS[initialFocus])) {
+      setTimeout(() => {
+        focusCharacter(initialFocus, true);
+      }, 100);
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

@@ -177,8 +177,13 @@ def resolve_storyline_url(dataset, out_path, slug, explicit_url=None):
     explicit = genealogy.get("storylineUrl")
     if isinstance(explicit, str) and explicit.strip():
         return explicit.strip()
-    sibling = out_path.parent / f"{slug}_storyline.html"
-    return sibling.name if sibling.exists() else ""
+    parent_dir = out_path.parent
+    if parent_dir.name.startswith(".build-staging-"):
+        parent_dir = parent_dir.parent
+    sibling = parent_dir / f"{slug}_storyline.html"
+    if sibling.exists():
+        return sibling.name
+    return f"{slug}_storyline.html"
 
 
 def inject_dataset(template_text, payload):
@@ -207,6 +212,17 @@ def self_check(output_text, out_path):
         problems.append("data placeholder was not replaced")
     if "__JS_BODY__" in output_text:
         problems.append("template build marker was not replaced")
+    # Typography Compliance Check (Strict Floor: 12px)
+    typo_violations = (
+        re.findall(r'text-\[(?:[0-9]|1[0-1])(?:\.[0-9]+)?px\]', output_text) +
+        re.findall(r'font-size\s*:\s*(?:[0-9]|1[0-1])(?:\.[0-9]+)?px\b', output_text) +
+        re.findall(r'font-size\s*:\s*calc\((?:[0-9]|1[0-1])(?:\.[0-9]+)?px\s*\*', output_text) +
+        re.findall(r'font-size=[\"\'](?:[0-9]|1[0-1])[\"\']', output_text)
+    )
+    if typo_violations:
+        problems.append(
+            f"typography compliance check failed (floor 12px): {len(typo_violations)} violation(s), e.g. {typo_violations[:5]}"
+        )
     if problems:
         raise RuntimeError(f"Build self-check failed for {out_path}:\n  - " + "\n  - ".join(problems))
 

@@ -12,6 +12,16 @@
     /* ==========================================================================
        1. GLOBAL RESET & LUXURY TYPOGRAPHY
        ========================================================================== */
+    :root {
+      /* UNIFIED TYPOGRAPHY SCALE (Strict Floor: 12px / 0.75rem) */
+      --font-2xl: 1.5rem;    /* 24px: Display / Hero */
+      --font-xl: 1.25rem;    /* 20px: Title / H1 */
+      --font-lg: 1.125rem;   /* 18px: Subhead / H2 */
+      --font-base: 1rem;     /* 16px: Card Title / Section */
+      --font-sm: 0.875rem;   /* 14px: Body / Regular */
+      --font-xs: 0.75rem;    /* 12px: HARD MINIMUM FLOOR (Badges, Metas, Labels) */
+    }
+
     * {
       box-sizing: border-box;
       user-select: none;
@@ -24,6 +34,7 @@
       height: 100vh;
       width: 100vw;
       font-family: "Noto Sans SC", system-ui, sans-serif;
+      font-size: 16px;
     }
 
     .font-serif {
@@ -342,9 +353,9 @@
     
     <!-- 1. Left Function Action Dock (Moved from top bar - 截图红框处) -->
     <div id="left-action-dock" class="pointer-events-auto bg-obsidian-surface/90 border border-gold/30 rounded-xl p-2 shadow-2xl backdrop-blur-md flex flex-col gap-1 shrink-0">
-      <div class="text-[9px] font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
+      <div class="text-xs font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
         <span>功能导航</span>
-        <span class="text-[8px] font-mono text-slate-500">TOOLS</span>
+        <span class="text-xs font-mono text-slate-500">TOOLS</span>
       </div>
 
       <!-- Chapter Companion Button (SOP V3.1) -->
@@ -376,7 +387,7 @@
       </button>
 
       <!-- Complete Genealogy / Relationship Matrix Modal Button -->
-      <a id="btn-genealogy" href="#" target="_blank" onclick="handleGenealogyClick(event)" title="世系谱系与人物关系全景工作台"
+      <a id="btn-genealogy" href="#" target="_self" onclick="handleGenealogyClick(event)" title="世系谱系与人物关系全景工作台"
          class="action-dock-btn">
         <span class="w-4 h-4 text-gold flex items-center justify-center shrink-0" id="icon-tree-btn"></span>
         <span class="font-serif" id="btn-genealogy-label">关系谱系</span>
@@ -386,9 +397,9 @@
 
     <!-- 2. Left Quick Chapter Navigation Directory (原右下角导航目录) -->
     <div id="chapter-quick-nav" class="pointer-events-auto bg-obsidian-surface/90 border border-gold/30 rounded-xl p-2 shadow-2xl backdrop-blur-md flex flex-col gap-1 shrink-0">
-      <div class="text-[9px] font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
+      <div class="text-xs font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
         <span>章节目录</span>
-        <span class="text-[8px] font-mono text-slate-500">INDEX</span>
+        <span class="text-xs font-mono text-slate-500">INDEX</span>
       </div>
       <!-- Populated dynamically by initChapterQuickNav -->
     </div>
@@ -400,16 +411,16 @@
           <span class="w-3.5 h-3.5 text-gold flex items-center justify-center shrink-0" id="icon-traj-card-flame"></span>
           <span>轨迹追踪</span>
         </div>
-        <span class="text-[10px] font-mono text-gold/70">HUD</span>
+        <span class="text-xs font-mono text-gold/70">HUD</span>
       </div>
 
       <select id="char-trajectory-select" onchange="setCharacterTrajectory(this.value)"
-              class="w-full bg-black/60 border border-gold/40 text-[11px] text-parchment rounded px-2 py-1.5 mb-2 focus:outline-none focus:border-gold">
+              class="w-full bg-black/60 border border-gold/40 text-xs text-parchment rounded px-2 py-1.5 mb-2 focus:outline-none focus:border-gold">
         <option value="">全景 (无追踪)</option>
       </select>
 
       <!-- Visual Zoom Level Pill -->
-      <div class="flex items-center justify-between pt-1 border-t border-white/10 text-[11px]">
+      <div class="flex items-center justify-between pt-1 border-t border-white/10 text-xs">
         <span class="text-slate-400 font-mono">画布缩放</span>
         <div class="flex items-center gap-1">
           <button id="icon-zoomout-btn" onclick="changeZoom(-0.1)" class="w-5 h-5 rounded bg-white/5 hover:bg-gold/20 text-slate-300 flex items-center justify-center font-mono" title="缩小">-</button>
@@ -444,7 +455,7 @@
         <h1 id="header-title" class="font-serif font-black text-xl tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] truncate select-none">
           多轨交叉故事线
         </h1>
-        <p id="header-tagline" class="text-[11px] font-mono text-slate-400/80 tracking-wide truncate mt-0.5">
+        <p id="header-tagline" class="text-xs font-mono text-slate-400/80 tracking-wide truncate mt-0.5">
           竖向多轨交叉叙事图谱 · 典藏流光版
         </p>
       </div>
@@ -501,10 +512,10 @@
         <span class="w-4 h-4 text-purple-300 flex items-center justify-center" id="icon-analytics-title"></span>
         <h4 class="font-serif font-black text-xs text-parchment tracking-wider flex items-center gap-2">
           <span>创作者透视 · 麦基全书价值振荡波形与伏笔张力弦</span>
-          <span class="text-[10px] font-mono text-gold/80 font-normal">McKee Value Curve & Foreshadowing Chords</span>
+          <span class="text-xs font-mono text-gold/80 font-normal">McKee Value Curve & Foreshadowing Chords</span>
         </h4>
       </div>
-      <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400">
+      <div class="flex items-center gap-3 text-xs font-mono text-slate-400">
         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> +2 极乐/大胜</span>
         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> 0 平台</span>
         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span> -2 绝望/灾难</span>
@@ -515,7 +526,7 @@
     </div>
     <div class="relative w-full h-28 bg-black/40 rounded-xl border border-white/5 p-2 overflow-hidden">
       <svg id="analytics-svg" class="w-full h-full overflow-visible"></svg>
-      <div id="analytics-tooltip" class="absolute hidden pointer-events-none px-2 py-1 rounded bg-obsidian-card border border-gold/40 text-[11px] font-serif text-parchment shadow-lg z-30"></div>
+      <div id="analytics-tooltip" class="absolute hidden pointer-events-none px-2 py-1 rounded bg-obsidian-card border border-gold/40 text-xs font-serif text-parchment shadow-lg z-30"></div>
     </div>
   </div>
 
@@ -667,7 +678,7 @@
       <div id="sidebar-view-companion" class="flex-1 flex flex-col min-h-0 overflow-hidden">
         <!-- Summary LOD Switcher Toolbar (三级自适应变焦) -->
         <div class="px-3 sm:px-4 py-2 border-b border-white/10 bg-black/30 flex items-center justify-between gap-1 sm:gap-2 overflow-x-auto no-scrollbar shrink-0">
-          <div class="flex items-center gap-1 text-[11px] sm:text-xs shrink-0">
+          <div class="flex items-center gap-1 text-xs shrink-0">
             <button id="lod-btn-1" onclick="setCompanionLOD(1)"
                     class="px-2 sm:px-2.5 py-1 rounded font-serif transition border border-white/10 hover:border-gold/30 text-slate-300">
               全书 (L1)
@@ -683,7 +694,7 @@
           </div>
           
           <!-- Dual Reading Engine Toggle (Prose vs Beat Mode, active in LOD 3) -->
-          <div id="companion-mode-toggle" class="flex items-center gap-1 bg-black/40 p-0.5 rounded-lg border border-white/10 text-[10px] sm:text-[11px] shrink-0">
+          <div id="companion-mode-toggle" class="flex items-center gap-1 bg-black/40 p-0.5 rounded-lg border border-white/10 text-xs shrink-0">
             <button id="mode-btn-prose" onclick="setCompanionMode('prose')"
                     class="px-2 py-0.5 rounded bg-gold/20 text-gold font-serif transition">
               <span class="inline-flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center" id="icon-mode-prose"></span>散文</span>
@@ -704,7 +715,7 @@
         <!-- McKee Controlling Idea Formula Banner -->
         <div id="dossier-controlling-idea-box" class="px-4 py-3 bg-gold/10 border-b border-gold/25 flex flex-col justify-between gap-2 shrink-0">
           <div class="flex-1 min-w-0">
-            <div class="text-[9px] font-mono uppercase tracking-wider text-gold/80 mb-0.5 flex items-center gap-1.5">
+            <div class="text-xs font-mono uppercase tracking-wider text-gold/80 mb-0.5 flex items-center gap-1.5">
               <span>罗伯特·麦基控制观念</span>
               <span class="text-slate-400">Controlling Idea</span>
             </div>
@@ -716,7 +727,7 @@
         </div>
 
         <!-- Dimension Tabs (5 Dims) -->
-        <div class="flex border-b border-white/10 overflow-x-auto bg-black/30 px-2 py-1 gap-1 text-[11px] font-serif shrink-0 no-scrollbar">
+        <div class="flex border-b border-white/10 overflow-x-auto bg-black/30 px-2 py-1 gap-1 text-xs font-serif shrink-0 no-scrollbar">
           <button onclick="switchDossierTab('dim1')" id="tab-btn-dim1" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
             <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim1"></span>场域</span>
           </button>
@@ -758,9 +769,9 @@
        class="hidden fixed z-50 w-96 max-w-[92vw] obsidian-glass rounded-xl p-5 shadow-[0_20px_50px_rgba(0,0,0,0.85)] border border-gold/40 transition-opacity duration-200 pointer-events-auto">
     <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
       <div class="flex items-center gap-2">
-        <span id="pop-chapter" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-white/10 text-slate-300 border border-white/10"></span>
+        <span id="pop-chapter" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-white/10 text-slate-300 border border-white/10"></span>
         <div id="pop-tracks" class="flex items-center gap-1"></div>
-        <span id="pop-pin-badge" class="hidden px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-gold border border-gold/40 flex items-center gap-1">
+        <span id="pop-pin-badge" class="hidden px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-gold border border-gold/40 flex items-center gap-1">
           <span class="w-3 h-3 block" id="icon-pop-pinned"></span> 已锁定
         </span>
       </div>
@@ -773,7 +784,7 @@
     
     <div class="flex items-center gap-2 mb-3">
       <div id="pop-totem"></div>
-      <span id="pop-charge" class="hidden text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300"></span>
+      <span id="pop-charge" class="hidden text-xs font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300"></span>
     </div>
 
     <p id="pop-summary" class="text-xs text-slate-300 leading-relaxed font-sans mb-4"></p>
@@ -790,12 +801,12 @@
           <span class="w-3.5 h-3.5 block" id="icon-pop-jump-book"></span>
             <span id="pop-jump-chapter-label">查看所属章节散文伴读</span>
         </span>
-        <span class="font-mono text-gold/80 text-[11px]">→</span>
+        <span class="font-mono text-gold/80 text-xs">→</span>
       </button>
     </div>
 
     <div>
-      <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+      <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1">
         <span class="w-3.5 h-3.5 text-gold flex items-center justify-center" id="icon-pop-users"></span> 登场与牵涉人物
       </div>
       <div id="pop-characters" class="flex flex-wrap gap-1.5"></div>
@@ -816,7 +827,7 @@
       <div class="overflow-y-auto p-7 space-y-5">
         <div>
           <div class="flex items-center gap-2 mb-1.5">
-            <span id="modal-char-gen" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/20 text-gold border border-gold/30"></span>
+            <span id="modal-char-gen" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-gold border border-gold/30"></span>
             <span id="modal-char-lifespan" class="text-xs font-mono text-slate-400"></span>
           </div>
           <h2 id="modal-char-name" class="font-serif font-black text-2xl text-parchment tracking-wide mb-1"></h2>
@@ -852,7 +863,7 @@
               <span>⚡ 在人物关系谱系中查看</span>
             </a>
           </div>
-          <span class="text-[11px] text-slate-400 font-mono">共参与 <span id="modal-char-events-count" class="text-gold font-bold"></span> 处节点</span>
+          <span class="text-xs text-slate-400 font-mono">共参与 <span id="modal-char-events-count" class="text-gold font-bold"></span> 处节点</span>
         </div>
       </div>
     </div>
@@ -1451,9 +1462,9 @@
         container.innerHTML = `
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-gold/10 border border-gold/30">
-              <div class="text-[10px] font-mono text-gold uppercase tracking-wider mb-1 flex items-center justify-between">
+              <div class="text-xs font-mono text-gold uppercase tracking-wider mb-1 flex items-center justify-between">
                 <span>麦基核心控制观念</span>
-                ${isDossierMasked ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px]">${getIcon('shield', 'w-3 h-3')} 防剧透保护中</span>` : ''}
+                ${isDossierMasked ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs">${getIcon('shield', 'w-3 h-3')} 防剧透保护中</span>` : ''}
               </div>
               <p class="font-serif text-sm text-parchment leading-relaxed mb-2 font-bold ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
                 “${dossier.controllingIdea.statement}”
@@ -1476,7 +1487,7 @@
             </div>
 
             <div class="relative p-4 rounded-xl bg-obsidian-surface/90 border border-white/10">
-              <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
+              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
                 <span>全书宏观高层梗概 (Summary LOD 1 · 2分钟速览)</span>
                 <span class="text-gold">500字总览</span>
               </div>
@@ -1486,7 +1497,7 @@
               ${isDossierMasked ? `
                 <div class="absolute inset-0 z-10 backdrop-blur-sm bg-obsidian-deep/75 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
                   <span class="flex items-center justify-center gap-1.5 text-gold text-base mb-1">${getIcon('shield', 'w-4 h-4')} 全书大纲防剧透保护</span>
-                  <p class="text-[10px] font-mono text-slate-300 mb-2">当前设定进度为第 ${state.spoilerChapter} 章，全书大纲已折叠终局转折</p>
+                  <p class="text-xs font-mono text-slate-300 mb-2">当前设定进度为第 ${state.spoilerChapter} 章，全书大纲已折叠终局转折</p>
                   <button onclick="unlockDossierSpoiler()" class="px-3 py-1 rounded-lg bg-gold/25 hover:bg-gold/35 text-gold text-xs font-serif border border-gold/40 transition">
                     解除剧透保护查看梗概
                   </button>
@@ -1495,7 +1506,7 @@
             </div>
 
             <div class="p-4 rounded-xl bg-obsidian-surface/90 border border-white/10">
-              <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-2">
+              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">
                 二元对抗母题矩阵 (LitCharts 风格)
               </div>
               <div class="grid grid-cols-1 gap-2">
@@ -1507,11 +1518,11 @@
                         ${th.name}
                       </span>
                     </div>
-                    <div class="text-[11px] text-slate-300 font-sans flex items-start gap-1">
+                    <div class="text-xs text-slate-300 font-sans flex items-start gap-1">
                       <span class="text-emerald-400 font-mono shrink-0">[正]</span>
                       <span>${th.thesis}</span>
                     </div>
-                    <div class="text-[11px] text-slate-400 font-sans flex items-start gap-1">
+                    <div class="text-xs text-slate-400 font-sans flex items-start gap-1">
                       <span class="text-rose-400 font-mono shrink-0">[反]</span>
                       <span>${th.antithesis}</span>
                     </div>
@@ -1532,7 +1543,7 @@
 
         container.innerHTML = `
           <div class="space-y-4">
-            <div class="text-[11px] font-mono text-gold/80 flex items-center justify-between px-1">
+            <div class="text-xs font-mono text-gold/80 flex items-center justify-between px-1">
               <span>分卷与大幕流变导航 (Summary LOD 2 · 5分钟透析)</span>
               <span>共 ${volumeMap.size} 个宏观叙事单元</span>
             </div>
@@ -1548,7 +1559,7 @@
                     <div class="absolute inset-0 z-20 backdrop-blur-md bg-obsidian-deep/85 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
                       <span class="text-gold text-base mb-1">${getIcon('shield', 'w-5 h-5')}</span>
                       <p class="font-serif text-xs text-amber-200 font-bold mb-1">${volName} · 篇章剧透防护</p>
-                      <p class="text-[10px] font-mono text-slate-400 mb-2">包含第 ${volChaps[0]?.chapterIndex} 至 ${volChaps[volChaps.length - 1]?.chapterIndex} 章剧情</p>
+                      <p class="text-xs font-mono text-slate-400 mb-2">包含第 ${volChaps[0]?.chapterIndex} 至 ${volChaps[volChaps.length - 1]?.chapterIndex} 章剧情</p>
                       <button onclick="unlockDossierSpoiler()"
                               class="px-3 py-1 rounded-lg bg-gold/20 hover:bg-gold/30 text-gold text-xs font-serif border border-gold/40 transition">
                         点击解除遮罩
@@ -1557,12 +1568,12 @@
                   ` : ''}
                   <div class="flex items-start justify-between gap-2">
                     <div>
-                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-gold/15 text-gold border border-gold/30">
+                      <span class="text-xs font-mono px-2 py-0.5 rounded bg-gold/15 text-gold border border-gold/30">
                         VOL 0${idx + 1}
                       </span>
                       <h4 class="font-serif font-black text-sm text-parchment mt-1">${volName}</h4>
                     </div>
-                    <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30 text-[11px] font-mono">
+                    <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30 text-xs font-mono">
                       极性流变: ${startVal} -> ${endVal}
                     </span>
                   </div>
@@ -1574,7 +1585,7 @@
                   </p>
 
                   <div class="pt-2 border-t border-white/5 flex items-center justify-between text-xs gap-2">
-                    <span class="text-slate-400 font-mono text-[11px]">${volChaps.length} 个章节 · ${allNodeIds.length} 处事件</span>
+                    <span class="text-slate-400 font-mono text-xs">${volChaps.length} 个章节 · ${allNodeIds.length} 处事件</span>
                     <div class="flex items-center gap-1.5">
                       <button onclick="setCompanionLOD(3); openChapterCompanionAndFocus('${firstChapId}')"
                               class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-serif transition">
@@ -1597,7 +1608,7 @@
         // LOD 3: Chapter-by-Chapter
         container.innerHTML = `
           <div class="space-y-4">
-            <div class="text-[11px] font-mono text-gold/80 flex items-center justify-between px-1">
+            <div class="text-xs font-mono text-gold/80 flex items-center justify-between px-1">
               <span>逐章流光伴读 (Summary LOD 3)</span>
               <span>共 ${chapters.length} 章</span>
             </div>
@@ -1611,7 +1622,7 @@
                     <div class="absolute inset-0 z-20 backdrop-blur-md bg-obsidian-deep/85 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
                       <span class="text-gold text-base mb-1">${getIcon('shield', 'w-5 h-5')}</span>
                       <p class="font-serif text-xs text-amber-200 font-bold mb-1">第 ${ch.chapterIndex} 章 · 剧情剧透防护</p>
-                      <p class="text-[10px] font-mono text-slate-400 mb-2">当前设定阅读进度为第 ${state.spoilerChapter} 章</p>
+                      <p class="text-xs font-mono text-slate-400 mb-2">当前设定阅读进度为第 ${state.spoilerChapter} 章</p>
                       <button onclick="unlockSingleChapter('${ch.id}')"
                               class="px-3 py-1 rounded-lg bg-gold/20 hover:bg-gold/30 text-gold text-xs font-serif border border-gold/40 transition">
                         点击解除遮罩
@@ -1628,7 +1639,7 @@
                       <h4 class="font-serif font-black text-sm text-parchment">${ch.title}</h4>
                     </div>
                     ${ch.volumeOrAct ? `
-                      <span class="text-[10px] font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded truncate max-w-[120px]">
+                      <span class="text-xs font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded truncate max-w-[120px]">
                         ${ch.volumeOrAct}
                       </span>
                     ` : ''}
@@ -1636,7 +1647,7 @@
 
                   <!-- Chronotopes (时空锚标) -->
                   ${ch.chronotopes && ch.chronotopes.length > 0 ? `
-                    <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
+                    <div class="flex flex-wrap gap-1.5 text-xs font-mono text-slate-300">
                       ${ch.chronotopes.map(ct => `
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
                           <span class="text-gold">${getIcon('clock', 'w-3 h-3')}</span> ${ct.timeSpan}
@@ -1666,15 +1677,15 @@
                   ` : `
                     <div class="space-y-2 text-xs">
                       <div class="flex items-center justify-between p-2 rounded bg-black/30 border border-white/5">
-                        <span class="text-slate-400 font-mono text-[11px]">麦基价值跃迁:</span>
+                        <span class="text-slate-400 font-mono text-xs">麦基价值跃迁:</span>
                         <span class="font-mono text-gold font-bold">${ch.valueChargeShift || 'N/A'}</span>
                       </div>
                       ${ch.hooks && ch.hooks.length > 0 ? `
                         <div class="space-y-1">
-                          <div class="text-[10px] font-mono text-slate-400 uppercase">跨章伏笔契约:</div>
+                          <div class="text-xs font-mono text-slate-400 uppercase">跨章伏笔契约:</div>
                           ${ch.hooks.map(hk => `
-                            <div class="p-2 rounded bg-black/40 border border-white/5 text-[11px] font-sans flex items-start gap-1.5">
-                              <span class="px-1 py-0.2 rounded font-mono text-[10px] ${hk.type === 'setup' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                            <div class="p-2 rounded bg-black/40 border border-white/5 text-xs font-sans flex items-start gap-1.5">
+                              <span class="px-1 py-0.2 rounded font-mono text-xs ${hk.type === 'setup' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">
                                 ${hk.type === 'setup' ? '埋下悬念' : '回收伏笔'}
                               </span>
                               <span class="text-slate-300">${hk.description}</span>
@@ -1693,7 +1704,7 @@
                         const thObj = (dossier.dialecticalThemes || []).find(t => t.id === thId);
                         const name = thObj ? thObj.name : thId;
                         return `
-                          <span class="px-1.5 py-0.5 rounded text-[10px] font-serif border border-white/10" style="color: ${color}; background-color: ${color}15;">
+                          <span class="px-1.5 py-0.5 rounded text-xs font-serif border border-white/10" style="color: ${color}; background-color: ${color}15;">
                             ${name}
                           </span>
                         `;
@@ -1815,7 +1826,7 @@
                 </div>
               ` : ''}
               <div class="p-3.5 rounded-lg bg-gold/10 border border-gold/30 mb-4">
-                <div class="text-[11px] font-mono text-gold mb-1">控制观念论断公式：</div>
+                <div class="text-xs font-mono text-gold mb-1">控制观念论断公式：</div>
                 <p class="font-serif text-sm text-amber-100 font-semibold mb-2">
                   “${dossier.controllingIdea.statement}”
                 </p>
@@ -1864,8 +1875,8 @@
                       ${getIcon(parseTotemOrSymbol(sym.totem).key, 'w-3.5 h-3.5')}
                       <span>${parseTotemOrSymbol(sym.totem).text || '象征信物'}</span>
                     </div>
-                    <div class="text-[11px] text-slate-300"><strong>表层指代：</strong>${sym.literalMeaning}</div>
-                    <div class="text-[11px] text-amber-200/90"><strong>深层隐喻：</strong>${sym.symbolicMeaning}</div>
+                    <div class="text-xs text-slate-300"><strong>表层指代：</strong>${sym.literalMeaning}</div>
+                    <div class="text-xs text-amber-200/90"><strong>深层隐喻：</strong>${sym.symbolicMeaning}</div>
                   </div>
                 `).join('')}
               </div>
@@ -1950,8 +1961,8 @@
       if (!ch) return;
       tooltip.innerHTML = `
         <div class="font-bold text-amber-200">Ch.${ch.chapterIndex} · ${ch.title}</div>
-        <div class="text-[10px] text-slate-300 mt-0.5">麦基极性: <span class="font-mono text-gold">${ch.valueChargeShift || 'N/A'}</span> (极性值: ${scoreLabel})</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">点击飞渡定位节点并呼出伴读</div>
+        <div class="text-xs text-slate-300 mt-0.5">麦基极性: <span class="font-mono text-gold">${ch.valueChargeShift || 'N/A'}</span> (极性值: ${scoreLabel})</div>
+        <div class="text-xs text-slate-400 mt-0.5">点击飞渡定位节点并呼出伴读</div>
       `;
       tooltip.classList.remove('hidden');
       moveAnalyticsTooltip(event);
@@ -1962,8 +1973,8 @@
       if (!tooltip) return;
       tooltip.innerHTML = `
         <div class="flex items-center gap-1.5 font-bold text-purple-200">${getIcon('convergence', 'w-3.5 h-3.5')}<span>跨章伏笔张力弦</span></div>
-        <div class="text-[10px] text-slate-300 mt-0.5"><span class="text-amber-400">埋下:</span> ${setupTitle} -> <span class="text-emerald-400">回收:</span> ${payoffTitle}</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">${desc}</div>
+        <div class="text-xs text-slate-300 mt-0.5"><span class="text-amber-400">埋下:</span> ${setupTitle} -> <span class="text-emerald-400">回收:</span> ${payoffTitle}</div>
+        <div class="text-xs text-slate-400 mt-0.5">${desc}</div>
       `;
       tooltip.classList.remove('hidden');
       moveAnalyticsTooltip(event);
@@ -2104,7 +2115,7 @@
              onmouseleave="hideAnalyticsTooltip()">
             <circle cx="${p.x}" cy="${p.y}" r="5" fill="${color}" stroke="#06070b" stroke-width="1.8"
                     class="hover:r-7 transition-all drop-shadow-[0_0_6px_${color}]" />
-            <text x="${p.x}" y="${height - 5}" font-size="9" fill="rgba(255,255,255,0.5)" font-family="monospace" text-anchor="middle">
+            <text x="${p.x}" y="${height - 5}" font-size="12" fill="rgba(255,255,255,0.7)" font-family="monospace" text-anchor="middle">
               Ch.${p.ch.chapterIndex}
             </text>
           </g>
@@ -2629,11 +2640,11 @@
                  class="node-card-pill absolute top-1/2 -translate-y-1/2 p-2.5 rounded-xl border border-white/10 transition-all duration-300">
               
               <div class="flex items-center justify-between mb-1">
-                <span class="text-[9px] font-mono font-bold text-gold/80 tracking-wide truncate max-w-[100px]">
+                <span class="text-xs font-mono font-bold text-gold/80 tracking-wide truncate max-w-[100px]">
                   ${node.chapCode}
                 </span>
                 ${isConvergence ? `
-                  <span class="text-[9px] font-serif font-bold text-cyan-300 flex items-center gap-0.5">
+                  <span class="text-xs font-serif font-bold text-cyan-300 flex items-center gap-0.5">
                     ${getIcon('convergence', 'w-2.5 h-2.5')} 汇聚
                   </span>
                 ` : `
@@ -2645,7 +2656,7 @@
                 ${node.shortTitle || node.title}
               </h4>
 
-              <div class="flex items-center gap-1 text-[10px] text-slate-300/90 font-serif">
+              <div class="flex items-center gap-1 text-xs text-slate-300/90 font-serif">
                 <span class="text-gold shrink-0">${getIcon(totemKey, 'w-3 h-3')}</span>
                 <span class="truncate">${totemCleanText || primaryTrack.name}</span>
               </div>
@@ -2681,7 +2692,7 @@
               <div class="font-cinzel text-xs font-black text-gold mb-0.5">ERA ${era.roman}</div>
               <div class="font-serif font-bold text-xs text-parchment leading-tight truncate">${era.name}</div>
             </div>
-            <div class="font-mono text-[10px] text-gold/70 truncate">${era.sub}</div>
+            <div class="font-mono text-xs text-gold/70 truncate">${era.sub}</div>
           </div>
         `;
       }).join('');
@@ -2694,7 +2705,7 @@
         const chapShort = node ? node.chapCode : '';
         ticksHtml += `
           <div style="top: ${y}px;" class="absolute right-0 flex items-center gap-2 -translate-y-1/2">
-            <span class="font-mono text-[10px] text-slate-400 truncate max-w-[80px]">${chapShort}</span>
+            <span class="font-mono text-xs text-slate-400 truncate max-w-[80px]">${chapShort}</span>
             <div class="w-2.5 h-[1.5px] bg-gold/40"></div>
           </div>
         `;
@@ -2926,7 +2937,7 @@
       tracksContainer.innerHTML = (node.tracks || [node.hostTrack]).map(tid => {
         const t = TRACKS.find(tr => tr.id === tid);
         if (!t) return '';
-        return `<span class="px-1.5 py-0.5 rounded text-[10px] font-serif border ${t.badgeClass}">${t.name}</span>`;
+        return `<span class="px-1.5 py-0.5 rounded text-xs font-serif border ${t.badgeClass}">${t.name}</span>`;
       }).join('');
 
       const pinBadge = document.getElementById('pop-pin-badge');
@@ -2958,7 +2969,7 @@
       if (sumEl) {
         if (isThisNodeMasked) {
           sumEl.innerHTML = `
-            <div class="p-2 mb-2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-200 text-[11px] font-mono flex items-center gap-1.5">
+            <div class="p-2 mb-2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-mono flex items-center gap-1.5">
               <span class="flex items-center gap-1">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中 (第 ${state.spoilerChapter} 章后节点)</span>
             </div>
             <div class="text-slate-300">${node.summary}</div>
@@ -3092,13 +3103,13 @@
           <div onclick="openCharacterModal('${c.id}')"
                class="p-3.5 rounded-xl obsidian-glass hover:border-gold/50 cursor-pointer transition">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] font-mono text-gold px-1.5 py-0.5 rounded bg-gold/10 border border-gold/30">
+              <span class="text-xs font-mono text-gold px-1.5 py-0.5 rounded bg-gold/10 border border-gold/30">
                 ${c.faction || c.genLabel || '人物档案'}
               </span>
-              <span class="text-[10px] font-mono text-slate-400">${c.lifespan || c.arc || c.epitaph || ''}</span>
+              <span class="text-xs font-mono text-slate-400">${c.lifespan || c.arc || c.epitaph || ''}</span>
             </div>
             <h4 class="font-serif font-black text-sm text-parchment">${c.name}</h4>
-            <div class="text-[10px] font-cinzel text-gold/70 mb-2">${c.spanish || c.en || ''}</div>
+            <div class="text-xs font-cinzel text-gold/70 mb-2">${c.spanish || c.en || ''}</div>
             <div class="text-xs text-slate-300 flex items-center gap-1.5 mb-2">
               <span class="text-gold">${getIcon(symbolKey, 'w-3.5 h-3.5')}</span>
               <span class="truncate">${symbolText || '标志信物'}</span>
@@ -3205,7 +3216,7 @@
       const storyDataObj = (typeof STORY_DATA !== 'undefined' && STORY_DATA) ? STORY_DATA : (window.__STORY_DATA__ || {});
       const workbenchUrl = storyDataObj.genealogyWorkbench || (storyDataObj.id ? `./${storyDataObj.id}_genealogy.html` : null);
       if (workbenchUrl) {
-        window.open(workbenchUrl, '_blank');
+        window.location.href = workbenchUrl;
         if (event) {
           event.preventDefault();
           event.stopPropagation();
@@ -3536,15 +3547,15 @@
 
       const eras = getNormalizedEras(sortedNodes);
       container.innerHTML = `
-        <div class="text-[9px] font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
+        <div class="text-xs font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
           <span>章节目录</span>
-          <span class="text-[8px] font-mono text-slate-500">INDEX</span>
+          <span class="text-xs font-mono text-slate-500">INDEX</span>
         </div>
         <div class="flex flex-col gap-1 max-h-56 overflow-y-auto no-scrollbar">
         ` + eras.map((era, idx) => `
           <div class="chapter-nav-item ${idx === 0 ? 'active' : ''}" onclick="scrollToEra(${era.id})" title="${era.name}">
-            <span class="text-[9px] font-cinzel text-gold font-bold">${era.roman} · ${era.sub || ''}</span>
-            <span class="text-[11px] font-serif text-slate-300 truncate">${era.name}</span>
+            <span class="text-xs font-cinzel text-gold font-bold">${era.roman} · ${era.sub || ''}</span>
+            <span class="text-xs font-serif text-slate-300 truncate">${era.name}</span>
           </div>
         `).join('') + `
         </div>`;

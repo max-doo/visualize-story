@@ -155,7 +155,7 @@ python visualize-story/scripts/storyline_cli.py build --strict \
 - 代际 0~7 连续，人物代际不小于 0，子女代际大于父母结合代际。
 - 每个子女只挂在一个结合实体下；收养与亲生关系没有被混写。
 - 双胞胎 `apparentTrack` 与 `soulTrack` 相反，且被 `twinLinks` 连接。
-- 微缩父母不含全名，单行宽度不溢出。
+- 微缩父母不含全名，单行宽度不溢出；全局最小字号严格不得低于 12px（`--font-xs: 12px`），构建期静态自检自动拦截微缩字号违规。
 - `story_data.json` 可解析，`genealogy` 中没有手工 `layout`。
 
 几何与运行时层按 V3.2 的八条红线验收：布局全部由编译器生成；`file://` 下控制台无 `SecurityError`；断网打开样式完整且无外部 CDN；缩放拖拽保持 55~60fps；卡片悬停不撕裂连线；边缘名片自动翻转不截断；触屏第一击高亮、第二击展开；双胞胎双色徽章与同名消歧均由数据驱动。

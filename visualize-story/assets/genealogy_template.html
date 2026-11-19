@@ -25,6 +25,17 @@
     --font-sans: "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     --font-serif: "Noto Serif SC", "Songti SC", "SimSun", ui-serif, Georgia, serif;
     --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  
+    /* ==========================================================================
+       UNIFIED TYPOGRAPHY SYSTEM (Strict Floor: 12px)
+       ========================================================================== */
+    --font-2xl: 24px;   /* Display / Page Titles */
+    --font-xl: 20px;    /* Major Modal Titles / Section Titles */
+    --font-lg: 18px;    /* Drawer Headings / Hero Character Names */
+    --font-md: 16px;    /* Subheads / Popover Headings */
+    --font-base: 14px;  /* Card Names / Main Body / Quotes / Bio */
+    --font-sm: 13px;    /* Secondary Details / Compact Body */
+    --font-xs: 12px;    /* HARD MINIMUM FLOOR: Badges, Metas, Parents, Tags, Legends, UI Controls */
   }
 
   * { box-sizing: border-box; }
@@ -150,7 +161,7 @@
     white-space: nowrap;
     color: rgba(148, 163, 184, 0.8);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--font-xs);
     letter-spacing: 0.04em;
   }
 
@@ -185,7 +196,7 @@
     border: 1px solid rgba(217, 180, 106, 0.24);
     background: rgba(217, 180, 106, 0.065);
     color: #d8c99f;
-    font-size: 11.5px;
+    font-size: var(--font-xs);
     letter-spacing: 0.02em;
     cursor: pointer;
     transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
@@ -209,7 +220,7 @@
     border-radius: 999px;
     background: rgba(0, 0, 0, 0.34);
     color: rgba(232, 214, 176, 0.66);
-    font-size: 9px;
+    font-size: var(--font-xs);
     font-variant-numeric: tabular-nums;
   }
 
@@ -241,7 +252,7 @@
     min-width: 45px;
     text-align: center;
     color: #d9c79c;
-    font-size: 11.5px;
+    font-size: var(--font-xs);
     font-variant-numeric: tabular-nums;
   }
   .reset-btn {
@@ -251,7 +262,7 @@
     border-radius: 8px;
     background: transparent;
     color: #bdb5a4;
-    font-size: 11.5px;
+    font-size: var(--font-xs);
     cursor: pointer;
     white-space: nowrap;
   }
@@ -273,13 +284,13 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     background: rgba(5, 6, 9, 0.8);
     color: #8d887b;
-    font-size: 11px;
+    font-size: var(--font-xs);
     letter-spacing: 0.03em;
   }
   .legend::-webkit-scrollbar { display: none; }
   .legend-item { display: inline-flex; align-items: center; gap: 7px; flex: none; }
   .legend-item svg { width: 34px; height: 13px; flex: none; overflow: visible; }
-  .legend-glyph { color: #d8c18d; font-size: 11px; }
+  .legend-glyph { color: #d8c18d; font-size: var(--font-xs); }
 
   .viewport {
     position: relative;
@@ -325,17 +336,145 @@
   .stage.is-interacting { will-change: transform; }
   .stage.is-settled { text-rendering: geometricPrecision; }
 
-  .generation-layer, .union-layer, .node-layer, .label-layer {
+  .generation-layer, .cluster-layer, .union-layer, .node-layer, .label-layer {
     position: absolute;
     left: 0;
     top: 0;
     pointer-events: none;
   }
   .generation-layer { z-index: 0; }
-  .graph-svg { position: absolute; left: 0; top: 0; z-index: 1; overflow: visible; pointer-events: none; }
-  .label-layer { z-index: 3; }
-  .union-layer { z-index: 4; }
-  .node-layer { z-index: 5; }
+  .cluster-layer { z-index: 1; pointer-events: none; }
+  .graph-svg { position: absolute; left: 0; top: 0; z-index: 2; overflow: visible; pointer-events: none; }
+  .label-layer { z-index: 4; }
+  .union-layer { z-index: 5; }
+  .node-layer { z-index: 6; }
+
+  /* V4.1 Faction Cluster Hulls */
+  .cluster-hull {
+    position: absolute;
+    border-radius: 18px;
+    border: 1px solid var(--cluster-border, rgba(255, 255, 255, 0.15));
+    background: var(--cluster-bg, rgba(255, 255, 255, 0.03));
+    box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.3), 0 8px 32px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .cluster-badge {
+    position: absolute;
+    top: -12px;
+    left: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--cluster-border, rgba(255, 255, 255, 0.25));
+    background: rgba(13, 16, 23, 0.95);
+    color: #f1f5f9;
+    font-size: var(--font-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  }
+
+  /* V4.1 Relation Label Pill */
+  .relation-label-pill {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    max-width: 320px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(15, 17, 23, 0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #e2e8f0;
+    font-size: var(--font-xs);
+    line-height: 1.5;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.7);
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 10;
+    user-select: none;
+    transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  }
+  .relation-label-pill:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    border-color: rgba(217, 180, 106, 0.6);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.9), 0 0 10px rgba(217, 180, 106, 0.3);
+    color: #fff;
+  }
+  .relation-label-pill .glyph {
+    margin-right: 4px;
+    font-size: var(--font-xs);
+  }
+  .relation-label-pill.is-muted { opacity: 0.1; }
+  .relation-label-pill.is-chain { opacity: 1; border-color: rgba(217, 180, 106, 0.6); color: #fff; }
+
+  /* V4.1 Narrative Event Node */
+  .narrative-event-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    background: rgba(30, 27, 45, 0.92);
+    border: 1px dashed rgba(167, 139, 250, 0.6);
+    border-radius: 8px;
+    color: #c4b5fd;
+    font-size: var(--font-xs);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+    z-index: 8;
+    pointer-events: auto;
+    user-select: none;
+    transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .narrative-event-node:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+    border-color: rgba(167, 139, 250, 0.95);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.9), 0 0 12px rgba(167, 139, 250, 0.4);
+  }
+  .narrative-event-node .event-glyph {
+    font-size: 13px;
+  }
+  .narrative-event-node .event-title {
+    font-weight: 500;
+  }
+
+  /* V4.1 Group Hub Node */
+  .group-hub-node {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    border-radius: 50%;
+    border: 1.5px solid var(--hub-border, #2dd4bf);
+    background: rgba(15, 23, 42, 0.95);
+    color: #f8fafc;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.8), 0 0 16px var(--hub-glow, rgba(45, 212, 191, 0.35));
+    z-index: 7;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .group-hub-node:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 24px var(--hub-glow, rgba(45, 212, 191, 0.6));
+  }
+  .group-hub-node.is-muted { opacity: 0.14; }
+  .group-hub-node.is-chain {
+    opacity: 1;
+    box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.9), 0 0 24px var(--hub-glow, rgba(45, 212, 191, 0.6));
+  }
 
   .gen-band {
     position: absolute;
@@ -350,7 +489,7 @@
     left: 22px;
     top: 11px;
     color: rgba(229, 220, 199, 0.3);
-    font-size: 10.5px;
+    font-size: var(--font-xs);
     letter-spacing: 0.18em;
   }
 
@@ -371,11 +510,14 @@
   .edge-prophecy { stroke: var(--violet); stroke-width: 1.75; stroke-dasharray: 3 9; stroke-linecap: butt; opacity: 0.8; }
   .edge-ghost { stroke: #8fb9c9; stroke-width: 1.55; stroke-dasharray: 2 7; opacity: 0.7; }
   .edge-adoptive { stroke: #e0c07c; stroke-width: 1.5; stroke-dasharray: 1 6; opacity: 0.64; }
-  .edge-alliance { stroke: var(--mint); stroke-width: 1.8; opacity: 0.78; }
-  .edge-conflict { stroke: var(--rose); stroke-width: 1.8; stroke-dasharray: 5 5; opacity: 0.82; }
-  .edge-influence { stroke: var(--violet); stroke-width: 1.6; stroke-dasharray: 2 6; opacity: 0.78; }
+  .edge-alliance { stroke: var(--mint); stroke-width: 1.8; opacity: 0.85; }
+  .edge-conflict { stroke: var(--rose); stroke-width: 1.8; stroke-dasharray: 5 4; opacity: 0.88; }
+  .edge-influence { stroke: var(--violet); stroke-width: 1.8; stroke-dasharray: 2 4; opacity: 0.85; }
+  .edge-neutral { stroke: #e0c07c; stroke-width: 1.2; opacity: 0.75; }
   .edge-relation { stroke: rgba(217, 180, 106, 0.55); stroke-width: 1.45; opacity: 0.7; }
   .edge-twin { stroke: rgba(238, 204, 154, 0.6); stroke-width: 1.2; stroke-dasharray: 2 5; opacity: 0.66; }
+  .edge-ambivalent-base { stroke: #2dd4bf; stroke-width: 1.8; opacity: 0.85; }
+  .edge-ambivalent-overlay { stroke: #f43f5e; stroke-width: 1.8; stroke-dasharray: 10 10; opacity: 0.95; }
 
   .link-path.is-muted { opacity: 0.09 !important; }
   .link-path.is-chain { opacity: 1 !important; }
@@ -392,7 +534,7 @@
     border: 1px solid rgba(217, 180, 106, 0.12);
     background: rgba(7, 8, 12, 0.76);
     color: #a9a193;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
     line-height: 1.55;
     white-space: nowrap;
     overflow: hidden;
@@ -416,7 +558,7 @@
     border: 1px solid var(--ring, rgba(217, 180, 106, 0.55));
     background: rgba(7, 9, 13, 0.95);
     color: #efe3c8;
-    font-size: 11px;
+    font-size: var(--font-xs);
     line-height: 1;
     cursor: pointer;
     box-shadow: 0 0 0 3px rgba(6, 7, 10, 0.78), 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -438,7 +580,7 @@
     border: 1px solid rgba(217, 180, 106, 0.13);
     background: rgba(8, 10, 14, 0.84);
     color: #a8a092;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
     line-height: 1.6;
     white-space: nowrap;
     overflow: hidden;
@@ -459,8 +601,8 @@
     height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    padding: 8px 10px 7px;
+    gap: 2px;
+    padding: 6px 10px 6px;
     overflow: hidden;
     cursor: pointer;
     border-radius: 10px;
@@ -482,13 +624,13 @@
     flex: none;
     display: inline-flex;
     align-items: center;
-    height: 14px;
-    padding: 0 4px;
+    height: 18px;
+    padding: 0 5px;
     border-radius: 4px;
     border: 1px solid rgba(217, 180, 106, 0.26);
     background: rgba(217, 180, 106, 0.12);
     color: #e3c88e;
-    font-size: 8.5px;
+    font-size: var(--font-xs);
     line-height: 1;
     letter-spacing: 0.04em;
     font-variant-numeric: tabular-nums;
@@ -500,22 +642,23 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--parchment);
-    font-size: 13.5px;
+    font-size: var(--font-base);
     font-weight: 700;
     letter-spacing: 0.015em;
   }
   .card-totem {
     flex: none;
     color: #d9c396;
-    font-size: 13px;
+    font-size: var(--font-base);
     line-height: 1;
   }
   .card-parents {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: #948e80;
-    font-size: 9.5px;
+    color: #a8a294;
+    font-size: var(--font-xs);
+    line-height: 1.25;
   }
   .card-foot {
     display: flex;
@@ -528,8 +671,9 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: #8e887a;
-    font-size: 9px;
+    color: #a8a294;
+    font-size: var(--font-xs);
+    line-height: 1.25;
   }
   .track-tag {
     flex: none;
@@ -537,8 +681,9 @@
     align-items: center;
     gap: 4px;
     margin-left: auto;
-    color: #999182;
-    font-size: 8.5px;
+    color: #a8a294;
+    font-size: var(--font-xs);
+    line-height: 1.25;
     white-space: nowrap;
   }
   .track-dot {
@@ -579,7 +724,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: #c7beab;
-    font-size: 8.5px;
+    font-size: var(--font-xs);
   }
   .twin-line {
     display: flex;
@@ -594,7 +739,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: #9a9384;
-    font-size: 8.5px;
+    font-size: var(--font-xs);
     line-height: 1.4;
   }
   .far-glyph,
@@ -664,7 +809,7 @@
     -webkit-line-clamp: 2;
     overflow: hidden;
     color: #ded5c3;
-    font-size: calc(10px * var(--inv, 1));
+    font-size: calc(var(--font-xs) * var(--inv, 1));
     font-weight: 700;
     line-height: 1.12;
     padding-bottom: calc(2px * var(--inv, 1));
@@ -686,9 +831,9 @@
   .lod-far .union-node {
     width: calc(16px * var(--inv, 1));
     height: calc(16px * var(--inv, 1));
-    font-size: calc(8px * var(--inv, 1));
+    font-size: calc(var(--font-xs) * var(--inv, 1));
   }
-  .lod-far .gen-label { font-size: calc(9.5px * var(--inv, 1)); opacity: 0.68; }
+  .lod-far .gen-label { font-size: calc(var(--font-xs) * var(--inv, 1)); opacity: 0.68; }
 
   @media (hover: hover) {
     .lod-far .char-anchor-box:hover .card-inner {
@@ -706,10 +851,10 @@
     -webkit-line-clamp: 2;
     overflow: hidden;
     white-space: normal;
-    font-size: calc(10px * var(--inv, 1));
+    font-size: calc(var(--font-xs) * var(--inv, 1));
     line-height: 1.12;
   }
-  .lod-mid .card-parents { font-size: calc(8.5px * var(--inv, 1)); }
+  .lod-mid .card-parents { font-size: calc(var(--font-xs) * var(--inv, 1)); }
   .lod-mid .gen-badge,
   .lod-mid .card-totem,
   .lod-mid .card-foot { display: none; }
@@ -717,7 +862,7 @@
     min-height: calc(12px * var(--inv, 1));
     margin-top: 0;
   }
-  .lod-mid .twin-label { font-size: calc(8px * var(--inv, 1)); }
+  .lod-mid .twin-label { font-size: calc(var(--font-xs) * var(--inv, 1)); }
   .lod-full .card-long-name .card-head { align-items: flex-start; }
   .lod-full .card-long-name .gen-badge { display: none; }
   .lod-full .card-long-name .card-name {
@@ -727,7 +872,7 @@
     overflow: hidden;
     white-space: normal;
     line-height: 1.22;
-    font-size: 12.5px;
+    font-size: var(--font-sm);
     word-break: break-word;
   }
   .lod-full .card-long-name .card-epitaph { display: none; }
@@ -745,7 +890,7 @@
     line-height: 1.12;
   }
   .char-anchor-box.is-twin .card-parents {
-    font-size: 8.5px;
+    font-size: var(--font-xs);
     line-height: 1;
     padding: 1px 0;
   }
@@ -779,7 +924,7 @@
     z-index: 12;
     max-width: calc(100vw - 260px);
     color: rgba(230, 222, 204, 0.48);
-    font-size: 10.5px;
+    font-size: var(--font-xs);
     letter-spacing: 0.055em;
     pointer-events: none;
     transition: opacity 0.8s ease;
@@ -840,7 +985,7 @@
   .pop-title .pop-en {
     margin: 2px 0 0;
     color: #8d8779;
-    font-size: 10.5px;
+    font-size: var(--font-xs);
   }
   .pop-close {
     position: absolute;
@@ -874,7 +1019,7 @@
     border: 1px solid rgba(212, 168, 83, 0.2);
     background: rgba(212, 168, 83, 0.08);
     color: #cdbf9d;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
   }
   .pop-tag.twin-tag {
     border-color: rgba(240, 204, 132, 0.26);
@@ -884,13 +1029,13 @@
   .pop-section-title {
     margin-bottom: 5px;
     color: #7f796d;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
     letter-spacing: 0.14em;
   }
   .pop-line {
     margin: 0;
     color: #b6ad9b;
-    font-size: 11px;
+    font-size: var(--font-xs);
     line-height: 1.6;
   }
   .pop-meta {
@@ -898,20 +1043,20 @@
     gap: 7px;
     margin: 8px 0 0;
     color: #b6ad9b;
-    font-size: 11px;
+    font-size: var(--font-xs);
     line-height: 1.6;
   }
   .pop-meta-label {
     flex: none;
     color: #7f796d;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
     line-height: 1.9;
     letter-spacing: 0.12em;
   }
   .pop-bio {
     margin: 0;
     color: #bdb3a0;
-    font-size: 11px;
+    font-size: var(--font-base);
     line-height: 1.75;
   }
   .pop-line b {
@@ -926,7 +1071,7 @@
     border-radius: 0 6px 6px 0;
     background: rgba(212, 168, 83, 0.05);
     color: #d8cdb6;
-    font-size: 11.5px;
+    font-size: var(--font-sm);
     line-height: 1.7;
   }
   .pop-quote {
@@ -934,7 +1079,7 @@
     padding: 0 0 0 10px;
     border-left: 1px solid rgba(183, 155, 240, 0.35);
     color: #fde9bd;
-    font-size: 11px;
+    font-size: var(--font-base);
     font-style: italic;
     line-height: 1.75;
   }
@@ -949,11 +1094,11 @@
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.035);
     color: #cfc5b0;
-    font-size: 10px;
+    font-size: var(--font-xs);
     cursor: pointer;
   }
   .pop-link:hover { background: rgba(212, 168, 83, 0.14); border-color: rgba(212, 168, 83, 0.34); color: #f5e6c4; }
-  .pop-empty { color: #7f796d; font-size: 10.5px; }
+  .pop-empty { color: #a8a294; font-size: var(--font-xs); }
 
   .char-modal {
     position: fixed;
@@ -1036,7 +1181,7 @@
     background: rgba(245, 158, 11, 0.2);
     color: var(--gold);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--font-xs);
     font-weight: 700;
   }
   .char-faction[hidden] { display: none; }
@@ -1187,7 +1332,7 @@
   .char-count {
     color: #94a3b8;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--font-xs);
   }
 
   .disambig-panel {
@@ -1207,7 +1352,7 @@
   .disambig-panel-title {
     padding: 4px 7px 6px;
     color: #8c8678;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
     letter-spacing: 0.12em;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     margin-bottom: 4px;
@@ -1224,7 +1369,7 @@
     background: transparent;
     color: #d8d0bf;
     text-align: left;
-    font-size: 11px;
+    font-size: var(--font-xs);
     cursor: pointer;
   }
   .disambig-item:hover { background: rgba(217, 180, 106, 0.12); }
@@ -1236,7 +1381,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     color: #867f71;
-    font-size: 9.5px;
+    font-size: var(--font-xs);
   }
 
   .sr-only {
@@ -1268,10 +1413,10 @@
       padding: 6px 12px;
       overflow: visible;
       white-space: normal;
-      font-size: 10px;
+      font-size: var(--font-xs);
     }
     .minimap { right: 12px; bottom: 12px; }
-    .hint { left: 12px; bottom: 14px; max-width: calc(100vw - 190px); font-size: 9.5px; }
+    .hint { left: 12px; bottom: 14px; max-width: calc(100vw - 190px); font-size: var(--font-xs); }
   }
   @media (max-width: 560px) {
     .topbar { padding: 0 8px; gap: 6px; }
@@ -1279,12 +1424,12 @@
     .brand-mark { display: none; }
     .brand-text h1 { max-width: 30vw; font-size: 13px; }
     .disambig { max-width: min(32vw, 120px); gap: 4px; }
-    .disambig-btn { height: 26px; max-width: min(32vw, 120px); padding: 0 6px; font-size: 10px; gap: 4px; }
+    .disambig-btn { height: 26px; max-width: min(32vw, 120px); padding: 0 6px; font-size: var(--font-xs); gap: 4px; }
     .top-controls { gap: 6px; }
     .zoom-group { padding: 1px; }
     .icon-btn { width: 26px; height: 26px; }
     .zoom-level { display: none; }
-    .reset-btn { height: 26px; padding: 0 7px; font-size: 10.5px; }
+    .reset-btn { height: 26px; padding: 0 7px; font-size: var(--font-xs); }
     .char-card-scroll { padding: 20px 16px; gap: 15px; }
     .char-card-meta { flex-wrap: wrap; }
     .char-card-name { font-size: 20px; }
@@ -1302,14 +1447,13 @@
 <body>
 <div class="app">
   <header class="topbar">
-    <a class="nav-link" id="storyline-link" href="#" title="返回故事线" aria-label="返回故事线" hidden>
+    <a class="nav-link" id="storyline-link" href="#" title="回到故事线" aria-label="回到故事线" target="_self">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 6h16M4 12h10M4 18h14" vector-effect="non-scaling-stroke"/>
+        <path d="M19 12H5M12 19l-7-7 7-7" vector-effect="non-scaling-stroke"/>
       </svg>
-      <span>故事线</span>
+      <span>回到故事线</span>
     </a>
     <div class="brand">
-      <div class="brand-mark" id="brand-mark" aria-hidden="true">谱</div>
       <div class="brand-text">
         <h1 id="page-title">人物关系图谱</h1>
         <p id="page-subtitle">人物关系 · 因缘联结 · 命运回响</p>
@@ -1368,6 +1512,7 @@
   <main class="viewport" id="viewport" role="region" aria-label="人物关系画布">
     <div class="stage" id="stage">
       <div class="generation-layer" id="generation-layer"></div>
+      <div class="cluster-layer" id="cluster-layer"></div>
       <svg class="graph-svg" id="graph-svg" width="800" height="600" role="img" aria-labelledby="graph-title">
         <title id="graph-title">人物关系与因缘连线</title>
         <defs>
@@ -1383,6 +1528,22 @@
             <feTurbulence type="fractalNoise" baseFrequency="0.014 0.085" numOctaves="1" seed="7" result="noise"/>
             <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
           </filter>
+          <!-- V4.1 Tone Arrow Markers -->
+          <marker id="arrow-influence" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#a78bfa" />
+          </marker>
+          <marker id="arrow-conflict" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f43f5e" />
+          </marker>
+          <marker id="arrow-alliance" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2dd4bf" />
+          </marker>
+          <marker id="arrow-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e0c07c" />
+          </marker>
+          <marker id="arrow-default" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#e2e8f0" />
+          </marker>
         </defs>
         <g id="edge-layer"></g>
       </svg>
@@ -1584,7 +1745,8 @@
     alliance: 'rgba(45, 212, 191, 0.72)',
     conflict: 'rgba(244, 63, 94, 0.78)',
     influence: 'rgba(167, 139, 250, 0.72)',
-    neutral: 'rgba(217, 180, 106, 0.6)'
+    neutral: 'rgba(217, 180, 106, 0.6)',
+    ambivalent: 'rgba(45, 212, 191, 0.85)'
   };
   const NATURE_GLYPH = Object.assign({}, NATURE_GLYPH_BASE, GENEALOGY.natureGlyphs || {});
   const NATURE_COLOR = Object.assign({}, NATURE_COLOR_BASE, GENEALOGY.natureColors || {});
@@ -1600,6 +1762,7 @@
   const graphTitle = document.getElementById('graph-title');
   const edgeLayer = document.getElementById('edge-layer');
   const generationLayer = document.getElementById('generation-layer');
+  const clusterLayer = document.getElementById('cluster-layer');
   const unionLayer = document.getElementById('union-layer');
   const nodeLayer = document.getElementById('node-layer');
   const labelLayer = document.getElementById('label-layer');
@@ -1674,10 +1837,18 @@
     || (IS_KINDSHIP ? STORY.subtitle : '')
     || UI.pageSubtitle;
   emptyState.textContent = UI.emptyText;
-  brandMark.textContent = Array.from(String(STORY.title || '谱').replace(/[《》〈〉\s]/g, ''))[0] || '谱';
-  const storylineUrl = String(STORY.storylineUrl || '');
+  if (brandMark) {
+    brandMark.textContent = Array.from(String(STORY.title || '谱').replace(/[《》〈〉\s]/g, ''))[0] || '谱';
+  }
+  const storylineUrl = String(
+    STORY.storylineUrl
+    || (STORY.id ? `${STORY.id}_storyline.html` : '')
+    || (typeof location !== 'undefined' && location.pathname && location.pathname.endsWith('_genealogy.html')
+        ? location.pathname.split('/').pop().replace('_genealogy.html', '_storyline.html') : '')
+  );
   if (storylineLink && storylineUrl && !/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(storylineUrl)) {
     storylineLink.href = storylineUrl;
+    storylineLink.target = '_self';
     storylineLink.hidden = false;
   }
 
@@ -1762,7 +1933,8 @@
   function buildRelationIndex() {
     Object.keys(UNIONS).forEach((uid) => {
       const union = UNIONS[uid] || {};
-      (union.spouses || []).forEach((sid) => {
+      const members = union.participants || union.spouses || [];
+      members.forEach((sid) => {
         if (!unionsBySpouse.has(sid)) unionsBySpouse.set(sid, []);
         unionsBySpouse.get(sid).push(union);
       });
@@ -1780,22 +1952,46 @@
     });
   }
 
-  function buildGenerations() {
-    const list = Array.isArray(LAYOUT.generations) ? LAYOUT.generations : (GENEALOGY.generations || []);
-    list.forEach((gen) => {
-      const y = num(gen.y, NaN);
-      const h = num(gen.height, NaN);
-      if (!Number.isFinite(y) || !Number.isFinite(h)) return;
-      const band = mk('div', 'gen-band');
-      band.style.top = `${y}px`;
-      band.style.height = `${h}px`;
-      const mark = IS_KINDSHIP
-        ? (gen.index === 0 ? '序' : numberMark(gen.index))
-        : `${BAND_PREFIX}${gen.index}`;
-      const label = mk('span', 'gen-label', `${mark} · ${gen.label || ''}`);
-      band.appendChild(label);
-      generationLayer.appendChild(band);
+  function buildClusters() {
+    if (!clusterLayer) return;
+    const clusters = Array.isArray(LAYOUT.clusters) ? LAYOUT.clusters : (GENEALOGY.clusters || []);
+    clusters.forEach((c) => {
+      const hull = mk('div', 'cluster-hull');
+      hull.style.left = `${num(c.x, 0)}px`;
+      hull.style.top = `${num(c.y, 0)}px`;
+      hull.style.width = `${num(c.w, 0)}px`;
+      hull.style.height = `${num(c.h, 0)}px`;
+      if (c.hullColor) hull.style.setProperty('--cluster-bg', c.hullColor);
+      if (c.borderColor) hull.style.setProperty('--cluster-border', c.borderColor);
+
+      if (c.label) {
+        const badge = mk('span', 'cluster-badge', c.label);
+        hull.appendChild(badge);
+      }
+      clusterLayer.appendChild(hull);
     });
+  }
+
+  function buildGenerations() {
+    buildClusters();
+    const hasClusters = Boolean(LAYOUT.clusters && LAYOUT.clusters.length);
+    if (!hasClusters) {
+      const list = Array.isArray(LAYOUT.generations) ? LAYOUT.generations : (GENEALOGY.generations || []);
+      list.forEach((gen) => {
+        const y = num(gen.y, NaN);
+        const h = num(gen.height, NaN);
+        if (!Number.isFinite(y) || !Number.isFinite(h)) return;
+        const band = mk('div', 'gen-band');
+        band.style.top = `${y}px`;
+        band.style.height = `${h}px`;
+        const mark = IS_KINDSHIP
+          ? (gen.index === 0 ? '序' : numberMark(gen.index))
+          : `${BAND_PREFIX}${gen.index}`;
+        const label = mk('span', 'gen-label', `${mark} · ${gen.label || ''}`);
+        band.appendChild(label);
+        generationLayer.appendChild(band);
+      });
+    }
 
     stage.style.width = `${CW}px`;
     stage.style.height = `${CH}px`;
@@ -1804,6 +2000,10 @@
     svg.setAttribute('viewBox', `0 0 ${CW} ${CH}`);
     generationLayer.style.width = `${CW}px`;
     generationLayer.style.height = `${CH}px`;
+    if (clusterLayer) {
+      clusterLayer.style.width = `${CW}px`;
+      clusterLayer.style.height = `${CH}px`;
+    }
     unionLayer.style.width = `${CW}px`;
     unionLayer.style.height = `${CH}px`;
     nodeLayer.style.width = `${CW}px`;
@@ -1842,18 +2042,35 @@
     }).join('');
   }
 
-  function edgeStyleForNature(nature) {
-    if (nature === 'illicit_liaison') return { cls: 'edge-illicit', filter: 'wave-mint' };
-    if (nature === 'incestuous_passion') return { cls: 'edge-incest', filter: 'glow-rose' };
-    if (nature === 'spiritual_pact') return { cls: 'edge-prophecy', filter: '' };
-    if (nature === 'adoptive') return { cls: 'edge-adoptive', filter: '' };
-    const tone = NATURE_TONE[nature];
-    if (tone === 'alliance') return { cls: 'edge-alliance', filter: '' };
-    if (tone === 'conflict') return { cls: 'edge-conflict', filter: '' };
-    if (tone === 'influence') return { cls: 'edge-influence', filter: '' };
-    if (tone === 'neutral') return { cls: 'edge-relation', filter: '' };
-    if (!IS_KINDSHIP) return { cls: 'edge-relation', filter: '' };
-    return { cls: 'edge-marriage', filter: '' };
+  function edgeStyleForNature(nature, unionLayout, unionData) {
+    const tone = (unionLayout && unionLayout.tone) || (unionData && unionData.tone) || (unionData && unionData.defaultTone) || NATURE_TONE[nature];
+    if (tone === 'ambivalent') return { cls: 'edge-ambivalent', filter: '', tone: 'ambivalent' };
+    if (tone === 'alliance') return { cls: 'edge-alliance', filter: '', tone: 'alliance' };
+    if (tone === 'conflict') return { cls: 'edge-conflict', filter: '', tone: 'conflict' };
+    if (tone === 'influence') return { cls: 'edge-influence', filter: '', tone: 'influence' };
+    if (tone === 'neutral') return { cls: 'edge-neutral', filter: '', tone: 'neutral' };
+    if (nature === 'illicit_liaison') return { cls: 'edge-illicit', filter: 'wave-mint', tone: 'alliance' };
+    if (nature === 'incestuous_passion') return { cls: 'edge-incest', filter: 'glow-rose', tone: 'conflict' };
+    if (nature === 'spiritual_pact') return { cls: 'edge-prophecy', filter: '', tone: 'influence' };
+    if (nature === 'adoptive') return { cls: 'edge-adoptive', filter: '', tone: 'neutral' };
+    if (!IS_KINDSHIP) return { cls: 'edge-relation', filter: '', tone: 'neutral' };
+    return { cls: 'edge-marriage', filter: '', tone: 'neutral' };
+  }
+
+  function reverseSvgPath(d) {
+    if (!d) return d;
+    const nums = (d.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+    if (nums.length < 4 || nums.length % 2 !== 0) return d;
+    const pts = [];
+    for (let i = 0; i < nums.length; i += 2) {
+      pts.push([nums[i], nums[i + 1]]);
+    }
+    pts.reverse();
+    let res = `M ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      res += ` L ${pts[i][0]} ${pts[i][1]}`;
+    }
+    return res;
   }
 
   function addEdge(d, cls, meta) {
@@ -1913,16 +2130,35 @@
       const layout = UNIONS_LAYOUT[uid] || {};
       const union = UNIONS[uid] || {};
       const nature = union.nature || 'formal_marriage';
-      const style = edgeStyleForNature(nature);
+      const style = edgeStyleForNature(nature, layout, union);
+      const isDirected = Boolean(layout.directed || union.directed);
+      const targetId = layout.target || union.target;
       const spousePaths = normalizePaths(layout.spousePaths);
       spousePaths.forEach((entry) => {
-        const meta = { kind: 'spouse', from: entry.id || '', to: uid, union: uid, filter: style.filter };
-        addEdge(entry.pathD, style.cls, meta);
-        if (nature === 'formal_marriage') {
-          addEdge(entry.pathD, 'edge-marriage-echo', Object.assign({}, meta, { filter: '', transform: 'translate(0 2.2)' }));
+        const isTargetBranch = isDirected && targetId && (entry.id === targetId);
+        let pathD = entry.pathD;
+        if (isTargetBranch) {
+          pathD = reverseSvgPath(pathD);
         }
-        if (nature === 'incestuous_passion') {
-          addEdge(entry.pathD, 'edge-incest-glow', Object.assign({}, meta, { filter: 'glow-rose' }));
+        const meta = { kind: 'spouse', from: entry.id || '', to: uid, union: uid, filter: style.filter };
+        if (style.tone === 'ambivalent') {
+          addEdge(pathD, 'edge-ambivalent-base', meta);
+          const eOverlay = addEdge(pathD, 'edge-ambivalent-overlay', meta);
+          if (isTargetBranch && eOverlay && eOverlay.el) {
+            eOverlay.el.setAttribute('marker-end', 'url(#arrow-conflict)');
+          }
+        } else {
+          const edgeRecord = addEdge(pathD, style.cls, meta);
+          if (isTargetBranch && edgeRecord && edgeRecord.el) {
+            const markerTone = ['influence', 'conflict', 'alliance', 'neutral'].includes(style.tone) ? style.tone : 'default';
+            edgeRecord.el.setAttribute('marker-end', `url(#arrow-${markerTone})`);
+          }
+        }
+        if (nature === 'formal_marriage' && style.cls === 'edge-marriage') {
+          addEdge(pathD, 'edge-marriage-echo', Object.assign({}, meta, { filter: '', transform: 'translate(0 2.2)' }));
+        }
+        if (nature === 'incestuous_passion' && style.cls === 'edge-incest') {
+          addEdge(pathD, 'edge-incest-glow', Object.assign({}, meta, { filter: 'glow-rose' }));
         }
       });
       if (layout.busPath) {
@@ -1959,7 +2195,30 @@
 
   function addLabel(pos, text, glyph, meta, className) {
     if (!pos || !text) return;
-    const label = mk('div', className);
+    const isInteractivePill = Boolean(meta && meta.union && className.includes('relation-label-pill'));
+    const label = mk(isInteractivePill ? 'button' : 'div', className);
+    if (isInteractivePill) {
+      label.type = 'button';
+      label.dataset.union = meta.union;
+      label.addEventListener('pointerenter', (event) => {
+        if (event.pointerType === 'mouse') {
+          state.activeSpotlightId = null;
+          spotlight('union', meta.union, false);
+        }
+      });
+      label.addEventListener('pointerleave', (event) => {
+        if (event.pointerType !== 'mouse' || state.sticky) return;
+        if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === meta.union) clearSpotlight();
+      });
+      label.addEventListener('click', (event) => {
+        event.stopPropagation();
+        spotlight('union', meta.union, false);
+        togglePopover({ kind: 'union', id: meta.union, anchor: label });
+      });
+      if (!unionNodes.has(meta.union)) {
+        unionNodes.set(meta.union, label);
+      }
+    }
     if (glyph) {
       const symbol = mk('span', 'glyph', glyph);
       label.appendChild(symbol);
@@ -1979,53 +2238,132 @@
       const x = num(layout.nodeX, NaN);
       const y = num(layout.nodeY, NaN);
       if (!Number.isFinite(x) || !Number.isFinite(y)) return;
-      const marker = mk('button', 'union-node', NATURE_GLYPH[nature] || '·');
-      marker.type = 'button';
-      marker.dataset.union = uid;
-      marker.style.left = `${x}px`;
-      marker.style.top = `${y}px`;
-      marker.style.setProperty('--ring', natureColor(nature));
-      const spouseNames = (union.spouses || []).map(nameOf).join(' 与 ');
-      marker.setAttribute(
-        'aria-label',
-        `${spouseNames} · ${NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系')}，按回车查看`
-      );
-      marker.addEventListener('pointerenter', (event) => {
-        if (event.pointerType === 'mouse') {
-          state.activeSpotlightId = null;
-          spotlight('union', uid, false);
-        }
-      });
-      marker.addEventListener('pointerleave', (event) => {
-        if (event.pointerType !== 'mouse' || state.sticky) return;
-        if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
-      });
-      marker.addEventListener('focus', () => spotlight('union', uid, false));
-      marker.addEventListener('blur', () => {
-        if (state.sticky) return;
-        if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
-      });
-      marker.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
+      const isHyper = Boolean(layout.isHyperedge || union.isHyperedge);
+      const tone = (layout && layout.tone) || (union && union.tone) || (union && union.defaultTone) || NATURE_TONE[nature] || 'neutral';
+      const toneColor = TONE_COLOR[tone] || natureColor(nature);
+      const glyph = layout.glyph || union.glyph || NATURE_GLYPH[nature] || (isHyper ? '⬡' : '·');
+
+      const isV4 = Boolean(LAYOUT.clusters || isHyper);
+      const hasLabel = Boolean(layout.labelPos && union.label);
+
+      if (isHyper) {
+        const marker = mk('button', 'union-node group-hub-node');
+        marker.type = 'button';
+        marker.dataset.union = uid;
+        marker.style.left = `${x}px`;
+        marker.style.top = `${y}px`;
+        marker.style.setProperty('--hub-border', toneColor);
+        marker.style.setProperty('--hub-glow', `${toneColor}66`);
+        marker.textContent = glyph;
+        const parties = union.participants || union.spouses || [];
+        const spouseNames = parties.map(nameOf).join(' 与 ');
+        marker.setAttribute(
+          'aria-label',
+          `${spouseNames || union.label || '群聚中枢'} · ${NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系')}，按回车查看`
+        );
+        marker.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse') {
+            state.activeSpotlightId = null;
+            spotlight('union', uid, false);
+          }
+        });
+        marker.addEventListener('pointerleave', (event) => {
+          if (event.pointerType !== 'mouse' || state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('focus', () => spotlight('union', uid, false));
+        marker.addEventListener('blur', () => {
+          if (state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('click', (event) => {
+          event.stopPropagation();
           spotlight('union', uid, false);
           togglePopover({ kind: 'union', id: uid, anchor: marker });
-        }
-      });
-      unionNodes.set(uid, marker);
-      unionLayer.appendChild(marker);
+        });
+        marker.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            spotlight('union', uid, false);
+            togglePopover({ kind: 'union', id: uid, anchor: marker });
+          }
+        });
+        unionNodes.set(uid, marker);
+        unionLayer.appendChild(marker);
+      } else if (!hasLabel || !isV4) {
+        const marker = mk('button', 'union-node');
+        marker.type = 'button';
+        marker.dataset.union = uid;
+        marker.style.left = `${x}px`;
+        marker.style.top = `${y}px`;
+        marker.style.setProperty('--ring', toneColor);
+        marker.textContent = glyph;
+        const parties = union.participants || union.spouses || [];
+        const spouseNames = parties.map(nameOf).join(' 与 ');
+        marker.setAttribute(
+          'aria-label',
+          `${spouseNames || union.label || '结合'} · ${NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系')}，按回车查看`
+        );
+        marker.addEventListener('pointerenter', (event) => {
+          if (event.pointerType === 'mouse') {
+            state.activeSpotlightId = null;
+            spotlight('union', uid, false);
+          }
+        });
+        marker.addEventListener('pointerleave', (event) => {
+          if (event.pointerType !== 'mouse' || state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('focus', () => spotlight('union', uid, false));
+        marker.addEventListener('blur', () => {
+          if (state.sticky) return;
+          if (state.spotlight && state.spotlight.kind === 'union' && state.spotlight.id === uid) clearSpotlight();
+        });
+        marker.addEventListener('click', (event) => {
+          event.stopPropagation();
+          spotlight('union', uid, false);
+          togglePopover({ kind: 'union', id: uid, anchor: marker });
+        });
+        marker.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            spotlight('union', uid, false);
+            togglePopover({ kind: 'union', id: uid, anchor: marker });
+          }
+        });
+        unionNodes.set(uid, marker);
+        unionLayer.appendChild(marker);
+      }
+
       if (layout.labelPos && union.label) {
-        const labelClass = nature === 'formal_marriage'
-          ? 'union-label'
-          : 'union-label union-label-secondary';
+        const labelClass = isV4
+          ? 'relation-label-pill'
+          : (nature === 'formal_marriage' ? 'union-label' : 'union-label union-label-secondary');
         addLabel(
           layout.labelPos,
           union.label,
-          NATURE_GLYPH[nature] || '',
+          glyph && glyph !== '·' ? glyph : '',
           { kind: 'union-label', union: uid, from: '', to: '' },
           labelClass
         );
       }
+    });
+  }
+
+  function buildEvents() {
+    const events = (LAYOUT && LAYOUT.events) || [];
+    events.forEach((evt) => {
+      const el = mk('div', 'narrative-event-node');
+      el.style.left = `${num(evt.x, 0)}px`;
+      el.style.top = `${num(evt.y, 0)}px`;
+      const gSpan = mk('span', 'event-glyph', evt.glyph || '🌊');
+      const tSpan = mk('span', 'event-title', evt.label || '');
+      el.appendChild(gSpan);
+      el.appendChild(tSpan);
+      if (evt.summary) {
+        el.title = `${evt.label}: ${evt.summary}`;
+      }
+      unionLayer.appendChild(el);
     });
   }
 
@@ -2251,7 +2589,8 @@
     while (queue.length) {
       const current = queue.shift();
       (unionsByChild.get(current) || []).forEach((union) => {
-        (union.spouses || []).forEach((sid) => {
+        const parts = union.participants || union.spouses || [];
+        parts.forEach((sid) => {
           result.add(sid);
           if (!visited.has(sid)) {
             visited.add(sid);
@@ -2289,13 +2628,14 @@
     if (twinPairs.has(id)) activeNodes.add(twinPairs.get(id));
     if (!IS_KINDSHIP) {
       (unionsBySpouse.get(id) || []).forEach((union) => {
-        (union.spouses || []).forEach((sid) => activeNodes.add(sid));
+        const parts = union.participants || union.spouses || [];
+        parts.forEach((sid) => activeNodes.add(sid));
       });
     }
     const activeUnions = new Set();
     Object.keys(UNIONS).forEach((uid) => {
       const union = UNIONS[uid] || {};
-      const spouses = union.spouses || [];
+      const spouses = union.participants || union.spouses || [];
       const children = union.children || [];
       const activeSpouses = spouses.filter((sid) => activeNodes.has(sid)).length;
       const activeChildren = children.filter((cid) => activeNodes.has(cid)).length;
@@ -2312,7 +2652,8 @@
   function unionContext(uid) {
     const union = UNIONS[uid] || {};
     const activeNodes = new Set();
-    (union.spouses || []).forEach((sid) => {
+    const parts = union.participants || union.spouses || [];
+    parts.forEach((sid) => {
       activeNodes.add(sid);
       collectDescendants(sid).forEach((nid) => activeNodes.add(nid));
     });
@@ -2323,7 +2664,8 @@
     const activeUnions = new Set([uid]);
     Object.keys(UNIONS).forEach((other) => {
       const item = UNIONS[other] || {};
-      const activeSpouses = (item.spouses || []).filter((sid) => activeNodes.has(sid)).length;
+      const otherParts = item.participants || item.spouses || [];
+      const activeSpouses = otherParts.filter((sid) => activeNodes.has(sid)).length;
       const activeChildren = (item.children || []).filter((cid) => activeNodes.has(cid)).length;
       if (!IS_KINDSHIP) {
         if (activeSpouses > 0) activeUnions.add(other);
@@ -2404,19 +2746,22 @@
       entries.push({ id: otherId, label: label || '' });
     };
     (unionsByChild.get(id) || []).forEach((union) => {
-      (union.spouses || []).forEach((sid) => parents.add(sid));
+      const parts = union.participants || union.spouses || [];
+      parts.forEach((sid) => parents.add(sid));
       (union.children || []).forEach((cid) => { if (cid !== id) siblings.add(cid); });
     });
     (unionsBySpouse.get(id) || []).forEach((union) => {
-      (union.spouses || []).forEach((sid) => { if (sid !== id) spouses.add(sid); });
+      const parts = union.participants || union.spouses || [];
+      parts.forEach((sid) => { if (sid !== id) spouses.add(sid); });
       (union.children || []).forEach((cid) => children.add(cid));
-      const other = (union.spouses || []).find((sid) => sid !== id);
-      if (other) {
-        addEntry(
-          other,
-          NATURE_LABEL_DATA[union.nature] || (IS_KINDSHIP ? '结合' : '关系')
-        );
-      }
+      parts.forEach((sid) => {
+        if (sid !== id) {
+          addEntry(
+            sid,
+            union.label || NATURE_LABEL_DATA[union.nature] || (IS_KINDSHIP ? '结合' : '关系')
+          );
+        }
+      });
     });
     const character = CHARACTERS[id] || {};
     const override = OVERRIDES[id] || {};
@@ -2694,8 +3039,9 @@
     const union = UNIONS[uid] || {};
     const nature = union.nature || 'formal_marriage';
     const generation = num(union.generation, 0);
-    const spouseNames = (union.spouses || []).map(nameOf);
-    const titleText = spouseNames.length ? spouseNames.join(' 与 ') : (union.label || UI.unionCard);
+    const parties = union.participants || union.spouses || [];
+    const spouseNames = parties.map(nameOf);
+    const titleText = union.label || (spouseNames.length ? spouseNames.join(' 与 ') : UI.unionCard);
     const natureLabel = NATURE_LABEL_DATA[nature] || (IS_KINDSHIP ? '结合' : '关系');
     const bandText = IS_KINDSHIP
       ? genText(generation)
@@ -2727,7 +3073,7 @@
     const spouses = mk('div', 'pop-section');
     spouses.appendChild(mk('div', 'pop-section-title', UI.unionParties));
     const spouseRow = mk('div', 'pop-people');
-    (union.spouses || []).forEach((sid) => spouseRow.appendChild(personChip(sid)));
+    parties.forEach((sid) => spouseRow.appendChild(personChip(sid)));
     spouses.appendChild(spouseRow);
     popover.appendChild(spouses);
 
@@ -3340,6 +3686,7 @@
   buildGenerations();
   buildEdges();
   buildUnions();
+  buildEvents();
   buildCards();
   buildDisambiguation();
   bindViewportEngine();

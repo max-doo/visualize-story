@@ -1,0 +1,5155 @@
+{
+  "id": "game_of_thrones",
+  "title": "《权力的游戏》",
+  "topologyType": "git-polyphony",
+  "defaultChronology": "fabula",
+  "tracks": [
+    {
+      "id": 0,
+      "name": "临冬北境与长城守夜",
+      "icon": "🐺",
+      "color": "#64748b"
+    },
+    {
+      "id": 1,
+      "name": "君临红堡与铁王座中枢",
+      "icon": "👑",
+      "color": "#e11d48"
+    },
+    {
+      "id": 2,
+      "name": "狭海厄索斯与巨龙崛起",
+      "icon": "🐉",
+      "color": "#f59e0b"
+    },
+    {
+      "id": 3,
+      "name": "群雄诸侯与河间海岛",
+      "icon": "⚔️",
+      "color": "#3b82f6"
+    },
+    {
+      "id": 4,
+      "name": "永冬极北与长夜死者",
+      "icon": "❄️",
+      "color": "#06b6d4"
+    }
+  ],
+  "eras": [
+    {
+      "roman": "Ⅰ",
+      "name": "权谋序幕与五王之战",
+      "sub": "S01–S02，全剧第 1~20 集",
+      "synopsis": "前首相琼恩·艾林暴毙，劳勃国王亲临临冬城邀请艾德·史塔克南下担任首相，揭开七国内乱序幕。布兰坠塔窥破乱伦，艾德在君临权谋漩涡中恪守荣誉却遭小指头与兰尼斯特背叛，于贝勒大圣堂前屈辱受斩。劳勃横死引发七国分崩离析，五王并立：罗柏·史塔克被拥戴为北境之王举兵南征，史坦尼斯与蓝礼各自称王，巴隆·葛雷乔伊自立为铁群岛之王。黑水河之战提利昂以野火惊天破敌，泰温统率大军入城执政。远在狭海彼岸，丹妮莉丝经历卓戈之死与烈火焚身，在灰烬中孵化出三头幼龙崛起；而在绝境长城，琼恩·雪诺加入守夜人北上塞外，凛冬死者军团的阴影初现端倪。"
+    },
+    {
+      "roman": "Ⅱ",
+      "name": "血色婚礼与狮家崩解",
+      "sub": "S03–S04，全剧第 21~40 集",
+      "synopsis": "战争的天平在背叛中剧烈倾斜。罗柏·史塔克违背婚约迎娶简妮/塔莉莎，与卡史塔克决裂，最终在佛雷家族的孪河城遭遇臭名昭著的‘血色婚礼’，北境之王军线彻底湮灭，凯特琳惨死，史塔克家族几乎支离破碎。乔佛里迎娶玛格丽·提利尔之际突遭鸩杀于‘紫色婚礼’，兰尼斯特家族陷入疯狂内讧。提利昂沦为替罪羊受审，奥伯伦亲王代理决斗惨遭魔山爆头。在詹姆与瓦里斯密谋下，提利昂越狱并弑杀旧爱雪诺与生父泰温公爵，兰尼斯特黄金时代的定海神针轰然倒塌。长城之上，琼恩·雪诺卧底野人后回归，率守夜人血战黑城堡击退曼斯·雷德，史坦尼斯大军天降解围。丹妮莉丝在奴隶湾横扫阿斯塔波与弥林，成为‘碎镣者’。"
+    },
+    {
+      "roman": "Ⅲ",
+      "name": "宗教狂热与女王归来",
+      "sub": "S05–S06，全剧第 41~60 集",
+      "synopsis": "泰温死后君临政局失控，瑟曦为制衡提利尔家族扶植大麻雀武装教会，却作茧自缚遭宗教审判与全城游街羞辱。在极度屈辱与癫狂中，瑟曦引爆贝勒大圣堂地下的野火，将大麻雀、提利尔全族及政敌一网打尽，托曼跳楼自尽，瑟曦自立为女王。绝境长城之上，琼恩·雪诺力主接纳野人并在艰难屯目睹夜王复活死者浩劫，旋即遭遇守夜人叛变刺杀；红袍女梅丽珊卓施法复活雪诺，雪诺与重聚的珊莎联合谷地骑兵在‘私生子之战’中血战击溃小剥皮拉姆斯，史塔克家族重夺临冬城，雪诺被尊为新北境之王。厄索斯大陆，丹妮莉丝降服多斯拉克部落重夺弥林，携无垢者、多斯拉克骑兵、三头巨龙与提利昂、瓦里斯跨海远征维斯特洛。"
+    },
+    {
+      "roman": "Ⅳ",
+      "name": "冰火大战与王权破灭",
+      "sub": "S07–S08，全剧第 61~73 集",
+      "synopsis": "丹妮莉丝重返龙石岛，琼恩南下会盟，二人确立同盟与爱意。为求七国止戈，极北捉鬼虽换得休战谈判，却导致巨龙韦赛利昂战死并被夜王转化为冰霜巨龙。亡灵军团轰塌东海望绝境长城，长驱直入北境。临冬城生死决战中，生者联军以巨大伤亡抵御无尽亡灵海，艾莉亚·史塔克以瓦雷利亚钢匕首完成致命一击刺杀夜王，长夜告终。然而胜利并未带来和平，龙母痛失挚友弥桑黛与巨龙雷戈，在绝望与偏执中驾驭卓耿焚毁君临百万平民，瑟曦与詹姆同葬红堡废墟。面对丹妮莉丝的救世极权与血腥征服狂热，琼恩·雪诺在痛苦中刺杀所爱之人。卓耿融化象征万恶之源的铁王座，携母尸悲鸣飞逝。大领主会议废除血统世袭推举‘残缺者’布兰登基，北境独立，雪诺自我流放长城之外，旧日权力的轮子终在废墟之上碎裂重构。"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n1",
+      "fabulaOrder": 1,
+      "syuzhetOrder": 1,
+      "eraIndex": 0,
+      "timeLabel": "征服历 298 年初秋 · 临冬城",
+      "lod": 2,
+      "hostTrack": 0,
+      "tracks": [
+        0,
+        1
+      ],
+      "shortTitle": "劳勃北巡布兰坠塔",
+      "title": "劳勃御驾亲临临冬城封相；布兰窥破兰尼斯特乱伦遭詹姆推落高塔重残",
+      "valueCharge": "+ ➔ --",
+      "totem": "残破石塔 & 冰原狼幼崽",
+      "summary": "劳勃御驾亲临临冬城封相；布兰窥破兰尼斯特乱伦遭詹姆推落高塔重残",
+      "quote": "凛冬将至。",
+      "characters": [
+        "eddard_stark",
+        "robert_baratheon",
+        "jaime_lannister",
+        "cersei_lannister",
+        "bran_stark"
+      ],
+      "totemIcon": "tower",
+      "hooks": [
+        {
+          "hookId": "hook_bran_fall",
+          "type": "setup",
+          "description": "詹姆为隐瞒乱伦推下布兰种下狼狮血仇"
+        },
+        {
+          "hookId": "hook_ice_legacy",
+          "type": "setup",
+          "description": "艾德以寒冰巨剑执行领主正义"
+        },
+        {
+          "hookId": "hook_jon_parentage",
+          "type": "setup",
+          "description": "艾德隐匿莱安娜临终托孤秘密，以私生子名义抚养雪诺成人"
+        },
+        {
+          "hookId": "hook_hodor_mystery",
+          "type": "setup",
+          "description": "马童阿多神志失常仅能言Hodor之谜"
+        },
+        {
+          "hookId": "hook_jon_parentage",
+          "type": "setup",
+          "description": "艾德隐匿莱安娜临终托孤秘密，以私生子名义抚养雪诺成人"
+        },
+        {
+          "hookId": "hook_hodor_mystery",
+          "type": "setup",
+          "description": "马童阿多神志失常仅能言Hodor之谜"
+        },
+        {
+          "hookId": "hook_jon_parentage",
+          "type": "setup",
+          "description": "艾德隐匿莱安娜临终托孤秘密，以私生子名义抚养雪诺成人"
+        },
+        {
+          "hookId": "hook_hodor_mystery",
+          "type": "setup",
+          "description": "马童阿多神志失常仅能言Hodor之谜"
+        }
+      ],
+      "chapterId": "ch_01"
+    },
+    {
+      "id": "n2",
+      "fabulaOrder": 2,
+      "syuzhetOrder": 2,
+      "eraIndex": 0,
+      "timeLabel": "征服历 298 年仲秋 · 厄索斯潘托斯",
+      "lod": 2,
+      "hostTrack": 2,
+      "tracks": [
+        2
+      ],
+      "shortTitle": "龙母联姻获赠龙蛋",
+      "title": "丹妮莉丝被迫政治联姻马王卓戈·卡奥，获赠三枚石化龙蛋",
+      "valueCharge": "- ➔ +",
+      "totem": "三枚石化龙蛋 & 多斯拉克弯刀",
+      "summary": "丹妮莉丝被迫政治联姻马王卓戈·卡奥，获赠三枚石化龙蛋",
+      "quote": "我是真龙传人，火不能伤害真龙。",
+      "characters": [
+        "daenerys"
+      ],
+      "totemIcon": "egg",
+      "hooks": [
+        {
+          "hookId": "hook_dragon_eggs",
+          "type": "setup",
+          "description": "伊利里欧赠予三枚古龙蛋成为日后真龙涅槃种苗"
+        }
+      ],
+      "chapterId": "ch_02"
+    },
+    {
+      "id": "n3",
+      "fabulaOrder": 3,
+      "syuzhetOrder": 3,
+      "eraIndex": 0,
+      "timeLabel": "征服历 298 年秋末 · 临冬城与君临",
+      "lod": 2,
+      "hostTrack": 0,
+      "tracks": [
+        0,
+        1
+      ],
+      "shortTitle": "刺客夜袭匕首生疑",
+      "title": "刺客携瓦雷利亚钢匕首暗杀布兰未果；凯特琳携凶器南下遭小指头挑拨",
+      "valueCharge": "- ➔ --",
+      "totem": "瓦雷利亚钢猫眼石匕首",
+      "summary": "刺客携瓦雷利亚钢匕首暗杀布兰未果；凯特琳携凶器南下遭小指头挑拨",
+      "quote": "混乱不是深坑，混乱是阶梯。",
+      "characters": [
+        "catelyn_stark",
+        "petyr_baelish",
+        "tyrion_lannister",
+        "bran_stark"
+      ],
+      "totemIcon": "dagger",
+      "hooks": [
+        {
+          "hookId": "hook_dagger_catspaw",
+          "type": "setup",
+          "description": "小指头谎称匕首属于提利昂，成功构陷兰尼斯特引爆两派全面开战"
+        }
+      ],
+      "chapterId": "ch_03"
+    },
+    {
+      "id": "n4",
+      "fabulaOrder": 4,
+      "syuzhetOrder": 4,
+      "eraIndex": 0,
+      "timeLabel": "征服历 298 年冬初 · 君临红堡",
+      "lod": 2,
+      "hostTrack": 1,
+      "tracks": [
+        0,
+        1
+      ],
+      "shortTitle": "艾德遭构红堡受戮",
+      "title": "艾德查明王嗣全系乱伦私生；劳勃猎猪重伤暴毙，艾德遭小指头背叛被捕",
+      "valueCharge": "+ ➔ --",
+      "totem": "国王遗诏 & 首相之手徽章",
+      "summary": "艾德查明王嗣全系乱伦私生；劳勃猎猪重伤暴毙，艾德遭小指头背叛被捕",
+      "quote": "在权力的游戏之中，你不当赢家，就只有死路一条，没有中间地带。",
+      "characters": [
+        "eddard_stark",
+        "cersei_lannister",
+        "robert_baratheon",
+        "petyr_baelish",
+        "joffrey_baratheon"
+      ],
+      "totemIcon": "shield-alert",
+      "hooks": [
+        {
+          "hookId": "hook_ned_trust",
+          "type": "payoff",
+          "description": "小指头以短刀抵住艾德喉咙“我早告诉过你别相信我”",
+          "relatedHookId": "hook_dagger_catspaw"
+        },
+        {
+          "hookId": "hook_joffrey_tyranny",
+          "type": "setup",
+          "description": "乔佛里加冕暴政确立"
+        }
+      ],
+      "chapterId": "ch_04"
+    },
+    {
+      "id": "n5",
+      "fabulaOrder": 5,
+      "syuzhetOrder": 5,
+      "eraIndex": 0,
+      "timeLabel": "征服历 298 年冬初 · 君临贝勒大圣堂",
+      "lod": 1,
+      "hostTrack": 1,
+      "tracks": [
+        0,
+        1
+      ],
+      "shortTitle": "贝勒圣堂艾德伏诛",
+      "title": "艾德屈辱认罪换女未遂，乔佛里出尔反尔公然下令斩首艾德",
+      "valueCharge": "- ➔ ---",
+      "totem": "家传巨剑“寒冰”斩首喷溅之热血",
+      "summary": "艾德屈辱认罪换女未遂，乔佛里出尔反尔公然下令斩首艾德",
+      "quote": "把他的头给我砍下来！",
+      "characters": [
+        "eddard_stark",
+        "joffrey_baratheon",
+        "sansa_stark",
+        "arya_stark",
+        "cersei_lannister"
+      ],
+      "totemIcon": "skull",
+      "hooks": [
+        {
+          "hookId": "hook_ice_ned_beheaded",
+          "type": "payoff",
+          "description": "寒冰巨剑斩首其主人，彻底引爆北境与铁王座绝不休止的全面大战",
+          "relatedHookId": "hook_ice_legacy"
+        }
+      ],
+      "chapterId": "ch_05"
+    },
+    {
+      "id": "n6",
+      "fabulaOrder": 6,
+      "syuzhetOrder": 6,
+      "eraIndex": 0,
+      "timeLabel": "征服历 298 年冬末 · 红色荒原与奔流城",
+      "lod": 1,
+      "hostTrack": 2,
+      "tracks": [
+        0,
+        2
+      ],
+      "shortTitle": "少狼称王真龙浴火",
+      "title": "双重加冕之夜：罗柏被北境诸侯尊为北境之王；丹妮莉丝火葬堆浴火涅槃诞生三龙",
+      "valueCharge": "-- ➔ ++",
+      "totem": "灰烬中破壳的三头幼龙 & 青铜符文北境王冠",
+      "summary": "双重加冕之夜：罗柏被北境诸侯尊为北境之王；丹妮莉丝火葬堆浴火涅槃诞生三龙",
+      "quote": "唯一的北境之王！",
+      "characters": [
+        "robb_stark",
+        "catelyn_stark",
+        "daenerys",
+        "jorah_mormont"
+      ],
+      "totemIcon": "flame",
+      "hooks": [
+        {
+          "hookId": "hook_dragons_born",
+          "type": "payoff",
+          "description": "孵化出三龙打破魔法绝迹千年沉寂",
+          "relatedHookId": "hook_dragon_eggs"
+        },
+        {
+          "hookId": "hook_king_in_the_north",
+          "type": "setup",
+          "description": "罗柏称王撕裂七国铁王座统治"
+        }
+      ],
+      "chapterId": "ch_06"
+    },
+    {
+      "id": "n7",
+      "fabulaOrder": 7,
+      "syuzhetOrder": 7,
+      "eraIndex": 0,
+      "timeLabel": "征服历 299 年春 · 风息堡营地",
+      "lod": 2,
+      "hostTrack": 3,
+      "tracks": [
+        1,
+        3
+      ],
+      "shortTitle": "暗影妖杀蓝礼殒命",
+      "title": "史坦尼斯借梅丽珊卓暗影杀人鸩杀幼弟蓝礼，吞并十万风暴地大军",
+      "valueCharge": "+ ➔ --",
+      "totem": "蠕动的黑影妖孽 & 燃烧的圣火",
+      "summary": "史坦尼斯借梅丽珊卓暗影杀人鸩杀幼弟蓝礼，吞并十万风暴地大军",
+      "quote": "黑夜漫长，充满恐惧。",
+      "characters": [
+        "stannis_baratheon",
+        "melisandre",
+        "brienne_tarth",
+        "catelyn_stark"
+      ],
+      "totemIcon": "ghost",
+      "hooks": [
+        {
+          "hookId": "hook_shadow_baby",
+          "type": "setup",
+          "description": "梅丽珊卓生下暗影妖孽奠定红袍女邪术宿命"
+        },
+        {
+          "hookId": "hook_brienne_vengeance",
+          "type": "setup",
+          "description": "布蕾妮誓为蓝礼复仇"
+        },
+        {
+          "hookId": "hook_melisandre_eyes",
+          "type": "setup",
+          "description": "梅丽珊卓预言艾莉亚将闭合棕色眼睛、绿色眼睛与蓝色眼睛"
+        },
+        {
+          "hookId": "hook_melisandre_eyes",
+          "type": "setup",
+          "description": "梅丽珊卓预言艾莉亚将闭合棕色眼睛、绿色眼睛与蓝色眼睛"
+        },
+        {
+          "hookId": "hook_melisandre_eyes",
+          "type": "setup",
+          "description": "梅丽珊卓预言艾莉亚将闭合棕色眼睛、绿色眼睛与蓝色眼睛"
+        }
+      ],
+      "chapterId": "ch_07"
+    },
+    {
+      "id": "n8",
+      "fabulaOrder": 8,
+      "syuzhetOrder": 8,
+      "eraIndex": 0,
+      "timeLabel": "征服历 299 年夏 · 临冬城",
+      "lod": 2,
+      "hostTrack": 0,
+      "tracks": [
+        0,
+        3
+      ],
+      "shortTitle": "席恩袭冬波顿焚城",
+      "title": "席恩背叛史塔克夜袭临冬城自封为王，拉姆斯·波顿暗中焚城屠尽守军",
+      "valueCharge": "+ ➔ --",
+      "totem": "黑水港战旗 & 烧毁的临冬城古老石墙",
+      "summary": "席恩背叛史塔克夜袭临冬城自封为王，拉姆斯·波顿暗中焚城屠尽守军",
+      "quote": "强盗杀人抢掠，我们播种死者。",
+      "characters": [
+        "theon_greyjoy",
+        "bran_stark",
+        "ramsay_bolton"
+      ],
+      "totemIcon": "castle",
+      "hooks": [
+        {
+          "hookId": "hook_theon_downfall",
+          "type": "setup",
+          "description": "席恩背叛引火烧身沦为波顿囚徒"
+        },
+        {
+          "hookId": "hook_bran_journey",
+          "type": "setup",
+          "description": "布兰逃离临冬城踏上极北求道之旅"
+        }
+      ],
+      "chapterId": "ch_08"
+    },
+    {
+      "id": "n9",
+      "fabulaOrder": 9,
+      "syuzhetOrder": 9,
+      "eraIndex": 0,
+      "timeLabel": "征服历 299 年秋 · 君临黑水河海湾",
+      "lod": 1,
+      "hostTrack": 1,
+      "tracks": [
+        1,
+        3
+      ],
+      "shortTitle": "黑水漫江野火破敌",
+      "title": "黑水河之战：提利昂以野火陷阱焚毁史坦尼斯舰队，泰温引联军力挽狂澜",
+      "valueCharge": "-- ➔ ++",
+      "totem": "冲天绿火海湾 & 满载野火的死船",
+      "summary": "黑水河之战：提利昂以野火陷阱焚毁史坦尼斯舰队，泰温引联军力挽狂澜",
+      "quote": "那是野火……那是地狱在水面上燃烧！",
+      "characters": [
+        "tyrion_lannister",
+        "stannis_baratheon",
+        "tywin_lannister",
+        "cersei_lannister",
+        "sandor_clegane"
+      ],
+      "totemIcon": "bomb",
+      "hooks": [
+        {
+          "hookId": "hook_wildfire_cache",
+          "type": "setup",
+          "description": "提利昂起用地底疯王残留野火重创敌军"
+        },
+        {
+          "hookId": "hook_hound_fire_desert",
+          "type": "setup",
+          "description": "猎狗在烈火前精神崩溃抛弃王廷脱逃"
+        }
+      ],
+      "chapterId": "ch_09"
+    },
+    {
+      "id": "n10",
+      "fabulaOrder": 10,
+      "syuzhetOrder": 10,
+      "eraIndex": 0,
+      "timeLabel": "征服历 299 年初冬 · 塞外拳峰",
+      "lod": 2,
+      "hostTrack": 4,
+      "tracks": [
+        0,
+        4
+      ],
+      "shortTitle": "先民拳峰号角三鸣",
+      "title": "先民拳峰号角吹响三声：异鬼统帅率尸鬼暴风雪合围守夜人士兵",
+      "valueCharge": "+ ➔ ---",
+      "totem": "骑白骨战马的极寒异鬼 & 守夜人旧号角",
+      "summary": "先民拳峰号角吹响三声：异鬼统帅率尸鬼暴风雪合围守夜人士兵",
+      "quote": "一声是游侠归来，两声是野人来袭……三声是异鬼！",
+      "characters": [
+        "samwell_tarly",
+        "jon_snow",
+        "night_king"
+      ],
+      "totemIcon": "snowflake",
+      "hooks": [
+        {
+          "hookId": "hook_white_walkers_march",
+          "type": "setup",
+          "description": "先民拳峰战役拉开死者大军南侵全面帷幕"
+        }
+      ],
+      "chapterId": "ch_10"
+    },
+    {
+      "id": "n11",
+      "fabulaOrder": 11,
+      "syuzhetOrder": 11,
+      "eraIndex": 1,
+      "timeLabel": "征服历 299 年末 · 奴隶湾阿斯塔波",
+      "lod": 2,
+      "hostTrack": 2,
+      "tracks": [
+        2
+      ],
+      "shortTitle": "阿斯塔波龙焰破奴",
+      "title": "阿斯塔波交易假意易龙：丹妮莉丝以龙焰诛杀善主，夺取八千无垢者军团",
+      "valueCharge": "+ ➔ +++",
+      "totem": "破龙鞭 & 卓耿喷吐之黑色龙焰",
+      "summary": "阿斯塔波交易假意易龙：丹妮莉丝以龙焰诛杀善主，夺取八千无垢者军团",
+      "quote": "巨龙绝非奴隶！",
+      "characters": [
+        "daenerys",
+        "jorah_mormont"
+      ],
+      "totemIcon": "zap",
+      "hooks": [
+        {
+          "hookId": "hook_breaker_of_chains",
+          "type": "setup",
+          "description": "丹妮莉丝彻底打破奴隶贸易体系，奠定“碎镣者”救世威望"
+        }
+      ],
+      "chapterId": "ch_11"
+    },
+    {
+      "id": "n12",
+      "fabulaOrder": 12,
+      "syuzhetOrder": 12,
+      "eraIndex": 1,
+      "timeLabel": "征服历 299 年末 · 绝境长城巨冰绝壁",
+      "lod": 2,
+      "hostTrack": 0,
+      "tracks": [
+        0
+      ],
+      "shortTitle": "翻越绝壁断爱归关",
+      "title": "琼恩·雪诺打入野人内部翻越七百尺绝壁，在忠诚与爱情中剧烈拉扯",
+      "valueCharge": "- ➔ +",
+      "totem": "攀冰钢爪 & 漫天冰霜绝壁",
+      "summary": "琼恩·雪诺打入野人内部翻越七百尺绝壁，在忠诚与爱情中剧烈拉扯",
+      "quote": "你什么都不懂，琼恩·雪诺。",
+      "characters": [
+        "jon_snow"
+      ],
+      "totemIcon": "mountain",
+      "hooks": [
+        {
+          "hookId": "hook_jon_ygritte_love",
+          "type": "setup",
+          "description": "琼恩与女野人耶哥蕊特生死羁绊与誓言背叛"
+        }
+      ],
+      "chapterId": "ch_12"
+    },
+    {
+      "id": "n13",
+      "fabulaOrder": 13,
+      "syuzhetOrder": 13,
+      "eraIndex": 1,
+      "timeLabel": "征服历 299 年末 · 赫伦堡澡池",
+      "lod": 2,
+      "hostTrack": 1,
+      "tracks": [
+        0,
+        1
+      ],
+      "shortTitle": "澡堂袒露弑君悲歌",
+      "title": "詹姆断腕后向布蕾妮裸身坦白：诛杀疯王是为了阻止全城百万平民死于野火",
+      "valueCharge": "-- ➔ ++",
+      "totem": "腐烂包扎的断臂肉桩 & 蒸气腾腾的热水池",
+      "summary": "詹姆断腕后向布蕾妮裸身坦白：诛杀疯王是为了阻止全城百万平民死于野火",
+      "quote": "我的名字是詹姆。",
+      "characters": [
+        "jaime_lannister",
+        "brienne_tarth"
+      ],
+      "totemIcon": "heart",
+      "hooks": [
+        {
+          "hookId": "hook_jaime_wildfire_confession",
+          "type": "setup",
+          "description": "詹姆揭露疯王藏匿野火真相"
+        },
+        {
+          "hookId": "hook_jaime_brienne_bond",
+          "type": "setup",
+          "description": "詹姆与布蕾妮确立超越骑士誓言的互信"
+        }
+      ],
+      "chapterId": "ch_13"
+    },
+    {
+      "id": "n14",
+      "fabulaOrder": 14,
+      "syuzhetOrder": 14,
+      "eraIndex": 1,
+      "timeLabel": "征服历 299 年末 · 孪河城佛雷侯爵大厅",
+      "lod": 1,
+      "hostTrack": 0,
+      "tracks": [
+        0,
+        1,
+        3
+      ],
+      "shortTitle": "孪河血宴少狼陨落",
+      "title": "血色婚礼惨案：罗柏与凯特琳惨遭佛雷与波顿背叛屠杀，北境主力全军覆没",
+      "valueCharge": "+ ➔ ---",
+      "totem": "反锁的沉重大铁门 & 奏响的《卡斯特梅的雨季》乐谱",
+      "summary": "血色婚礼惨案：罗柏与凯特琳惨遭佛雷与波顿背叛屠杀，北境主力全军覆没",
+      "quote": "兰尼斯特有债必偿。",
+      "characters": [
+        "robb_stark",
+        "catelyn_stark",
+        "tywin_lannister",
+        "arya_stark"
+      ],
+      "totemIcon": "skull",
+      "hooks": [
+        {
+          "hookId": "hook_red_wedding_slaughter",
+          "type": "payoff",
+          "description": "少狼主违背婚约招致灭顶之灾，北境之王政权彻底覆灭",
+          "relatedHookId": "hook_king_in_the_north"
+        },
+        {
+          "hookId": "hook_arya_freys_revenge",
+          "type": "setup",
+          "description": "艾莉亚在门外立誓诛杀佛雷全族"
+        }
+      ],
+      "chapterId": "ch_14"
+    },
+    {
+      "id": "n15",
+      "fabulaOrder": 15,
+      "syuzhetOrder": 15,
+      "eraIndex": 1,
+      "timeLabel": "征服历 300 年初春 · 君临红堡御花园",
+      "lod": 1,
+      "hostTrack": 1,
+      "tracks": [
+        1
+      ],
+      "shortTitle": "乔佛里紫婚暴毙",
+      "title": "紫色婚礼：乔佛里大婚宴席遭鸩杀毙命，瑟曦发疯控告提利昂谋逆",
+      "valueCharge": "+ ➔ --",
+      "totem": "盛满毒酒的金爵 & 缀有“扼死者”毒石的珊莎发网",
+      "summary": "紫色婚礼：乔佛里大婚宴席遭鸩杀毙命，瑟曦发疯控告提利昂谋逆",
+      "quote": "抓住他！是他杀了我儿子！",
+      "characters": [
+        "joffrey_baratheon",
+        "tyrion_lannister",
+        "cersei_lannister",
+        "sansa_stark",
+        "petyr_baelish"
+      ],
+      "totemIcon": "wine",
+      "hooks": [
+        {
+          "hookId": "hook_purple_wedding_poison",
+          "type": "setup",
+          "description": "荆棘女王与小指头借毒发网暗杀乔佛里"
+        },
+        {
+          "hookId": "hook_joffrey_death",
+          "type": "payoff",
+          "description": "暴君受诛，兰尼斯特王朝加速分裂",
+          "relatedHookId": "hook_joffrey_tyranny"
+        }
+      ],
+      "chapterId": "ch_15"
+    },
+    {
+      "id": "n16",
+      "fabulaOrder": 16,
+      "syuzhetOrder": 16,
+      "eraIndex": 1,
+      "timeLabel": "征服历 300 年仲春 · 君临审判大厅",
+      "lod": 2,
+      "hostTrack": 1,
+      "tracks": [
+        1
+      ],
+      "shortTitle": "提利昂咆哮法庭",
+      "title": "提利昂怒斥君临权贵伪善，宣布放弃法庭裁决要求比武审判",
+      "valueCharge": "- ➔ ++",
+      "totem": "镣铐声响 & 审判席三把高椅",
+      "summary": "提利昂怒斥君临权贵伪善，宣布放弃法庭裁决要求比武审判",
+      "quote": "我的罪在于身为侏儒！我没杀死国王，但我真希望能是我干的！",
+      "characters": [
+        "tyrion_lannister",
+        "tywin_lannister",
+        "cersei_lannister"
+      ],
+      "totemIcon": "scale",
+      "hooks": [
+        {
+          "hookId": "hook_tyrion_trial_by_combat",
+          "type": "setup",
+          "description": "提利昂决裂兰尼斯特家族"
+        }
+      ],
+      "chapterId": "ch_16"
+    },
+    {
+      "id": "n17",
+      "fabulaOrder": 17,
+      "syuzhetOrder": 17,
+      "eraIndex": 1,
+      "timeLabel": "征服历 300 年初夏 · 君临比武场",
+      "lod": 2,
+      "hostTrack": 1,
+      "tracks": [
+        1
+      ],
+      "shortTitle": "奥伯伦校场爆头",
+      "title": "比武审判惨败：多恩红毒蛇奥伯伦战意傲慢遭重创，魔山残忍爆头反杀",
+      "valueCharge": "++ ➔ ---",
+      "totem": "淬毒的长矛 & 捏碎头骨的魔山巨手",
+      "summary": "比武审判惨败：多恩红毒蛇奥伯伦战意傲慢遭重创，魔山残忍爆头反杀",
+      "quote": "你强暴了她，你谋杀了她，你杀害了她的孩子！",
+      "characters": [
+        "tyrion_lannister",
+        "cersei_lannister"
+      ],
+      "totemIcon": "swords",
+      "hooks": [
+        {
+          "hookId": "hook_oberyn_head_crushed",
+          "type": "payoff",
+          "description": "代理骑士惨死判决提利昂死罪",
+          "relatedHookId": "hook_tyrion_trial_by_combat"
+        },
+        {
+          "hookId": "hook_clegane_zombie",
+          "type": "setup",
+          "description": "魔山身中剧毒濒死由科本改造成生化死灵骑士"
+        }
+      ],
+      "chapterId": "ch_17"
+    },
+    {
+      "id": "n18",
+      "fabulaOrder": 18,
+      "syuzhetOrder": 18,
+      "eraIndex": 1,
+      "timeLabel": "征服历 300 年仲夏 · 绝境长城黑城堡",
+      "lod": 2,
+      "hostTrack": 0,
+      "tracks": [
+        0,
+        3
+      ],
+      "shortTitle": "守夜人黑城血战",
+      "title": "长城黑城堡攻防血战：守夜人坚守击退十万野人，耶哥蕊特殒命雪诺怀中",
+      "valueCharge": "-- ➔ +",
+      "totem": "从城墙顶端坠落的巨型死神镰刀 & 燃烧的火油箭矢",
+      "summary": "长城黑城堡攻防血战：守夜人坚守击退十万野人，耶哥蕊特殒命雪诺怀中",
+      "quote": "今夜如此，夜夜皆然……我的守望于此开始。",
+      "characters": [
+        "jon_snow",
+        "samwell_tarly"
+      ],
+      "totemIcon": "shield",
+      "hooks": [
+        {
+          "hookId": "hook_ygritte_death",
+          "type": "payoff",
+          "description": "耶哥蕊特死于乱箭，琼恩彻底承担守夜人统帅重责",
+          "relatedHookId": "hook_jon_ygritte_love"
+        }
+      ],
+      "chapterId": "ch_18"
+    },
+    {
+      "id": "n19",
+      "fabulaOrder": 19,
+      "syuzhetOrder": 19,
+      "eraIndex": 1,
+      "timeLabel": "征服历 300 年夏末 · 绝境长城境外",
+      "lod": 2,
+      "hostTrack": 0,
+      "tracks": [
+        0,
+        3
+      ],
+      "shortTitle": "史坦尼斯雪原解围",
+      "title": "琼恩孤身谈判遇绝境，史坦尼斯铁骑神兵天降踏平野人阵营",
+      "valueCharge": "- ➔ ++",
+      "totem": "烈焰雄鹿金旗 & 奔驰的重装铁骑",
+      "summary": "琼恩孤身谈判遇绝境，史坦尼斯铁骑神兵天降踏平野人阵营",
+      "quote": "我拯救了王国，才去赢取王座。",
+      "characters": [
+        "jon_snow",
+        "stannis_baratheon",
+        "davos_seaworth"
+      ],
+      "totemIcon": "flag",
+      "hooks": [
+        {
+          "hookId": "hook_stannis_north_campaign",
+          "type": "setup",
+          "description": "史坦尼斯经略北境战略确立"
+        }
+      ],
+      "chapterId": "ch_19"
+    },
+    {
+      "id": "n20",
+      "fabulaOrder": 20,
+      "syuzhetOrder": 20,
+      "eraIndex": 1,
+      "timeLabel": "征服历 300 年夏末 · 君临首相塔地牢",
+      "lod": 1,
+      "hostTrack": 1,
+      "tracks": [
+        1
+      ],
+      "shortTitle": "提利昂弑父弑旧爱",
+      "title": "提利昂夜越黑牢：手刃旧爱雪诺，十字弩射杀亲父泰温于便溺之所",
+      "valueCharge": "-- ➔ +++",
+      "totem": "装填的猎弩 & 黄金之手双层链饰",
+      "summary": "提利昂夜越黑牢：手刃旧爱雪诺，十字弩射杀亲父泰温于便溺之所",
+      "quote": "你不是我的儿子！",
+      "characters": [
+        "tyrion_lannister",
+        "tywin_lannister",
+        "jaime_lannister",
+        "varys"
+      ],
+      "totemIcon": "target",
+      "hooks": [
+        {
+          "hookId": "hook_tywin_killed_by_tyrion",
+          "type": "payoff",
+          "description": "泰温命丧亲子之手，兰尼斯特家族失去了最后的理性支柱",
+          "relatedHookId": "hook_tyrion_trial_by_combat"
+        }
+      ],
+      "chapterId": "ch_20"
+    },
+    {
+      "id": "n21",
+      "fabulaOrder": 21,
+      "syuzhetOrder": 21,
+      "eraIndex": 2,
+      "timeLabel": "征服历 300 年初秋 · 塞外海港艰难屯",
+      "lod": 1,
+      "hostTrack": 4,
+      "tracks": [
+        0,
+        4
+      ],
+      "shortTitle": "艰难屯死灵狂潮",
+      "title": "艰难屯惨剧：夜王率死灵天灾血洗避难营，雪诺目睹夜王凌空复活万千尸鬼",
+      "valueCharge": "+ ➔ ---",
+      "totem": "斩碎异鬼的龙爪剑 & 夜王缓缓举起的白骨双臂",
+      "summary": "艰难屯惨剧：夜王率死灵天灾血洗避难营，雪诺目睹夜王凌空复活万千尸鬼",
+      "quote": "死者不会谈判，死者只会到来。",
+      "characters": [
+        "jon_snow",
+        "night_king"
+      ],
+      "totemIcon": "snowflake",
+      "hooks": [
+        {
+          "hookId": "hook_longclaw_kills_walker",
+          "type": "payoff",
+          "description": "瓦雷利亚钢可斩杀异鬼得到生死证实",
+          "relatedHookId": "hook_white_walkers_march"
+        },
+        {
+          "hookId": "hook_night_king_arm_raise",
+          "type": "setup",
+          "description": "夜王展示死者复活神迹成为生者终极梦魇"
+        }
+      ],
+      "chapterId": "ch_21"
+    },
+    {
+      "id": "n22",
+      "fabulaOrder": 22,
+      "syuzhetOrder": 22,
+      "eraIndex": 2,
+      "timeLabel": "征服历 300 年仲秋 · 临冬城外荒原",
+      "lod": 2,
+      "hostTrack": 3,
+      "tracks": [
+        3
+      ],
+      "shortTitle": "席琳火祭史坦兵败",
+      "title": "史坦尼斯疯狂听信邪说火祭亲女席琳，军心涣散惨遭波顿铁骑全歼",
+      "valueCharge": "+ ➔ ---",
+      "totem": "烈火中哭嚎的木质雕鹿 & 席琳凄厉的求救声",
+      "summary": "史坦尼斯疯狂听信邪说火祭亲女席琳，军心涣散惨遭波顿铁骑全歼",
+      "quote": "原谅我，席琳……但王命不可违。",
+      "characters": [
+        "stannis_baratheon",
+        "melisandre",
+        "brienne_tarth"
+      ],
+      "totemIcon": "flame",
+      "hooks": [
+        {
+          "hookId": "hook_shireen_sacrifice",
+          "type": "payoff",
+          "description": "火祭亲女彻底击碎史坦尼斯道义根基",
+          "relatedHookId": "hook_shadow_baby"
+        },
+        {
+          "hookId": "hook_stannis_beheaded",
+          "type": "payoff",
+          "description": "布蕾妮在雪地以蓝礼之名手刃史坦尼斯",
+          "relatedHookId": "hook_brienne_vengeance"
+        }
+      ],
+      "chapterId": "ch_22"
+    },
+    {
+      "id": "n23",
+      "fabulaOrder": 23,
+      "syuzhetOrder": 23,
+      "eraIndex": 2,
+      "timeLabel": "征服历 300 年秋末 · 君临大街小巷",
+      "lod": 2,
+      "hostTrack": 1,
+      "tracks": [
+        1
+      ],
+      "shortTitle": "瑟曦受辱铜铃游街",
+      "title": "瑟曦作茧自缚遭宗教武装清算：剪断秀发赤身裸体游街受辱",
+      "valueCharge": "+ ➔ ---",
+      "totem": "摇晃的耻辱之铃 & 砸向肉躯的污秽烂泥",
+      "summary": "瑟曦作茧自缚遭宗教武装清算：剪断秀发赤身裸体游街受辱",
+      "quote": "耻辱！耻辱！耻辱！（Shame! Shame! Shame!）",
+      "characters": [
+        "cersei_lannister"
+      ],
+      "totemIcon": "bell",
+      "hooks": [
+        {
+          "hookId": "hook_cersei_shame_revenge",
+          "type": "setup",
+          "description": "游街极辱催生瑟曦最疯狂的野火报复执念"
+        }
+      ],
+      "chapterId": "ch_23"
+    },
+    {
+      "id": "n24",
+      "fabulaOrder": 24,
+      "syuzhetOrder": 24,
+      "eraIndex": 2,
+      "timeLabel": "征服历 300 年深秋 · 绝境长城黑城堡庭院",
+      "lod": 2,
+      "hostTrack": 0,
+      "tracks": [
+        0
+      ],
+      "shortTitle": "守夜人背誓刺雪诺",
+      "title": "守夜人极端派发动兵变：总司令琼恩·雪诺惨遭守夜人弟兄群刃刺杀",
+      "valueCharge": "+ ➔ ---",
+      "totem": "写有“叛徒”的木牌 & 浸透雪地的黑衣鲜血",
+      "summary": "守夜人极端派发动兵变：总司令琼恩·雪诺惨遭守夜人弟兄群刃刺杀",
+      "quote": "为了守夜人军团。",
+      "characters": [
+        "jon_snow"
+      ],
+      "totemIcon": "knife",
+      "hooks": [
+        {
+          "hookId": "hook_jon_murdered_snow",
+          "type": "setup",
+          "description": "琼恩受刺身亡，誓言“直至死亡”获得形式合法解脱"
+        }
+      ],
+      "chapterId": "ch_24"
+    },
+    {
+      "id": "n25",
+      "fabulaOrder": 25,
+      "syuzhetOrder": 25,
+      "eraIndex": 2,
+      "timeLabel": "征服历 300 年初冬 · 绝境长城黑城堡卧房",
+      "lod": 2,
+      "hostTrack": 0,
+      "tracks": [
+        0
+      ],
+      "shortTitle": "雪诺复生解甲脱袍",
+      "title": "梅丽珊卓施光之王秘术：琼恩·雪诺死而复生，绞死叛徒卸任总司令",
+      "valueCharge": "--- ➔ +++",
+      "totem": "剪下的碎发与胡须 & 突然急促起伏的胸膛",
+      "summary": "梅丽珊卓施光之王秘术：琼恩·雪诺死而复生，绞死叛徒卸任总司令",
+      "quote": "我的守望至此终结。",
+      "characters": [
+        "jon_snow",
+        "melisandre",
+        "davos_seaworth"
+      ],
+      "totemIcon": "zap",
+      "hooks": [
+        {
+          "hookId": "hook_jon_resurrection",
+          "type": "payoff",
+          "description": "死而复生卸去守夜人枷锁，白狼主重返凡世政坛",
+          "relatedHookId": "hook_jon_murdered_snow"
+        }
+      ],
+      "chapterId": "ch_25"
+    },
+    {
+      "id": "n26",
+      "fabulaOrder": 26,
+      "syuzhetOrder": 26,
+      "eraIndex": 2,
+      "timeLabel": "征服历 300 年初冬 · 极北三眼乌鸦洞穴",
+      "lod": 2,
+      "hostTrack": 4,
+      "tracks": [
+        0,
+        4
+      ],
+      "shortTitle": "心树顶门阿多殉道",
+      "title": "异鬼围攻心树洞穴：阿多舍身挡门以死殉道，布兰参悟“Hold the door",
+      "valueCharge": "+ ➔ ---",
+      "totem": "被利爪撕裂的木门 & 冰雪漫天的通道",
+      "summary": "异鬼围攻心树洞穴：阿多舍身挡门以死殉道，布兰参悟“Hold the door”宿命",
+      "quote": "顶住门！顶住门！（Hold the door! Hodor!）",
+      "characters": [
+        "bran_stark",
+        "night_king"
+      ],
+      "totemIcon": "shield-alert",
+      "hooks": [
+        {
+          "hookId": "hook_hold_the_door_reveal",
+          "type": "payoff",
+          "description": "揭开阿多一生只能说一句话的悲剧因果闭环",
+          "relatedHookId": "hook_hodor_mystery"
+        },
+        {
+          "hookId": "hook_three_eyed_raven_inherited",
+          "type": "setup",
+          "description": "布兰正式承接三眼乌鸦所有记忆"
+        }
+      ],
+      "chapterId": "ch_26"
+    },
+    {
+      "id": "n27",
+      "fabulaOrder": 27,
+      "syuzhetOrder": 27,
+      "eraIndex": 2,
+      "timeLabel": "征服历 300 年初冬 · 维斯·多斯拉克圣城",
+      "lod": 2,
+      "hostTrack": 2,
+      "tracks": [
+        2
+      ],
+      "shortTitle": "多斯拉克圣殿浴火",
+      "title": "多斯拉克圣殿浴火不焚：丹妮莉丝推倒油灯火烧众卡奥，十万骑兵跪拜效忠",
+      "valueCharge": "- ➔ +++",
+      "totem": "倾覆的青铜大火盆 & 焚毁的整座神庙木殿",
+      "summary": "多斯拉克圣殿浴火不焚：丹妮莉丝推倒油灯火烧众卡奥，十万骑兵跪拜效忠",
+      "quote": "你们不配统治多斯拉克人……但我配。",
+      "characters": [
+        "daenerys",
+        "jorah_mormont"
+      ],
+      "totemIcon": "flame",
+      "hooks": [
+        {
+          "hookId": "hook_dothraki_unification",
+          "type": "setup",
+          "description": "丹妮莉丝彻底整合整个多斯拉克民族大军"
+        }
+      ],
+      "chapterId": "ch_27"
+    },
+    {
+      "id": "n28",
+      "fabulaOrder": 28,
+      "syuzhetOrder": 28,
+      "eraIndex": 2,
+      "timeLabel": "征服历 300 年初冬 · 临冬城外荒野",
+      "lod": 1,
+      "hostTrack": 0,
+      "tracks": [
+        0,
+        3
+      ],
+      "shortTitle": "私生子战白狼称王",
+      "title": "私生子之战：谷地铁骑绝杀小剥皮，史塔克重夺临冬城，雪诺被尊为北境之王",
+      "valueCharge": "-- ➔ +++",
+      "totem": "剥皮家巨大盾墙阵 & 飞奔突击的白隼谷地铁骑",
+      "summary": "私生子之战：谷地铁骑绝杀小剥皮，史塔克重夺临冬城，雪诺被尊为北境之王",
+      "quote": "他是白狼主！北境之王！",
+      "characters": [
+        "jon_snow",
+        "sansa_stark",
+        "ramsay_bolton",
+        "petyr_baelish"
+      ],
+      "totemIcon": "sword",
+      "hooks": [
+        {
+          "hookId": "hook_bastards_battle_win",
+          "type": "payoff",
+          "description": "击溃波顿拔除乱贼",
+          "relatedHookId": "hook_arya_freys_revenge"
+        },
+        {
+          "hookId": "hook_ramsay_hounds",
+          "type": "payoff",
+          "description": "珊莎以饥饿猎犬吞噬拉姆斯终结恶梦",
+          "relatedHookId": "hook_theon_downfall"
+        },
+        {
+          "hookId": "hook_sansa_littlefinger_rift",
+          "type": "setup",
+          "description": "珊莎借助小指头但心生戒备"
+        }
+      ],
+      "chapterId": "ch_28"
+    },
+    {
+      "id": "n29",
+      "fabulaOrder": 29,
+      "syuzhetOrder": 29,
+      "eraIndex": 2,
+      "timeLabel": "征服历 300 年初冬 · 君临贝勒大圣堂与红堡",
+      "lod": 1,
+      "hostTrack": 1,
+      "tracks": [
+        1
+      ],
+      "shortTitle": "圣堂野火托曼坠楼",
+      "title": "圣堂野火惊天爆炸：瑟曦一网打尽政敌；托曼跳楼自尽，瑟曦冷血加冕为女王",
+      "valueCharge": "--- ➔ +++ (暴政)",
+      "totem": "漫天冲撞的青绿野火蘑菇云 & 坠落摔碎的托曼金冠",
+      "summary": "圣堂野火惊天爆炸：瑟曦一网打尽政敌；托曼跳楼自尽，瑟曦冷血加冕为女王",
+      "quote": "长治久安，女王万岁。",
+      "characters": [
+        "cersei_lannister",
+        "margaery_tyrell"
+      ],
+      "totemIcon": "bomb",
+      "hooks": [
+        {
+          "hookId": "hook_sept_wildfire_explosion",
+          "type": "payoff",
+          "description": "瑟曦引爆地底野火将大麻雀、提利尔全族尽数炸成飞灰",
+          "relatedHookId": "hook_cersei_shame_revenge"
+        },
+        {
+          "hookId": "hook_cersei_queen_coronation",
+          "type": "setup",
+          "description": "丧尽子嗣独掌铁王座"
+        }
+      ],
+      "chapterId": "ch_29"
+    },
+    {
+      "id": "n30",
+      "fabulaOrder": 30,
+      "syuzhetOrder": 30,
+      "eraIndex": 2,
+      "timeLabel": "征服历 300 年初冬 · 极乐塔回忆 / 狭海海域",
+      "lod": 1,
+      "hostTrack": 2,
+      "tracks": [
+        0,
+        2
+      ],
+      "shortTitle": "极乐塔揭秘千帆渡",
+      "title": "双重史诗高潮：布兰灵视堪破雪诺身世秘密；丹妮莉丝率千艘战舰三龙蔽日西征",
+      "valueCharge": "+ ➔ +++",
+      "totem": "莱安娜血床上的低语 & 翱翔在千万战舰上方的三头巨龙",
+      "summary": "双重史诗高潮：布兰灵视堪破雪诺身世秘密；丹妮莉丝率千艘战舰三龙蔽日西征",
+      "quote": "他的名字是伊耿·坦格利安。",
+      "characters": [
+        "jon_snow",
+        "bran_stark",
+        "eddard_stark",
+        "daenerys",
+        "tyrion_lannister",
+        "varys"
+      ],
+      "totemIcon": "crown",
+      "hooks": [
+        {
+          "hookId": "hook_jon_parentage_tower",
+          "type": "payoff",
+          "description": "确认琼恩为雷加与莱安娜之子",
+          "relatedHookId": "hook_jon_parentage"
+        },
+        {
+          "hookId": "hook_dany_invasion",
+          "type": "setup",
+          "description": "丹妮莉丝大军正式开赴维斯特洛全面宣战"
+        }
+      ],
+      "chapterId": "ch_30"
+    },
+    {
+      "id": "n31",
+      "fabulaOrder": 31,
+      "syuzhetOrder": 31,
+      "eraIndex": 3,
+      "timeLabel": "征服历 304 年春 · 孪河城餐厅",
+      "lod": 2,
+      "hostTrack": 0,
+      "tracks": [
+        0,
+        3
+      ],
+      "shortTitle": "艾莉亚血洗佛雷门",
+      "title": "艾莉亚易容瓦德·佛雷以毒酒血洗佛雷家族全族，宣告“北境永不遗忘”",
+      "valueCharge": "- ➔ ++",
+      "totem": "撕下的人皮面具 & 满地毒发吐血的尸体",
+      "summary": "艾莉亚易容瓦德·佛雷以毒酒血洗佛雷家族全族，宣告“北境永不遗忘”",
+      "quote": "当他们问起这里发生了什么，告诉他们北境永不遗忘。告诉他们，史塔克家的人回来了。",
+      "characters": [
+        "arya_stark"
+      ],
+      "totemIcon": "wine",
+      "hooks": [
+        {
+          "hookId": "hook_freys_annihilated",
+          "type": "payoff",
+          "description": "血色婚礼血仇得雪，佛雷家族从地图上被连根拔除",
+          "relatedHookId": "hook_arya_freys_revenge"
+        }
+      ],
+      "chapterId": "ch_31"
+    },
+    {
+      "id": "n32",
+      "fabulaOrder": 32,
+      "syuzhetOrder": 32,
+      "eraIndex": 3,
+      "timeLabel": "征服历 304 年春 · 龙石岛王座厅与地下龙晶矿",
+      "lod": 2,
+      "hostTrack": 2,
+      "tracks": [
+        0,
+        2
+      ],
+      "shortTitle": "龙石岛冰火初相逢",
+      "title": "冰火初次相遇：琼恩赴龙石岛会盟丹妮莉丝，两人确立对抗死者同盟",
+      "valueCharge": "0 ➔ +",
+      "totem": "地下洞窟古代先民与森林之子壁画 & 漆黑如墨的龙晶石矿",
+      "summary": "冰火初次相遇：琼恩赴龙石岛会盟丹妮莉丝，两人确立对抗死者同盟",
+      "quote": "如果死者越过长城，坐在铁王座上的是谁就不重要了。",
+      "characters": [
+        "jon_snow",
+        "daenerys",
+        "tyrion_lannister",
+        "davos_seaworth"
+      ],
+      "totemIcon": "heart",
+      "hooks": [
+        {
+          "hookId": "hook_dragonglass_mining",
+          "type": "setup",
+          "description": "琼恩开采全境对抗异鬼所需之巨量龙晶武器"
+        }
+      ],
+      "chapterId": "ch_32"
+    },
+    {
+      "id": "n33",
+      "fabulaOrder": 33,
+      "syuzhetOrder": 33,
+      "eraIndex": 3,
+      "timeLabel": "征服历 304 年春 · 河湾地黄金大道",
+      "lod": 2,
+      "hostTrack": 2,
+      "tracks": [
+        1,
+        2
+      ],
+      "shortTitle": "黄金大道怒火燎原",
+      "title": "怒火燎原之战：丹妮莉丝驾卓耿与多斯拉克骑兵火烧兰尼斯特押粮大军",
+      "valueCharge": "-- ➔ ++",
+      "totem": "巨弩“屠龙机”发射的破甲铁矛 & 滔天焚城的漫天烈焰",
+      "summary": "怒火燎原之战：丹妮莉丝驾卓耿与多斯拉克骑兵火烧兰尼斯特押粮大军",
+      "quote": "只用一头龙，她就将整支军团变成了灰烬。",
+      "characters": [
+        "daenerys",
+        "jaime_lannister",
+        "tyrion_lannister",
+        "bronn"
+      ],
+      "totemIcon": "flame",
+      "hooks": [
+        {
+          "hookId": "hook_ballista_dragon_threat",
+          "type": "setup",
+          "description": "科本研发巨弩首次创伤巨龙"
+        },
+        {
+          "hookId": "hook_tarly_burned",
+          "type": "setup",
+          "description": "丹妮莉丝焚杀蓝道·塔利父子埋下暴政隐患"
+        }
+      ],
+      "chapterId": "ch_33"
+    },
+    {
+      "id": "n34",
+      "fabulaOrder": 34,
+      "syuzhetOrder": 34,
+      "eraIndex": 3,
+      "timeLabel": "征服历 304 年仲春 · 极北长夜绝地",
+      "lod": 2,
+      "hostTrack": 4,
+      "tracks": [
+        0,
+        2,
+        4
+      ],
+      "shortTitle": "极北捉鬼霜龙折翼",
+      "title": "极北捉鬼血战：夜王掷冰枪击落韦赛利昂并复活为死灵冰龙",
+      "valueCharge": "+ ➔ ---",
+      "totem": "夜王极寒冰晶投枪 & 沉入冰湖下坠的巨龙遗体",
+      "summary": "极北捉鬼血战：夜王掷冰枪击落韦赛利昂并复活为死灵冰龙",
+      "quote": "一头龙落下了……寒冬真正到来了。",
+      "characters": [
+        "jon_snow",
+        "daenerys",
+        "night_king",
+        "sandor_clegane",
+        "jorah_mormont"
+      ],
+      "totemIcon": "snowflake",
+      "hooks": [
+        {
+          "hookId": "hook_viserion_death_resurrect",
+          "type": "setup",
+          "description": "夜王冰晶投枪击落韦赛利昂并转化为死灵冰龙"
+        }
+      ],
+      "chapterId": "ch_34"
+    },
+    {
+      "id": "n35",
+      "fabulaOrder": 35,
+      "syuzhetOrder": 35,
+      "eraIndex": 3,
+      "timeLabel": "征服历 304 年仲春 · 临冬城大厅",
+      "lod": 2,
+      "hostTrack": 0,
+      "tracks": [
+        0
+      ],
+      "shortTitle": "临冬公审割喉小指",
+      "title": "临冬城公审小指头：布兰戳穿挑拨，艾莉亚以猫眼石匕首当庭割喉小指头",
+      "valueCharge": "- ➔ ++",
+      "totem": "瓦雷利亚钢猫眼石匕首切开咽喉",
+      "summary": "临冬城公审小指头：布兰戳穿挑拨，艾莉亚以猫眼石匕首当庭割喉小指头",
+      "quote": "独狼死，群狼生。",
+      "characters": [
+        "sansa_stark",
+        "arya_stark",
+        "bran_stark",
+        "petyr_baelish"
+      ],
+      "totemIcon": "dagger",
+      "hooks": [
+        {
+          "hookId": "hook_dagger_catspaw_trial",
+          "type": "payoff",
+          "description": "小指头当年栽赃用的同一柄匕首终成其送命凶器",
+          "relatedHookId": "hook_dagger_catspaw"
+        }
+      ],
+      "chapterId": "ch_35"
+    },
+    {
+      "id": "n36",
+      "fabulaOrder": 36,
+      "syuzhetOrder": 36,
+      "eraIndex": 3,
+      "timeLabel": "征服历 304 年仲夏 · 东海望绝境长城",
+      "lod": 1,
+      "hostTrack": 4,
+      "tracks": [
+        4
+      ],
+      "shortTitle": "东海望绝境长城塌",
+      "title": "东海望绝壁轰然塌陷：夜王驾驭尸龙喷吐狂暴蓝焰熔毁八千尺长城",
+      "valueCharge": "+ ➔ ---",
+      "totem": "喷吐幽蓝魔火的死灵巨龙 & 轰鸣塌陷的千尺坚冰",
+      "summary": "东海望绝壁轰然塌陷：夜王驾驭尸龙喷吐狂暴蓝焰熔毁八千尺长城",
+      "quote": "千年守望的巨墙倒塌了，再没有任何东西能阻挡死者。",
+      "characters": [
+        "night_king"
+      ],
+      "totemIcon": "shield-alert",
+      "hooks": [
+        {
+          "hookId": "hook_wall_falls",
+          "type": "payoff",
+          "description": "绝境长城彻底崩塌，长夜死灵大军全面南侵长驱直入",
+          "relatedHookId": "hook_viserion_death_resurrect"
+        }
+      ],
+      "chapterId": "ch_36"
+    },
+    {
+      "id": "n37",
+      "fabulaOrder": 37,
+      "syuzhetOrder": 37,
+      "eraIndex": 3,
+      "timeLabel": "征服历 305 年初春 · 临冬城神木林与城塞",
+      "lod": 1,
+      "hostTrack": 0,
+      "tracks": [
+        0,
+        2,
+        4
+      ],
+      "shortTitle": "神木林神刺斩夜王",
+      "title": "临冬城漫漫长夜决战：生者惨烈死守，艾莉亚瓦雷利亚匕首刺杀夜王终结长夜",
+      "valueCharge": "--- ➔ +++",
+      "totem": "瓦雷利亚钢猫眼石匕首换手致命一刺 & 碎裂四溅的夜王冰晶",
+      "summary": "临冬城漫漫长夜决战：生者惨烈死守，艾莉亚瓦雷利亚匕首刺杀夜王终结长夜",
+      "quote": "我们对死神说什么？——不是今天。（Not today.）",
+      "characters": [
+        "arya_stark",
+        "night_king",
+        "bran_stark",
+        "jon_snow",
+        "theon_greyjoy",
+        "melisandre",
+        "jorah_mormont"
+      ],
+      "totemIcon": "sparkles",
+      "hooks": [
+        {
+          "hookId": "hook_dagger_kill_nightking",
+          "type": "payoff",
+          "description": "艾莉亚以宿命匕首终结夜王",
+          "relatedHookId": "hook_dagger_catspaw"
+        },
+        {
+          "hookId": "hook_melisandre_eyes_blue",
+          "type": "payoff",
+          "description": "闭合蓝眼睛预言兑现",
+          "relatedHookId": "hook_melisandre_eyes"
+        },
+        {
+          "hookId": "hook_theon_redemption",
+          "type": "payoff",
+          "description": "席恩以命相护终获救赎",
+          "relatedHookId": "hook_theon_downfall"
+        }
+      ],
+      "chapterId": "ch_37"
+    },
+    {
+      "id": "n38",
+      "fabulaOrder": 38,
+      "syuzhetOrder": 38,
+      "eraIndex": 3,
+      "timeLabel": "征服历 305 年仲春 · 龙石岛海域与君临城门",
+      "lod": 2,
+      "hostTrack": 2,
+      "tracks": [
+        1,
+        2
+      ],
+      "shortTitle": "雷哥坠海弥桑黛斩",
+      "title": "雷哥遭巨弩射杀坠海；瑟曦当众斩首弥桑黛，丹妮莉丝被逼入嗜血癫狂",
+      "valueCharge": "+ ➔ ---",
+      "totem": "城门上滚落的弥桑黛头颅 & 染血坠海的雷哥双翼",
+      "summary": "雷哥遭巨弩射杀坠海；瑟曦当众斩首弥桑黛，丹妮莉丝被逼入嗜血癫狂",
+      "quote": "龙焰！（Dracarys!）",
+      "characters": [
+        "daenerys",
+        "cersei_lannister",
+        "tyrion_lannister"
+      ],
+      "totemIcon": "skull",
+      "hooks": [
+        {
+          "hookId": "hook_dany_descent_madness",
+          "type": "payoff",
+          "description": "丧龙痛失挚友彻底引爆龙母暴政屠杀深渊",
+          "relatedHookId": "hook_tarly_burned"
+        }
+      ],
+      "chapterId": "ch_38"
+    },
+    {
+      "id": "n39",
+      "fabulaOrder": 39,
+      "syuzhetOrder": 39,
+      "eraIndex": 3,
+      "timeLabel": "征服历 305 年初夏 · 君临全城",
+      "lod": 1,
+      "hostTrack": 2,
+      "tracks": [
+        1,
+        2
+      ],
+      "shortTitle": "君临焦土詹瑟同葬",
+      "title": "君临毁灭之钟：丹妮莉丝无视投降丧钟烈火屠城，詹姆与瑟曦同葬红堡地宫",
+      "valueCharge": "++ ➔ ----",
+      "totem": "回荡在焦土废墟的投降丧钟 & 崩塌掩埋双生子的红堡红砖",
+      "summary": "君临毁灭之钟：丹妮莉丝无视投降丧钟烈火屠城，詹姆与瑟曦同葬红堡地宫",
+      "quote": "既然无法拥有他们的爱，那就让他们感受恐惧。",
+      "characters": [
+        "daenerys",
+        "cersei_lannister",
+        "jaime_lannister",
+        "jon_snow",
+        "tyrion_lannister",
+        "arya_stark",
+        "sandor_clegane"
+      ],
+      "totemIcon": "flame",
+      "hooks": [
+        {
+          "hookId": "hook_cleganebowl_fire",
+          "type": "payoff",
+          "description": "猎狗与魔山双双坠入火海了结宿怨",
+          "relatedHookId": "hook_hound_fire_desert"
+        },
+        {
+          "hookId": "hook_wildfire_burn_kingslanding",
+          "type": "payoff",
+          "description": "龙焰引爆地底疯王旧野火全面殉爆",
+          "relatedHookId": "hook_wildfire_cache"
+        },
+        {
+          "hookId": "hook_twins_buried",
+          "type": "payoff",
+          "description": "詹姆与瑟曦红堡同穴而亡",
+          "relatedHookId": "hook_bran_fall"
+        }
+      ],
+      "chapterId": "ch_39"
+    },
+    {
+      "id": "n40",
+      "fabulaOrder": 40,
+      "syuzhetOrder": 40,
+      "eraIndex": 3,
+      "timeLabel": "征服历 305 年仲夏 · 君临红堡废墟与龙穴",
+      "lod": 1,
+      "hostTrack": 0,
+      "tracks": [
+        0,
+        1,
+        2
+      ],
+      "shortTitle": "雪诺弑龙母融王座",
+      "title": "雪诺红堡刺杀龙母；卓耿龙焰熔化铁王座；大领主公推布兰为王重构秩序",
+      "valueCharge": "---- ➔ ++",
+      "totem": "熔化成滚烫铁水的铁王座 & 刺穿女王心脏的染血短匕",
+      "summary": "雪诺红堡刺杀龙母；卓耿龙焰熔化铁王座；大领主公推布兰为王重构秩序",
+      "quote": "爱是责任的死敌，有时候，责任也是爱的死敌。",
+      "characters": [
+        "jon_snow",
+        "daenerys",
+        "tyrion_lannister",
+        "bran_stark",
+        "sansa_stark",
+        "arya_stark"
+      ],
+      "totemIcon": "crown",
+      "hooks": [
+        {
+          "hookId": "hook_jon_kills_dany",
+          "type": "payoff",
+          "description": "雪诺刺杀极权新王终结暴虐",
+          "relatedHookId": "hook_breaker_of_chains"
+        },
+        {
+          "hookId": "hook_iron_throne_melted",
+          "type": "payoff",
+          "description": "铁王座物理消融象征争端根源归零",
+          "relatedHookId": "hook_joffrey_tyranny"
+        },
+        {
+          "hookId": "hook_bran_the_broken_king",
+          "type": "payoff",
+          "description": "终结世袭迈向推举制",
+          "relatedHookId": "hook_bran_journey"
+        }
+      ],
+      "chapterId": "ch_40"
+    }
+  ],
+  "characters": {
+    "jon_snow": {
+      "id": "jon_snow",
+      "name": "琼恩·雪诺",
+      "en": "Jon Snow / Aegon Targaryen（白狼主 / 守夜人第998任总司令 / 新北境之王）",
+      "faction": "史塔克家族 ➔ 守夜人军团 ➔ 生者同盟 / 坦格利安正统",
+      "arc": "雷加与莱安娜之正统王嗣，复活统帅抗异御鬼，弑爱救世自我放逐塞外。",
+      "totem": "瓦雷利亚半手剑龙爪",
+      "tags": [
+        "史塔克家族 ➔ 守夜人军团 ➔ 生者同盟 / 坦格利安正统"
+      ],
+      "quote": "我的守望至此终结。",
+      "bio": "雷加·坦格利安与莱安娜·史塔克之子，艾德以私生子名义抚养成人。历经绝境长城、塞外卧底、艰难屯之战、遇刺复活、私生子之战与临冬城御鬼，最终为阻止丹妮莉丝的屠杀而弑爱，流放塞外。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "daenerys",
+          "eddard_stark",
+          "samwell_tarly"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "瓦雷利亚半手剑龙爪",
+      "totemSymbol": "瓦雷利亚半手剑龙爪",
+      "signatureQuote": "我的守望至此终结。",
+      "lifespan": "雷加与莱安娜之正统王嗣，复活统帅抗异御鬼，弑爱救世自我放逐塞外。",
+      "epitaph": "雷加与莱安娜之正统王嗣，复活统帅抗异御鬼，弑爱救世自我放逐塞外。"
+    },
+    "daenerys": {
+      "id": "daenerys",
+      "name": "丹妮莉丝·坦格利安",
+      "en": "Daenerys Targaryen（风暴降生 / 不焚者 / 龙之母 / 碎镣者）",
+      "faction": "坦格利安王朝 ➔ 厄索斯远征军 ➔ 龙石岛 / 维斯特洛争霸盟军",
+      "arc": "灰烬孵化三龙崛起，横扫奴隶湾碎镣称圣，终沦入狂王癫狂焚城受弑王座前。",
+      "totem": "黑龙卓耿与三枚龙蛋",
+      "tags": [
+        "坦格利安王朝 ➔ 厄索斯远征军 ➔ 龙石岛 / 维斯特洛争霸盟军"
+      ],
+      "quote": "龙焰！（Dracarys!）",
+      "bio": "疯王伊里斯二世幼女。于卓戈火葬堆中浴火孵化三头幼龙，解放阿斯塔波与弥林奴隶，集结多斯拉克与无垢者大军回师维斯特洛。后因背叛、挚友被戮与偏执癫狂焚毁君临，终被琼恩刺杀于铁王座前。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "jon_snow",
+          "jorah_mormont",
+          "tyrion_lannister"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "黑龙卓耿与三枚龙蛋",
+      "totemSymbol": "黑龙卓耿与三枚龙蛋",
+      "signatureQuote": "龙焰！（Dracarys!）",
+      "lifespan": "灰烬孵化三龙崛起，横扫奴隶湾碎镣称圣，终沦入狂王癫狂焚城受弑王座前。",
+      "epitaph": "灰烬孵化三龙崛起，横扫奴隶湾碎镣称圣，终沦入狂王癫狂焚城受弑王座前。"
+    },
+    "tyrion_lannister": {
+      "id": "tyrion_lannister",
+      "name": "提利昂·兰尼斯特",
+      "en": "Tyrion Lannister（小恶魔 / 半人 / 兰尼斯特家族二子）",
+      "faction": "兰尼斯特家族 ➔ 龙石岛女王首相 ➔ 六国新朝首相",
+      "arc": "半人贤相黑水河破敌受构，弑父远遁辅佐龙母，终推选布兰开创推举制新朝。",
+      "totem": "盛满多恩红酒的银爵",
+      "tags": [
+        "兰尼斯特家族 ➔ 龙石岛女王首相 ➔ 六国新朝首相"
+      ],
+      "quote": "我的罪在于身为侏儒！",
+      "bio": "兰尼斯特家族次子。虽身患侏儒之疾却拥有全境最敏锐的政治智慧。任君临代理首相策划黑水河野火大捷，后遭诬陷杀君受审，越狱弑父泰温。西渡投奔龙母任女王首相，终在大崩塌后推选布兰为王并再任首相。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "daenerys",
+          "jaime_lannister",
+          "tywin_lannister"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "盛满多恩红酒的银爵",
+      "totemSymbol": "盛满多恩红酒的银爵",
+      "signatureQuote": "我的罪在于身为侏儒！",
+      "lifespan": "半人贤相黑水河破敌受构，弑父远遁辅佐龙母，终推选布兰开创推举制新朝。",
+      "epitaph": "半人贤相黑水河破敌受构，弑父远遁辅佐龙母，终推选布兰开创推举制新朝。"
+    },
+    "cersei_lannister": {
+      "id": "cersei_lannister",
+      "name": "瑟曦·兰尼斯特",
+      "en": "Cersei Lannister（铁血太后 / 君临摄政女王 / 七国第一位加冕女王）",
+      "faction": "兰尼斯特家族 / 君临红堡政权",
+      "arc": "傲慢毒妇自食恶果游街受辱，圣堂野火尽灭政敌称王，君临焦土同葬地宫。",
+      "totem": "金高脚杯与哀思黑丝绒",
+      "tags": [
+        "兰尼斯特家族 / 君临红堡政权"
+      ],
+      "quote": "在权力的游戏中，不赢即死。",
+      "bio": "泰温长女，劳勃一世王后。与胞弟詹姆长期乱伦生下三名子女。劳勃死后独揽君临大权，设计除掉乔佛里、艾德与政敌。引野火炸毁贝勒大圣堂自立为女王。丹妮莉丝破城之际与詹姆同葬于红堡地宫废墟。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "jaime_lannister",
+          "robert_baratheon"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "金高脚杯与哀思黑丝绒",
+      "totemSymbol": "金高脚杯与哀思黑丝绒",
+      "signatureQuote": "在权力的游戏中，不赢即死。",
+      "lifespan": "傲慢毒妇自食恶果游街受辱，圣堂野火尽灭政敌称王，君临焦土同葬地宫。",
+      "epitaph": "傲慢毒妇自食恶果游街受辱，圣堂野火尽灭政敌称王，君临焦土同葬地宫。"
+    },
+    "jaime_lannister": {
+      "id": "jaime_lannister",
+      "name": "詹姆·兰尼斯特",
+      "en": "Jaime Lannister（弑君者 / 御林铁卫队长 / 金手骑士）",
+      "faction": "兰尼斯特家族 ➔ 北境抗异联军 ➔ 红堡殉情",
+      "arc": "背负弑君恶名救全城生灵，断腕重生恪守骑士正道，终同葬于红堡乱石。",
+      "totem": "黄金义手与寡妇之嚎",
+      "tags": [
+        "兰尼斯特家族 ➔ 北境抗异联军 ➔ 红堡殉情"
+      ],
+      "quote": "为了爱情所做的事。",
+      "bio": "泰温长子，七国第一剑士。因刺杀疯王背负“弑君者”骂名；将窥破乱伦秘密的布兰推下高塔。遭卡史塔克俘虏并被勇士团断去右手后心智蜕变。北上临冬城抵抗异鬼，最终难断对瑟曦的挚爱重返君临同葬黄泉。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "brienne_tarth",
+          "cersei_lannister",
+          "tyrion_lannister"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "黄金义手与寡妇之嚎",
+      "totemSymbol": "黄金义手与寡妇之嚎",
+      "signatureQuote": "为了爱情所做的事。",
+      "lifespan": "背负弑君恶名救全城生灵，断腕重生恪守骑士正道，终同葬于红堡乱石。",
+      "epitaph": "背负弑君恶名救全城生灵，断腕重生恪守骑士正道，终同葬于红堡乱石。"
+    },
+    "arya_stark": {
+      "id": "arya_stark",
+      "name": "艾莉亚·史塔克",
+      "en": "Arya Stark（无面者 / 缝衣针之主 / 刺杀夜王之刺客）",
+      "faction": "史塔克家族 ➔ 黑白之院刺客 ➔ 临冬城守护者 ➔ 西方未知之海探索者",
+      "arc": "千面受训的无面孤狼刺客，一击贯穿夜王拯救生者，终扬帆日落之西。",
+      "totem": "缝衣针与猫眼石匕首",
+      "tags": [
+        "史塔克家族 ➔ 黑白之院刺客 ➔ 临冬城守护者 ➔ 西方未知之海探索者"
+      ],
+      "quote": "不是今天。（Not today.）",
+      "bio": "艾德次女。目睹父亲受刑后颠沛流离，受贾昆点化远赴布拉佛斯黑白之院受训成为无面者。回境后血洗孪河城为母兄复仇。临冬城决战中以瓦雷利亚钢匕首击碎夜王拯救生者，终扬帆航向日落之西。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "sandor_clegane"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "缝衣针与猫眼石匕首",
+      "totemSymbol": "缝衣针与猫眼石匕首",
+      "signatureQuote": "不是今天。（Not today.）",
+      "lifespan": "千面受训的无面孤狼刺客，一击贯穿夜王拯救生者，终扬帆日落之西。",
+      "epitaph": "千面受训的无面孤狼刺客，一击贯穿夜王拯救生者，终扬帆日落之西。"
+    },
+    "sansa_stark": {
+      "id": "sansa_stark",
+      "name": "珊莎·史塔克",
+      "en": "Sansa Stark（临冬城女爵 / 独立北境女王）",
+      "faction": "史塔克家族 ➔ 谷地 / 临冬城史塔克统治核心",
+      "arc": "从受虐玩物蜕变为铁腕女领主，智斩小指头平定叛乱，加冕独立北境女王。",
+      "totem": "冰原狼刺绣披风",
+      "tags": [
+        "史塔克家族 ➔ 谷地 / 临冬城史塔克统治核心"
+      ],
+      "quote": "独狼死，群狼生。",
+      "bio": "艾德长女。曾天真向往君临繁华，惨遭乔佛里残虐、小指头利用及拉姆斯·波顿非人折磨。在苦难中淬炼出极高政治智慧，联合谷地骑士赢得私生子之战收复故土，最终力保北境独立加冕为北境女王。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "petyr_baelish",
+          "ramsay_bolton"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "冰原狼刺绣披风",
+      "totemSymbol": "冰原狼刺绣披风",
+      "signatureQuote": "独狼死，群狼生。",
+      "lifespan": "从受虐玩物蜕变为铁腕女领主，智斩小指头平定叛乱，加冕独立北境女王。",
+      "epitaph": "从受虐玩物蜕变为铁腕女领主，智斩小指头平定叛乱，加冕独立北境女王。"
+    },
+    "bran_stark": {
+      "id": "bran_stark",
+      "name": "布兰·史塔克",
+      "en": "Bran Stark / The Three-Eyed Raven（三眼乌鸦 / 临冬城幼子 / 六国之王“残缺者布兰”）",
+      "faction": "史塔克家族 ➔ 超验古神信使 ➔ 六国共主",
+      "arc": "坠塔残童化身超验全知信使，以身为饵诛灭夜王，终被推举为六国新君。",
+      "totem": "骨雕轮椅与乌鸦羽翎",
+      "tags": [
+        "史塔克家族 ➔ 超验古神信使 ➔ 六国共主"
+      ],
+      "quote": "我是三眼乌鸦。",
+      "bio": "艾德次子。窥破詹姆瑟曦乱伦被推下塔楼致残，觉醒狼灵天赋。在阿多等人护送下越过长城抵达心树，传承三眼乌鸦的超验全知力量。临冬城大战中以自身为饵引出夜王，君临破灭后被大领主会议推选为六国之王。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "night_king",
+          "theon_greyjoy"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "骨雕轮椅与乌鸦羽翎",
+      "totemSymbol": "骨雕轮椅与乌鸦羽翎",
+      "signatureQuote": "我是三眼乌鸦。",
+      "lifespan": "坠塔残童化身超验全知信使，以身为饵诛灭夜王，终被推举为六国新君。",
+      "epitaph": "坠塔残童化身超验全知信使，以身为饵诛灭夜王，终被推举为六国新君。"
+    },
+    "eddard_stark": {
+      "id": "eddard_stark",
+      "name": "艾德·史塔克",
+      "en": "Eddard \"Ned\" Stark（临冬城公爵 / 北境守护者 / 劳勃之手）",
+      "faction": "史塔克家族 / 临冬城统治中枢",
+      "arc": "恪守古典正义与荣誉的北境守护，贝勒圣堂受斩引爆七国大战。",
+      "totem": "瓦雷利亚巨剑寒冰",
+      "tags": [
+        "史塔克家族 / 临冬城统治中枢"
+      ],
+      "quote": "凛冬将至。",
+      "bio": "临冬城公爵兼北境守护，恪守荣誉与道义。应挚友劳勃之邀南下任首相，查明乔佛里等王嗣实为乱伦私生子。因轻信小指头与拒绝暗杀阴谋被捕，在贝勒大圣堂前遭乔佛里下令斩首，引爆五王之战。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "catelyn_stark",
+          "jon_snow",
+          "robert_baratheon"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "瓦雷利亚巨剑寒冰",
+      "totemSymbol": "瓦雷利亚巨剑寒冰",
+      "signatureQuote": "凛冬将至。",
+      "lifespan": "恪守古典正义与荣誉的北境守护，贝勒圣堂受斩引爆七国大战。",
+      "epitaph": "恪守古典正义与荣誉的北境守护，贝勒圣堂受斩引爆七国大战。"
+    },
+    "catelyn_stark": {
+      "id": "catelyn_stark",
+      "name": "凯特琳·史塔克",
+      "en": "Catelyn Tully Stark（临冬城女主人 / 徒利家族长女）",
+      "faction": "徒利家族 / 史塔克家族",
+      "arc": "坚毅护子的家族主母，孪河城惨遭割喉，见证少狼主军线彻底覆灭。",
+      "totem": "银鳟胸针与刺客短匕",
+      "tags": [
+        "徒利家族 / 史塔克家族"
+      ],
+      "quote": "以徒利与史塔克之名。",
+      "bio": "奔流城公爵霍斯特·徒利长女，艾德之妻。为查刺杀布兰凶手逮捕提利昂激化狼狮冲突。辅佐长子罗柏南征，为换回女儿私放詹姆。在佛雷家族的孪河城惨遭割喉杀害，见证罗柏与北境主力全军覆没。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "eddard_stark"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "银鳟胸针与刺客短匕",
+      "totemSymbol": "银鳟胸针与刺客短匕",
+      "signatureQuote": "以徒利与史塔克之名。",
+      "lifespan": "坚毅护子的家族主母，孪河城惨遭割喉，见证少狼主军线彻底覆灭。",
+      "epitaph": "坚毅护子的家族主母，孪河城惨遭割喉，见证少狼主军线彻底覆灭。"
+    },
+    "robb_stark": {
+      "id": "robb_stark",
+      "name": "罗柏·史塔克",
+      "en": "Robb Stark（少狼主 / 首位新北境之王）",
+      "faction": "史塔克家族 / 北境封臣联军",
+      "arc": "首位新北境之王，百战百胜却因背弃婚约在血色婚礼中惨遭背刺陨命。",
+      "totem": "青铜符文北境王冠",
+      "tags": [
+        "史塔克家族 / 北境封臣联军"
+      ],
+      "quote": "北境永不遗忘！",
+      "bio": "艾德长子。父亲遇害后起兵南下，被北境诸侯拥戴为北境之王。在呓语森林等战役中战无不胜生擒詹姆。后因背弃与佛雷家族的联姻迎娶塔莉莎，处决卡史塔克公爵，最终在血色婚礼中惨遭卢斯·波顿背叛刺死。",
+      "relations": {
+        "parents": [],
+        "partners": [],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "青铜符文北境王冠",
+      "totemSymbol": "青铜符文北境王冠",
+      "signatureQuote": "北境永不遗忘！",
+      "lifespan": "首位新北境之王，百战百胜却因背弃婚约在血色婚礼中惨遭背刺陨命。",
+      "epitaph": "首位新北境之王，百战百胜却因背弃婚约在血色婚礼中惨遭背刺陨命。"
+    },
+    "tywin_lannister": {
+      "id": "tywin_lannister",
+      "name": "泰温·兰尼斯特",
+      "en": "Tywin Lannister（凯岩城公爵 / 西境守护 / 王国真正统治者）",
+      "faction": "兰尼斯特家族最高领袖",
+      "arc": "马基雅维利铁血族长，操控血色婚礼维系铁王座，马桶上遭次子十字弩射杀。",
+      "totem": "黄金雄狮印戒",
+      "tags": [
+        "兰尼斯特家族最高领袖"
+      ],
+      "quote": "雄狮从不在意羊群的想法。",
+      "bio": "兰尼斯特家族族长，手段极其残酷且工于心计。五王之战中借血色婚礼反戈一击瓦解史塔克叛军。作为三朝首相维系铁王座统治，却极度厌恶并羞辱次子提利昂，最终在首相塔寝宫马桶上被提利昂用十字弩射杀。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "tyrion_lannister"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "黄金雄狮印戒",
+      "totemSymbol": "黄金雄狮印戒",
+      "signatureQuote": "雄狮从不在意羊群的想法。",
+      "lifespan": "马基雅维利铁血族长，操控血色婚礼维系铁王座，马桶上遭次子十字弩射杀。",
+      "epitaph": "马基雅维利铁血族长，操控血色婚礼维系铁王座，马桶上遭次子十字弩射杀。"
+    },
+    "petyr_baelish": {
+      "id": "petyr_baelish",
+      "name": "培提尔·贝里席",
+      "en": "Petyr Baelish（小指头 / 赫伦堡公爵 / 谷地摄政守护）",
+      "faction": "贝里席家族 ➔ 谷地摄政 ➔ 临冬城阴谋者",
+      "arc": "翻云覆雨挑起五王之战的阴谋巨枭，临冬城遭三眼全知戳破，割喉伏诛。",
+      "totem": "仿声鸟金胸针",
+      "tags": [
+        "贝里席家族 ➔ 谷地摄政 ➔ 临冬城阴谋者"
+      ],
+      "quote": "混乱不是深坑，混乱是阶梯。",
+      "bio": "御前会议财政大臣。全剧动乱的真正始作俑者：毒杀琼恩·艾林嫁祸兰尼斯特、背叛艾德、挑起五王之战。弑杀莱莎·徒利窃取谷地大权，将珊莎送与拉姆斯。最终在临冬城被布兰看穿阴谋，遭珊莎审判、艾莉亚割喉。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "sansa_stark"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "仿声鸟金胸针",
+      "totemSymbol": "仿声鸟金胸针",
+      "signatureQuote": "混乱不是深坑，混乱是阶梯。",
+      "lifespan": "翻云覆雨挑起五王之战的阴谋巨枭，临冬城遭三眼全知戳破，割喉伏诛。",
+      "epitaph": "翻云覆雨挑起五王之战的阴谋巨枭，临冬城遭三眼全知戳破，割喉伏诛。"
+    },
+    "varys": {
+      "id": "varys",
+      "name": "瓦里斯",
+      "en": "Varys（八爪蜘蛛 / 御前情报总管 / 苍生守护者）",
+      "faction": "御前会议情报网 ➔ 丹妮莉丝辅弼军师",
+      "arc": "无孔不入的八爪蜘蛛情报总管，心怀苍生辅佐龙母，因死谏暴政遭龙焰处决。",
+      "totem": "密信卷轴与小小鸟",
+      "tags": [
+        "御前会议情报网 ➔ 丹妮莉丝辅弼军师"
+      ],
+      "quote": "我忠于万民与苍生。",
+      "bio": "原厄索斯被阉割的流浪奴隶，凭无孔不入的“小小鸟”情报网成为御前情报总管。自称忠于天下苍生。暗助提利昂逃亡并拥立丹妮莉丝。在发现丹妮莉丝流露疯狂嗜杀征兆后试图鸩杀女王并联络雪诺，遭提利昂告发被龙焰处决。",
+      "relations": {
+        "parents": [],
+        "partners": [],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "密信卷轴与小小鸟",
+      "totemSymbol": "密信卷轴与小小鸟",
+      "signatureQuote": "我忠于万民与苍生。",
+      "lifespan": "无孔不入的八爪蜘蛛情报总管，心怀苍生辅佐龙母，因死谏暴政遭龙焰处决。",
+      "epitaph": "无孔不入的八爪蜘蛛情报总管，心怀苍生辅佐龙母，因死谏暴政遭龙焰处决。"
+    },
+    "stannis_baratheon": {
+      "id": "stannis_baratheon",
+      "name": "史坦尼斯·拜拉席恩",
+      "en": "Stannis Baratheon（龙石岛公爵 / 铁血法定继承人）",
+      "faction": "拜拉席恩家族（龙石岛分支） / 光之王信徒",
+      "arc": "刚直严苛法理君王，盲信邪术火祭亲女导致全军哗变，雪原兵败受戮布蕾妮剑下。",
+      "totem": "燃烧之剑光明使者",
+      "tags": [
+        "拜拉席恩家族（龙石岛分支） / 光之王信徒"
+      ],
+      "quote": "我拯救了王国，才去赢取王座。",
+      "bio": "劳勃一世二弟，法理上的铁王座合法继承人。为人铁面无私、执拗不阿。受红袍女梅丽珊卓蛊惑皈依光之王，借暗影妖法刺杀幼弟蓝礼。黑水河败北后北上援救长城黑城堡击溃野人。后为求胜火祭独女席琳招致众叛亲离，兵败临冬城被布蕾妮斩杀。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "davos_seaworth",
+          "melisandre"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "燃烧之剑光明使者",
+      "totemSymbol": "燃烧之剑光明使者",
+      "signatureQuote": "我拯救了王国，才去赢取王座。",
+      "lifespan": "刚直严苛法理君王，盲信邪术火祭亲女导致全军哗变，雪原兵败受戮布蕾妮剑下。",
+      "epitaph": "刚直严苛法理君王，盲信邪术火祭亲女导致全军哗变，雪原兵败受戮布蕾妮剑下。"
+    },
+    "melisandre": {
+      "id": "melisandre",
+      "name": "梅丽珊卓",
+      "en": "Melisandre（红袍女 / 亚夏的拉赫洛祭司）",
+      "faction": "缚影士 / 光之王神庙 ➔ 史坦尼斯国师 ➔ 雪诺同盟",
+      "arc": "亚夏缚影红袍女祭司，行暗影妖杀酿成惨剧，长城复活雪诺，拂晓化作飞灰。",
+      "totem": "红宝石项圈与圣火盆",
+      "tags": [
+        "缚影士 / 光之王神庙 ➔ 史坦尼斯国师 ➔ 雪诺同盟"
+      ],
+      "quote": "黑夜漫长，充满恐惧。",
+      "bio": "厄索斯亚夏的光之王高级女祭司。盲信史坦尼斯为预言中的亚梭尔·亚亥，主导火祭异端与席琳惨剧。兵败后在长城神迹般复活琼恩·雪诺，促成冰与火会盟。临冬城决战以烈焰点亮战壕并启示艾莉亚，长夜终结后褪去魔力项圈于拂晓化为尘埃。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "stannis_baratheon"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "红宝石项圈与圣火盆",
+      "totemSymbol": "红宝石项圈与圣火盆",
+      "signatureQuote": "黑夜漫长，充满恐惧。",
+      "lifespan": "亚夏缚影红袍女祭司，行暗影妖杀酿成惨剧，长城复活雪诺，拂晓化作飞灰。",
+      "epitaph": "亚夏缚影红袍女祭司，行暗影妖杀酿成惨剧，长城复活雪诺，拂晓化作飞灰。"
+    },
+    "theon_greyjoy": {
+      "id": "theon_greyjoy",
+      "name": "席恩·葛雷乔伊",
+      "en": "Theon Greyjoy（臭佬 / 派克岛继承人）",
+      "faction": "葛雷乔伊家族 ➔ 史塔克养子 ➔ 波顿奴役 ➔ 史塔克守护者",
+      "arc": "背叛养育之城沦为受虐臭佬，终在神木林舍身独刺夜王赢得彻底救赎。",
+      "totem": "铁群岛战弓与海怪甲",
+      "tags": [
+        "葛雷乔伊家族 ➔ 史塔克养子 ➔ 波顿奴役 ➔ 史塔克守护者"
+      ],
+      "quote": "我叫席恩·史塔克。",
+      "bio": "派克岛领主巴隆幼子，九岁起作为史塔克质子在临冬城长大。五王之战背叛罗柏袭占临冬城，后遭小剥皮拉姆斯残酷阉割与折磨，彻底丧失人格沦为“臭佬”。终在危难中觉醒救出珊莎，在神木林以肉身阻挡夜王壮烈牺牲，死前获雪诺与布兰认可为真正的史塔克。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "bran_stark"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "铁群岛战弓与海怪甲",
+      "totemSymbol": "铁群岛战弓与海怪甲",
+      "signatureQuote": "我叫席恩·史塔克。",
+      "lifespan": "背叛养育之城沦为受虐臭佬，终在神木林舍身独刺夜王赢得彻底救赎。",
+      "epitaph": "背叛养育之城沦为受虐臭佬，终在神木林舍身独刺夜王赢得彻底救赎。"
+    },
+    "brienne_tarth": {
+      "id": "brienne_tarth",
+      "name": "布蕾妮·塔斯",
+      "en": "Brienne of Tarth（美人布蕾妮 / 塔斯的贵女 / 七国首位女骑士）",
+      "faction": "塔斯家族 ➔ 蓝礼彩虹铁卫 ➔ 凯特琳效忠者 ➔ 史塔克骑士 ➔ 御林铁卫队长",
+      "arc": "恪守纯粹骑士道之女中豪杰，受詹姆册封，护卫珊莎，荣膺御林铁卫队长。",
+      "totem": "瓦雷利亚钢剑守誓剑",
+      "tags": [
+        "塔斯家族 ➔ 蓝礼彩虹铁卫 ➔ 凯特琳效忠者 ➔ 史塔克骑士 ➔ 御林铁卫队长"
+      ],
+      "quote": "只要我一息尚存，必不负誓言。",
+      "bio": "塔斯岛暮临厅领主塞尔温独女。虽身材高大面容丑陋，却拥有全境最纯粹的骑士精神。历经蓝礼之死，立誓向凯特琳效忠营救其女。携詹姆赠予之“守誓剑”跋涉寻回珊莎，击溃猎狗。临冬城战前获詹姆破例册封为骑士，战后升任布兰御林铁卫队长，为詹姆写满白典。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "jaime_lannister"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "瓦雷利亚钢剑守誓剑",
+      "totemSymbol": "瓦雷利亚钢剑守誓剑",
+      "signatureQuote": "只要我一息尚存，必不负誓言。",
+      "lifespan": "恪守纯粹骑士道之女中豪杰，受詹姆册封，护卫珊莎，荣膺御林铁卫队长。",
+      "epitaph": "恪守纯粹骑士道之女中豪杰，受詹姆册封，护卫珊莎，荣膺御林铁卫队长。"
+    },
+    "sandor_clegane": {
+      "id": "sandor_clegane",
+      "name": "桑铎·克里冈",
+      "en": "Sandor Clegane（猎狗 / 兰尼斯特侍卫 ➔ 无旗兄弟会同盟）",
+      "faction": "兰尼斯特家族 ➔ 逃兵游侠 ➔ 临冬城保卫军",
+      "arc": "外表残暴内心残存良知的猎狗，护佑艾莉亚，红堡烈火与僵尸魔山同归于尽。",
+      "totem": "恶犬铁盔与巨重剑",
+      "tags": [
+        "兰尼斯特家族 ➔ 逃兵游侠 ➔ 临冬城保卫军"
+      ],
+      "quote": "去他的国王，去他的骑士！",
+      "bio": "“魔山”格雷果·克里冈之弟，幼年被兄长按入火盆毁容致终生恐火。曾任乔佛里贴身铁卫，黑水河战役在漫天野火中崩溃脱逃。流浪中先后护卫珊莎与艾莉亚，与艾莉亚建立亦师亦友羁绊。临冬城战后随艾莉亚南下君临寻仇，在崩塌红堡与僵尸魔山决战，合抱跌入火海玉石俱焚。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "arya_stark"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "恶犬铁盔与巨重剑",
+      "totemSymbol": "恶犬铁盔与巨重剑",
+      "signatureQuote": "去他的国王，去他的骑士！",
+      "lifespan": "外表残暴内心残存良知的猎狗，护佑艾莉亚，红堡烈火与僵尸魔山同归于尽。",
+      "epitaph": "外表残暴内心残存良知的猎狗，护佑艾莉亚，红堡烈火与僵尸魔山同归于尽。"
+    },
+    "samwell_tarly": {
+      "id": "samwell_tarly",
+      "name": "山姆威尔·塔利",
+      "en": "Samwell Tarly（杀手山姆 / 守夜人学士 / 大学士）",
+      "faction": "塔利家族 ➔ 守夜人军团 ➔ 学城 ➔ 六国大学士",
+      "arc": "懦弱弃子首开斩鬼纪录，学城盗卷勘破龙晶与真名，升任六国大学士。",
+      "totem": "龙晶匕首与古卷",
+      "tags": [
+        "塔利家族 ➔ 守夜人军团 ➔ 学城 ➔ 六国大学士"
+      ],
+      "quote": "我曾亲手杀死过异鬼。",
+      "bio": "角陵领主蓝道·塔利长子，因肥胖胆怯被父亲逼迫加入守夜人。与琼恩·雪诺结为莫逆之交。在塞外以龙晶匕首首开斩杀异鬼记录。赴学城盗取禁书考据出龙晶矿藏与琼恩身世。带回家族祖传巨剑“碎心”赠予乔拉。战后被布兰任命为六国大学士，记录《冰与火之歌》。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "jon_snow"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "龙晶匕首与古卷",
+      "totemSymbol": "龙晶匕首与古卷",
+      "signatureQuote": "我曾亲手杀死过异鬼。",
+      "lifespan": "懦弱弃子首开斩鬼纪录，学城盗卷勘破龙晶与真名，升任六国大学士。",
+      "epitaph": "懦弱弃子首开斩鬼纪录，学城盗卷勘破龙晶与真名，升任六国大学士。"
+    },
+    "jorah_mormont": {
+      "id": "jorah_mormont",
+      "name": "乔拉·莫尔蒙",
+      "en": "Jorah Mormont（安达尔人乔拉 / 熊岛流亡骑士）",
+      "faction": "莫尔蒙家族 ➔ 丹妮莉丝护卫与女王铁卫队长",
+      "arc": "流亡细作感佩神迹化为死士，身染灰吻灵药获救，临冬城战死女王怀中。",
+      "totem": "瓦雷利亚巨剑碎心",
+      "tags": [
+        "莫尔蒙家族 ➔ 丹妮莉丝护卫与女王铁卫队长"
+      ],
+      "quote": "我曾背叛你，但至死忠诚于你。",
+      "bio": "守夜人老总司令杰奥·莫尔蒙之子，曾犯贩奴重罪被艾德判死刑流亡厄索斯。受雇于瓦里斯监视丹妮莉丝，后被其坚毅折服转为至死不渝的守护者。身份败露遭驱逐后仍九死一生寻回灵药治愈灰吻病回归。临冬城决战中持碎心巨剑力竭护卫丹妮莉丝，战死怀中。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "daenerys"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "瓦雷利亚巨剑碎心",
+      "totemSymbol": "瓦雷利亚巨剑碎心",
+      "signatureQuote": "我曾背叛你，但至死忠诚于你。",
+      "lifespan": "流亡细作感佩神迹化为死士，身染灰吻灵药获救，临冬城战死女王怀中。",
+      "epitaph": "流亡细作感佩神迹化为死士，身染灰吻灵药获救，临冬城战死女王怀中。"
+    },
+    "davos_seaworth": {
+      "id": "davos_seaworth",
+      "name": "戴佛斯·席渥斯",
+      "en": "Davos Seaworth（洋葱骑士 / 走私者 / 史坦尼斯之手 ➔ 雪诺军师 ➔ 海军大臣）",
+      "faction": "史坦尼斯政权 ➔ 雪诺同盟 ➔ 六国王朝内阁",
+      "arc": "跳蚤窝走私犯出身的耿直良相，忠心进谏反对邪术，扶助雪诺开创新朝，升任王国海军大臣。",
+      "totem": "断指骨护符与洋葱帆船",
+      "tags": [
+        "史坦尼斯政权 ➔ 雪诺同盟 ➔ 六国王朝内阁"
+      ],
+      "quote": "我曾是个走私犯，但我不曾背弃过道义。",
+      "bio": "跳蚤窝出身的走私海盗。风息堡围城战冒死运入洋葱与咸鱼拯救史坦尼斯全军，获赐爵位但也遭依法切断左手四指。对史坦尼斯尽忠进谏，极力反对红袍女邪术。席琳惨剧后追随雪诺，力劝北境诸侯会盟。战后入阁布兰新政权担任王国海军大臣。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "stannis_baratheon"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "断指骨护符与洋葱帆船",
+      "totemSymbol": "断指骨护符与洋葱帆船",
+      "signatureQuote": "我曾是个走私犯，但我不曾背弃过道义。",
+      "lifespan": "跳蚤窝走私犯出身的耿直良相，忠心进谏反对邪术，扶助雪诺开创新朝，升任王国海军大臣。",
+      "epitaph": "跳蚤窝走私犯出身的耿直良相，忠心进谏反对邪术，扶助雪诺开创新朝，升任王国海军大臣。"
+    },
+    "robert_baratheon": {
+      "id": "robert_baratheon",
+      "name": "劳勃·拜拉席恩",
+      "en": "Robert Baratheon（劳勃一世 / 篡夺者 / 七国统治者）",
+      "faction": "拜拉席恩家族 / 铁王座统治者",
+      "arc": "掀翻旧朝的起义巨雄，登基后沉湎酒色破败荒废，狩猎遭下药被猪穿腹暴毙。",
+      "totem": "锻铁重战锤与鹿角金冠",
+      "tags": [
+        "拜拉席恩家族 / 铁王座统治者"
+      ],
+      "quote": "只有傻子才会在野外迎战多斯拉克人。",
+      "bio": "拜拉席恩家族族长。因未婚妻莱安娜·史塔克被掳，联合艾德与艾林发动起义推翻坦格利安王朝登基。早年勇冠三军，中年登基后倦于政务、沉溺酒色，国库空虚债台高筑。打猎时遭瑟曦下药导致被野猪刺穿腹部重伤暴毙，引发维斯特洛天下大乱。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "cersei_lannister",
+          "eddard_stark"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "锻铁重战锤与鹿角金冠",
+      "totemSymbol": "锻铁重战锤与鹿角金冠",
+      "signatureQuote": "只有傻子才会在野外迎战多斯拉克人。",
+      "lifespan": "掀翻旧朝的起义巨雄，登基后沉湎酒色破败荒废，狩猎遭下药被猪穿腹暴毙。",
+      "epitaph": "掀翻旧朝的起义巨雄，登基后沉湎酒色破败荒废，狩猎遭下药被猪穿腹暴毙。"
+    },
+    "joffrey_baratheon": {
+      "id": "joffrey_baratheon",
+      "name": "乔佛里·拜拉席恩",
+      "en": "Joffrey Baratheon（乔佛里一世 / 残虐伪王）",
+      "faction": "兰尼斯特家族（伪拜拉席恩王嗣）",
+      "arc": "残暴骄横的悖伦伪君，贝勒圣堂处死艾德引爆战乱，紫色婚礼七窍流血暴毙。",
+      "totem": "黄金雕花猎弩",
+      "tags": [
+        "兰尼斯特家族（伪拜拉席恩王嗣）"
+      ],
+      "quote": "所有人都是我的玩物！",
+      "bio": "瑟曦与詹姆乱伦所生之长子，对外宣称为劳勃一世法定继承人。生性极其残虐、虚荣懦弱。登基后违背承诺下令公开斩首艾德·史塔克，彻底撕裂七国。在与玛格丽·提利尔大婚庆典上饮下荆棘女王与小指头调配的“扼死者”毒酒，面色紫黑窒息暴毙。",
+      "relations": {
+        "parents": [],
+        "partners": [],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "黄金雕花猎弩",
+      "totemSymbol": "黄金雕花猎弩",
+      "signatureQuote": "所有人都是我的玩物！",
+      "lifespan": "残暴骄横的悖伦伪君，贝勒圣堂处死艾德引爆战乱，紫色婚礼七窍流血暴毙。",
+      "epitaph": "残暴骄横的悖伦伪君，贝勒圣堂处死艾德引爆战乱，紫色婚礼七窍流血暴毙。"
+    },
+    "night_king": {
+      "id": "night_king",
+      "name": "夜王",
+      "en": "The Night King（极北异鬼统帅 / 死者军团之主）",
+      "faction": "异鬼 / 极北长夜死灵军团",
+      "arc": "数千年前先民遭改造的终极杀器，驾驭死者冰龙撕碎长城，神木林被刺化作碎冰。",
+      "totem": "极寒冰晶投枪",
+      "tags": [
+        "异鬼 / 极北长夜死灵军团"
+      ],
+      "quote": "（极寒无声死寂）",
+      "bio": "数千年前森林之子为抵抗先民入侵，以龙晶刺入先民俘虏心脏创造出的人形兵器。彻底脱控后带来漫漫长夜。拥有将死者转化为尸鬼、掷冰枪击落巨龙并奴役死灵龙的毁灭力量。长驱直入临冬城试图彻底抹杀人类记忆（布兰），终在神木林被艾莉亚刺杀消散。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "bran_stark"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "极寒冰晶投枪",
+      "totemSymbol": "极寒冰晶投枪",
+      "signatureQuote": "（极寒无声死寂）",
+      "lifespan": "数千年前先民遭改造的终极杀器，驾驭死者冰龙撕碎长城，神木林被刺化作碎冰。",
+      "epitaph": "数千年前先民遭改造的终极杀器，驾驭死者冰龙撕碎长城，神木林被刺化作碎冰。"
+    },
+    "ramsay_bolton": {
+      "id": "ramsay_bolton",
+      "name": "拉姆斯·波顿",
+      "en": "Ramsay Bolton / Snow（小剥皮 / 恐怖堡私生子 / 临冬城窃据者）",
+      "faction": "波顿家族",
+      "arc": "灭绝人性的变态剥皮领主，夺临冬城残害生民，私生子战败遭自家恶犬分食。",
+      "totem": "剥皮弯刀与恶犬群",
+      "tags": [
+        "波顿家族"
+      ],
+      "quote": "如果你以为这会有个好结局，那你就没认真看。",
+      "bio": "卢斯·波顿私生子。性格极度变态扭曲，以剥皮折磨为乐。将席恩折磨为“臭佬”，残害并强娶珊莎。血色婚礼后毒杀亲父与继母婴儿夺权。在“私生子之战”中射杀瑞肯·史塔克，终被雪诺击溃并由珊莎放其饥饿七日的猎犬活活咬死。",
+      "relations": {
+        "parents": [],
+        "partners": [
+          "sansa_stark"
+        ],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "剥皮弯刀与恶犬群",
+      "totemSymbol": "剥皮弯刀与恶犬群",
+      "signatureQuote": "如果你以为这会有个好结局，那你就没认真看。",
+      "lifespan": "灭绝人性的变态剥皮领主，夺临冬城残害生民，私生子战败遭自家恶犬分食。",
+      "epitaph": "灭绝人性的变态剥皮领主，夺临冬城残害生民，私生子战败遭自家恶犬分食。"
+    },
+    "margaery_tyrell": {
+      "id": "margaery_tyrell",
+      "name": "玛格丽·提利尔",
+      "en": "Margaery Tyrell（高庭玫瑰 / 三朝王后）",
+      "faction": "提利尔家族 / 高庭势力",
+      "arc": "深得民心智勇兼备的三朝王后，察觉阴谋却受困圣堂，同遭野火烈焰汽化。",
+      "totem": "黄金高庭玫瑰胸针",
+      "tags": [
+        "提利尔家族 / 高庭势力"
+      ],
+      "quote": "我不想当王后，我想当唯一的王后。",
+      "bio": "提利尔家族掌上明珠，“荆棘女王”奥莲娜悉心调教的政治新星。先后嫁与蓝礼、乔佛里与托曼，凭借善行救济赢得君临万民拥戴。虽察觉大麻雀宗教狂热与瑟曦阴谋，却受困于贝勒大圣堂，与全城贵族在瑟曦布置的野火浩劫中瞬间化为飞灰。",
+      "relations": {
+        "parents": [],
+        "partners": [],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "黄金高庭玫瑰胸针",
+      "totemSymbol": "黄金高庭玫瑰胸针",
+      "signatureQuote": "我不想当王后，我想当唯一的王后。",
+      "lifespan": "深得民心智勇兼备的三朝王后，察觉阴谋却受困圣堂，同遭野火烈焰汽化。",
+      "epitaph": "深得民心智勇兼备的三朝王后，察觉阴谋却受困圣堂，同遭野火烈焰汽化。"
+    },
+    "bronn": {
+      "id": "bronn",
+      "name": "波隆",
+      "en": "Bronn of the Blackwater（黑水河的波隆爵士 / 高庭公爵 / 财政大臣）",
+      "faction": "佣兵 ➔ 兰尼斯特侍卫 ➔ 六国财政大臣",
+      "arc": "务实狡黠的市井草莽剑客，射伤巨龙战功赫赫，跃升为高庭公爵兼财政大臣。",
+      "totem": "巨弩屠龙机与弯刀",
+      "tags": [
+        "佣兵 ➔ 兰尼斯特侍卫 ➔ 六国财政大臣"
+      ],
+      "quote": "杀一个人叫谋杀，杀千万人叫征服。",
+      "bio": "身手矫健、务实狡黠的雇佣骑士。在鹰巢城为提利昂比武获胜，黑水河战役一箭引爆野火重创敌船。后任詹姆副官并射伤巨龙卓耿。凭借高超生存哲学在各大家族覆灭的乱世中步步高升，终被布兰朝廷任命为高庭公爵兼财政大臣。",
+      "relations": {
+        "parents": [],
+        "partners": [],
+        "children": [],
+        "siblings": [],
+        "others": []
+      },
+      "symbol": "巨弩屠龙机与弯刀",
+      "totemSymbol": "巨弩屠龙机与弯刀",
+      "signatureQuote": "杀一个人叫谋杀，杀千万人叫征服。",
+      "lifespan": "务实狡黠的市井草莽剑客，射伤巨龙战功赫赫，跃升为高庭公爵兼财政大臣。",
+      "epitaph": "务实狡黠的市井草莽剑客，射伤巨龙战功赫赫，跃升为高庭公爵兼财政大臣。"
+    }
+  },
+  "subtitle": "乔治·R·R·马丁原著 · 电视剧全八季复调群像多轨时间轴与权力图鉴",
+  "background": {
+    "preset": "legend"
+  },
+  "bookDossier": {
+    "controllingIdea": {
+      "statement": "铁王座的游戏不过是凡俗欲望的虚无幻影；沉溺于权谋算计与血统复仇必将招致文明的同归于尽，唯有打破权力轮子的自我毁灭循环、跨越阵营与生死界限结成生命同盟，人类方能在凛冬的长夜劫难后迎来真正的拂晓与秩序重构。",
+      "coreValue": "生命同盟与责任守护 vs 权力迷执与毁灭虚无",
+      "causeMechanism": "当凡俗诸侯沉溺于‘铁王座’的零和博弈与血腥背叛时，来自极北之地的长夜死者逼迫文明直面其脆弱本质；唯有跨越血统偏见、承受巨大的牺牲与自我重塑结成生者同盟，才能击碎极恶，而对绝对力量的盲目崇拜与狂热征服亦终将被人类自身的良知与牺牲所终结。"
+    },
+    "masterSynopsis": "《权力的游戏》讲述了维斯特洛大陆七大王国在旧王朝覆灭后陷入的全面权谋争斗与终极浩劫。前首相琼恩·艾林暴毙，临冬城主艾德·史塔克应劳勃国王之邀南下任相，窥破王嗣乱伦隐秘后惨遭背叛屈辱受斩。国王暴毙引爆五王之乱：少狼主罗柏举兵北境独立，史坦尼斯借暗影妖法刺杀幼弟蓝礼，提利昂以野火在黑水河力挽狂澜。血色婚礼上北境之王军线彻底湮灭，而君临紫色婚礼乔佛里暴毙引发兰尼斯特内讧，提利昂越狱弑父泰温。瑟曦扶植大麻雀武装教会作茧自缚遭游街受辱，终引爆贝勒大圣堂地底野火将政敌一网打尽自立为女王。绝境长城之上，琼恩·雪诺接纳野人经历艰难屯浩劫遭刺复活，在私生子之战重夺临冬城称王。狭海彼岸，流亡公主丹妮莉丝在灰烬中孵化三龙崛起，横扫奴隶湾统领多斯拉克与无垢者大军挥师西征。凛冬已至，夜王驭尸龙摧毁绝境长城，生者联军在临冬城殊死决战，艾莉亚刺杀夜王终结长夜。然而胜利旋即被新的疯狂撕裂，痛失巨龙与挚友的丹妮莉丝驭龙焚毁君临百万平民。为绝暴政，琼恩含泪刺杀所爱之人，卓耿龙焰将象征杀戮之源的铁王座融为铁水。大领主会议废除血统世袭推举残缺者布兰为王，北境独立，雪诺自我流放长城之外，旧日争权的轮子终在焦土废墟上碎裂重构。",
+    "dialecticalThemes": [
+      {
+        "id": "theme_power",
+        "name": "王权与虚妄",
+        "thesis": "以仁德守护众生、打破奴役与压迫之轮的理想之治",
+        "antithesis": "马基雅维利式权谋算计与视苍生为薪柴的绝对权欲沉沦",
+        "color": "#e11d48"
+      },
+      {
+        "id": "theme_duty",
+        "name": "誓言与人伦",
+        "thesis": "恪守誓言、荣誉、守护弱小与家族使命之正义",
+        "antithesis": "私欲羁绊、政治背叛与虚伪道德教条的残酷撕裂",
+        "color": "#3b82f6"
+      },
+      {
+        "id": "theme_survival",
+        "name": "生者与死者",
+        "thesis": "放下世仇与偏见的跨阵营守夜同盟与绝境求生",
+        "antithesis": "傲慢无视长夜威胁的自私内耗与归于寂灭的虚无",
+        "color": "#06b6d4"
+      },
+      {
+        "id": "theme_identity",
+        "name": "宿命与蜕变",
+        "thesis": "挣脱私生子、侏儒、残废或傀儡的原罪自我觉醒与重构",
+        "antithesis": "沉溺家族复仇与疯狂疯王疯后血统宿命的悲剧覆灭",
+        "color": "#f59e0b"
+      }
+    ],
+    "historicalContext": "作品诞生于后冷战时代的文明秩序重构期，借由对英国中世纪十五世纪‘红白玫瑰战争’（兰开斯特与约克两大家族夺嫡争霸）的解构性映射，彻底颠覆了托尔金式高奇幻中‘善恶二元对立’的浪漫主义教条。乔治·R·R·马丁引入新历史主义与马基雅维利式的严酷政治现实主义，揭露了中世纪封建领主荣耀背后的残忍、虚伪与剥削。同时，极北长夜异鬼对文明存亡的终极压境，深刻暗喻着现代人类社会面对全球气候危机、生态覆灭或核战争等生存浩劫时，各国统治阶级依然执迷于局部利益角逐、地缘博弈与自私内耗的荒谬境遇。",
+    "narrativePoetics": {
+      "structureRationale": "本剧在叙事架构上采用极具开创性的复调群像分流拓扑。全剧并未设置单一全知全能的中心主角，而是构建了北境临冬与长城守夜、君临王庭与铁王座中枢、狭海彼岸巨龙远征、割据诸侯角力以及极北长夜死灵天灾等纵向多轨平行的叙事阵营。通过分支式群像生灭机制，呈现了北境独立新势力的崛起分流、少狼主军线在血色婚礼中的悲壮湮灭、私生子之战后北境各部的重新合流聚义、以及终局长夜战役中异鬼军团的全面溃灭。高阶全局奇点、序列主干核心事件与场景高光细节严格遵循巴特与麦基剧作律动，以平滑的因果张力串联起庞大维斯特洛大陆的兴衰起伏。",
+      "perspectiveAndVoice": "采用严格的有限第三人称限制视角（POV）复调叙事，视点在狼、狮、龙、鹿及草莽平民之间自如切换。叙事语调兼具史诗厚重感与残酷的讽刺冷峻，每个角色的认知均受限于其身处的地理、阶层与偏见，形成了强烈的戏剧反讽与多声部交响。",
+      "symbolicNetwork": [
+        {
+          "totem": "铁王座 (The Iron Throne)",
+          "totemIcon": "crown",
+          "literalMeaning": "征服者伊耿以龙焰熔铸数千柄战败诸侯之剑而成的带刺王座",
+          "symbolicMeaning": "对绝对极权的无上贪婪与凡俗执念，亦是割伤统治者肉体与撕裂维斯特洛大地的痛苦万恶之源"
+        },
+        {
+          "totem": "瓦雷利亚钢猫眼石匕首 (Catspaw Dagger)",
+          "totemIcon": "dagger",
+          "literalMeaning": "小指头栽赃谋杀昏迷布兰未果的昂贵贵族凶器",
+          "symbolicMeaning": "穿引全剧权谋内乱的起因钥匙，最终转化为终结极寒异鬼长夜浩劫的救世正义之刃，象征宿命的回环"
+        },
+        {
+          "totem": "瓦雷利亚巨剑“寒冰”及其双生剑",
+          "totemIcon": "swords",
+          "literalMeaning": "史塔克家传巨剑被斩首艾德后熔铸为寡妇之嚎与守誓剑",
+          "symbolicMeaning": "北境正义荣誉被权谋霸权撕裂肢解，但骑士誓言（布蕾妮）与守护火种依然在乱世暗处薪火相传"
+        },
+        {
+          "totem": "三头巨龙 (Dragons)",
+          "totemIcon": "flame",
+          "literalMeaning": "丹妮莉丝在烈火灰烬中孵化出的卓耿、雷哥与韦赛利昂",
+          "symbolicMeaning": "象征绝对终极的军事力量与天灾神性；既是粉碎奴役枷锁的解放神器，亦是滋生暴政焦土的嗜血双刃剑"
+        },
+        {
+          "totem": "地底野火 (The Wildfire Cache)",
+          "totemIcon": "bomb",
+          "literalMeaning": "疯王时期公会炼制并埋藏于君临城下的幽绿化学烈焰",
+          "symbolicMeaning": "人类毁灭狂热与自我覆灭的原罪毒瘤，无论黑水河退敌还是圣堂复仇，皆昭示暴虐征服必遭反噬"
+        }
+      ]
+    },
+    "archetypalConstellation": "作品塑造了深刻的原型人物星系：艾德·史塔克代表恪守古典荣誉与神圣契约却在权谋中殒命的悲剧父权；泰温·兰尼斯特象征将家族私利置于一切道德之上的马基雅维利铁血族长；琼恩·雪诺是承载救世宿命与自我放逐的‘私生子游侠’；提利昂·兰尼斯特是以智慧解构偏见的‘弄臣哲人’；丹妮莉丝·坦格利安完成从受难弥赛亚到暴政狂王的希腊悲剧式堕落弧光；艾莉亚是跨越死亡阴影的‘无面复仇女神’；布兰·史塔克则完成了肉体残缺到超越凡俗记忆的三眼全知者的形而上跃升。",
+    "contemporaryValue": "《权力的游戏》对当代人类社会投射出振聋发聩的反思：在面对诸如全球气候剧变、瘟疫或人工智能危机等关乎全人类生死存亡的终极‘长夜’时，各权力主体与利益集团往往依然困守于狭隘的族群仇恨、意识形态攻讦与地缘博弈之中。作品以铁王座的最终消融宣告：任何建立在血统特权、血腥征伐与零和博弈基础上的旧日制度之轮，必将在历史与文明的双重反抗中归于瓦解，唯有跨越偏见的生命同盟与谦卑守护才能通往人类的新生。",
+    "readingGuide": {
+      "targetAudience": "深度影视剧作研究者、严肃奇幻文学爱好者、政治叙事学学者及所有寻求超越传统善恶套路史诗体验的读者。",
+      "keyPitfallsToAvoid": [
+        "切勿代入非黑即白的二元道德预设：剧中的每一个阵营与个体皆有其深刻的悲剧局限与利益考量，善意往往招致灾难，冷酷亦有其内在逻辑。",
+        "切勿孤立审视单一人物视角：必须在复调群像的多线交织中观察因果传导，注意A线的偶然举动如何引发远方B线的蝴蝶效应与灭顶之灾。",
+        "切勿忽略伏笔契约与麦高芬流转：剧作中每把瓦雷利亚钢武器、每句预言及地底野火的流向，皆是跨越数季闭环的核心剧作绳结。"
+      ],
+      "recommendedReadingPacing": "建议分为四大宏观阶段研读：前两季体悟权谋铺垫与五王之乱的因果裂变；三四季品鉴血色婚礼与狮家崩解的戏剧高峰；五六季观察宗教审判与北境重光的权力重组；七八季聚焦冰火终局大战与权力轮子的终极解构。"
+    }
+  },
+  "chapters": [
+    {
+      "id": "ch_01",
+      "volumeOrAct": "第Ⅰ幕 · 权谋序幕与五王之战",
+      "chapterIndex": 1,
+      "title": "第01章 · 凛冬将至与白狼之誓",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 298 年初秋",
+          "spatialAnchor": "临冬城与心树神木林",
+          "focalization": "多视点全知聚焦 · 艾德与布兰"
+        }
+      ],
+      "proseStory": "劳勃国王率领浩荡车仗踏破北境残雪，亲临临冬城将象征七国至高权柄的首相金胸针强加于挚友艾德·史塔克之手，将古老沉静的北境骤然卷入南方权谋的激流之中。年幼的布兰攀上古老石塔废墟，偶然窥破了王后瑟曦与胞弟詹姆隐秘悖德的乱伦私情。为保守足以倾覆王国的骇人秘密，詹姆轻描淡写地将幼童推下万丈高墙。沉重的坠落不仅折断了布兰的双腿，更彻底击碎了七国脆弱表象下的和平假象，两大家族在血与骨的诅咒中无可逆转地滑向全面复仇与战争深渊。",
+      "valueChargeShift": "+ ➔ --",
+      "activeThemes": [
+        "theme_duty",
+        "theme_power"
+      ],
+      "keyQuote": "凛冬将至。为了爱情所做的事。",
+      "hooks": [
+        {
+          "hookId": "hook_bran_fall",
+          "type": "setup",
+          "description": "詹姆为隐瞒乱伦推下布兰种下狼狮血仇"
+        },
+        {
+          "hookId": "hook_ice_legacy",
+          "type": "setup",
+          "description": "艾德以寒冰巨剑执行领主正义"
+        },
+        {
+          "hookId": "hook_jon_parentage",
+          "type": "setup",
+          "description": "艾德隐匿莱安娜临终托孤秘密，以私生子名义抚养雪诺成人"
+        },
+        {
+          "hookId": "hook_hodor_mystery",
+          "type": "setup",
+          "description": "马童阿多神志失常仅能言Hodor之谜"
+        },
+        {
+          "hookId": "hook_jon_parentage",
+          "type": "setup",
+          "description": "艾德隐匿莱安娜临终托孤秘密，以私生子名义抚养雪诺成人"
+        },
+        {
+          "hookId": "hook_hodor_mystery",
+          "type": "setup",
+          "description": "马童阿多神志失常仅能言Hodor之谜"
+        },
+        {
+          "hookId": "hook_jon_parentage",
+          "type": "setup",
+          "description": "艾德隐匿莱安娜临终托孤秘密，以私生子名义抚养雪诺成人"
+        },
+        {
+          "hookId": "hook_hodor_mystery",
+          "type": "setup",
+          "description": "马童阿多神志失常仅能言Hodor之谜"
+        }
+      ],
+      "nodeIds": [
+        "n1"
+      ]
+    },
+    {
+      "id": "ch_02",
+      "volumeOrAct": "第Ⅰ幕 · 权谋序幕与五王之战",
+      "chapterIndex": 2,
+      "title": "第02章 · 龙蛋微温与流亡新盟",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 298 年仲秋",
+          "spatialAnchor": "狭海厄索斯潘托斯",
+          "focalization": "内聚焦 · 丹妮莉丝·坦格利安"
+        }
+      ],
+      "proseStory": "狭海彼岸的异域尘土中，流亡王子韦赛里斯将年幼怯懦的胞妹丹妮莉丝视作换取铁王座战马的政治筹码，强行许配给统领十万野蛮铁骑的多斯拉克蛮王卓戈·卡奥。婚礼狂欢充斥着荒蛮血腥的杀戮，流亡总督赠予丹妮莉丝三枚沉寂千年的石化巨龙蛋。抚摸着冰冷而布满鳞纹的远古遗石，少女体内沉睡的真龙血脉在屈辱与惊惧中悄然复苏。她在广袤的草海颠簸中挣脱了作为牺牲品的宿命恐惧，逐步赢取马王的真挚敬意，在蛮族王权的新生土壤里播撒下重返故土的炽热火种。",
+      "valueChargeShift": "- ➔ +",
+      "activeThemes": [
+        "theme_identity",
+        "theme_power"
+      ],
+      "keyQuote": "我是真龙传人，火不能伤害真龙。",
+      "hooks": [
+        {
+          "hookId": "hook_dragon_eggs",
+          "type": "setup",
+          "description": "伊利里欧赠予三枚古龙蛋成为日后真龙涅槃种苗"
+        }
+      ],
+      "nodeIds": [
+        "n2"
+      ]
+    },
+    {
+      "id": "ch_03",
+      "volumeOrAct": "第Ⅰ幕 · 权谋序幕与五王之战",
+      "chapterIndex": 3,
+      "title": "第03章 · 寒刃行刺与乱世阶梯",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 298 年秋末",
+          "spatialAnchor": "临冬城残塔与君临暗阁",
+          "focalization": "多视点交替 · 凯特琳与小指头"
+        }
+      ],
+      "proseStory": "神秘死士手持贵重绝伦的瓦雷利亚钢猫眼石匕首潜入临冬城，企图割开昏迷病榻上布兰的咽喉，冰原狼夏天在绝境中扑杀刺客染血护主。深怀疑惧的公爵夫人凯特琳携凶刃星夜兼程南下君临，密会昔日总角之交培提尔·贝里席。野心勃勃的小指头在王廷暗阁中虚与委蛇，谎称该柄名贵短匕在赌局中输给了兰尼斯特家的小恶魔提利昂。这记阴毒绝伦的构陷将猜忌化为烈火，诱使凯特琳在回程客栈悍然羁押无辜的提利昂，彻底点燃了狼狮两大诸侯全面内战的导火索。",
+      "valueChargeShift": "- ➔ --",
+      "activeThemes": [
+        "theme_power",
+        "theme_duty"
+      ],
+      "keyQuote": "混乱不是深坑，混乱是阶梯。",
+      "hooks": [
+        {
+          "hookId": "hook_dagger_catspaw",
+          "type": "setup",
+          "description": "小指头谎称匕首属于提利昂，成功构陷兰尼斯特引爆两派全面开战"
+        }
+      ],
+      "nodeIds": [
+        "n3"
+      ]
+    },
+    {
+      "id": "ch_04",
+      "volumeOrAct": "第Ⅰ幕 · 权谋序幕与五王之战",
+      "chapterIndex": 4,
+      "title": "第04章 · 孤相受构与红堡惊变",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 298 年冬初",
+          "spatialAnchor": "君临红堡铁王座大厅",
+          "focalization": "内聚焦 · 艾德·史塔克"
+        }
+      ],
+      "proseStory": "艾德公爵在七国家谱泛黄的羊皮纸与旧案暗卷中抽丝剥茧，终于确证乔佛里等王储皆非国王血脉，而是瑟曦与孪生胞弟悖伦所生的私生孽子。劳勃国王在狩猎中遭暗算身负野猪撕裂之重创暴毙而亡，王权骤然悬空。艾德固执于骑士道义与法理正统，拒绝了蓝礼连夜软禁幼主的提议，手持托孤遗诏企图召史坦尼斯继承大统。然而在冰冷的铁王座大厅前，小指头临阵倒戈，金袍子禁卫倒戈屠戮史塔克亲兵，短刀架在艾德颈项，刚正不阿的北境守护终成权谋囚徒。",
+      "valueChargeShift": "+ ➔ --",
+      "activeThemes": [
+        "theme_duty",
+        "theme_power"
+      ],
+      "keyQuote": "在权力的游戏之中，你不当赢家，就只有死路一条。",
+      "hooks": [
+        {
+          "hookId": "hook_ned_trust",
+          "type": "payoff",
+          "description": "小指头以短刀抵住艾德喉咙“我早告诉过你别相信我”",
+          "relatedHookId": "hook_dagger_catspaw"
+        },
+        {
+          "hookId": "hook_joffrey_tyranny",
+          "type": "setup",
+          "description": "乔佛里加冕暴政确立"
+        }
+      ],
+      "nodeIds": [
+        "n4"
+      ]
+    },
+    {
+      "id": "ch_05",
+      "volumeOrAct": "第Ⅰ幕 · 权谋序幕与五王之战",
+      "chapterIndex": 5,
+      "title": "第05章 · 贝勒血光与圣堂受刑",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 298 年冬初",
+          "spatialAnchor": "君临贝勒大圣堂石阶广场",
+          "focalization": "多视点交织 · 艾莉亚与珊莎"
+        }
+      ],
+      "proseStory": "为了护全长女珊莎性命，恪守毕生荣誉的艾德公爵在贝勒大圣堂神像前折断傲骨，含屈当众承认谋逆伪罪。然而骄横嗜血的少年新王乔佛里公然撕毁流放长城的协议，狂妄下令就地行刑。刽子手伊林·派恩拔出史塔克家族世代祖传的瓦雷利亚钢巨剑寒冰，手起剑落斩断公爵项上人头。鲜血溅满洁白的圣堂基石，珊莎惨呼昏厥，流落街巷的艾莉亚在尤伦怀中死死咬破嘴唇。荣誉正义在君临沦为笑柄，北境与王座再无半点转圜余地，七国裂解为五王混战。",
+      "valueChargeShift": "- ➔ ---",
+      "activeThemes": [
+        "theme_duty",
+        "theme_power"
+      ],
+      "keyQuote": "把他的头给我砍下来！",
+      "hooks": [
+        {
+          "hookId": "hook_ice_ned_beheaded",
+          "type": "payoff",
+          "description": "寒冰巨剑斩首其主人，彻底引爆北境与铁王座绝不休止的全面大战",
+          "relatedHookId": "hook_ice_legacy"
+        }
+      ],
+      "nodeIds": [
+        "n5"
+      ]
+    },
+    {
+      "id": "ch_06",
+      "volumeOrAct": "第Ⅰ幕 · 权谋序幕与五王之战",
+      "chapterIndex": 6,
+      "title": "第06章 · 绝域双王与真龙涅槃",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 298 年冬末",
+          "spatialAnchor": "奔流城军帐与红色荒原火葬堆",
+          "focalization": "全景双线蒙太奇 · 罗柏与丹妮莉丝"
+        }
+      ],
+      "proseStory": "奔流城营垒中长剑如林，安柏与群雄在悲愤中拔剑长跪，高呼拥立少狼主罗柏为新北境之王，正式举起北境独立的铁血战旗。而在狭海彼岸凄寒的荒原夜幕下，丹妮莉丝处决巫婆并为病殁的丈夫举行火葬，义无反顾地踏入熊熊烈焰。拂晓灰烬散尽，晨曦照亮了焦黑的大地，未焚者安然端坐于废墟中央，三头啼鸣初生的幼龙攀附在身躯展翅嘶鸣。凡俗权谋在旧大陆厮杀正酣，而灭绝千年的古老魔法与真龙在烈火余烬中震撼觉醒，历史指针彻底转向，七国乱世由此步入血与火的全新篇章。",
+      "valueChargeShift": "-- ➔ ++",
+      "activeThemes": [
+        "theme_power",
+        "theme_identity"
+      ],
+      "keyQuote": "唯一的北境之王！血火同源。",
+      "hooks": [
+        {
+          "hookId": "hook_dragons_born",
+          "type": "payoff",
+          "description": "孵化出三龙打破魔法绝迹千年沉寂",
+          "relatedHookId": "hook_dragon_eggs"
+        },
+        {
+          "hookId": "hook_king_in_the_north",
+          "type": "setup",
+          "description": "罗柏称王撕裂七国铁王座统治"
+        }
+      ],
+      "nodeIds": [
+        "n6"
+      ]
+    },
+    {
+      "id": "ch_07",
+      "volumeOrAct": "第Ⅰ幕 · 权谋序幕与五王之战",
+      "chapterIndex": 7,
+      "title": "第07章 · 阴影噬魂与风息惊变",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 299 年春",
+          "spatialAnchor": "风息堡沿海岩洞与王帐",
+          "focalization": "内聚焦 · 戴佛斯·席渥斯"
+        }
+      ],
+      "proseStory": "史坦尼斯与幼弟蓝礼在风息堡城下兵戎相见，拜拉席恩同室操戈不可避免。洋葱骑士戴佛斯受命泛舟将红袍女梅丽珊卓密送入城下潮湿岩洞，惊骇目睹这名亚夏异教祭司脱下红袍，产下一团蠕动成史坦尼斯面孔的诡异黑影。暗影幽灵在风暴中遁入军帐，瞬息刺穿蓝礼咽喉。十万风暴地与河湾联军顿时分崩离析，史坦尼斯凭借违背人伦的黑暗妖法收编大部舰队与兵马，将血腥利刃直指空虚的君临王都，亦将自身灵魂抵押给了残酷的圣火，兄弟血仇在权力执念下沦为祭品。",
+      "valueChargeShift": "+ ➔ --",
+      "activeThemes": [
+        "theme_power",
+        "theme_duty"
+      ],
+      "keyQuote": "黑夜漫长，充满恐惧。",
+      "hooks": [
+        {
+          "hookId": "hook_shadow_baby",
+          "type": "setup",
+          "description": "梅丽珊卓生下暗影妖孽奠定红袍女邪术宿命"
+        },
+        {
+          "hookId": "hook_brienne_vengeance",
+          "type": "setup",
+          "description": "布蕾妮誓为蓝礼复仇"
+        },
+        {
+          "hookId": "hook_melisandre_eyes",
+          "type": "setup",
+          "description": "梅丽珊卓预言艾莉亚将闭合棕色眼睛、绿色眼睛与蓝色眼睛"
+        },
+        {
+          "hookId": "hook_melisandre_eyes",
+          "type": "setup",
+          "description": "梅丽珊卓预言艾莉亚将闭合棕色眼睛、绿色眼睛与蓝色眼睛"
+        },
+        {
+          "hookId": "hook_melisandre_eyes",
+          "type": "setup",
+          "description": "梅丽珊卓预言艾莉亚将闭合棕色眼睛、绿色眼睛与蓝色眼睛"
+        }
+      ],
+      "nodeIds": [
+        "n7"
+      ]
+    },
+    {
+      "id": "ch_08",
+      "volumeOrAct": "第Ⅰ幕 · 权谋序幕与五王之战",
+      "chapterIndex": 8,
+      "title": "第08章 · 寒冬孤城与铁群背叛",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 299 年夏",
+          "spatialAnchor": "临冬城大厅与神木林",
+          "focalization": "内聚焦 · 席恩·葛雷乔伊"
+        }
+      ],
+      "proseStory": "席恩受少狼主重托返回派克岛借兵，却遭生父无情嘲弄与唾弃。为证明自身海怪血脉的铁血野心，席恩率数十亡命海盗趁虚突袭防守空竭的临冬城，恩将仇报攻占养育其十年的家园并斩杀故臣。然而虚妄的权柄转瞬化为噬身梦魇，恐怖堡私生子拉姆斯假意解围却反客为主屠尽守军，将千年古堡焚为瓦砾废墟。布兰与阿多在废墟暗道中向北仓皇逃亡，席恩则被生擒拖入暗无天日的黑牢，开启了被残酷剥夺尊严与人性的地狱轮回，背叛的代价终成终生梦魇。",
+      "valueChargeShift": "+ ➔ --",
+      "activeThemes": [
+        "theme_identity",
+        "theme_power"
+      ],
+      "keyQuote": "强盗杀人抢掠，我们播种死者。",
+      "hooks": [
+        {
+          "hookId": "hook_theon_downfall",
+          "type": "setup",
+          "description": "席恩背叛引火烧身沦为波顿囚徒"
+        },
+        {
+          "hookId": "hook_bran_journey",
+          "type": "setup",
+          "description": "布兰逃离临冬城踏上极北求道之旅"
+        }
+      ],
+      "nodeIds": [
+        "n8"
+      ]
+    },
+    {
+      "id": "ch_09",
+      "volumeOrAct": "第Ⅰ幕 · 权谋序幕与五王之战",
+      "chapterIndex": 9,
+      "title": "第09章 · 绿焰蔽空与黑水狂涛",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 299 年秋",
+          "spatialAnchor": "君临黑水河海湾与城墙",
+          "focalization": "多视点全景 · 提利昂与瑟曦"
+        }
+      ],
+      "proseStory": "史坦尼斯麾下千艘战船遮蔽黑水海湾，铁甲步兵如潮蚁附城门。代理首相提利昂行险徼幸，诱敌深入后引爆满载炼金术士秘造野火的空船。幽绿刺目的狂暴烈焰瞬间吞没海峡，铁甲与帆樯化作焦炭炼狱。在怯懦小王乔佛里弃军逃归深宫之际，提利昂拔剑亲率残部拼死迎敌并惨遭重伤破相。决胜死生之瞬，泰温公爵统领西境铁骑与提利尔大军合流神兵天降，合围击碎叛军残部。红堡围城虽解，功臣提利昂却陷入更深邃的倾轧暗流，权力中枢的裂痕在劫后余生中愈发刺目。",
+      "valueChargeShift": "-- ➔ ++",
+      "activeThemes": [
+        "theme_power",
+        "theme_survival"
+      ],
+      "keyQuote": "那是野火……那是地狱在水面上燃烧！",
+      "hooks": [
+        {
+          "hookId": "hook_wildfire_cache",
+          "type": "setup",
+          "description": "提利昂起用地底疯王残留野火重创敌军"
+        },
+        {
+          "hookId": "hook_hound_fire_desert",
+          "type": "setup",
+          "description": "猎狗在烈火前精神崩溃抛弃王廷脱逃"
+        }
+      ],
+      "nodeIds": [
+        "n9"
+      ]
+    },
+    {
+      "id": "ch_10",
+      "volumeOrAct": "第Ⅰ幕 · 权谋序幕与五王之战",
+      "chapterIndex": 10,
+      "title": "第10章 · 先民古号与极寒风暴",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 299 年初冬",
+          "spatialAnchor": "绝境长城塞外先民拳峰",
+          "focalization": "内聚焦 · 山姆威尔·塔利"
+        }
+      ],
+      "proseStory": "守夜人总司令杰奥·莫尔蒙率三百精锐远征塞外扎营于险峻的先民拳峰。正当凡世诸侯沉迷于铁王座的血肉争夺之时，狂暴刺骨的极地寒风骤然冻结山脊。落单的山姆威尔在飞雪迷雾中听到石破天惊的三声警戒号角，那是沉寂八千年来从未吹响的死神丧钟。数以万计瞳孔泛着惨蓝幽光的尸鬼大军撕裂暴风雪无声逼近，骑乘白骨死马的冰雪异鬼俯瞰众生。极北之地的长夜阴影压境南侵，人类文明的凡俗内耗在终极天灾面前显得何其荒诞渺小，生者与死者的生死博弈正式拉开铁幕。",
+      "valueChargeShift": "+ ➔ ---",
+      "activeThemes": [
+        "theme_survival",
+        "theme_duty"
+      ],
+      "keyQuote": "一声是游侠归来，两声是野人来袭……三声是异鬼！",
+      "hooks": [
+        {
+          "hookId": "hook_white_walkers_march",
+          "type": "setup",
+          "description": "先民拳峰战役拉开死者大军南侵全面帷幕"
+        }
+      ],
+      "nodeIds": [
+        "n10"
+      ]
+    },
+    {
+      "id": "ch_11",
+      "volumeOrAct": "第Ⅱ幕 · 血色婚礼与狮家崩解",
+      "chapterIndex": 11,
+      "title": "第11章 · 破龙飞鞭与碎镣之火",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 299 年末",
+          "spatialAnchor": "奴隶湾阿斯塔波阅兵广场",
+          "focalization": "内聚焦 · 丹妮莉丝·坦格利安"
+        }
+      ],
+      "proseStory": "丹妮莉丝假意妥协，答应以成年雄龙卓耿交换阿斯塔波奴隶主八千名久经残虐训练的精锐无垢者。在尘沙飞扬的阅兵仪式上，接过象征绝对支配权的黄金破龙鞭后，丹妮莉丝以高贵纯正的瓦雷利亚古语凛然下令。卓耿咆哮喷吐黑色炽焰将傲慢的善主当场化作飞灰，无垢者大军在号令下诛尽奴隶督察。丹妮莉丝折断铁鞭当众赋予八千战士自由之躯，全军长矛撞地誓死相随，“碎镣者”的解放风暴在奴隶湾掀起摧枯拉朽的革命狂潮，古老帝国的枷锁在龙焰中层层断裂崩塌。",
+      "valueChargeShift": "+ ➔ +++",
+      "activeThemes": [
+        "theme_power",
+        "theme_identity"
+      ],
+      "keyQuote": "巨龙绝非奴隶！Dracarys（龙焰）！",
+      "hooks": [
+        {
+          "hookId": "hook_breaker_of_chains",
+          "type": "setup",
+          "description": "丹妮莉丝彻底打破奴隶贸易体系，奠定“碎镣者”救世威望"
+        }
+      ],
+      "nodeIds": [
+        "n11"
+      ]
+    },
+    {
+      "id": "ch_12",
+      "volumeOrAct": "第Ⅱ幕 · 血色婚礼与狮家崩解",
+      "chapterIndex": 12,
+      "title": "第12章 · 七百尺冰与绝岭深情",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 299 年末",
+          "spatialAnchor": "绝境长城千尺冰壁与塞外山洞",
+          "focalization": "内聚焦 · 琼恩·雪诺"
+        }
+      ],
+      "proseStory": "受命潜伏敌营的琼恩·雪诺随野人之王主力翻越长城，在幽深温暖的温泉溶洞中与红发女野人耶哥蕊特打破誓言生死缠绵。面对七百英尺高耸入云的寒冰峭壁，二人以铁镐冰爪系于同一绳索险死还生攀上绝巅。然而当野人劫掠队逼迫琼恩残杀无辜的北境养马老人时，流淌在血脉深处的史塔克荣誉逼迫他做出残酷抉择。琼恩拔剑反杀夺马而逃，在心碎耶哥蕊特的挽弓相向中毅然斩断私情，策马狂飙回援防守虚空的黑城堡，誓言与真爱的撕裂成为了他一生最沉重的枷锁。",
+      "valueChargeShift": "- ➔ +",
+      "activeThemes": [
+        "theme_duty",
+        "theme_identity"
+      ],
+      "keyQuote": "你什么都不懂，琼恩·雪诺。",
+      "hooks": [
+        {
+          "hookId": "hook_jon_ygritte_love",
+          "type": "setup",
+          "description": "琼恩与女野人耶哥蕊特生死羁绊与誓言背叛"
+        }
+      ],
+      "nodeIds": [
+        "n12"
+      ]
+    },
+    {
+      "id": "ch_13",
+      "volumeOrAct": "第Ⅱ幕 · 血色婚礼与狮家崩解",
+      "chapterIndex": 13,
+      "title": "第13章 · 沸汤洗垢与弑君悲歌",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 299 年末",
+          "spatialAnchor": "赫伦堡残破澡堂温泉池",
+          "focalization": "双人交互聚焦 · 詹姆与布蕾妮"
+        }
+      ],
+      "proseStory": "右手遭残忍剁断的詹姆·兰尼斯特沦为肮脏阶下囚，在赫伦堡蒸气升腾的澡池中昏厥瘫软在布蕾妮怀中。在虚弱与剧痛折磨下，这个不可一世的骄傲骑士向女骑士袒露了隐藏十七载的梦魇真相：当年疯王密谋以地底潜藏的万罐野火将君临百万生灵全数焚为飞灰，詹姆为挽救苍生毅然拔剑背刺君王，却因此背负千夫所指的弑君恶名。洗尽尘垢与伪装，布蕾妮在泪光中重塑了对他的认知，詹姆亦在残缺之躯中迎来了精神神性的涅槃重生，两颗孤高灵魂在残酷乱世中立下超越世俗的羁绊。",
+      "valueChargeShift": "-- ➔ ++",
+      "activeThemes": [
+        "theme_duty",
+        "theme_identity"
+      ],
+      "keyQuote": "我的名字是詹姆。誓言如此之多……无论你怎么做，都在背叛其中一条。",
+      "hooks": [
+        {
+          "hookId": "hook_jaime_wildfire_confession",
+          "type": "setup",
+          "description": "詹姆揭露疯王藏匿野火真相"
+        },
+        {
+          "hookId": "hook_jaime_brienne_bond",
+          "type": "setup",
+          "description": "詹姆与布蕾妮确立超越骑士誓言的互信"
+        }
+      ],
+      "nodeIds": [
+        "n13"
+      ]
+    },
+    {
+      "id": "ch_14",
+      "volumeOrAct": "第Ⅱ幕 · 血色婚礼与狮家崩解",
+      "chapterIndex": 14,
+      "title": "第14章 · 雨季悲乐与血染红孪",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 299 年末",
+          "spatialAnchor": "孪河城佛雷大厅与渡口",
+          "focalization": "多视点全景 · 凯特琳与艾莉亚"
+        }
+      ],
+      "proseStory": "因少狼主背弃与佛雷家联姻誓约，罗柏携母亲及全军赴孪河城参加舅父婚礼以求借道。婚宴正酣铁门轰然闭锁，乐手在露台上阴森奏响象征灭门的《卡斯特梅的雨季》。埋伏的弩箭如暴雨倾泻，怀有身孕的王后惨遭乱刀戮腹，卢斯·波顿上前将寒刃刺入罗柏心脏转达泰温问候。凯特琳绝望割断佛雷之妻咽喉亦被当场割喉灭口。城外艾莉亚目睹冰原狼被戮家破人亡，少狼主军线在血腥背叛中灰飞烟灭，北境陷入至暗时代，古老封建誓约的基石在权谋利益前彻底沦为齑粉。",
+      "valueChargeShift": "+ ➔ ---",
+      "activeThemes": [
+        "theme_duty",
+        "theme_power"
+      ],
+      "keyQuote": "兰尼斯特有债必偿。兰尼斯特家族向你致意。",
+      "hooks": [
+        {
+          "hookId": "hook_red_wedding_slaughter",
+          "type": "payoff",
+          "description": "少狼主违背婚约招致灭顶之灾，北境之王政权彻底覆灭",
+          "relatedHookId": "hook_king_in_the_north"
+        },
+        {
+          "hookId": "hook_arya_freys_revenge",
+          "type": "setup",
+          "description": "艾莉亚在门外立誓诛杀佛雷全族"
+        }
+      ],
+      "nodeIds": [
+        "n14"
+      ]
+    },
+    {
+      "id": "ch_15",
+      "volumeOrAct": "第Ⅱ幕 · 血色婚礼与狮家崩解",
+      "chapterIndex": 15,
+      "title": "第15章 · 鸩杀金爵与紫婚惊变",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年初春",
+          "spatialAnchor": "君临红堡临海御花园",
+          "focalization": "多视点全景 · 提利昂与珊莎"
+        }
+      ],
+      "proseStory": "乔佛里迎娶高庭瑰宝玛格丽·提利尔举行世纪奢华盛典。婚宴之上暴虐新王无所不用其极地戏弄羞辱提利昂。然而在饮下一爵醇酒并切开活雀派后，乔佛里脸色剧变七窍黑血喷涌窒息抽搐而亡。荆棘女王暗取珊莎发网上的奇毒扼死者化解了孙女的暴政危机，而陷入疯癫的瑟曦将丧子之痛化为复仇屠刀，当场下令逮捕无辜的提利昂。混乱之际小指头心腹接应珊莎潜逃出海，兰尼斯特王朝在权柄巅峰处不可挽回地走向自我肢解，猜忌与报复的阴云彻底笼罩了红堡王座大厅。",
+      "valueChargeShift": "+ ➔ --",
+      "activeThemes": [
+        "theme_power",
+        "theme_identity"
+      ],
+      "keyQuote": "抓住他！是他杀了我儿子！",
+      "hooks": [
+        {
+          "hookId": "hook_purple_wedding_poison",
+          "type": "setup",
+          "description": "荆棘女王与小指头借毒发网暗杀乔佛里"
+        },
+        {
+          "hookId": "hook_joffrey_death",
+          "type": "payoff",
+          "description": "暴君受诛，兰尼斯特王朝加速分裂",
+          "relatedHookId": "hook_joffrey_tyranny"
+        }
+      ],
+      "nodeIds": [
+        "n15"
+      ]
+    },
+    {
+      "id": "ch_16",
+      "volumeOrAct": "第Ⅱ幕 · 血色婚礼与狮家崩解",
+      "chapterIndex": 16,
+      "title": "第16章 · 侏儒原罪与法庭咆哮",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年仲春",
+          "spatialAnchor": "君临红堡正义王座大厅",
+          "focalization": "内聚焦 · 提利昂·兰尼斯特"
+        }
+      ],
+      "proseStory": "在生父泰温操弄与瑟曦威逼下，审判沦为构陷提利昂的丑恶闹剧，昔日旧爱雪诺出庭作伪证更将提利昂的心灵碾成齑粉。目睹满堂忘恩负义的权贵嘴脸，提利昂胸中积郁数十载的悲愤化作滔天怒火喷薄而出。他痛斥君临士庶不知黑水河野火拯救之恩，拒绝接受生父虚伪的黑城堡流放施舍，当庭宣布放弃世俗裁决，将血肉之躯与清白公道押付诸神，傲然要求举行不可逆转的生死比武审判，彻底撕碎了家族的伪善面具，将整个兰尼斯特统治中枢推入无法预测的悬崖。",
+      "valueChargeShift": "- ➔ ++",
+      "activeThemes": [
+        "theme_identity",
+        "theme_power"
+      ],
+      "keyQuote": "我的罪在于身为侏儒！我没杀死国王，但我真希望能是我干的！",
+      "hooks": [
+        {
+          "hookId": "hook_tyrion_trial_by_combat",
+          "type": "setup",
+          "description": "提利昂决裂兰尼斯特家族"
+        }
+      ],
+      "nodeIds": [
+        "n16"
+      ]
+    },
+    {
+      "id": "ch_17",
+      "volumeOrAct": "第Ⅱ幕 · 血色婚礼与狮家崩解",
+      "chapterIndex": 17,
+      "title": "第17章 · 毒矛怒射与血溅校场",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年初夏",
+          "spatialAnchor": "君临红堡阳光比武校场",
+          "focalization": "内聚焦 · 提利昂·兰尼斯特"
+        }
+      ],
+      "proseStory": "为洗雪多恩公主伊莉亚惨死旧恨，红毒蛇奥伯伦亲王自愿代表提利昂出战巨无霸魔山。奥伯伦身法如燕，淬毒长矛连环洞穿巨汉筋络，将魔山重创挑翻在地。然而因过度执念于逼其指证泰温主谋，狂傲游走的奥伯伦被倒地垂死的魔山偷袭绊倒，魔山巨手插其双目并生生捏碎其头颅。满场惊呼惨号声中，代理骑士暴毙当场宣判了提利昂的死刑，泰温冰冷宣布死刑复核，提利昂彻底沦入命悬一线的黑牢深渊，复仇的盲目狂热在血泊中换来了最残酷的同归于尽悲剧收场。",
+      "valueChargeShift": "++ ➔ ---",
+      "activeThemes": [
+        "theme_duty",
+        "theme_power"
+      ],
+      "keyQuote": "你强暴了她，你谋杀了她，你杀害了她的孩子！",
+      "hooks": [
+        {
+          "hookId": "hook_oberyn_head_crushed",
+          "type": "payoff",
+          "description": "代理骑士惨死判决提利昂死罪",
+          "relatedHookId": "hook_tyrion_trial_by_combat"
+        },
+        {
+          "hookId": "hook_clegane_zombie",
+          "type": "setup",
+          "description": "魔山身中剧毒濒死由科本改造成生化死灵骑士"
+        }
+      ],
+      "nodeIds": [
+        "n17"
+      ]
+    },
+    {
+      "id": "ch_18",
+      "volumeOrAct": "第Ⅱ幕 · 血色婚礼与狮家崩解",
+      "chapterIndex": 18,
+      "title": "第18章 · 寒夜誓言与巨墙烽烟",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年仲夏",
+          "spatialAnchor": "绝境长城黑城堡与大门甬道",
+          "focalization": "内聚焦 · 琼恩·雪诺"
+        }
+      ],
+      "proseStory": "曼斯·雷德统领十万野人大军驱策猛犸象与巨人之力，从长城内外两线围攻黑城堡。琼恩临危受命指挥仅存的百余名守夜人弟兄，以泼天沸油与千斤悬冰死守城头。甬道内葛兰等六勇士以血肉之躯死死顶住巨人大棒舍命相搏，城下耶哥蕊特连毙数人却在雪诺面前颤抖迟疑，被孤儿奥利一箭贯心。雪诺在乱战中抱住濒死的爱人，目睹其合眸永逝。黑夜漫长破晓渐近，守夜人以惨痛牺牲粉碎了第一波狂暴攻势，巍巍长城依然屹立不倒，而少年指挥官的心灵已彻底被寒冰铸封。",
+      "valueChargeShift": "-- ➔ +",
+      "activeThemes": [
+        "theme_duty",
+        "theme_survival"
+      ],
+      "keyQuote": "今夜如此，夜夜皆然……我的守望于此开始。",
+      "hooks": [
+        {
+          "hookId": "hook_ygritte_death",
+          "type": "payoff",
+          "description": "耶哥蕊特死于乱箭，琼恩彻底承担守夜人统帅重责",
+          "relatedHookId": "hook_jon_ygritte_love"
+        }
+      ],
+      "nodeIds": [
+        "n18"
+      ]
+    },
+    {
+      "id": "ch_19",
+      "volumeOrAct": "第Ⅱ幕 · 血色婚礼与狮家崩解",
+      "chapterIndex": 19,
+      "title": "第19章 · 铁骑破围与天降王师",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年夏末",
+          "spatialAnchor": "绝境长城塞外鬼影森林",
+          "focalization": "内聚焦 · 琼恩·雪诺"
+        }
+      ],
+      "proseStory": "黑城堡弹尽粮绝，琼恩孤身一人步入塞外密林借谈判之名伺机行刺曼斯·雷德以求停战。双方僵持绝境之际，嘹亮号角撕裂林海，史坦尼斯凭借铁金库重金招募的数千铁甲重骑兵如狂飙卷席，从侧翼突袭踏碎野人散乱阵列。野人十万大军瞬间崩溃瓦解，曼斯遭生擒锁拿。史坦尼斯采纳戴佛斯建言，践行“救国而后称王”之信条，守夜人千钧一发之际绝处逢生，北境权力格局迎来全新变局，长城之外的冰雪荒原在王旗猎猎中翻开了诸侯争霸的全新一页。",
+      "valueChargeShift": "- ➔ ++",
+      "activeThemes": [
+        "theme_duty",
+        "theme_power"
+      ],
+      "keyQuote": "我拯救了王国，才去赢取王座。",
+      "hooks": [
+        {
+          "hookId": "hook_stannis_north_campaign",
+          "type": "setup",
+          "description": "史坦尼斯经略北境战略确立"
+        }
+      ],
+      "nodeIds": [
+        "n19"
+      ]
+    },
+    {
+      "id": "ch_20",
+      "volumeOrAct": "第Ⅱ幕 · 血色婚礼与狮家崩解",
+      "chapterIndex": 20,
+      "title": "第20章 · 弩破金冠与弑父断锁",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年夏末",
+          "spatialAnchor": "君临红堡首相塔密室",
+          "focalization": "内聚焦 · 提利昂·兰尼斯特"
+        }
+      ],
+      "proseStory": "处刑前夜詹姆暗启地牢私释胞弟逃亡。提利昂循暗道折返首相塔卧房，在泰温寝榻上赫然撞见昔日出卖自己的雪诺，悲愤难当之际以金链将其活活勒毙。随后提利昂手持十字弩步入便溺之室，直面端坐于马桶上的生父泰温。面对泰温傲慢依旧的冷酷辱骂与侏儒贱称，提利昂扣动扳机射穿其胸膛，终结了维斯特洛最可怕权谋大师的一生。瓦里斯连夜将提利昂封入木桶渡海远遁，兰尼斯特家族黄金时代的顶梁巨木轰然崩塌，旧秩序在弑亲之血的浸泡下加速解体分崩离析。",
+      "valueChargeShift": "-- ➔ +++",
+      "activeThemes": [
+        "theme_identity",
+        "theme_power"
+      ],
+      "keyQuote": "我是您的儿子，我一直都是。",
+      "hooks": [
+        {
+          "hookId": "hook_tywin_killed_by_tyrion",
+          "type": "payoff",
+          "description": "泰温命丧亲子之手，兰尼斯特家族失去了最后的理性支柱",
+          "relatedHookId": "hook_tyrion_trial_by_combat"
+        }
+      ],
+      "nodeIds": [
+        "n20"
+      ]
+    },
+    {
+      "id": "ch_21",
+      "volumeOrAct": "第Ⅲ幕 · 宗教狂热与女王归来",
+      "chapterIndex": 21,
+      "title": "第21章 · 艰难屯殇与寒潮惊魂",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年初秋",
+          "spatialAnchor": "塞外海港艰难屯栈桥",
+          "focalization": "内聚焦 · 琼恩·雪诺"
+        }
+      ],
+      "proseStory": "升任总司令的琼恩·雪诺亲率舰队深入艰难屯接引数万野人南渡长城。撤离之际千万尸鬼裹挟冰雪风暴骤然破障屠城，琼恩持瓦雷利亚钢半手剑龙爪奋力劈碎异鬼统帅，证实了神钢克敌之秘。然而撤退木舟离岸之际，夜王缓步踏上栈桥与雪诺隔海相望，冰霜双臂无声高抬，漫山遍野刚刚惨死的万具尸体瞬间睁开惨蓝双瞳齐齐站立。绝望笼罩寒海，生者与死者的战力天平呈现出无可挽回的倾覆，极地死灵天灾的残酷宣告着任何世俗城墙皆无法阻挡长夜的终极吞噬。",
+      "valueChargeShift": "+ ➔ ---",
+      "activeThemes": [
+        "theme_survival",
+        "theme_duty"
+      ],
+      "keyQuote": "死者不会谈判，死者只会到来。",
+      "hooks": [
+        {
+          "hookId": "hook_longclaw_kills_walker",
+          "type": "payoff",
+          "description": "瓦雷利亚钢可斩杀异鬼得到生死证实",
+          "relatedHookId": "hook_white_walkers_march"
+        },
+        {
+          "hookId": "hook_night_king_arm_raise",
+          "type": "setup",
+          "description": "夜王展示死者复活神迹成为生者终极梦魇"
+        }
+      ],
+      "nodeIds": [
+        "n21"
+      ]
+    },
+    {
+      "id": "ch_22",
+      "volumeOrAct": "第Ⅲ幕 · 宗教狂热与女王归来",
+      "chapterIndex": 22,
+      "title": "第22章 · 邪火祭女与鹿死荒丘",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年仲秋",
+          "spatialAnchor": "临冬城外风雪荒野",
+          "focalization": "内聚焦 · 史坦尼斯·拜拉席恩"
+        }
+      ],
+      "proseStory": "暴风雪断绝粮道将史坦尼斯大军围困于临冬城外。在红袍女妖言蛊惑下，陷入穷途末路的史坦尼斯狠心将唯一深爱的独女席琳绑上火刑柱活活焚祭诸神。撕心裂肺的惨嚎融化了冰雪，却彻底焚毁了全军道义底线，王后自缢，大批骑兵哗变脱逃。次日风雪虽歇，拉姆斯·波顿铁骑趁虚横扫这支残兵败将。负伤倒在林下的史坦尼斯，终被赶来的布蕾妮以替蓝礼复仇之名挥剑枭首，一代铁血法理合法君王惨淡收场，残酷宿命在盲目迷信中敲响了拜拉席恩正统王室的绝命丧钟。",
+      "valueChargeShift": "+ ➔ ---",
+      "activeThemes": [
+        "theme_power",
+        "theme_duty"
+      ],
+      "keyQuote": "原谅我，席琳……但王命不可违。",
+      "hooks": [
+        {
+          "hookId": "hook_shireen_sacrifice",
+          "type": "payoff",
+          "description": "火祭亲女彻底击碎史坦尼斯道义根基",
+          "relatedHookId": "hook_shadow_baby"
+        },
+        {
+          "hookId": "hook_stannis_beheaded",
+          "type": "payoff",
+          "description": "布蕾妮在雪地以蓝礼之名手刃史坦尼斯",
+          "relatedHookId": "hook_brienne_vengeance"
+        }
+      ],
+      "nodeIds": [
+        "n22"
+      ]
+    },
+    {
+      "id": "ch_23",
+      "volumeOrAct": "第Ⅲ幕 · 宗教狂热与女王归来",
+      "chapterIndex": 23,
+      "title": "第23章 · 铜铃荡巷与净身受辱",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年秋末",
+          "spatialAnchor": "君临贝勒大圣堂至红堡长街",
+          "focalization": "内聚焦 · 瑟曦·兰尼斯特"
+        }
+      ],
+      "proseStory": "瑟曦妄图利用大麻雀武装教会钳制提利尔，却引狼入室遭教会指控通奸乱伦投入深牢。在饥渴折磨下太后被迫低头认罪。修女摇响刺耳铜铃高呼耻辱，瑟曦被剃光金色秀发剥去华服，赤身裸体在君临千万平民的唾骂、吐沫与烂泥秽物中渗血游街。长达数里的羞辱将这位高傲女王的尊严践踏成泥，但每一步血泪都在其心头烙下了最刻骨的毁灭性仇恨，为日后焚毁整座圣堂埋下了狂暴杀机，宗教狂热与世俗王权的恶性缠斗在市井喧嚣中走向无可挽回的极度癫狂。",
+      "valueChargeShift": "+ ➔ ---",
+      "activeThemes": [
+        "theme_power",
+        "theme_identity"
+      ],
+      "keyQuote": "耻辱！耻辱！耻辱！（Shame! Shame! Shame!）",
+      "hooks": [
+        {
+          "hookId": "hook_cersei_shame_revenge",
+          "type": "setup",
+          "description": "游街极辱催生瑟曦最疯狂的野火报复执念"
+        }
+      ],
+      "nodeIds": [
+        "n23"
+      ]
+    },
+    {
+      "id": "ch_24",
+      "volumeOrAct": "第Ⅲ幕 · 宗教狂热与女王归来",
+      "chapterIndex": 24,
+      "title": "第24章 · 残雪染血与守望悲歌",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年深秋",
+          "spatialAnchor": "绝境长城黑城堡雪地庭院",
+          "focalization": "内聚焦 · 琼恩·雪诺"
+        }
+      ],
+      "proseStory": "因坚持接纳宿敌野人入关安置，琼恩·雪诺在黑城堡内部激起顽固守旧派的滔天杀机。守备官索恩以得闻班扬叔叔音讯为饵，将琼恩诱入树有“叛徒”木牌的雪地陷阱。索恩、奥利等昔日誓言弟兄相继拔刀刺入年轻统领胸腹，口中反复默念“为了守夜人军团”。琼恩跪倒在苍茫飞雪之中，滚烫鲜血在纯白积雪上蜿蜒扩散，白狼主死不瞑目咽下最后一口气，长城守望的道义火种仿佛随之彻底湮灭，狭隘自私的守旧偏见将生者防线的最后屏障亲手推向了自我毁灭的深渊。",
+      "valueChargeShift": "+ ➔ ---",
+      "activeThemes": [
+        "theme_duty",
+        "theme_survival"
+      ],
+      "keyQuote": "为了守夜人军团。",
+      "hooks": [
+        {
+          "hookId": "hook_jon_murdered_snow",
+          "type": "setup",
+          "description": "琼恩受刺身亡，誓言“直至死亡”获得形式合法解脱"
+        }
+      ],
+      "nodeIds": [
+        "n24"
+      ]
+    },
+    {
+      "id": "ch_25",
+      "volumeOrAct": "第Ⅲ幕 · 宗教狂热与女王归来",
+      "chapterIndex": 25,
+      "title": "第25章 · 烛影回生与解甲终誓",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年初冬",
+          "spatialAnchor": "黑城堡总司令卧房",
+          "focalization": "多视点聚焦 · 梅丽珊卓与戴佛斯"
+        }
+      ],
+      "proseStory": "信仰崩解的红袍女在戴佛斯苦劝下为琼恩遗骸净身，用颤抖双手念诵古瓦雷利亚复活祝咒。烛火摇曳众人绝望退出，蜷卧在榻旁的白灵突然惊醒低吼。床榻上的琼恩猛然睁开双眼大口吸入寒气死而复生。跨越生死界限的雪诺重掌黑城堡，依法绞杀索恩与奥利等兵变刺客，随后脱下象征无上守望的总司令黑羽斗篷交予艾迪，宣告其守望已随死亡合法终结，正式重投纷乱红尘。死而复生的白狼主洗脱誓言枷锁，北境冰原的命运轨迹将在他的剑锋下迎来全新的抗争篇章。",
+      "valueChargeShift": "--- ➔ +++",
+      "activeThemes": [
+        "theme_identity",
+        "theme_duty"
+      ],
+      "keyQuote": "我的守望至此终结。",
+      "hooks": [
+        {
+          "hookId": "hook_jon_resurrection",
+          "type": "payoff",
+          "description": "死而复生卸去守夜人枷锁，白狼主重返凡世政坛",
+          "relatedHookId": "hook_jon_murdered_snow"
+        }
+      ],
+      "nodeIds": [
+        "n25"
+      ]
+    },
+    {
+      "id": "ch_26",
+      "volumeOrAct": "第Ⅲ幕 · 宗教狂热与女王归来",
+      "chapterIndex": 26,
+      "title": "第26章 · 时空回环与舍身顶门",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年初冬",
+          "spatialAnchor": "极北心树洞穴与逃亡通道",
+          "focalization": "跨时空超验聚焦 · 布兰与阿多"
+        }
+      ],
+      "proseStory": "因布兰梦境神游遭夜王触碰标记，心树古老结界崩溃，千万尸鬼大军破穴涌入。三眼乌鸦与森林之子相继捐躯，梅拉拖着木橇向地道逃生狂呼“顶住门”。通晓古今时空的布兰在幻境中狼灵侵入昔日健康的马童威利斯，因果交错震塌了少年的脑海神经。少年阿多疯狂抽搐口中狂喊“Hold the door”缩为“Hodor”，以庞大肉躯死死顶住巨门直至被群爪撕裂，用一生的宿命悲剧换取了布兰的逃生希望，时空闭环的残酷因果在绝地牺牲中展现出超越宿命的震撼悲壮。",
+      "valueChargeShift": "+ ➔ ---",
+      "activeThemes": [
+        "theme_duty",
+        "theme_identity"
+      ],
+      "keyQuote": "顶住门！顶住门！（Hold the door! Hodor!）",
+      "hooks": [
+        {
+          "hookId": "hook_hold_the_door_reveal",
+          "type": "payoff",
+          "description": "揭开阿多一生只能说一句话的悲剧因果闭环",
+          "relatedHookId": "hook_hodor_mystery"
+        },
+        {
+          "hookId": "hook_three_eyed_raven_inherited",
+          "type": "setup",
+          "description": "布兰正式承接三眼乌鸦所有记忆"
+        }
+      ],
+      "nodeIds": [
+        "n26"
+      ]
+    },
+    {
+      "id": "ch_27",
+      "volumeOrAct": "第Ⅲ幕 · 宗教狂热与女王归来",
+      "chapterIndex": 27,
+      "title": "第27章 · 圣城焦土与万骑归心",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年初冬",
+          "spatialAnchor": "维斯·多斯拉克神圣圣城木殿",
+          "focalization": "内聚焦 · 丹妮莉丝·坦格利安"
+        }
+      ],
+      "proseStory": "被掳往寡妇之城的丹妮莉丝面临全体卡奥傲慢恶毒的审判与凌辱。在戒备森严的神庙木殿中，丹妮莉丝嘴角泛起冷笑，徒手推翻殿内数座巨大青铜火盆。油脂遇火狂飙，烈焰瞬间封死大门将满堂蛮王化为焦炭惨号火海。整座木殿化为灰烬之后，丹妮莉丝毫发无损自漫天火海中赤足步出。圣城十万多斯拉克骑兵目睹神迹尽皆弃械拜服，丹妮莉丝彻底一统马背民族，为西征维斯特洛集结起无可阻挡的铁骑狂澜，厄索斯荒原的征服烈火在真龙威严下彻底燃遍了无垠草海。",
+      "valueChargeShift": "- ➔ +++",
+      "activeThemes": [
+        "theme_power",
+        "theme_identity"
+      ],
+      "keyQuote": "你们不配统治多斯拉克人……但我配。",
+      "hooks": [
+        {
+          "hookId": "hook_dothraki_unification",
+          "type": "setup",
+          "description": "丹妮莉丝彻底整合整个多斯拉克民族大军"
+        }
+      ],
+      "nodeIds": [
+        "n27"
+      ]
+    },
+    {
+      "id": "ch_28",
+      "volumeOrAct": "第Ⅲ幕 · 宗教狂热与女王归来",
+      "chapterIndex": 28,
+      "title": "第28章 · 盾墙血肉与白狼重光",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年初冬",
+          "spatialAnchor": "临冬城外白雪旷野",
+          "focalization": "多视点全景 · 琼恩与珊莎"
+        }
+      ],
+      "proseStory": "私生子之战爆发，拉姆斯残忍当阵射杀幼弟瑞肯，琼恩狂怒冲阵致使联军陷入波顿重装长矛盾墙的绞肉死围。尸积如山全军覆没边缘，珊莎暗联小指头的谷地重骑兵伴随雄鹰号角自地平线狂飙凿穿敌阵。琼恩破门将拉姆斯打成血肉模糊，珊莎引入饥饿七日的猎犬将其活生生撕咬吞噬。冰原狼旗时隔多年重扬临冬城头，北境诸侯拔剑齐跪，拥戴白狼主琼恩为新北境之王，史塔克家族浴火重光，残酷的乱世剥皮阴云终在北境群狼的怒吼与鲜血洗礼中被彻底荡涤一空。",
+      "valueChargeShift": "-- ➔ +++",
+      "activeThemes": [
+        "theme_duty",
+        "theme_power"
+      ],
+      "keyQuote": "他是白狼主！北境之王！",
+      "hooks": [
+        {
+          "hookId": "hook_bastards_battle_win",
+          "type": "payoff",
+          "description": "击溃波顿拔除乱贼",
+          "relatedHookId": "hook_arya_freys_revenge"
+        },
+        {
+          "hookId": "hook_ramsay_hounds",
+          "type": "payoff",
+          "description": "珊莎以饥饿猎犬吞噬拉姆斯终结恶梦",
+          "relatedHookId": "hook_theon_downfall"
+        },
+        {
+          "hookId": "hook_sansa_littlefinger_rift",
+          "type": "setup",
+          "description": "珊莎借助小指头但心生戒备"
+        }
+      ],
+      "nodeIds": [
+        "n28"
+      ]
+    },
+    {
+      "id": "ch_29",
+      "volumeOrAct": "第Ⅲ幕 · 宗教狂热与女王归来",
+      "chapterIndex": 29,
+      "title": "第29章 · 圣堂青焰与绝情加冕",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年初冬",
+          "spatialAnchor": "君临贝勒大圣堂与红堡寝宫",
+          "focalization": "多视点全景 · 瑟曦与玛格丽"
+        }
+      ],
+      "proseStory": "大审判之日瑟曦拒不出庭，科本暗线引燃贝勒大圣堂地底疯王遗留的海量野火。惊天爆鸣中青绿烈焰撕裂地基，大圣堂刹那化作飞灰，大麻雀、提利尔全族及千名显贵尽皆汽化。红堡中的少年国王托曼目睹惨剧摘下金冠从高窗决绝坠亡。丧尽三名亲生骨肉的瑟曦彻底泯灭最后的人性余温，身着冷酷黑丝绒王袍跨过百官血迹，在铁王座前加冕为七国第一位独立女王，君临陷入暴政寒冬，仇恨与权欲的疯王之影在绿色烈焰的狂笑中再度降临统治了破碎的王国中枢。",
+      "valueChargeShift": "--- ➔ +++",
+      "activeThemes": [
+        "theme_power",
+        "theme_survival"
+      ],
+      "keyQuote": "长治久安，女王万岁。",
+      "hooks": [
+        {
+          "hookId": "hook_sept_wildfire_explosion",
+          "type": "payoff",
+          "description": "瑟曦引爆地底野火将大麻雀、提利尔全族尽数炸成飞灰",
+          "relatedHookId": "hook_cersei_shame_revenge"
+        },
+        {
+          "hookId": "hook_cersei_queen_coronation",
+          "type": "setup",
+          "description": "丧尽子嗣独掌铁王座"
+        }
+      ],
+      "nodeIds": [
+        "n29"
+      ]
+    },
+    {
+      "id": "ch_30",
+      "volumeOrAct": "第Ⅲ幕 · 宗教狂热与女王归来",
+      "chapterIndex": 30,
+      "title": "第30章 · 极乐血脉与千帆蔽日",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 300 年初冬",
+          "spatialAnchor": "多恩极乐塔回忆与狭海海域",
+          "focalization": "超验交叉蒙太奇 · 布兰与丹妮莉丝"
+        }
+      ],
+      "proseStory": "布兰在心树幻境中目睹昔日极乐塔血战：濒死的莱安娜向艾德托付新生男婴并耳语其真名为“伊耿·坦格利安”，证实琼恩实乃铁王座正统继承人。画面转瞬掠过惊涛海峡，丹妮莉丝集结多斯拉克铁骑、无垢者大军以及高庭多恩舰队，千艘庞大战船帆樯如云破浪前行。三头遮天蔽日的成年巨龙凌空咆哮护航，龙母携提利昂与瓦里斯正式挥师西征，冰与火的史诗旋律交汇汇聚，向七国大地席卷而来，旧大陆的诸侯纷争在龙影遮天与王族真名的浮现中迎来了前所未有的终局风暴。",
+      "valueChargeShift": "+ ➔ +++",
+      "activeThemes": [
+        "theme_identity",
+        "theme_power"
+      ],
+      "keyQuote": "他的名字是伊耿·坦格利安。火与血！",
+      "hooks": [
+        {
+          "hookId": "hook_jon_parentage_tower",
+          "type": "payoff",
+          "description": "确认琼恩为雷加与莱安娜之子",
+          "relatedHookId": "hook_jon_parentage"
+        },
+        {
+          "hookId": "hook_dany_invasion",
+          "type": "setup",
+          "description": "丹妮莉丝大军正式开赴维斯特洛全面宣战"
+        }
+      ],
+      "nodeIds": [
+        "n30"
+      ]
+    },
+    {
+      "id": "ch_31",
+      "volumeOrAct": "第Ⅳ幕 · 冰火大战与王权破灭",
+      "chapterIndex": 31,
+      "title": "第31章 · 孤狼回生与佛雷灭门",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 304 年春",
+          "spatialAnchor": "孪河城欢宴大厅",
+          "focalization": "内聚焦 · 艾莉亚·史塔克"
+        }
+      ],
+      "proseStory": "艾莉亚凭无面者千面神技剥下瓦德·佛雷皮相，召集佛雷全族男性齐聚大厅举杯同饮“佳酿”。烈性毒酒入腹，数百名昔日血色婚礼刽子手吐黑血抽搐气绝。艾莉亚撕开面具冷对惊恐的佛雷侍妾留下严霜般的复仇告诫：当人们问及惨剧，告诉他们北境永不遗忘，史塔克家族的孤狼已然归来。她踏着仇寇尸山仗剑南归，以雷霆之手段彻底从地图上抹去了背信弃义的佛雷宗族，曾经惨遭屠戮的家族血仇在冷酷绝伦的死神神技下得到了最彻底的清算与偿还。",
+      "valueChargeShift": "- ➔ ++",
+      "activeThemes": [
+        "theme_duty",
+        "theme_identity"
+      ],
+      "keyQuote": "告诉他们北境永不遗忘。告诉他们，史塔克家的人回来了。",
+      "hooks": [
+        {
+          "hookId": "hook_freys_annihilated",
+          "type": "payoff",
+          "description": "血色婚礼血仇得雪，佛雷家族从地图上被连根拔除",
+          "relatedHookId": "hook_arya_freys_revenge"
+        }
+      ],
+      "nodeIds": [
+        "n31"
+      ]
+    },
+    {
+      "id": "ch_32",
+      "volumeOrAct": "第Ⅳ幕 · 冰火大战与王权破灭",
+      "chapterIndex": 32,
+      "title": "第32章 · 龙石幽壁与冰火初逢",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 304 年春",
+          "spatialAnchor": "龙石岛地下龙晶洞窟与海崖",
+          "focalization": "双人交互聚焦 · 琼恩与丹妮莉丝"
+        }
+      ],
+      "proseStory": "琼恩·雪诺冒北境众臣反对亲抵龙石岛求盟，初见执意要求其俯首称臣的女王丹妮莉丝。在幽深阴暗的地下矿洞中，琼恩引领丹妮莉丝抚摸先民与森林之子携手抗击异鬼的古老壁画，将极寒亡灵天灾的残酷现实置于眼前。丹妮莉丝特准其开采军备所需的巨量龙晶，两个背负救世宿命与血仇烙印的年轻王者在海潮轰鸣中消融心防，冰与火的深刻同盟在文明危亡的凛冬前夜悄然铸就，跨越数百年家族恩怨的宿命结合在面对死者天灾的生死存亡关头拉开了序幕。",
+      "valueChargeShift": "0 ➔ +",
+      "activeThemes": [
+        "theme_survival",
+        "theme_power"
+      ],
+      "keyQuote": "如果死者越过长城，坐在铁王座上的是谁就不重要了。",
+      "hooks": [
+        {
+          "hookId": "hook_dragonglass_mining",
+          "type": "setup",
+          "description": "琼恩开采全境对抗异鬼所需之巨量龙晶武器"
+        }
+      ],
+      "nodeIds": [
+        "n32"
+      ]
+    },
+    {
+      "id": "ch_33",
+      "volumeOrAct": "第Ⅳ幕 · 冰火大战与王权破灭",
+      "chapterIndex": 33,
+      "title": "第33章 · 怒火燎原与单骑冲阵",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 304 年春",
+          "spatialAnchor": "河湾地黄金大道黑水河畔",
+          "focalization": "多视点战役聚焦 · 詹姆与丹妮莉丝"
+        }
+      ],
+      "proseStory": "兰尼斯特大军洗劫高庭押送黄金车队行至平原，黑云压顶间丹妮莉丝御乘黑龙卓耿破空俯冲，多斯拉克万骑如狂暴潮水冲垮步兵方阵。龙焰长吐将兰尼斯特防线化作炽热焦土火海。波隆操纵科本研制的巨弩破空射伤巨龙羽翼，目睹惨烈屠戮的詹姆在绝望中拾起长枪，单骑匹马向喷火巨兽发起飞蛾扑火般的自杀式冲锋，在烈火临身一瞬被波隆撞入深潭死里逃生，领教了真龙征服的恐怖威能，凡俗常规军队在巨龙绝对统治力面前无可逆转地沦为无助待宰的薪柴。",
+      "valueChargeShift": "-- ➔ ++",
+      "activeThemes": [
+        "theme_power",
+        "theme_survival"
+      ],
+      "keyQuote": "只用一头龙，她就将整支军团变成了灰烬。",
+      "hooks": [
+        {
+          "hookId": "hook_ballista_dragon_threat",
+          "type": "setup",
+          "description": "科本研发巨弩首次创伤巨龙"
+        },
+        {
+          "hookId": "hook_tarly_burned",
+          "type": "setup",
+          "description": "丹妮莉丝焚杀蓝道·塔利父子埋下暴政隐患"
+        }
+      ],
+      "nodeIds": [
+        "n33"
+      ]
+    },
+    {
+      "id": "ch_34",
+      "volumeOrAct": "第Ⅳ幕 · 冰火大战与王权破灭",
+      "chapterIndex": 34,
+      "title": "第34章 · 极渊喋血与霜龙折翼",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 304 年仲春",
+          "spatialAnchor": "塞外极北冰封湖泊孤岛",
+          "focalization": "多视点全景 · 琼恩与夜王"
+        }
+      ],
+      "proseStory": "为求七国止戈同盟，琼恩率捉鬼敢死小队深陷塞外冰湖死围。危急关头丹妮莉丝御三龙跨海来援，漫天龙焰将万千尸鬼烧成灰烬。然而夜王神色漠然掷出极寒冰枪，一击贯穿绿龙韦赛利昂咽喉。巨龙悲鸣喷血坠入冰窟沉没，残存生者在惨痛代价中惊险脱险。战后夜王驱策万千尸鬼以重铁链拉出巨龙遗骸，冰冷手掌轻抚龙头，死灵巨龙猛然睁开幽蓝魔瞳，终极浩劫的最后一块拼图彻底合拢，死者阵营获得了足以摧毁绝境长城古老魔法屏障的空中战略重器，长夜的阴云已近在咫尺。",
+      "valueChargeShift": "+ ➔ ---",
+      "activeThemes": [
+        "theme_survival",
+        "theme_power"
+      ],
+      "keyQuote": "一头龙落下了……寒冬真正到来了。",
+      "hooks": [
+        {
+          "hookId": "hook_viserion_death_resurrect",
+          "type": "setup",
+          "description": "夜王冰晶投枪击落韦赛利昂并转化为死灵冰龙"
+        }
+      ],
+      "nodeIds": [
+        "n34"
+      ]
+    },
+    {
+      "id": "ch_35",
+      "volumeOrAct": "第Ⅳ幕 · 冰火大战与王权破灭",
+      "chapterIndex": 35,
+      "title": "第35章 · 权谋破局与寒刃割喉",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 304 年仲春",
+          "spatialAnchor": "临冬城大厅",
+          "focalization": "多视点全景 · 珊莎与艾莉亚"
+        }
+      ],
+      "proseStory": "小指头暗中挑拨史塔克姐妹隙怨，企图在临冬城重演其权谋手腕。珊莎升堂审判群臣毕集，话锋却骤然转向下跪待赏的培提尔·贝里席。三眼乌鸦布兰言之凿凿道破小指头毒杀艾林、匕首栽赃小恶魔、背叛艾德全盘罪愆。无计可施的小指头双膝跪地乞怜求生，艾莉亚拔出当年构陷史塔克家族的瓦雷利亚钢匕首，手起刀落精准割断其咽喉。群狼合围诛除奸佞，史塔克家族内部完成了最坚固的信任闭环，挑动天下大乱的阴谋野心家终在冰原狼的獠牙前魂断寒霜。",
+      "valueChargeShift": "- ➔ ++",
+      "activeThemes": [
+        "theme_power",
+        "theme_identity"
+      ],
+      "keyQuote": "独狼死，群狼生。你以叛国和谋杀罪被起诉，培提尔大人。",
+      "hooks": [
+        {
+          "hookId": "hook_dagger_catspaw_trial",
+          "type": "payoff",
+          "description": "小指头当年栽赃用的同一柄匕首终成其送命凶器",
+          "relatedHookId": "hook_dagger_catspaw"
+        }
+      ],
+      "nodeIds": [
+        "n35"
+      ]
+    },
+    {
+      "id": "ch_36",
+      "volumeOrAct": "第Ⅳ幕 · 冰火大战与王权破灭",
+      "chapterIndex": 36,
+      "title": "第36章 · 冰火噬界与巨障倾颓",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 304 年仲夏",
+          "spatialAnchor": "东海望绝境长城千丈坚冰",
+          "focalization": "内聚焦 · 托蒙德"
+        }
+      ],
+      "proseStory": "东海望哨所的守夜人与野人兄弟在凛冽寒雾中惊骇伫立。夜王跨乘死灵巨龙韦赛利昂自云海狂暴俯冲，狂暴冰冷的幽蓝魔焰如雷霆倾泻。屹立八千年之久、铭刻着远古魔法咒印的七百英尺绝境长城如豆腐般四分五裂轰然塌陷。冰川崩塌碎裂成千寻深渊，漫山遍野无尽的亡灵大军跨过冰雪废墟长驱直入维斯特洛北境腹地，守护文明世界的终极天堑荡然无存，长夜浩劫正式降临人间，人类面对亘古未有的生死危机终于迎来了无处可逃的决战时刻，极北严冬的冷酷吞噬了一切侥幸。",
+      "valueChargeShift": "+ ➔ ---",
+      "activeThemes": [
+        "theme_survival",
+        "theme_duty"
+      ],
+      "keyQuote": "千年守望的巨墙倒塌了，再没有任何东西能阻挡死者。",
+      "hooks": [
+        {
+          "hookId": "hook_wall_falls",
+          "type": "payoff",
+          "description": "绝境长城彻底崩塌，长夜死灵大军全面南侵长驱直入",
+          "relatedHookId": "hook_viserion_death_resurrect"
+        }
+      ],
+      "nodeIds": [
+        "n36"
+      ]
+    },
+    {
+      "id": "ch_37",
+      "volumeOrAct": "第Ⅳ幕 · 冰火大战与王权破灭",
+      "chapterIndex": 37,
+      "title": "第37章 · 拂晓神刺与夜王破散",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 305 年初春",
+          "spatialAnchor": "临冬城神木林古树下",
+          "focalization": "多视点全景 · 艾莉亚与布兰"
+        }
+      ],
+      "proseStory": "临冬城生死决战生者联军伤亡殆尽，乔拉力战战死，席恩舍身向夜王突击壮烈捐躯。神木林心树前夜王步步紧逼拔剑欲灭布兰，艾莉亚自绝影中破空飞扑。虽被夜王反手扼喉制止，艾莉亚灵动松手任瓦雷利亚钢匕首自由下坠，左手稳稳接刀电光石火间刺穿夜王心口龙晶。夜王瞬间碎为千万坚冰，全境狂乱尸鬼与死灵霜龙齐齐崩解倒地。红袍女卸环化灰，黎明拂晓终于刺破了漫漫长夜的无尽黑暗，人类以巨大的牺牲在极寒绝境中夺回了文明延续的生存曙光。",
+      "valueChargeShift": "--- ➔ +++",
+      "activeThemes": [
+        "theme_survival",
+        "theme_identity"
+      ],
+      "keyQuote": "我们对死神说什么？——不是今天。（Not today.）",
+      "hooks": [
+        {
+          "hookId": "hook_dagger_kill_nightking",
+          "type": "payoff",
+          "description": "艾莉亚以宿命匕首终结夜王",
+          "relatedHookId": "hook_dagger_catspaw"
+        },
+        {
+          "hookId": "hook_melisandre_eyes_blue",
+          "type": "payoff",
+          "description": "闭合蓝眼睛预言兑现",
+          "relatedHookId": "hook_melisandre_eyes"
+        },
+        {
+          "hookId": "hook_theon_redemption",
+          "type": "payoff",
+          "description": "席恩以命相护终获救赎",
+          "relatedHookId": "hook_theon_downfall"
+        }
+      ],
+      "nodeIds": [
+        "n37"
+      ]
+    },
+    {
+      "id": "ch_38",
+      "volumeOrAct": "第Ⅳ幕 · 冰火大战与王权破灭",
+      "chapterIndex": 38,
+      "title": "第38章 · 坠海折翼与丧友癫狂",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 305 年仲春",
+          "spatialAnchor": "龙石岛海域与君临红堡城门",
+          "focalization": "内聚焦 · 丹妮莉丝·坦格利安"
+        }
+      ],
+      "proseStory": "南征王师飞临龙石岛遭攸伦铁舰队巨弩伏击，重伤巨龙雷哥胸喉连中三箭悲鸣坠海陨亡，弥桑黛被俘。在君临城门悬桥前两军阵线严阵以待，提利昂泣血劝和徒劳无功，瑟曦当着丹妮莉丝与灰虫子之面命魔山当众枭首弥桑黛。弥桑黛临终暴喝“龙焰”断然赴死。痛失双龙、至亲重臣与真挚爱情的丹妮莉丝双眼通红浑身战栗，理智与仁慈在偏执绝望中彻底分崩离析，狂王血脉的毁灭阴云完全笼罩了君临城，和平的最后可能在城门滚落的头颅前化为齑粉。",
+      "valueChargeShift": "+ ➔ ---",
+      "activeThemes": [
+        "theme_power",
+        "theme_identity"
+      ],
+      "keyQuote": "龙焰！（Dracarys!）",
+      "hooks": [
+        {
+          "hookId": "hook_dany_descent_madness",
+          "type": "payoff",
+          "description": "丧龙痛失挚友彻底引爆龙母暴政屠杀深渊",
+          "relatedHookId": "hook_tarly_burned"
+        }
+      ],
+      "nodeIds": [
+        "n38"
+      ]
+    },
+    {
+      "id": "ch_39",
+      "volumeOrAct": "第Ⅳ幕 · 冰火大战与王权破灭",
+      "chapterIndex": 39,
+      "title": "第39章 · 投降丧钟与焦土炼狱",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 305 年初夏",
+          "spatialAnchor": "君临全城街道与红堡地宫",
+          "focalization": "多视点全景 · 丹妮莉丝与詹姆"
+        }
+      ],
+      "proseStory": "卓耿龙焰横扫铁舰队与黄金团，全城守军弃剑敲响投降丧钟。然而凝视着高耸红堡的丹妮莉丝陷入疯狂权欲与复仇仇恨，驾驭巨龙喷出毁灭火海屠戮无辜生民。提利昂与雪诺惊恐目睹百万平民在火海焦土中惨嚎化为灰烬，疯王旧日野火连锁殉爆。猎狗与魔山双双坠入火海了结夙怨，红堡坍塌地宫废墟深处，詹姆紧紧相拥绝望哀泣的瑟曦，双生子在亿万乱石倾覆下同葬黄泉，铁血王朝化为焦土废墟，绝对暴力的狂热征服在无辜平民的焦尸上写下了最悲惨的讽刺。",
+      "valueChargeShift": "++ ➔ ----",
+      "activeThemes": [
+        "theme_power",
+        "theme_survival"
+      ],
+      "keyQuote": "既然无法拥有他们的爱，那就让他们感受恐惧。",
+      "hooks": [
+        {
+          "hookId": "hook_cleganebowl_fire",
+          "type": "payoff",
+          "description": "猎狗与魔山双双坠入火海了结宿怨",
+          "relatedHookId": "hook_hound_fire_desert"
+        },
+        {
+          "hookId": "hook_wildfire_burn_kingslanding",
+          "type": "payoff",
+          "description": "龙焰引爆地底疯王旧野火全面殉爆",
+          "relatedHookId": "hook_wildfire_cache"
+        },
+        {
+          "hookId": "hook_twins_buried",
+          "type": "payoff",
+          "description": "詹姆与瑟曦红堡同穴而亡",
+          "relatedHookId": "hook_bran_fall"
+        }
+      ],
+      "nodeIds": [
+        "n39"
+      ]
+    },
+    {
+      "id": "ch_40",
+      "volumeOrAct": "第Ⅳ幕 · 冰火大战与王权破灭",
+      "chapterIndex": 40,
+      "title": "第40章 · 铁座融化与轮子破晓",
+      "chronotopes": [
+        {
+          "timeSpan": "征服历 305 年仲夏",
+          "spatialAnchor": "君临红堡废墟王座厅与龙穴",
+          "focalization": "多视点全景 · 琼恩与提利昂"
+        }
+      ],
+      "proseStory": "丹妮莉丝立于焦土废墟阅兵立誓解放全世界。在残存铁王座前，琼恩含泪拥吻心爱女王却将短刃刺入其心房。卓耿哀鸣喷火融化了象征争战罪恶之源的铁王座化作滚烫铁水，携女王遗体展翅飞向远东。龙穴废墟上大领主会议废除世袭王权，公推三眼乌鸦残缺者布兰登基，北境和平独立珊莎称王，艾莉亚远扬西海探秘，琼恩自我放逐绝境长城归隐塞外。封建征战的血腥轮子终在劫难余烬中被打碎重构，历经冰与火浩劫的人类在废墟之上开启了理智与秩序的新生曙光。",
+      "valueChargeShift": "---- ➔ ++",
+      "activeThemes": [
+        "theme_power",
+        "theme_duty"
+      ],
+      "keyQuote": "爱是责任的死敌，有时候，责任也是爱的死敌。轮子终于被打碎了。",
+      "hooks": [
+        {
+          "hookId": "hook_jon_kills_dany",
+          "type": "payoff",
+          "description": "雪诺刺杀极权新王终结暴虐",
+          "relatedHookId": "hook_breaker_of_chains"
+        },
+        {
+          "hookId": "hook_iron_throne_melted",
+          "type": "payoff",
+          "description": "铁王座物理消融象征争端根源归零",
+          "relatedHookId": "hook_joffrey_tyranny"
+        },
+        {
+          "hookId": "hook_bran_the_broken_king",
+          "type": "payoff",
+          "description": "终结世袭迈向推举制",
+          "relatedHookId": "hook_bran_journey"
+        }
+      ],
+      "nodeIds": [
+        "n40"
+      ]
+    }
+  ],
+  "genealogy": {
+    "version": "4.1",
+    "mode": "network",
+    "dualTrackSystem": "custom",
+    "title": "维斯特洛群雄图谱与命运羁绊",
+    "bandLabel": "阵营",
+    "bandBadgePrefix": "F",
+    "bands": [
+      {
+        "index": 0,
+        "label": "远古先知与极北长夜"
+      },
+      {
+        "index": 1,
+        "label": "临冬史塔克与长城守夜"
+      },
+      {
+        "index": 2,
+        "label": "君临红堡与狮鹿王廷"
+      },
+      {
+        "index": 3,
+        "label": "真龙遗脉与狭海远征"
+      },
+      {
+        "index": 4,
+        "label": "群雄列王与割据诸侯"
+      }
+    ],
+    "trackLabels": {
+      "stark": "史塔克北境",
+      "lannister": "兰尼斯特中枢",
+      "targaryen": "坦格利安征服",
+      "baratheon": "拜拉席恩王权",
+      "night_watch": "守夜人长城",
+      "other_lords": "诸侯与刺客"
+    },
+    "trackColors": {
+      "stark": "#64748b",
+      "lannister": "#e11d48",
+      "targaryen": "#f59e0b",
+      "baratheon": "#eab308",
+      "night_watch": "#06b6d4",
+      "other_lords": "#3b82f6"
+    },
+    "characterOverrides": {
+      "night_king": {
+        "generation": 0,
+        "apparentTrack": "other_lords",
+        "soulTrack": "other_lords",
+        "totemSymbol": "极寒冰晶投枪",
+        "signatureQuote": "（极寒无声死寂）",
+        "epitaph": "数千年前先民遭改造的终极杀器，驾驭死者冰龙撕碎长城，神木林被刺化作碎冰。"
+      },
+      "bran_stark": {
+        "generation": 0,
+        "apparentTrack": "stark",
+        "soulTrack": "stark",
+        "totemSymbol": "骨雕轮椅与乌鸦羽翎",
+        "signatureQuote": "我是三眼乌鸦。",
+        "epitaph": "坠塔残童化身超验全知信使，以身为饵诛灭夜王，终被推举为六国新君。"
+      },
+      "eddard_stark": {
+        "generation": 1,
+        "apparentTrack": "stark",
+        "soulTrack": "stark",
+        "totemSymbol": "瓦雷利亚巨剑寒冰",
+        "signatureQuote": "凛冬将至。",
+        "epitaph": "恪守古典正义与荣誉的北境守护，贝勒圣堂受斩引爆七国大战。"
+      },
+      "catelyn_stark": {
+        "generation": 1,
+        "apparentTrack": "stark",
+        "soulTrack": "stark",
+        "totemSymbol": "银鳟胸针与刺客短匕",
+        "signatureQuote": "以徒利与史塔克之名。",
+        "epitaph": "坚毅护子的家族主母，孪河城惨遭割喉，见证少狼主军线彻底覆灭。"
+      },
+      "jon_snow": {
+        "generation": 1,
+        "apparentTrack": "stark",
+        "soulTrack": "stark",
+        "totemSymbol": "瓦雷利亚半手剑龙爪",
+        "signatureQuote": "我的守望至此终结。",
+        "epitaph": "雷加与莱安娜之正统王嗣，复活统帅抗异御鬼，弑爱救世自我放逐塞外。"
+      },
+      "robb_stark": {
+        "generation": 1,
+        "apparentTrack": "stark",
+        "soulTrack": "stark",
+        "totemSymbol": "青铜符文北境王冠",
+        "signatureQuote": "北境永不遗忘！",
+        "epitaph": "首位新北境之王，百战百胜却因背弃婚约在血色婚礼中惨遭背刺陨命。"
+      },
+      "sansa_stark": {
+        "generation": 1,
+        "apparentTrack": "stark",
+        "soulTrack": "stark",
+        "totemSymbol": "冰原狼刺绣披风",
+        "signatureQuote": "独狼死，群狼生。",
+        "epitaph": "从受虐玩物蜕变为铁腕女领主，智斩小指头平定叛乱，加冕独立北境女王。"
+      },
+      "arya_stark": {
+        "generation": 1,
+        "apparentTrack": "stark",
+        "soulTrack": "stark",
+        "totemSymbol": "缝衣针与猫眼石匕首",
+        "signatureQuote": "不是今天。（Not today.）",
+        "epitaph": "千面受训的无面孤狼刺客，一击贯穿夜王拯救生者，终扬帆日落之西。"
+      },
+      "samwell_tarly": {
+        "generation": 1,
+        "apparentTrack": "night_watch",
+        "soulTrack": "night_watch",
+        "totemSymbol": "龙晶匕首与古卷",
+        "signatureQuote": "我曾亲手杀死过异鬼。",
+        "epitaph": "懦弱弃子首开斩鬼纪录，学城盗卷勘破龙晶与真名，升任六国大学士。"
+      },
+      "theon_greyjoy": {
+        "generation": 1,
+        "apparentTrack": "stark",
+        "soulTrack": "stark",
+        "totemSymbol": "铁群岛战弓与海怪甲",
+        "signatureQuote": "我叫席恩·史塔克。",
+        "epitaph": "背叛养育之城沦为受虐臭佬，终在神木林舍身独刺夜王赢得彻底救赎。"
+      },
+      "tywin_lannister": {
+        "generation": 2,
+        "apparentTrack": "lannister",
+        "soulTrack": "lannister",
+        "totemSymbol": "黄金雄狮印戒",
+        "signatureQuote": "雄狮从不在意羊群的想法。",
+        "epitaph": "马基雅维利铁血族长，操控血色婚礼维系铁王座，马桶上遭次子十字弩射杀。"
+      },
+      "cersei_lannister": {
+        "generation": 2,
+        "apparentTrack": "lannister",
+        "soulTrack": "lannister",
+        "totemSymbol": "金高脚杯与哀思黑丝绒",
+        "signatureQuote": "在权力的游戏中，不赢即死。",
+        "epitaph": "傲慢毒妇自食恶果游街受辱，圣堂野火尽灭政敌称王，君临焦土同葬地宫。"
+      },
+      "jaime_lannister": {
+        "generation": 2,
+        "apparentTrack": "lannister",
+        "soulTrack": "lannister",
+        "totemSymbol": "黄金义手与寡妇之嚎",
+        "signatureQuote": "为了爱情所做的事。",
+        "epitaph": "背负弑君恶名救全城生灵，断腕重生恪守骑士正道，终同葬于红堡乱石。"
+      },
+      "tyrion_lannister": {
+        "generation": 2,
+        "apparentTrack": "lannister",
+        "soulTrack": "lannister",
+        "totemSymbol": "盛满多恩红酒的银爵",
+        "signatureQuote": "我的罪在于身为侏儒！",
+        "epitaph": "半人贤相黑水河破敌受构，弑父远遁辅佐龙母，终推选布兰开创推举制新朝。"
+      },
+      "joffrey_baratheon": {
+        "generation": 2,
+        "apparentTrack": "lannister",
+        "soulTrack": "lannister",
+        "totemSymbol": "黄金雕花猎弩",
+        "signatureQuote": "所有人都是我的玩物！",
+        "epitaph": "残暴骄横的悖伦伪君，贝勒圣堂处死艾德引爆战乱，紫色婚礼七窍流血暴毙。"
+      },
+      "bronn": {
+        "generation": 2,
+        "apparentTrack": "lannister",
+        "soulTrack": "lannister",
+        "totemSymbol": "巨弩屠龙机与弯刀",
+        "signatureQuote": "杀一个人叫谋杀，杀千万人叫征服。",
+        "epitaph": "务实狡黠的市井草莽剑客，射伤巨龙战功赫赫，跃升为高庭公爵兼财政大臣。"
+      },
+      "daenerys": {
+        "generation": 3,
+        "apparentTrack": "targaryen",
+        "soulTrack": "targaryen",
+        "totemSymbol": "黑龙卓耿与三枚龙蛋",
+        "signatureQuote": "龙焰！（Dracarys!）",
+        "epitaph": "灰烬孵化三龙崛起，横扫奴隶湾碎镣称圣，终沦入狂王癫狂焚城受弑王座前。"
+      },
+      "jorah_mormont": {
+        "generation": 3,
+        "apparentTrack": "targaryen",
+        "soulTrack": "targaryen",
+        "totemSymbol": "瓦雷利亚巨剑碎心",
+        "signatureQuote": "我曾背叛你，但至死忠诚于你。",
+        "epitaph": "流亡细作感佩神迹化为死士，身染灰吻灵药获救，临冬城战死女王怀中。"
+      },
+      "varys": {
+        "generation": 3,
+        "apparentTrack": "targaryen",
+        "soulTrack": "targaryen",
+        "totemSymbol": "密信卷轴与小小鸟",
+        "signatureQuote": "我忠于万民与苍生。",
+        "epitaph": "无孔不入的八爪蜘蛛情报总管，心怀苍生辅佐龙母，因死谏暴政遭龙焰处决。"
+      },
+      "robert_baratheon": {
+        "generation": 4,
+        "apparentTrack": "baratheon",
+        "soulTrack": "baratheon",
+        "totemSymbol": "锻铁重战锤与鹿角金冠",
+        "signatureQuote": "只有傻子才会在野外迎战多斯拉克人。",
+        "epitaph": "掀翻旧朝的起义巨雄，登基后沉湎酒色破败荒废，狩猎遭下药被猪穿腹暴毙。"
+      },
+      "stannis_baratheon": {
+        "generation": 4,
+        "apparentTrack": "baratheon",
+        "soulTrack": "baratheon",
+        "totemSymbol": "燃烧之剑光明使者",
+        "signatureQuote": "我拯救了王国，才去赢取王座。",
+        "epitaph": "刚直严苛法理君王，盲信邪术火祭亲女导致全军哗变，雪原兵败受戮布蕾妮剑下。"
+      },
+      "melisandre": {
+        "generation": 4,
+        "apparentTrack": "other_lords",
+        "soulTrack": "other_lords",
+        "totemSymbol": "红宝石项圈与圣火盆",
+        "signatureQuote": "黑夜漫长，充满恐惧。",
+        "epitaph": "亚夏缚影红袍女祭司，行暗影妖杀酿成惨剧，长城复活雪诺，拂晓化作飞灰。"
+      },
+      "petyr_baelish": {
+        "generation": 4,
+        "apparentTrack": "other_lords",
+        "soulTrack": "other_lords",
+        "totemSymbol": "仿声鸟金胸针",
+        "signatureQuote": "混乱不是深坑，混乱是阶梯。",
+        "epitaph": "翻云覆雨挑起五王之战的阴谋巨枭，临冬城遭三眼全知戳破，割喉伏诛。"
+      },
+      "margaery_tyrell": {
+        "generation": 4,
+        "apparentTrack": "other_lords",
+        "soulTrack": "other_lords",
+        "totemSymbol": "黄金高庭玫瑰胸针",
+        "signatureQuote": "我不想当王后，我想当唯一的王后。",
+        "epitaph": "深得民心智勇兼备的三朝王后，察觉阴谋却受困圣堂，同遭野火烈焰汽化。"
+      },
+      "brienne_tarth": {
+        "generation": 4,
+        "apparentTrack": "other_lords",
+        "soulTrack": "other_lords",
+        "totemSymbol": "瓦雷利亚钢剑守誓剑",
+        "signatureQuote": "只要我一息尚存，必不负誓言。",
+        "epitaph": "恪守纯粹骑士道之女中豪杰，受詹姆册封，护卫珊莎，荣膺御林铁卫队长。"
+      },
+      "sandor_clegane": {
+        "generation": 4,
+        "apparentTrack": "other_lords",
+        "soulTrack": "other_lords",
+        "totemSymbol": "恶犬铁盔与巨重剑",
+        "signatureQuote": "去他的国王，去他的骑士！",
+        "epitaph": "外表残暴内心残存良知的猎狗，护佑艾莉亚，红堡烈火与僵尸魔山同归于尽。"
+      },
+      "ramsay_bolton": {
+        "generation": 4,
+        "apparentTrack": "other_lords",
+        "soulTrack": "other_lords",
+        "totemSymbol": "剥皮弯刀与恶犬群",
+        "signatureQuote": "如果你以为这会有个好结局，那你就没认真看。",
+        "epitaph": "灭绝人性的变态剥皮领主，夺临冬城残害生民，私生子战败遭自家恶犬分食。"
+      },
+      "davos_seaworth": {
+        "generation": 4,
+        "apparentTrack": "other_lords",
+        "soulTrack": "other_lords",
+        "totemSymbol": "断指骨护符与洋葱帆船",
+        "signatureQuote": "我曾是个走私犯，但我不曾背弃过道义。",
+        "epitaph": "跳蚤窝走私犯出身的耿直良相，忠心进谏反对邪术，扶助雪诺开创新朝，升任王国海军大臣。"
+      }
+    },
+    "unions": {
+      "u_eddard_catelyn": {
+        "id": "u_eddard_catelyn",
+        "generation": 1,
+        "nature": "marriage",
+        "spouses": [
+          "eddard_stark",
+          "catelyn_stark"
+        ],
+        "children": [],
+        "label": "北境与徒利联姻 · 冰原狼盟誓",
+        "credibility": "canonical"
+      },
+      "u_eddard_robert": {
+        "id": "u_eddard_robert",
+        "generation": 4,
+        "nature": "alliance",
+        "spouses": [
+          "eddard_stark",
+          "robert_baratheon"
+        ],
+        "children": [],
+        "label": "篡夺者战争同盟 · 托孤重臣",
+        "credibility": "canonical"
+      },
+      "u_eddard_jon": {
+        "id": "u_eddard_jon",
+        "generation": 1,
+        "nature": "guardianship",
+        "spouses": [
+          "eddard_stark",
+          "jon_snow"
+        ],
+        "children": [],
+        "label": "隐匿真名托孤抚养 · 寒冰下的守誓",
+        "credibility": "canonical"
+      },
+      "u_cersei_jaime": {
+        "id": "u_cersei_jaime",
+        "generation": 2,
+        "nature": "incestuous_passion",
+        "spouses": [
+          "cersei_lannister",
+          "jaime_lannister"
+        ],
+        "children": [],
+        "label": "孪生双生悖德禁忌 · 红堡同穴",
+        "credibility": "canonical"
+      },
+      "u_robert_cersei": {
+        "id": "u_robert_cersei",
+        "generation": 4,
+        "nature": "marriage",
+        "spouses": [
+          "robert_baratheon",
+          "cersei_lannister"
+        ],
+        "children": [],
+        "label": "铁王座政治联姻 · 同床异梦",
+        "credibility": "canonical"
+      },
+      "u_tywin_tyrion": {
+        "id": "u_tywin_tyrion",
+        "generation": 2,
+        "nature": "patricide",
+        "spouses": [
+          "tywin_lannister",
+          "tyrion_lannister"
+        ],
+        "children": [],
+        "label": "家族父权压迫 · 弩箭弑亲终局",
+        "credibility": "canonical"
+      },
+      "u_tyrion_jaime": {
+        "id": "u_tyrion_jaime",
+        "generation": 2,
+        "nature": "fraternal_bond",
+        "spouses": [
+          "jaime_lannister",
+          "tyrion_lannister"
+        ],
+        "children": [],
+        "label": "真挚手足深情 · 黑牢暗道纵囚",
+        "credibility": "canonical"
+      },
+      "u_daenerys_jon": {
+        "id": "u_daenerys_jon",
+        "generation": 3,
+        "nature": "tragic_romance",
+        "spouses": [
+          "daenerys",
+          "jon_snow"
+        ],
+        "children": [],
+        "label": "冰与火生死同盟 · 铁王座前弑爱",
+        "credibility": "canonical"
+      },
+      "u_daenerys_jorah": {
+        "id": "u_daenerys_jorah",
+        "generation": 3,
+        "nature": "devotion",
+        "spouses": [
+          "daenerys",
+          "jorah_mormont"
+        ],
+        "children": [],
+        "label": "放逐细作赎罪 · 碎心血盾至死相护",
+        "credibility": "canonical"
+      },
+      "u_daenerys_tyrion": {
+        "id": "u_daenerys_tyrion",
+        "generation": 3,
+        "nature": "counsel",
+        "spouses": [
+          "daenerys",
+          "tyrion_lannister"
+        ],
+        "children": [],
+        "label": "女王首相盟约 · 破除旧制度轮子",
+        "credibility": "canonical"
+      },
+      "u_arya_sandor": {
+        "id": "u_arya_sandor",
+        "generation": 4,
+        "nature": "mentorship",
+        "spouses": [
+          "arya_stark",
+          "sandor_clegane"
+        ],
+        "children": [],
+        "label": "恶犬与孤狼流亡羁绊 · 放弃复仇执念",
+        "credibility": "canonical"
+      },
+      "u_jaime_brienne": {
+        "id": "u_jaime_brienne",
+        "generation": 4,
+        "nature": "chivalric_bond",
+        "spouses": [
+          "jaime_lannister",
+          "brienne_tarth"
+        ],
+        "children": [],
+        "label": "守誓之剑相赠 · 临冬城骑士破例册封",
+        "credibility": "canonical"
+      },
+      "u_sansa_littlefinger": {
+        "id": "u_sansa_littlefinger",
+        "generation": 4,
+        "nature": "betrayal_reckoning",
+        "spouses": [
+          "sansa_stark",
+          "petyr_baelish"
+        ],
+        "children": [],
+        "label": "权谋操弄提线 · 临冬公审割喉断案",
+        "credibility": "canonical"
+      },
+      "u_sansa_ramsay": {
+        "id": "u_sansa_ramsay",
+        "generation": 4,
+        "nature": "abusive_marriage",
+        "spouses": [
+          "sansa_stark",
+          "ramsay_bolton"
+        ],
+        "children": [],
+        "label": "地狱剥皮婚姻 · 恶犬分食噬骨血仇",
+        "credibility": "canonical"
+      },
+      "u_jon_samwell": {
+        "id": "u_jon_samwell",
+        "generation": 1,
+        "nature": "sworn_brothers",
+        "spouses": [
+          "jon_snow",
+          "samwell_tarly"
+        ],
+        "children": [],
+        "label": "黑城堡莫逆之交 · 龙晶探秘与真名揭晓",
+        "credibility": "canonical"
+      },
+      "u_bran_nightking": {
+        "id": "u_bran_nightking",
+        "generation": 0,
+        "nature": "existential_nemesis",
+        "spouses": [
+          "bran_stark",
+          "night_king"
+        ],
+        "children": [],
+        "label": "人类记忆全知载体 vs 永恒死寂湮灭天灾",
+        "credibility": "canonical"
+      },
+      "u_stannis_melisandre": {
+        "id": "u_stannis_melisandre",
+        "generation": 4,
+        "nature": "zealotry",
+        "spouses": [
+          "stannis_baratheon",
+          "melisandre"
+        ],
+        "children": [],
+        "label": "光之王盲信魔约 · 席琳火祭与雪原覆灭",
+        "credibility": "canonical"
+      },
+      "u_theon_bran": {
+        "id": "u_theon_bran",
+        "generation": 1,
+        "nature": "atonement",
+        "spouses": [
+          "theon_greyjoy",
+          "bran_stark"
+        ],
+        "children": [],
+        "label": "神木林舍身独刺夜王 · 浪子回头终成好人",
+        "credibility": "canonical"
+      },
+      "u_stannis_davos": {
+        "id": "u_stannis_davos",
+        "generation": 4,
+        "nature": "alliance",
+        "spouses": [
+          "stannis_baratheon",
+          "davos_seaworth"
+        ],
+        "children": [],
+        "label": "风息堡洋葱解围之恩 · 耿直忠诚之手",
+        "credibility": "canonical"
+      }
+    },
+    "metanarrativeEdges": [
+      {
+        "source": "jon_snow",
+        "target": "daenerys",
+        "type": "prophecy_oracle",
+        "label": "冰与火之歌双核救世预言",
+        "credibility": "canonical",
+        "id": "meta_1",
+        "visualStyle": {
+          "strokePattern": "pulsing_solid",
+          "colorToken": "crimson",
+          "glowRadius": 5
+        }
+      },
+      {
+        "source": "bran_stark",
+        "target": "night_king",
+        "type": "fatal_duel_ghost",
+        "label": "全人类远古记忆与终极湮灭死扣",
+        "credibility": "canonical",
+        "id": "meta_2",
+        "visualStyle": {
+          "strokePattern": "dotted",
+          "colorToken": "violet",
+          "glowRadius": 5
+        }
+      },
+      {
+        "source": "arya_stark",
+        "target": "melisandre",
+        "type": "prophecy_oracle",
+        "label": "闭合棕绿蓝三色眼眸终结长夜",
+        "credibility": "canonical",
+        "id": "meta_3",
+        "visualStyle": {
+          "strokePattern": "dotted",
+          "colorToken": "violet",
+          "glowRadius": 5
+        }
+      }
+    ],
+    "generations": [
+      {
+        "index": 0,
+        "label": "远古先知与极北长夜"
+      },
+      {
+        "index": 1,
+        "label": "临冬史塔克与长城守夜"
+      },
+      {
+        "index": 2,
+        "label": "君临红堡与狮鹿王廷"
+      },
+      {
+        "index": 3,
+        "label": "真龙遗脉与狭海远征"
+      },
+      {
+        "index": 4,
+        "label": "群雄列王与割据诸侯"
+      }
+    ],
+    "layout": {
+      "version": "4.1",
+      "mode": "network",
+      "bandLabel": "阵营",
+      "bandBadgePrefix": "F",
+      "canvas": {
+        "width": 2037,
+        "height": 1206,
+        "minZoom": 0.18,
+        "maxZoom": 2.2,
+        "defaultZoom": 1.0
+      },
+      "generations": [
+        {
+          "index": 0,
+          "label": "远古先知与极北长夜",
+          "y": 106,
+          "height": 110
+        },
+        {
+          "index": 1,
+          "label": "临冬史塔克与长城守夜",
+          "y": 328,
+          "height": 110
+        },
+        {
+          "index": 2,
+          "label": "君临红堡与狮鹿王廷",
+          "y": 550,
+          "height": 110
+        },
+        {
+          "index": 3,
+          "label": "真龙遗脉与狭海远征",
+          "y": 772,
+          "height": 110
+        },
+        {
+          "index": 4,
+          "label": "群雄列王与割据诸侯",
+          "y": 994,
+          "height": 110
+        }
+      ],
+      "nodes": {
+        "arya_stark": {
+          "x": 120,
+          "y": 342,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#64748b"
+        },
+        "bran_stark": {
+          "x": 120,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#64748b"
+        },
+        "brienne_tarth": {
+          "x": 324,
+          "y": 1008,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#3b82f6"
+        },
+        "bronn": {
+          "x": 1140,
+          "y": 564,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#e11d48"
+        },
+        "catelyn_stark": {
+          "x": 732,
+          "y": 342,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#64748b"
+        },
+        "cersei_lannister": {
+          "x": 732,
+          "y": 564,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#e11d48"
+        },
+        "daenerys": {
+          "x": 528,
+          "y": 786,
+          "w": 165,
+          "h": 82,
+          "generation": 3,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "davos_seaworth": {
+          "x": 1553,
+          "y": 1008,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#3b82f6"
+        },
+        "eddard_stark": {
+          "x": 1140,
+          "y": 342,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#64748b"
+        },
+        "jaime_lannister": {
+          "x": 324,
+          "y": 564,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#e11d48"
+        },
+        "joffrey_baratheon": {
+          "x": 936,
+          "y": 564,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#e11d48"
+        },
+        "jon_snow": {
+          "x": 528,
+          "y": 342,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#64748b"
+        },
+        "jorah_mormont": {
+          "x": 324,
+          "y": 786,
+          "w": 160,
+          "h": 82,
+          "generation": 3,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        },
+        "margaery_tyrell": {
+          "x": 1757,
+          "y": 1008,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#3b82f6"
+        },
+        "melisandre": {
+          "x": 1349,
+          "y": 1008,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#3b82f6"
+        },
+        "night_king": {
+          "x": 324,
+          "y": 120,
+          "w": 160,
+          "h": 82,
+          "generation": 0,
+          "flankSide": "center",
+          "cardTone": "#3b82f6"
+        },
+        "petyr_baelish": {
+          "x": 941,
+          "y": 1008,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#3b82f6"
+        },
+        "ramsay_bolton": {
+          "x": 1145,
+          "y": 1008,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#3b82f6"
+        },
+        "robb_stark": {
+          "x": 1548,
+          "y": 342,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#64748b"
+        },
+        "robert_baratheon": {
+          "x": 737,
+          "y": 1008,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#eab308"
+        },
+        "samwell_tarly": {
+          "x": 936,
+          "y": 342,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#06b6d4"
+        },
+        "sandor_clegane": {
+          "x": 120,
+          "y": 1008,
+          "w": 160,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#3b82f6"
+        },
+        "sansa_stark": {
+          "x": 1344,
+          "y": 342,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#64748b"
+        },
+        "stannis_baratheon": {
+          "x": 528,
+          "y": 1008,
+          "w": 165,
+          "h": 82,
+          "generation": 4,
+          "flankSide": "center",
+          "cardTone": "#eab308"
+        },
+        "theon_greyjoy": {
+          "x": 324,
+          "y": 342,
+          "w": 160,
+          "h": 82,
+          "generation": 1,
+          "flankSide": "center",
+          "cardTone": "#64748b"
+        },
+        "tyrion_lannister": {
+          "x": 528,
+          "y": 564,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#e11d48"
+        },
+        "tywin_lannister": {
+          "x": 120,
+          "y": 564,
+          "w": 160,
+          "h": 82,
+          "generation": 2,
+          "flankSide": "center",
+          "cardTone": "#e11d48"
+        },
+        "varys": {
+          "x": 120,
+          "y": 786,
+          "w": 160,
+          "h": 82,
+          "generation": 3,
+          "flankSide": "center",
+          "cardTone": "#f59e0b"
+        }
+      },
+      "unions": {
+        "u_arya_sandor": {
+          "nodeX": 302,
+          "nodeY": 963,
+          "busY": 963,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "arya_stark",
+              "pathD": "M 200 424 L 200 469 L 60 469 L 60 963 L 302 963"
+            },
+            {
+              "id": "sandor_clegane",
+              "pathD": "M 200 1008 L 200 963 L 302 963"
+            }
+          ],
+          "busPath": "M 302 963",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 302,
+            "y": 937
+          }
+        },
+        "u_bran_nightking": {
+          "nodeX": 302,
+          "nodeY": 222,
+          "busY": 222,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "bran_stark",
+              "pathD": "M 200 202 L 200 222 L 302 222"
+            },
+            {
+              "id": "night_king",
+              "pathD": "M 404 202 L 404 222 L 302 222"
+            }
+          ],
+          "busPath": "M 302 222",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 302,
+            "y": 246
+          }
+        },
+        "u_cersei_jaime": {
+          "nodeX": 608,
+          "nodeY": 666,
+          "busY": 666,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "cersei_lannister",
+              "pathD": "M 812 646 L 812 666 L 608 666"
+            },
+            {
+              "id": "jaime_lannister",
+              "pathD": "M 404 646 L 404 666 L 608 666"
+            }
+          ],
+          "busPath": "M 608 666",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 714,
+            "y": 716
+          }
+        },
+        "u_daenerys_jon": {
+          "nodeX": 506,
+          "nodeY": 741,
+          "busY": 741,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "daenerys",
+              "pathD": "M 610 786 L 610 741 L 506 741"
+            },
+            {
+              "id": "jon_snow",
+              "pathD": "M 608 424 L 608 469 L 60 469 L 60 741 L 506 741"
+            }
+          ],
+          "busPath": "M 506 741",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 506,
+            "y": 715
+          }
+        },
+        "u_daenerys_jorah": {
+          "nodeX": 507,
+          "nodeY": 888,
+          "busY": 888,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "daenerys",
+              "pathD": "M 610 868 L 610 888 L 507 888"
+            },
+            {
+              "id": "jorah_mormont",
+              "pathD": "M 404 868 L 404 888 L 507 888"
+            }
+          ],
+          "busPath": "M 507 888",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 507,
+            "y": 912
+          }
+        },
+        "u_daenerys_tyrion": {
+          "nodeX": 506,
+          "nodeY": 741,
+          "busY": 741,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "daenerys",
+              "pathD": "M 610 786 L 610 741 L 506 741"
+            },
+            {
+              "id": "tyrion_lannister",
+              "pathD": "M 608 646 L 608 741 L 506 741"
+            }
+          ],
+          "busPath": "M 506 741",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 617,
+            "y": 741
+          }
+        },
+        "u_eddard_catelyn": {
+          "nodeX": 1016,
+          "nodeY": 444,
+          "busY": 444,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "eddard_stark",
+              "pathD": "M 1220 424 L 1220 444 L 1016 444"
+            },
+            {
+              "id": "catelyn_stark",
+              "pathD": "M 812 424 L 812 444 L 1016 444"
+            }
+          ],
+          "busPath": "M 1016 444",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 1122,
+            "y": 494
+          }
+        },
+        "u_eddard_jon": {
+          "nodeX": 914,
+          "nodeY": 444,
+          "busY": 444,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "eddard_stark",
+              "pathD": "M 1220 424 L 1220 444 L 914 444"
+            },
+            {
+              "id": "jon_snow",
+              "pathD": "M 608 424 L 608 444 L 914 444"
+            }
+          ],
+          "busPath": "M 914 444",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 1030,
+            "y": 468
+          }
+        },
+        "u_eddard_robert": {
+          "nodeX": 919,
+          "nodeY": 963,
+          "busY": 963,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "eddard_stark",
+              "pathD": "M 1220 424 L 1220 469 L 1977 469 L 1977 963 L 919 963"
+            },
+            {
+              "id": "robert_baratheon",
+              "pathD": "M 817 1008 L 817 963 L 919 963"
+            }
+          ],
+          "busPath": "M 919 963",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 919,
+            "y": 937
+          }
+        },
+        "u_jaime_brienne": {
+          "nodeX": 302,
+          "nodeY": 963,
+          "busY": 963,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "jaime_lannister",
+              "pathD": "M 404 646 L 404 691 L 60 691 L 60 963 L 302 963"
+            },
+            {
+              "id": "brienne_tarth",
+              "pathD": "M 404 1008 L 404 963 L 302 963"
+            }
+          ],
+          "busPath": "M 302 963",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 419,
+            "y": 963
+          }
+        },
+        "u_jon_samwell": {
+          "nodeX": 812,
+          "nodeY": 444,
+          "busY": 444,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "jon_snow",
+              "pathD": "M 608 424 L 608 444 L 812 444"
+            },
+            {
+              "id": "samwell_tarly",
+              "pathD": "M 1016 424 L 1016 444 L 812 444"
+            }
+          ],
+          "busPath": "M 812 444",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 812,
+            "y": 468
+          }
+        },
+        "u_robert_cersei": {
+          "nodeX": 715,
+          "nodeY": 963,
+          "busY": 963,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "robert_baratheon",
+              "pathD": "M 817 1008 L 817 963 L 715 963"
+            },
+            {
+              "id": "cersei_lannister",
+              "pathD": "M 812 646 L 812 691 L 60 691 L 60 963 L 715 963"
+            }
+          ],
+          "busPath": "M 715 963",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 715,
+            "y": 937
+          }
+        },
+        "u_sansa_littlefinger": {
+          "nodeX": 1123,
+          "nodeY": 963,
+          "busY": 963,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "sansa_stark",
+              "pathD": "M 1424 424 L 1424 469 L 1977 469 L 1977 963 L 1123 963"
+            },
+            {
+              "id": "petyr_baelish",
+              "pathD": "M 1021 1008 L 1021 963 L 1123 963"
+            }
+          ],
+          "busPath": "M 1123 963",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 1123,
+            "y": 937
+          }
+        },
+        "u_sansa_ramsay": {
+          "nodeX": 1327,
+          "nodeY": 963,
+          "busY": 963,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "sansa_stark",
+              "pathD": "M 1424 424 L 1424 469 L 1977 469 L 1977 963 L 1327 963"
+            },
+            {
+              "id": "ramsay_bolton",
+              "pathD": "M 1225 1008 L 1225 963 L 1327 963"
+            }
+          ],
+          "busPath": "M 1327 963",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 1327,
+            "y": 937
+          }
+        },
+        "u_stannis_davos": {
+          "nodeX": 1122,
+          "nodeY": 1110,
+          "busY": 1110,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "stannis_baratheon",
+              "pathD": "M 610 1090 L 610 1110 L 1122 1110"
+            },
+            {
+              "id": "davos_seaworth",
+              "pathD": "M 1633 1090 L 1633 1110 L 1122 1110"
+            }
+          ],
+          "busPath": "M 1122 1110",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 1239,
+            "y": 1134
+          }
+        },
+        "u_stannis_melisandre": {
+          "nodeX": 1020,
+          "nodeY": 1110,
+          "busY": 1110,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "stannis_baratheon",
+              "pathD": "M 610 1090 L 610 1110 L 1020 1110"
+            },
+            {
+              "id": "melisandre",
+              "pathD": "M 1429 1090 L 1429 1110 L 1020 1110"
+            }
+          ],
+          "busPath": "M 1020 1110",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 1020,
+            "y": 1134
+          }
+        },
+        "u_theon_bran": {
+          "nodeX": 302,
+          "nodeY": 297,
+          "busY": 297,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "theon_greyjoy",
+              "pathD": "M 404 342 L 404 297 L 302 297"
+            },
+            {
+              "id": "bran_stark",
+              "pathD": "M 200 202 L 200 297 L 302 297"
+            }
+          ],
+          "busPath": "M 302 297",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 302,
+            "y": 271
+          }
+        },
+        "u_tyrion_jaime": {
+          "nodeX": 506,
+          "nodeY": 666,
+          "busY": 666,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "jaime_lannister",
+              "pathD": "M 404 646 L 404 666 L 506 666"
+            },
+            {
+              "id": "tyrion_lannister",
+              "pathD": "M 608 646 L 608 666 L 506 666"
+            }
+          ],
+          "busPath": "M 506 666",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 612,
+            "y": 690
+          }
+        },
+        "u_tywin_tyrion": {
+          "nodeX": 404,
+          "nodeY": 666,
+          "busY": 666,
+          "subTrack": 0,
+          "spousePaths": [
+            {
+              "id": "tywin_lannister",
+              "pathD": "M 200 646 L 200 666 L 404 666"
+            },
+            {
+              "id": "tyrion_lannister",
+              "pathD": "M 608 646 L 608 666 L 404 666"
+            }
+          ],
+          "busPath": "M 404 666",
+          "dropPaths": {},
+          "labelPos": {
+            "x": 404,
+            "y": 690
+          }
+        }
+      },
+      "metanarrativeEdges": {
+        "meta_1": {
+          "pathD": "M 608 342 L 608 297 L 60 297 L 60 64 L 60 64 L 60 741 L 610 741 L 610 786",
+          "channel": "top_sky",
+          "labelPos": {
+            "x": 60,
+            "y": 64
+          }
+        },
+        "meta_2": {
+          "pathD": "M 200 120 L 200 75 L 60 75 L 60 75 L 404 75 L 404 120",
+          "channel": "outer_left",
+          "labelPos": {
+            "x": 60,
+            "y": 75
+          }
+        },
+        "meta_3": {
+          "pathD": "M 200 342 L 200 297 L 60 297 L 60 64 L 1977 64 L 1977 963 L 1429 963 L 1429 1008",
+          "channel": "top_sky",
+          "labelPos": {
+            "x": 1018,
+            "y": 64
+          }
+        }
+      },
+      "twinLinks": {},
+      "jumps": [],
+      "stats": {
+        "cardOverlaps": 0,
+        "busOverlaps": 0,
+        "unresolvedLeafDrift": 5,
+        "crossGenerationRoutes": 9,
+        "crossings": 0,
+        "leafAnchored": 23
+      }
+    }
+  }
+}

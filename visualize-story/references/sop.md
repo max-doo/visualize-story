@@ -279,6 +279,7 @@ Phase 0 交付标准 Markdown 格式账本，包含：
 - `NarrativeChapter`（SOP V3.1 伴读章节流）；
 - `BookInterpretationDossier`（SOP V3.1 DIMENSION-5 智库）；
 - 7 项硬性校验约束与 4 项数据密度质量守则。
+- **全局排版规范与最小字号红线（Typography Floor）**：面向读者的所有界面文本、时间轴刻度、徽章、浮窗与伴读散文，**严格禁止出现低于 12px（0.75rem）的微缩字号**。`build` 阶段会自动执行排版静态合规断言，发现任何低于 12px 的样式立即抛错中断构建。
 
 ---
 
