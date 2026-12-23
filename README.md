@@ -51,7 +51,8 @@
 请帮我把 visualize-story 这个 skill 安装到当前项目的 skills 目录中：
 1. 仓库地址：https://github.com/max-doo/visualize-story.git
 2. 目标位置：如果当前项目已有 .agent/skills/、.agents/skills/、.claude/skills/ 或 .codex/skills/，请安装到对应目录下的 visualize-story/；如果没有，默认创建并使用 .agent/skills/visualize-story/（如果是 Claude Code 或 Codex 环境，请优先放到对应的 .claude/skills/visualize-story/ 或 .codex/skills/visualize-story/）。
-3. 将仓库浅克隆（--depth 1）到临时目录，只把其中的 visualize-story/ 子目录内容复制到目标位置，随后删除临时克隆目录，并确认目标目录下存在 SKILL.md、assets/、references/ 和 scripts/。
+3. 将仓库浅克隆（--depth 1）到临时目录，只把其中的 visualize-story/ 子目录内容复制到目标位置（若目标目录已存在则先清空或替换，避免嵌套子目录），随后删除临时克隆目录。
+4. 确认目标目录下存在 SKILL.md、assets/、references/ 和 scripts/，并运行 `python <目标目录>/scripts/storyline_cli.py --help` 验证脚本可用（需 Python 3.9+）。
 ```
 
 #### B. 安装到全局（所有项目通用）
@@ -65,7 +66,8 @@
    - Antigravity: ~/.gemini/config/skills/visualize-story
    - Claude Code: ~/.claude/skills/visualize-story
    - Codex: ~/.codex/skills/visualize-story
-3. 将仓库浅克隆（--depth 1）到临时目录，只把其中的 visualize-story/ 子目录内容复制到目标位置，随后删除临时克隆目录，并确认 SKILL.md、assets/、references/ 和 scripts/ 完整可用。
+3. 将仓库浅克隆（--depth 1）到临时目录，只把其中的 visualize-story/ 子目录内容复制到目标位置（若目标目录已存在则先清空或替换，避免嵌套子目录），随后删除临时克隆目录。
+4. 确认目标目录下存在 SKILL.md、assets/、references/ 和 scripts/，并运行 `python <目标目录>/scripts/storyline_cli.py --help` 验证脚本可用（需 Python 3.9+）。
 ```
 
 ---
