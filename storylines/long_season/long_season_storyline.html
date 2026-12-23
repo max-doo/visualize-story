@@ -12,7 +12,7 @@
     /* ==========================================================================
        1. GLOBAL RESET & LUXURY TYPOGRAPHY
        ========================================================================== */
-    :root {
+:root {
       /* UNIFIED TYPOGRAPHY SCALE (Strict Floor: 12px / 0.75rem) */
       --font-2xl: 1.5rem;    /* 24px: Display / Hero */
       --font-xl: 1.25rem;    /* 20px: Title / H1 */
@@ -335,6 +335,242 @@
       100% { border-color: rgba(255, 255, 255, 0.08); box-shadow: none; background: rgba(16, 19, 29, 0.7); }
     }
 
+    /* Mobile FAB (hidden on desktop; flex is restored inside the mobile media query above) */
+    #mobile-rail-fab {
+      display: none;
+      position: fixed;
+      left: 10px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 46;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13, 16, 26, 0.92);
+      border: 1px solid rgba(212, 168, 83, 0.45);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65), 0 0 14px rgba(212, 168, 83, 0.15);
+      color: #e8c877;
+      backdrop-filter: blur(10px);
+    }
+    #mobile-rail-fab:active {
+      transform: scale(0.94);
+    }
+
+    /* ==========================================================================
+       MOBILE ADAPTATION (<= 767px): sheet rails, compact chrome, touch canvas
+       ========================================================================== */
+    @media (max-width: 767px) {
+      body {
+        height: 100dvh;
+      }
+      #main-stage-wrapper {
+        height: auto !important;
+        min-height: 0;
+      }
+      /* Header: slim padding, hide desktop-aligned track pills & global pills */
+      header {
+        height: 3.5rem !important;
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+      }
+      #header-track-filters,
+      #header-global-filters {
+        display: none !important;
+      }
+      #header-title {
+        font-size: 1rem;
+      }
+      #header-tagline {
+        display: none;
+      }
+      #btn-chrono-toggle {
+        display: none !important;
+      }
+      /* Title group must yield so the spoiler control stays on-screen */
+      #header-title-group {
+        flex: 1 1 0%;
+        min-width: 0;
+        flex-shrink: 1 !important;
+        overflow: hidden;
+      }
+      #spoiler-select {
+        max-width: 84px !important;
+      }
+      /* Left rail becomes a slide-in sheet controlled by the FAB */
+      #left-control-rail {
+        left: 0 !important;
+        top: 3.5rem !important;
+        bottom: 0 !important;
+        width: 240px !important;
+        padding: 10px 10px 24px 10px;
+        background: rgba(6, 8, 14, 0.96);
+        border-right: 1px solid rgba(212, 168, 83, 0.28);
+        backdrop-filter: blur(14px);
+        pointer-events: auto !important;
+        transform: translateX(-105%);
+        transition: transform 0.28s ease;
+        overflow-y: auto;
+      }
+      #left-control-rail.mobile-open {
+        transform: translateX(0);
+      }
+      #left-control-rail > div {
+        width: 100%;
+      }
+      /* Right docked sidebar becomes a full-screen overlay */
+      #right-docked-sidebar {
+        position: fixed !important;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        z-index: 55;
+        border-left: none;
+        background: rgba(10, 13, 21, 0.97);
+      }
+      /* Node popover becomes a bottom sheet */
+      #node-popover.mobile-sheet {
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 68dvh;
+        overflow-y: auto;
+        border-radius: 16px 16px 0 0 !important;
+        border-bottom: none !important;
+        padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+        background: rgba(11, 14, 23, 0.98);
+      }
+      /* Sheet drag handle (swipe-to-dismiss affordance) */
+      .sheet-handle {
+        display: none;
+      }
+      #node-popover.mobile-sheet .sheet-handle {
+        display: flex;
+        justify-content: center;
+        padding: 0 0 8px 0;
+      }
+      #node-popover.mobile-sheet .sheet-handle::before {
+        content: "";
+        width: 40px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(212, 168, 83, 0.5);
+      }
+      /* Sheet header badges: nowrap chips; pin badge hidden (pinning is default) */
+      #node-popover.mobile-sheet #pop-pin-badge {
+        display: none !important;
+      }
+      #node-popover.mobile-sheet #pop-chapter,
+      #node-popover.mobile-sheet #pop-tracks span {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      #node-popover.mobile-sheet #pop-chapter {
+        max-width: 36vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #node-popover.mobile-sheet #pop-tracks {
+        overflow-x: auto;
+        scrollbar-width: none;
+        flex-wrap: nowrap !important;
+        flex: 1 1 0%;
+        min-width: 0;
+        max-width: 42vw;
+      }
+      /* Bigger close hit-area on touch */
+      #node-popover.mobile-sheet > div:first-child > button {
+        padding: 6px;
+      }
+      /* Character modal breathes to the edges */
+      #character-modal {
+        padding: 8px !important;
+      }
+      #character-modal .overflow-y-auto {
+        padding: 18px !important;
+      }
+      /* Canvas accepts pan + pinch gestures */
+      #storyline-viewport {
+        touch-action: pan-x pan-y;
+        -webkit-overflow-scrolling: touch;
+      }
+      /* Larger tap targets in HUD zoom controls */
+      #icon-zoomout-btn, #icon-zoomin-btn {
+        width: 30px !important;
+        height: 30px !important;
+      }
+      /* Filter pills: comfortable touch height */
+      #mobile-track-bar button {
+        padding-top: 7px;
+        padding-bottom: 7px;
+        white-space: nowrap;
+      }
+      /* Trajectory banner never overflows narrow screens */
+      #trajectory-banner {
+        max-width: calc(100vw - 20px);
+        top: 7rem !important;
+        left: 0.5rem !important;
+        right: 0.5rem !important;
+        transform: none !important;
+        justify-content: center;
+      }
+      /* Dramatic analytics panel: compact mobile chrome */
+      #dramatic-analytics-dashboard {
+        padding: 8px 10px !important;
+      }
+      #dramatic-analytics-dashboard > div:first-child {
+        flex-wrap: wrap;
+        row-gap: 4px;
+      }
+      #dramatic-analytics-dashboard h4 {
+        line-height: 1.35;
+      }
+      #dramatic-analytics-dashboard h4 .font-mono {
+        display: none;
+      }
+      #analytics-title-full {
+        display: none;
+      }
+      #analytics-title-short {
+        display: inline !important;
+      }
+      #dramatic-analytics-dashboard .flex.items-center.gap-3 {
+        flex-wrap: wrap;
+        row-gap: 4px;
+      }
+      /* Waveform canvas gets more vertical room on touch screens */
+      #dramatic-analytics-dashboard .h-28 {
+        height: 9.5rem !important;
+      }
+      /* Character roster cards: faction badge never fights the meta text */
+      .char-card-mobile-meta {
+        max-width: 46%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #mobile-rail-fab {
+        display: flex;
+      }
+    }
+
+    /* Very narrow phones (<= 380px): shrink the header title a notch */
+    @media (max-width: 380px) {
+      #header-title {
+        font-size: 0.9rem;
+      }
+      #spoiler-select {
+        max-width: 72px !important;
+      }
+    }
+
+
   </style>
 </head>
 
@@ -345,6 +581,14 @@
        ========================================================================== -->
   <canvas id="epic-shader-canvas"></canvas>
   <canvas id="stardust-canvas"></canvas>
+
+  <!-- Mobile FAB: toggles the left control rail sheet -->
+  <button id="mobile-rail-fab" onclick="toggleMobileRail()" title="打开导航与工具"
+          aria-label="导航与工具">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16M4 12h16M4 18h10"/>
+    </svg>
+  </button>
 
   <!-- ==========================================================================
        LEFT CONTROL RAIL (NAVIGATION, TOOLS, CHAPTERS & ZOOM HUD - CONSOLIDATED)
@@ -444,7 +688,12 @@
   <header style="z-index: 45;" class="h-16 shrink-0 bg-obsidian-deep/95 border-b border-obsidian-border px-4 sm:px-6 flex items-center justify-between z-[45] relative backdrop-blur-md">
     
     <!-- Left: Sleek Pill Back Button & Pure Title (Refined Plan B) -->
-    <div class="flex items-center gap-3 z-10 shrink-0 max-w-[360px]">
+    <div class="flex items-center gap-3 z-10 shrink-0 max-w-[360px]" id="header-title-group">
+      <a href="../index.html" title="返回故事大盘看板" class="sm:hidden flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-white/[0.04] text-slate-300 shrink-0">
+        <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 19l-7-7 7-7"/>
+        </svg>
+      </a>
       <a href="../index.html" title="返回故事大盘看板" class="hidden sm:flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-white/10 hover:border-amber-400/40 bg-white/[0.04] hover:bg-amber-500/10 text-slate-300 hover:text-amber-200 shadow-sm transition-all duration-200 shrink-0 text-xs font-serif group">
         <svg class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5 text-slate-400 group-hover:text-amber-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 19l-7-7 7-7"/>
@@ -511,7 +760,8 @@
       <div class="flex items-center gap-2">
         <span class="w-4 h-4 text-purple-300 flex items-center justify-center" id="icon-analytics-title"></span>
         <h4 class="font-serif font-black text-xs text-parchment tracking-wider flex items-center gap-2">
-          <span>创作者透视 · 麦基全书价值振荡波形与伏笔张力弦</span>
+          <span id="analytics-title-full">创作者透视 · 麦基全书价值振荡波形与伏笔张力弦</span>
+          <span id="analytics-title-short" style="display:none;">剧作价值波形</span>
           <span class="text-xs font-mono text-gold/80 font-normal">McKee Value Curve & Foreshadowing Chords</span>
         </h4>
       </div>
@@ -767,6 +1017,7 @@
        onmouseenter="handlePopoverEnter()"
        onmouseleave="handlePopoverLeave()"
        class="hidden fixed z-50 w-96 max-w-[92vw] obsidian-glass rounded-xl p-5 shadow-[0_20px_50px_rgba(0,0,0,0.85)] border border-gold/40 transition-opacity duration-200 pointer-events-auto">
+    <div class="sheet-handle" id="sheet-drag-handle"></div>
     <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
       <div class="flex items-center gap-2">
         <span id="pop-chapter" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-white/10 text-slate-300 border border-white/10"></span>
@@ -826,9 +1077,9 @@
 
       <div class="overflow-y-auto p-7 space-y-5">
         <div>
-          <div class="flex items-center gap-2 mb-1.5">
-            <span id="modal-char-gen" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-gold border border-gold/30"></span>
-            <span id="modal-char-lifespan" class="text-xs font-mono text-slate-400"></span>
+          <div class="flex items-center gap-2 mb-1.5" style="padding-right: 2.4rem;">
+            <span id="modal-char-gen" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-gold border border-gold/30 whitespace-nowrap shrink-0 overflow-hidden text-ellipsis" style="max-width: 42%;"></span>
+            <span id="modal-char-lifespan" class="text-xs font-mono text-slate-400 flex-1 min-w-0 truncate"></span>
           </div>
           <h2 id="modal-char-name" class="font-serif font-black text-2xl text-parchment tracking-wide mb-1"></h2>
           <div id="modal-char-spanish" class="font-cinzel text-xs text-gold/80 tracking-widest uppercase"></div>
@@ -3396,6 +3647,18 @@
       const stageWidth = Math.max(1920, vpWidth);
       const N = Math.max(rawTracks.length, 1);
 
+      const isMobile = vpWidth < 768;
+      if (isMobile) {
+        // Compact mobile geometry: slim era ruler, content-driven width, no
+        // desktop title/filter padding — tracks pack from the left edge.
+        const trackGap = 208;
+        const totalTracksSpan = Math.max(0, (N - 1) * trackGap);
+        const startTrackX = 140;
+        const rulerLeft = 8;
+        const rulerWidth = 96;
+        return { stageWidth: 0, trackGap, center: 0, startTrackX, rulerLeft, rulerWidth, isMobile };
+      }
+
       // Dynamic track gap based on screen width
       let trackGap = 240;
       if (stageWidth >= 2200) {
@@ -3413,7 +3676,7 @@
       // Position Time Ruler in the golden pocket between Left Rail (ends at 192px) and Track 0
       const rulerLeft = Math.max(380, Math.min(420, Math.round((192 + startTrackX - 160) / 2)));
 
-      return { stageWidth, trackGap, center, startTrackX, rulerLeft };
+      return { stageWidth, trackGap, center, startTrackX, rulerLeft, rulerWidth: 160, isMobile };
     }
 
     const TRACKS = rawTracks.map((t, idx) => {
@@ -3432,7 +3695,7 @@
     });
 
     function updateDynamicTrackCoordinates() {
-      const { trackGap, startTrackX, rulerLeft } = getResponsiveLayout();
+      const { trackGap, startTrackX, rulerLeft, rulerWidth } = getResponsiveLayout();
       TRACKS.forEach((t, idx) => {
         t.x = startTrackX + idx * trackGap;
       });
@@ -3441,15 +3704,15 @@
         const viewport = document.getElementById("storyline-viewport");
         const scrollLeft = viewport ? (viewport.scrollLeft || 0) : 0;
         ruler.style.left = `${rulerLeft + scrollLeft}px`;
-        ruler.style.width = "160px";
+        ruler.style.width = `${rulerWidth}px`;
       }
       const stage = document.getElementById("storyline-stage");
       if (stage) {
-        stage.style.transformOrigin = `${rulerLeft + 160}px 0px`;
+        stage.style.transformOrigin = `${rulerLeft + rulerWidth}px 0px`;
       }
       const gf = document.getElementById("header-global-filters");
       if (gf) {
-        gf.style.left = `${rulerLeft + 160}px`;
+        gf.style.left = `${rulerLeft + rulerWidth}px`;
       }
     }
 
@@ -3598,6 +3861,7 @@
     function openRightSidebar(viewName) {
       state.sidebarView = viewName;
       state.companionOpen = (viewName === 'companion');
+      closeMobileRailIfOpen();
 
       const sidebar = document.getElementById('right-docked-sidebar');
       if (sidebar) {
@@ -4234,9 +4498,10 @@
         dash.classList.toggle('hidden', !state.analyticsOpen);
       }
       const rail = document.getElementById('left-control-rail');
-      if (rail) {
+      if (rail && !isMobileLayout()) {
         rail.style.top = state.analyticsOpen ? '196px' : '80px';
       }
+      if (isMobileLayout()) closeMobileRailIfOpen();
       if (state.analyticsOpen) {
         renderDramaticAnalytics();
       }
@@ -4396,6 +4661,11 @@
       points.forEach((p, idx) => {
         const color = p.score > 0 ? '#34d399' : (p.score < 0 ? '#f43f5e' : '#fbbf24');
         const scoreLabel = p.score > 0 ? `+${p.score}` : `${p.score}`;
+        // Dense chapters on narrow screens: rotate captions so they stop colliding
+        const dense = stepX < 34;
+        const caption = dense
+          ? `<text x="${p.x + 4}" y="${height - 4}" font-size="12" fill="rgba(255,255,255,0.7)" font-family="monospace" text-anchor="end" transform="rotate(-55 ${p.x + 4} ${height - 4})">${p.ch.chapterIndex}</text>`
+          : `<text x="${p.x}" y="${height - 5}" font-size="12" fill="rgba(255,255,255,0.7)" font-family="monospace" text-anchor="middle">Ch.${p.ch.chapterIndex}</text>`;
         svgHtml += `
           <g class="cursor-pointer"
              onclick="handleAnalyticsPointClick(${idx})"
@@ -4404,9 +4674,7 @@
              onmouseleave="hideAnalyticsTooltip()">
             <circle cx="${p.x}" cy="${p.y}" r="5" fill="${color}" stroke="#06070b" stroke-width="1.8"
                     class="hover:r-7 transition-all drop-shadow-[0_0_6px_${color}]" />
-            <text x="${p.x}" y="${height - 5}" font-size="12" fill="rgba(255,255,255,0.7)" font-family="monospace" text-anchor="middle">
-              Ch.${p.ch.chapterIndex}
-            </text>
+            ${caption}
           </g>
         `;
       });
@@ -4637,6 +4905,7 @@
             </button>
           `).join('')}
           <button onclick="toggleOnlyConvergence()" class="px-2.5 py-1 rounded-full text-xs font-serif text-cyan-300 bg-cyan-500/10 shrink-0">交汇点</button>
+          <button onclick="toggleChronology()" class="px-2.5 py-1 rounded-full text-xs font-serif text-gold bg-gold/10 border border-gold/20 shrink-0"><span id="mobile-chrono-label">${(state.chronology === 'fabula') ? '物理时序' : '叙事时序'}</span></button>
         `;
       }
     }
@@ -4908,6 +5177,9 @@
                onclick="handleNodeClick('${node.id}', event)"
                class="storyline-node-group absolute -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center cursor-pointer ${isMasked ? 'spoiler-masked' : ''}">
 
+            <!-- Expanded invisible tap target for touch devices -->
+      <div class="node-hit-area absolute rounded-full" style="width: 44px; height: 44px; left: 50%; top: 50%; transform: translate(-50%, -50%);"></div>
+
             <!-- Triple Concentric Radiant Node -->
             <div id="node-halo-${node.id}"
                  style="width: ${outerSize}px; height: ${outerSize}px; border-color: ${haloColor};"
@@ -4963,25 +5235,26 @@
     function renderLeftVerticalRuler(sortedNodes) {
       const ruler = document.getElementById('storyline-left-ruler');
       if (!ruler) return;
-      const { rulerLeft } = getResponsiveLayout();
+      const { rulerLeft, rulerWidth, isMobile } = getResponsiveLayout();
       const viewport = document.getElementById('storyline-viewport');
       const scrollLeft = viewport ? (viewport.scrollLeft || 0) : 0;
       ruler.style.left = `${rulerLeft + scrollLeft}px`;
-      ruler.style.width = "160px";
+      ruler.style.width = `${rulerWidth}px`;
 
       const z = state.zoomLevel;
       const eras = getNormalizedEras(sortedNodes);
       const erasHtml = eras.map(era => {
         const top = (getRowY(era.startRow) - 50) * z;
         const height = Math.max(80, ((era.endRow - era.startRow + 1) * ROW_GAP) * z);
+        const pad = isMobile ? 'p-1.5' : 'p-2.5';
         return `
           <div style="top: ${top}px; height: ${height}px;"
-               class="absolute left-0 w-full rounded-lg border border-gold/20 bg-gold/5 p-2.5 flex flex-col justify-between pointer-events-auto shadow-sm backdrop-blur-[2px]">
+               class="absolute left-0 w-full rounded-lg border border-gold/20 bg-gold/5 ${pad} flex flex-col justify-between pointer-events-auto shadow-sm backdrop-blur-[2px]">
             <div>
-              <div class="font-cinzel text-xs font-black text-gold mb-0.5">ERA ${era.roman}</div>
-              <div class="font-serif font-bold text-xs text-parchment leading-tight truncate">${era.name}</div>
+              <div class="font-cinzel text-xs font-black text-gold mb-0.5">${isMobile ? '' : 'ERA '}${era.roman}</div>
+              <div class="font-serif font-bold text-xs text-parchment leading-tight ${isMobile ? 'line-clamp-2' : 'truncate'}">${era.name}</div>
             </div>
-            <div class="font-mono text-xs text-gold/70 truncate">${era.sub}</div>
+            ${isMobile ? '' : `<div class="font-mono text-xs text-gold/70 truncate">${era.sub}</div>`}
           </div>
         `;
       }).join('');
@@ -4992,9 +5265,14 @@
         const y = getRowY(r) * z;
         const node = sortedNodes[r];
         const chapShort = node ? node.chapCode : '';
+        // On the slim mobile ruler, era-card titles occupy the card top;
+        // suppress colliding tick labels over that band.
+        if (isMobile && eras.some(era => r >= era.startRow && (y - ((getRowY(era.startRow) - 50) * z)) < 64)) {
+          continue;
+        }
         ticksHtml += `
           <div style="top: ${y}px;" class="absolute right-0 flex items-center gap-2 -translate-y-1/2">
-            <span class="font-mono text-xs text-slate-400 truncate max-w-[80px]">${chapShort}</span>
+            <span class="font-mono text-xs text-slate-400 truncate ${isMobile ? 'max-w-[56px]' : 'max-w-[80px]'}">${chapShort}</span>
             <div class="w-2.5 h-[1.5px] bg-gold/40"></div>
           </div>
         `;
@@ -5124,6 +5402,7 @@
     let popoverHideTimer = null;
 
     function handleNodeHover(nodeId, event) {
+      if (isMobileLayout()) return;
       if (popoverHideTimer) {
         clearTimeout(popoverHideTimer);
         popoverHideTimer = null;
@@ -5162,13 +5441,27 @@
         clearTimeout(popoverHideTimer);
         popoverHideTimer = null;
       }
-      state.pinnedNodeId = null;
-      hideNodePopover();
 
       // Locate chapter and jump to chapter companion card
       const sortedNodes = getSortedNodes();
       const node = sortedNodes.find(n => n.id === nodeId);
       if (!node) return;
+
+      // On touch devices a tap pins the detail bottom-sheet instead of jumping
+      // straight into the full-screen companion sidebar.
+      if (isMobileLayout()) {
+        state.pinnedNodeId = nodeId;
+        showNodePopover(nodeId, event, true);
+        const nodeElTap = document.getElementById(`node-el-${node.id}`);
+        if (nodeElTap) {
+          nodeElTap.classList.add('node-pulse-highlight');
+          setTimeout(() => nodeElTap.classList.remove('node-pulse-highlight'), 2200);
+        }
+        return;
+      }
+
+      state.pinnedNodeId = null;
+      hideNodePopover();
 
       let targetChapId = node.chapterId;
       if (!targetChapId) {
@@ -5293,6 +5586,18 @@
       const clickX = event.clientX;
       const clickY = event.clientY;
 
+      if (isMobileLayout()) {
+        // Bottom-sheet presentation on phones: CSS pins geometry, a pinned
+        // backdrop provides the dismiss affordance.
+        popover.classList.add('mobile-sheet');
+        popover.style.left = '';
+        popover.style.top = '';
+        backdrop?.classList.remove('hidden');
+        popover.classList.remove('hidden');
+        return;
+      }
+
+      popover.classList.remove('mobile-sheet');
       const sidebar = document.getElementById('right-docked-sidebar');
       const sidebarWidth = (sidebar && !sidebar.classList.contains('hidden')) ? sidebar.offsetWidth : 0;
       const maxAvailableWidth = window.innerWidth - sidebarWidth;
@@ -5392,10 +5697,10 @@
           <div onclick="openCharacterModal('${c.id}')"
                class="p-3.5 rounded-xl obsidian-glass hover:border-gold/50 cursor-pointer transition">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-mono text-gold px-1.5 py-0.5 rounded bg-gold/10 border border-gold/30">
+              <span class="text-xs font-mono text-gold px-1.5 py-0.5 rounded bg-gold/10 border border-gold/30 whitespace-nowrap shrink-0 max-w-[54%] overflow-hidden text-ellipsis">
                 ${c.faction || c.genLabel || '人物档案'}
               </span>
-              <span class="text-xs font-mono text-slate-400">${c.lifespan || c.arc || c.epitaph || ''}</span>
+              <span class="text-xs font-mono text-slate-400 char-card-mobile-meta text-right">${c.lifespan || c.arc || c.epitaph || ''}</span>
             </div>
             <h4 class="font-serif font-black text-sm text-parchment">${c.name}</h4>
             <div class="text-xs font-cinzel text-gold/70 mb-2">${c.spanish || c.en || ''}</div>
@@ -5855,6 +6160,7 @@
       const eras = getNormalizedEras(sortedNodes);
       const era = eras.find(e => e.id === eraId);
       if (!era) return;
+      closeMobileRailIfOpen();
       const targetY = getRowY(era.startRow) - 100;
       document.getElementById('storyline-viewport')?.scrollTo({
         top: Math.max(0, targetY),
@@ -5885,6 +6191,7 @@
       state.activeCharTrajectory = charId || null;
       const select = document.getElementById('char-trajectory-select');
       if (select) select.value = charId || '';
+      if (charId && isMobileLayout()) closeMobileRailIfOpen();
       updateActiveVisuals();
     }
 
@@ -5892,17 +6199,30 @@
       state.chronology = (state.chronology === 'fabula') ? 'syuzhet' : 'fabula';
       const label = document.getElementById('chrono-label');
       if (label) label.innerText = (state.chronology === 'fabula') ? '物理时序' : '叙事时序';
+      const mobileLabel = document.getElementById('mobile-chrono-label');
+      if (mobileLabel) mobileLabel.innerText = (state.chronology === 'fabula') ? '物理时序' : '叙事时序';
       renderAll();
     }
 
     function changeZoom(delta) {
-      state.zoomLevel = Math.max(0.6, Math.min(1.6, state.zoomLevel + delta));
+      const { min, max } = getZoomRange();
+      state.zoomLevel = Math.max(min, Math.min(max, state.zoomLevel + delta));
       applyZoom();
     }
 
     function resetZoom() {
-      state.zoomLevel = 1.0;
+      state.zoomLevel = isMobileLayout() ? 0.8 : 1.0;
       applyZoom();
+    }
+
+    function isMobileLayout() {
+      const viewport = document.getElementById('storyline-viewport');
+      const w = (viewport && viewport.clientWidth > 0) ? viewport.clientWidth : window.innerWidth;
+      return w < 768;
+    }
+
+    function getZoomRange() {
+      return isMobileLayout() ? { min: 0.5, max: 2.0 } : { min: 0.6, max: 1.6 };
     }
 
     function applyZoom() {
@@ -5914,6 +6234,31 @@
       const sortedNodes = getSortedNodes();
       renderLeftVerticalRuler(sortedNodes);
       syncTrackHeadersPosition();
+    }
+
+    // Zoom centered on a viewport point: keeps the visual anchor stable by
+    // compensating scroll offsets after the scale transform is applied.
+    function applyZoomAnchored(vpX, vpY) {
+      const viewport = document.getElementById('storyline-viewport');
+      const stage = document.getElementById('storyline-stage');
+      if (!viewport || !stage) { applyZoom(); return; }
+      const oldZ = state.zoomLevel;
+      const originX = parseFloat((stage.style.transformOrigin || '0').split('px')[0]) || 0;
+      const contentX = (viewport.scrollLeft + vpX - originX) / oldZ;
+      const contentY = (viewport.scrollTop + vpY) / oldZ;
+      return { contentX, contentY, originX, vpX, vpY };
+    }
+
+    function setZoomAnchored(newZ, anchor) {
+      const viewport = document.getElementById('storyline-viewport');
+      if (!viewport) return;
+      const { min, max } = getZoomRange();
+      state.zoomLevel = Math.max(min, Math.min(max, newZ));
+      applyZoom();
+      const z = state.zoomLevel;
+      const rect = viewport.getBoundingClientRect();
+      viewport.scrollLeft = anchor.contentX * z + anchor.originX - anchor.vpX;
+      viewport.scrollTop = anchor.contentY * z - anchor.vpY;
     }
 
     function mountStaticIcons() {
@@ -6048,6 +6393,186 @@
       initChapterQuickNav(sortedNodes);
       updateActiveVisuals(sortedNodes);
       syncTrackHeadersPosition();
+      applyZoom();
+    }
+
+    // ============================================================================
+    // MOBILE RAIL SHEET & TOUCH PINCH-ZOOM
+    // ============================================================================
+    function toggleMobileRail(forceOpen) {
+      const rail = document.getElementById('left-control-rail');
+      if (!rail) return;
+      if (typeof forceOpen === 'boolean') {
+        rail.classList.toggle('mobile-open', forceOpen);
+      } else {
+        rail.classList.toggle('mobile-open');
+      }
+    }
+
+    function closeMobileRailIfOpen() {
+      if (!isMobileLayout()) return;
+      toggleMobileRail(false);
+    }
+
+    let pendingPinchZoom = null;
+    let pinchRaf = null;
+
+    // Wire touch gestures: one finger pans (native scroll), two fingers pinch-zoom
+    // the storyline stage around the pinch midpoint.
+    function initTouchGestures() {
+      const viewport = document.getElementById('storyline-viewport');
+      if (!viewport) return;
+
+      let pinchStartDist = 0;
+      let pinchStartZoom = 1;
+      let pinchAnchor = null;
+
+      const getPinchInfo = (touches) => {
+        const dx = touches[0].clientX - touches[1].clientX;
+        const dy = touches[0].clientY - touches[1].clientY;
+        const rect = viewport.getBoundingClientRect();
+        return {
+          dist: Math.hypot(dx, dy),
+          midX: (touches[0].clientX + touches[1].clientX) / 2 - rect.left,
+          midY: (touches[0].clientY + touches[1].clientY) / 2 - rect.top
+        };
+      };
+
+      viewport.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          const info = getPinchInfo(e.touches);
+          pinchStartDist = info.dist;
+          pinchStartZoom = state.zoomLevel;
+          pinchAnchor = applyZoomAnchored(info.midX, info.midY);
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && pinchStartDist > 0 && pinchAnchor) {
+          e.preventDefault();
+          const info = getPinchInfo(e.touches);
+          const scale = info.dist / pinchStartDist;
+          pinchAnchor.vpX = info.midX;
+          pinchAnchor.vpY = info.midY;
+          // rAF-throttle zoom application; the full ruler re-render inside
+           // applyZoom is too expensive to run per touchmove event.
+          pendingPinchZoom = pinchStartZoom * scale;
+          if (!pinchRaf) {
+            pinchRaf = requestAnimationFrame(() => {
+              pinchRaf = null;
+              if (pendingPinchZoom !== null && pinchAnchor) {
+                setZoomAnchored(pendingPinchZoom, pinchAnchor);
+              }
+            });
+          }
+        }
+      }, { passive: false });
+
+      const endPinch = (e) => {
+        if (!e.touches || e.touches.length < 2) {
+          pinchStartDist = 0;
+          pinchAnchor = null;
+        }
+      };
+      viewport.addEventListener('touchend', endPinch, { passive: true });
+      viewport.addEventListener('touchcancel', endPinch, { passive: true });
+
+      // Backdrop semantics for the mobile rail sheet: tapping the canvas while
+      // the sheet is open closes it instead of triggering canvas interactions.
+      viewport.addEventListener('click', (e) => {
+        const rail = document.getElementById('left-control-rail');
+        if (rail && rail.classList.contains('mobile-open') && isMobileLayout()) {
+          toggleMobileRail(false);
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      // Double-tap zoom: toggles between the fit-level and a reading-level zoom,
+      // anchored on the tapped point. Suppressed when the tap hits a node.
+      let lastTapTime = 0;
+      let lastTapX = 0;
+      let lastTapY = 0;
+      viewport.addEventListener('touchend', (e) => {
+        if (!isMobileLayout()) return;
+        if (e.touches.length > 0) return;
+        const t = e.changedTouches[0];
+        if (!t) return;
+        const now = Date.now();
+        const rect = viewport.getBoundingClientRect();
+        const hitNode = document.elementFromPoint(t.clientX, t.clientY)?.closest?.('[id^="node-el-"]');
+        if (!hitNode && now - lastTapTime < 320 && Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY) < 40) {
+          lastTapTime = 0;
+          const anchor = applyZoomAnchored(t.clientX - rect.left, t.clientY - rect.top);
+          if (anchor) {
+            const target = state.zoomLevel < 1.15 ? 1.4 : 0.8;
+            setZoomAnchored(target, anchor);
+          }
+        } else {
+          lastTapTime = now;
+          lastTapX = t.clientX;
+          lastTapY = t.clientY;
+        }
+      }, { passive: true });
+    }
+
+    // Bottom-sheet swipe-to-dismiss: vertical drag on the sheet handle area
+    // translates the sheet, releasing past a threshold closes it.
+    function initSheetSwipeDismiss() {
+      const popover = document.getElementById('node-popover');
+      const handle = document.getElementById('sheet-drag-handle');
+      if (!popover || !handle) return;
+      let startY = 0;
+      let dy = 0;
+      let dragging = false;
+
+      handle.addEventListener('touchstart', (e) => {
+        if (!isMobileLayout()) return;
+        dragging = true;
+        dy = 0;
+        startY = e.touches[0].clientY;
+        popover.style.transition = 'none';
+      }, { passive: true });
+
+      handle.addEventListener('touchmove', (e) => {
+        if (!dragging) return;
+        dy = Math.max(0, e.touches[0].clientY - startY);
+        popover.style.transform = `translateY(${dy}px)`;
+        if (dy > 10) e.preventDefault();
+      }, { passive: false });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        popover.style.transition = '';
+        if (dy > 70) {
+          popover.style.transform = '';
+          unpinNodePopover();
+        } else {
+          popover.style.transform = '';
+        }
+        dy = 0;
+      };
+      handle.addEventListener('touchend', endDrag, { passive: true });
+      handle.addEventListener('touchcancel', endDrag, { passive: true });
+    }
+
+    // First paint on phones: fit-friendly zoom and scroll the first track column
+    // into view instead of leaving it hidden in the desktop-oriented left padding.
+    function initMobileInitialView() {
+      if (!isMobileLayout()) return;
+      if (!state._mobileInitApplied) {
+        state._mobileInitApplied = true;
+        state.zoomLevel = 0.8;
+        applyZoom();
+      }
+      const viewport = document.getElementById('storyline-viewport');
+      if (!viewport) return;
+      const { startTrackX, rulerWidth } = getResponsiveLayout();
+      const z = state.zoomLevel;
+      const targetLeft = Math.max(0, startTrackX * z - rulerWidth - 24);
+      viewport.scrollLeft = targetLeft;
+      syncLeftRulerPosition();
     }
 
     // ============================================================================
@@ -6060,6 +6585,9 @@
       initCharacterRoster();
       renderAll();
       initSceneryEffects();
+      initTouchGestures();
+      initSheetSwipeDismiss();
+      initMobileInitialView();
 
       const sortedNodes = getSortedNodes();
       initEraMasterCardObserver(sortedNodes);

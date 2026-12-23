@@ -20,6 +20,16 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
     /* ==========================================================================
        1. GLOBAL RESET & LUXURY TYPOGRAPHY
        ========================================================================== */
+:root {
+      /* UNIFIED TYPOGRAPHY SCALE (Strict Floor: 12px / 0.75rem) */
+      --font-2xl: 1.5rem;    /* 24px: Display / Hero */
+      --font-xl: 1.25rem;    /* 20px: Title / H1 */
+      --font-lg: 1.125rem;   /* 18px: Subhead / H2 */
+      --font-base: 1rem;     /* 16px: Card Title / Section */
+      --font-sm: 0.875rem;   /* 14px: Body / Regular */
+      --font-xs: 0.75rem;    /* 12px: HARD MINIMUM FLOOR (Badges, Metas, Labels) */
+    }
+
     * {
       box-sizing: border-box;
       user-select: none;
@@ -32,6 +42,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       height: 100vh;
       width: 100vw;
       font-family: "Noto Sans SC", system-ui, sans-serif;
+      font-size: 16px;
     }
 
     .font-serif {
@@ -332,6 +343,242 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       100% { border-color: rgba(255, 255, 255, 0.08); box-shadow: none; background: rgba(16, 19, 29, 0.7); }
     }
 
+    /* Mobile FAB (hidden on desktop; flex is restored inside the mobile media query above) */
+    #mobile-rail-fab {
+      display: none;
+      position: fixed;
+      left: 10px;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 46;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13, 16, 26, 0.92);
+      border: 1px solid rgba(212, 168, 83, 0.45);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.65), 0 0 14px rgba(212, 168, 83, 0.15);
+      color: #e8c877;
+      backdrop-filter: blur(10px);
+    }
+    #mobile-rail-fab:active {
+      transform: scale(0.94);
+    }
+
+    /* ==========================================================================
+       MOBILE ADAPTATION (<= 767px): sheet rails, compact chrome, touch canvas
+       ========================================================================== */
+    @media (max-width: 767px) {
+      body {
+        height: 100dvh;
+      }
+      #main-stage-wrapper {
+        height: auto !important;
+        min-height: 0;
+      }
+      /* Header: slim padding, hide desktop-aligned track pills & global pills */
+      header {
+        height: 3.5rem !important;
+        padding-left: 0.5rem !important;
+        padding-right: 0.5rem !important;
+      }
+      #header-track-filters,
+      #header-global-filters {
+        display: none !important;
+      }
+      #header-title {
+        font-size: 1rem;
+      }
+      #header-tagline {
+        display: none;
+      }
+      #btn-chrono-toggle {
+        display: none !important;
+      }
+      /* Title group must yield so the spoiler control stays on-screen */
+      #header-title-group {
+        flex: 1 1 0%;
+        min-width: 0;
+        flex-shrink: 1 !important;
+        overflow: hidden;
+      }
+      #spoiler-select {
+        max-width: 84px !important;
+      }
+      /* Left rail becomes a slide-in sheet controlled by the FAB */
+      #left-control-rail {
+        left: 0 !important;
+        top: 3.5rem !important;
+        bottom: 0 !important;
+        width: 240px !important;
+        padding: 10px 10px 24px 10px;
+        background: rgba(6, 8, 14, 0.96);
+        border-right: 1px solid rgba(212, 168, 83, 0.28);
+        backdrop-filter: blur(14px);
+        pointer-events: auto !important;
+        transform: translateX(-105%);
+        transition: transform 0.28s ease;
+        overflow-y: auto;
+      }
+      #left-control-rail.mobile-open {
+        transform: translateX(0);
+      }
+      #left-control-rail > div {
+        width: 100%;
+      }
+      /* Right docked sidebar becomes a full-screen overlay */
+      #right-docked-sidebar {
+        position: fixed !important;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        min-width: 0 !important;
+        z-index: 55;
+        border-left: none;
+        background: rgba(10, 13, 21, 0.97);
+      }
+      /* Node popover becomes a bottom sheet */
+      #node-popover.mobile-sheet {
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        bottom: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 68dvh;
+        overflow-y: auto;
+        border-radius: 16px 16px 0 0 !important;
+        border-bottom: none !important;
+        padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+        background: rgba(11, 14, 23, 0.98);
+      }
+      /* Sheet drag handle (swipe-to-dismiss affordance) */
+      .sheet-handle {
+        display: none;
+      }
+      #node-popover.mobile-sheet .sheet-handle {
+        display: flex;
+        justify-content: center;
+        padding: 0 0 8px 0;
+      }
+      #node-popover.mobile-sheet .sheet-handle::before {
+        content: "";
+        width: 40px;
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(212, 168, 83, 0.5);
+      }
+      /* Sheet header badges: nowrap chips; pin badge hidden (pinning is default) */
+      #node-popover.mobile-sheet #pop-pin-badge {
+        display: none !important;
+      }
+      #node-popover.mobile-sheet #pop-chapter,
+      #node-popover.mobile-sheet #pop-tracks span {
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      #node-popover.mobile-sheet #pop-chapter {
+        max-width: 36vw;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #node-popover.mobile-sheet #pop-tracks {
+        overflow-x: auto;
+        scrollbar-width: none;
+        flex-wrap: nowrap !important;
+        flex: 1 1 0%;
+        min-width: 0;
+        max-width: 42vw;
+      }
+      /* Bigger close hit-area on touch */
+      #node-popover.mobile-sheet > div:first-child > button {
+        padding: 6px;
+      }
+      /* Character modal breathes to the edges */
+      #character-modal {
+        padding: 8px !important;
+      }
+      #character-modal .overflow-y-auto {
+        padding: 18px !important;
+      }
+      /* Canvas accepts pan + pinch gestures */
+      #storyline-viewport {
+        touch-action: pan-x pan-y;
+        -webkit-overflow-scrolling: touch;
+      }
+      /* Larger tap targets in HUD zoom controls */
+      #icon-zoomout-btn, #icon-zoomin-btn {
+        width: 30px !important;
+        height: 30px !important;
+      }
+      /* Filter pills: comfortable touch height */
+      #mobile-track-bar button {
+        padding-top: 7px;
+        padding-bottom: 7px;
+        white-space: nowrap;
+      }
+      /* Trajectory banner never overflows narrow screens */
+      #trajectory-banner {
+        max-width: calc(100vw - 20px);
+        top: 7rem !important;
+        left: 0.5rem !important;
+        right: 0.5rem !important;
+        transform: none !important;
+        justify-content: center;
+      }
+      /* Dramatic analytics panel: compact mobile chrome */
+      #dramatic-analytics-dashboard {
+        padding: 8px 10px !important;
+      }
+      #dramatic-analytics-dashboard > div:first-child {
+        flex-wrap: wrap;
+        row-gap: 4px;
+      }
+      #dramatic-analytics-dashboard h4 {
+        line-height: 1.35;
+      }
+      #dramatic-analytics-dashboard h4 .font-mono {
+        display: none;
+      }
+      #analytics-title-full {
+        display: none;
+      }
+      #analytics-title-short {
+        display: inline !important;
+      }
+      #dramatic-analytics-dashboard .flex.items-center.gap-3 {
+        flex-wrap: wrap;
+        row-gap: 4px;
+      }
+      /* Waveform canvas gets more vertical room on touch screens */
+      #dramatic-analytics-dashboard .h-28 {
+        height: 9.5rem !important;
+      }
+      /* Character roster cards: faction badge never fights the meta text */
+      .char-card-mobile-meta {
+        max-width: 46%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      #mobile-rail-fab {
+        display: flex;
+      }
+    }
+
+    /* Very narrow phones (<= 380px): shrink the header title a notch */
+    @media (max-width: 380px) {
+      #header-title {
+        font-size: 0.9rem;
+      }
+      #spoiler-select {
+        max-width: 72px !important;
+      }
+    }
+
+
   </style>
 </head>
 
@@ -343,6 +590,14 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
   <canvas id="epic-shader-canvas"></canvas>
   <canvas id="stardust-canvas"></canvas>
 
+  <!-- Mobile FAB: toggles the left control rail sheet -->
+  <button id="mobile-rail-fab" onclick="toggleMobileRail()" title="打开导航与工具"
+          aria-label="导航与工具">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6h16M4 12h16M4 18h10"/>
+    </svg>
+  </button>
+
   <!-- ==========================================================================
        LEFT CONTROL RAIL (NAVIGATION, TOOLS, CHAPTERS & ZOOM HUD - CONSOLIDATED)
        ========================================================================== -->
@@ -350,9 +605,9 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
     
     <!-- 1. Left Function Action Dock (Moved from top bar - 截图红框处) -->
     <div id="left-action-dock" class="pointer-events-auto bg-obsidian-surface/90 border border-gold/30 rounded-xl p-2 shadow-2xl backdrop-blur-md flex flex-col gap-1 shrink-0">
-      <div class="text-[9px] font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
+      <div class="text-xs font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
         <span>功能导航</span>
-        <span class="text-[8px] font-mono text-slate-500">TOOLS</span>
+        <span class="text-xs font-mono text-slate-500">TOOLS</span>
       </div>
 
       <!-- Chapter Companion Button (SOP V3.1) -->
@@ -384,7 +639,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       </button>
 
       <!-- Complete Genealogy / Relationship Matrix Modal Button -->
-      <a id="btn-genealogy" href="#" target="_blank" onclick="handleGenealogyClick(event)" title="世系谱系与人物关系全景工作台"
+      <a id="btn-genealogy" href="#" target="_self" onclick="handleGenealogyClick(event)" title="世系谱系与人物关系全景工作台"
          class="action-dock-btn">
         <span class="w-4 h-4 text-gold flex items-center justify-center shrink-0" id="icon-tree-btn"></span>
         <span class="font-serif" id="btn-genealogy-label">关系谱系</span>
@@ -394,9 +649,9 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
 
     <!-- 2. Left Quick Chapter Navigation Directory (原右下角导航目录) -->
     <div id="chapter-quick-nav" class="pointer-events-auto bg-obsidian-surface/90 border border-gold/30 rounded-xl p-2 shadow-2xl backdrop-blur-md flex flex-col gap-1 shrink-0">
-      <div class="text-[9px] font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
+      <div class="text-xs font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
         <span>章节目录</span>
-        <span class="text-[8px] font-mono text-slate-500">INDEX</span>
+        <span class="text-xs font-mono text-slate-500">INDEX</span>
       </div>
       <!-- Populated dynamically by initChapterQuickNav -->
     </div>
@@ -408,16 +663,16 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
           <span class="w-3.5 h-3.5 text-gold flex items-center justify-center shrink-0" id="icon-traj-card-flame"></span>
           <span>轨迹追踪</span>
         </div>
-        <span class="text-[10px] font-mono text-gold/70">HUD</span>
+        <span class="text-xs font-mono text-gold/70">HUD</span>
       </div>
 
       <select id="char-trajectory-select" onchange="setCharacterTrajectory(this.value)"
-              class="w-full bg-black/60 border border-gold/40 text-[11px] text-parchment rounded px-2 py-1.5 mb-2 focus:outline-none focus:border-gold">
+              class="w-full bg-black/60 border border-gold/40 text-xs text-parchment rounded px-2 py-1.5 mb-2 focus:outline-none focus:border-gold">
         <option value="">全景 (无追踪)</option>
       </select>
 
       <!-- Visual Zoom Level Pill -->
-      <div class="flex items-center justify-between pt-1 border-t border-white/10 text-[11px]">
+      <div class="flex items-center justify-between pt-1 border-t border-white/10 text-xs">
         <span class="text-slate-400 font-mono">画布缩放</span>
         <div class="flex items-center gap-1">
           <button id="icon-zoomout-btn" onclick="changeZoom(-0.1)" class="w-5 h-5 rounded bg-white/5 hover:bg-gold/20 text-slate-300 flex items-center justify-center font-mono" title="缩小">-</button>
@@ -441,7 +696,12 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
   <header style="z-index: 45;" class="h-16 shrink-0 bg-obsidian-deep/95 border-b border-obsidian-border px-4 sm:px-6 flex items-center justify-between z-[45] relative backdrop-blur-md">
     
     <!-- Left: Sleek Pill Back Button & Pure Title (Refined Plan B) -->
-    <div class="flex items-center gap-3 z-10 shrink-0 max-w-[360px]">
+    <div class="flex items-center gap-3 z-10 shrink-0 max-w-[360px]" id="header-title-group">
+      <a href="../index.html" title="返回故事大盘看板" class="sm:hidden flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-white/[0.04] text-slate-300 shrink-0">
+        <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 19l-7-7 7-7"/>
+        </svg>
+      </a>
       <a href="../index.html" title="返回故事大盘看板" class="hidden sm:flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-white/10 hover:border-amber-400/40 bg-white/[0.04] hover:bg-amber-500/10 text-slate-300 hover:text-amber-200 shadow-sm transition-all duration-200 shrink-0 text-xs font-serif group">
         <svg class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5 text-slate-400 group-hover:text-amber-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 19l-7-7 7-7"/>
@@ -452,7 +712,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
         <h1 id="header-title" class="font-serif font-black text-xl tracking-wider text-parchment drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] truncate select-none">
           多轨交叉故事线
         </h1>
-        <p id="header-tagline" class="text-[11px] font-mono text-slate-400/80 tracking-wide truncate mt-0.5">
+        <p id="header-tagline" class="text-xs font-mono text-slate-400/80 tracking-wide truncate mt-0.5">
           竖向多轨交叉叙事图谱 · 典藏流光版
         </p>
       </div>
@@ -508,11 +768,12 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       <div class="flex items-center gap-2">
         <span class="w-4 h-4 text-purple-300 flex items-center justify-center" id="icon-analytics-title"></span>
         <h4 class="font-serif font-black text-xs text-parchment tracking-wider flex items-center gap-2">
-          <span>创作者透视 · 麦基全书价值振荡波形与伏笔张力弦</span>
-          <span class="text-[10px] font-mono text-gold/80 font-normal">McKee Value Curve & Foreshadowing Chords</span>
+          <span id="analytics-title-full">创作者透视 · 麦基全书价值振荡波形与伏笔张力弦</span>
+          <span id="analytics-title-short" style="display:none;">剧作价值波形</span>
+          <span class="text-xs font-mono text-gold/80 font-normal">McKee Value Curve & Foreshadowing Chords</span>
         </h4>
       </div>
-      <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400">
+      <div class="flex items-center gap-3 text-xs font-mono text-slate-400">
         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> +2 极乐/大胜</span>
         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> 0 平台</span>
         <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span> -2 绝望/灾难</span>
@@ -523,7 +784,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
     </div>
     <div class="relative w-full h-28 bg-black/40 rounded-xl border border-white/5 p-2 overflow-hidden">
       <svg id="analytics-svg" class="w-full h-full overflow-visible"></svg>
-      <div id="analytics-tooltip" class="absolute hidden pointer-events-none px-2 py-1 rounded bg-obsidian-card border border-gold/40 text-[11px] font-serif text-parchment shadow-lg z-30"></div>
+      <div id="analytics-tooltip" class="absolute hidden pointer-events-none px-2 py-1 rounded bg-obsidian-card border border-gold/40 text-xs font-serif text-parchment shadow-lg z-30"></div>
     </div>
   </div>
 
@@ -675,7 +936,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       <div id="sidebar-view-companion" class="flex-1 flex flex-col min-h-0 overflow-hidden">
         <!-- Summary LOD Switcher Toolbar (三级自适应变焦) -->
         <div class="px-3 sm:px-4 py-2 border-b border-white/10 bg-black/30 flex items-center justify-between gap-1 sm:gap-2 overflow-x-auto no-scrollbar shrink-0">
-          <div class="flex items-center gap-1 text-[11px] sm:text-xs shrink-0">
+          <div class="flex items-center gap-1 text-xs shrink-0">
             <button id="lod-btn-1" onclick="setCompanionLOD(1)"
                     class="px-2 sm:px-2.5 py-1 rounded font-serif transition border border-white/10 hover:border-gold/30 text-slate-300">
               全书 (L1)
@@ -691,7 +952,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
           </div>
           
           <!-- Dual Reading Engine Toggle (Prose vs Beat Mode, active in LOD 3) -->
-          <div id="companion-mode-toggle" class="flex items-center gap-1 bg-black/40 p-0.5 rounded-lg border border-white/10 text-[10px] sm:text-[11px] shrink-0">
+          <div id="companion-mode-toggle" class="flex items-center gap-1 bg-black/40 p-0.5 rounded-lg border border-white/10 text-xs shrink-0">
             <button id="mode-btn-prose" onclick="setCompanionMode('prose')"
                     class="px-2 py-0.5 rounded bg-gold/20 text-gold font-serif transition">
               <span class="inline-flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center" id="icon-mode-prose"></span>散文</span>
@@ -712,7 +973,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
         <!-- McKee Controlling Idea Formula Banner -->
         <div id="dossier-controlling-idea-box" class="px-4 py-3 bg-gold/10 border-b border-gold/25 flex flex-col justify-between gap-2 shrink-0">
           <div class="flex-1 min-w-0">
-            <div class="text-[9px] font-mono uppercase tracking-wider text-gold/80 mb-0.5 flex items-center gap-1.5">
+            <div class="text-xs font-mono uppercase tracking-wider text-gold/80 mb-0.5 flex items-center gap-1.5">
               <span>罗伯特·麦基控制观念</span>
               <span class="text-slate-400">Controlling Idea</span>
             </div>
@@ -724,7 +985,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
         </div>
 
         <!-- Dimension Tabs (5 Dims) -->
-        <div class="flex border-b border-white/10 overflow-x-auto bg-black/30 px-2 py-1 gap-1 text-[11px] font-serif shrink-0 no-scrollbar">
+        <div class="flex border-b border-white/10 overflow-x-auto bg-black/30 px-2 py-1 gap-1 text-xs font-serif shrink-0 no-scrollbar">
           <button onclick="switchDossierTab('dim1')" id="tab-btn-dim1" class="px-2.5 py-1 rounded text-slate-300 hover:text-parchment hover:bg-white/5 transition flex items-center gap-1 shrink-0">
             <span class="flex items-center gap-1"><span class="w-3 h-3 inline-flex items-center justify-center text-current" id="icon-tab-dim1"></span>场域</span>
           </button>
@@ -764,11 +1025,12 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
        onmouseenter="handlePopoverEnter()"
        onmouseleave="handlePopoverLeave()"
        class="hidden fixed z-50 w-96 max-w-[92vw] obsidian-glass rounded-xl p-5 shadow-[0_20px_50px_rgba(0,0,0,0.85)] border border-gold/40 transition-opacity duration-200 pointer-events-auto">
+    <div class="sheet-handle" id="sheet-drag-handle"></div>
     <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
       <div class="flex items-center gap-2">
-        <span id="pop-chapter" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-white/10 text-slate-300 border border-white/10"></span>
+        <span id="pop-chapter" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-white/10 text-slate-300 border border-white/10"></span>
         <div id="pop-tracks" class="flex items-center gap-1"></div>
-        <span id="pop-pin-badge" class="hidden px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/20 text-gold border border-gold/40 flex items-center gap-1">
+        <span id="pop-pin-badge" class="hidden px-2 py-0.5 rounded text-xs font-bold bg-amber-500/20 text-gold border border-gold/40 flex items-center gap-1">
           <span class="w-3 h-3 block" id="icon-pop-pinned"></span> 已锁定
         </span>
       </div>
@@ -781,7 +1043,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
     
     <div class="flex items-center gap-2 mb-3">
       <div id="pop-totem"></div>
-      <span id="pop-charge" class="hidden text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300"></span>
+      <span id="pop-charge" class="hidden text-xs font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300"></span>
     </div>
 
     <p id="pop-summary" class="text-xs text-slate-300 leading-relaxed font-sans mb-4"></p>
@@ -798,12 +1060,12 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
           <span class="w-3.5 h-3.5 block" id="icon-pop-jump-book"></span>
             <span id="pop-jump-chapter-label">查看所属章节散文伴读</span>
         </span>
-        <span class="font-mono text-gold/80 text-[11px]">→</span>
+        <span class="font-mono text-gold/80 text-xs">→</span>
       </button>
     </div>
 
     <div>
-      <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+      <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1">
         <span class="w-3.5 h-3.5 text-gold flex items-center justify-center" id="icon-pop-users"></span> 登场与牵涉人物
       </div>
       <div id="pop-characters" class="flex flex-wrap gap-1.5"></div>
@@ -823,9 +1085,9 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
 
       <div class="overflow-y-auto p-7 space-y-5">
         <div>
-          <div class="flex items-center gap-2 mb-1.5">
-            <span id="modal-char-gen" class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/20 text-gold border border-gold/30"></span>
-            <span id="modal-char-lifespan" class="text-xs font-mono text-slate-400"></span>
+          <div class="flex items-center gap-2 mb-1.5" style="padding-right: 2.4rem;">
+            <span id="modal-char-gen" class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-amber-500/20 text-gold border border-gold/30 whitespace-nowrap shrink-0 overflow-hidden text-ellipsis" style="max-width: 42%;"></span>
+            <span id="modal-char-lifespan" class="text-xs font-mono text-slate-400 flex-1 min-w-0 truncate"></span>
           </div>
           <h2 id="modal-char-name" class="font-serif font-black text-2xl text-parchment tracking-wide mb-1"></h2>
           <div id="modal-char-spanish" class="font-cinzel text-xs text-gold/80 tracking-widest uppercase"></div>
@@ -860,7 +1122,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
               <span>⚡ 在人物关系谱系中查看</span>
             </a>
           </div>
-          <span class="text-[11px] text-slate-400 font-mono">共参与 <span id="modal-char-events-count" class="text-gold font-bold"></span> 处节点</span>
+          <span class="text-xs text-slate-400 font-mono">共参与 <span id="modal-char-events-count" class="text-gold font-bold"></span> 处节点</span>
         </div>
       </div>
     </div>
@@ -1104,6 +1366,18 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       const stageWidth = Math.max(1920, vpWidth);
       const N = Math.max(rawTracks.length, 1);
 
+      const isMobile = vpWidth < 768;
+      if (isMobile) {
+        // Compact mobile geometry: slim era ruler, content-driven width, no
+        // desktop title/filter padding — tracks pack from the left edge.
+        const trackGap = 208;
+        const totalTracksSpan = Math.max(0, (N - 1) * trackGap);
+        const startTrackX = 140;
+        const rulerLeft = 8;
+        const rulerWidth = 96;
+        return { stageWidth: 0, trackGap, center: 0, startTrackX, rulerLeft, rulerWidth, isMobile };
+      }
+
       // Dynamic track gap based on screen width
       let trackGap = 240;
       if (stageWidth >= 2200) {
@@ -1121,7 +1395,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       // Position Time Ruler in the golden pocket between Left Rail (ends at 192px) and Track 0
       const rulerLeft = Math.max(380, Math.min(420, Math.round((192 + startTrackX - 160) / 2)));
 
-      return { stageWidth, trackGap, center, startTrackX, rulerLeft };
+      return { stageWidth, trackGap, center, startTrackX, rulerLeft, rulerWidth: 160, isMobile };
     }
 
     const TRACKS = rawTracks.map((t, idx) => {
@@ -1140,7 +1414,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
     });
 
     function updateDynamicTrackCoordinates() {
-      const { trackGap, startTrackX, rulerLeft } = getResponsiveLayout();
+      const { trackGap, startTrackX, rulerLeft, rulerWidth } = getResponsiveLayout();
       TRACKS.forEach((t, idx) => {
         t.x = startTrackX + idx * trackGap;
       });
@@ -1149,15 +1423,15 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
         const viewport = document.getElementById("storyline-viewport");
         const scrollLeft = viewport ? (viewport.scrollLeft || 0) : 0;
         ruler.style.left = `${rulerLeft + scrollLeft}px`;
-        ruler.style.width = "160px";
+        ruler.style.width = `${rulerWidth}px`;
       }
       const stage = document.getElementById("storyline-stage");
       if (stage) {
-        stage.style.transformOrigin = `${rulerLeft + 160}px 0px`;
+        stage.style.transformOrigin = `${rulerLeft + rulerWidth}px 0px`;
       }
       const gf = document.getElementById("header-global-filters");
       if (gf) {
-        gf.style.left = `${rulerLeft + 160}px`;
+        gf.style.left = `${rulerLeft + rulerWidth}px`;
       }
     }
 
@@ -1306,6 +1580,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
     function openRightSidebar(viewName) {
       state.sidebarView = viewName;
       state.companionOpen = (viewName === 'companion');
+      closeMobileRailIfOpen();
 
       const sidebar = document.getElementById('right-docked-sidebar');
       if (sidebar) {
@@ -1459,9 +1734,9 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
         container.innerHTML = `
           <div class="space-y-4">
             <div class="p-4 rounded-xl bg-gold/10 border border-gold/30">
-              <div class="text-[10px] font-mono text-gold uppercase tracking-wider mb-1 flex items-center justify-between">
+              <div class="text-xs font-mono text-gold uppercase tracking-wider mb-1 flex items-center justify-between">
                 <span>麦基核心控制观念</span>
-                ${isDossierMasked ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px]">${getIcon('shield', 'w-3 h-3')} 防剧透保护中</span>` : ''}
+                ${isDossierMasked ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs">${getIcon('shield', 'w-3 h-3')} 防剧透保护中</span>` : ''}
               </div>
               <p class="font-serif text-sm text-parchment leading-relaxed mb-2 font-bold ${isDossierMasked ? 'filter blur-sm select-none opacity-50' : ''}">
                 “${dossier.controllingIdea.statement}”
@@ -1484,7 +1759,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
             </div>
 
             <div class="relative p-4 rounded-xl bg-obsidian-surface/90 border border-white/10">
-              <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
+              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
                 <span>全书宏观高层梗概 (Summary LOD 1 · 2分钟速览)</span>
                 <span class="text-gold">500字总览</span>
               </div>
@@ -1494,7 +1769,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
               ${isDossierMasked ? `
                 <div class="absolute inset-0 z-10 backdrop-blur-sm bg-obsidian-deep/75 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
                   <span class="flex items-center justify-center gap-1.5 text-gold text-base mb-1">${getIcon('shield', 'w-4 h-4')} 全书大纲防剧透保护</span>
-                  <p class="text-[10px] font-mono text-slate-300 mb-2">当前设定进度为第 ${state.spoilerChapter} 章，全书大纲已折叠终局转折</p>
+                  <p class="text-xs font-mono text-slate-300 mb-2">当前设定进度为第 ${state.spoilerChapter} 章，全书大纲已折叠终局转折</p>
                   <button onclick="unlockDossierSpoiler()" class="px-3 py-1 rounded-lg bg-gold/25 hover:bg-gold/35 text-gold text-xs font-serif border border-gold/40 transition">
                     解除剧透保护查看梗概
                   </button>
@@ -1503,7 +1778,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
             </div>
 
             <div class="p-4 rounded-xl bg-obsidian-surface/90 border border-white/10">
-              <div class="text-[10px] font-mono text-slate-400 uppercase tracking-wider mb-2">
+              <div class="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">
                 二元对抗母题矩阵 (LitCharts 风格)
               </div>
               <div class="grid grid-cols-1 gap-2">
@@ -1515,11 +1790,11 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                         ${th.name}
                       </span>
                     </div>
-                    <div class="text-[11px] text-slate-300 font-sans flex items-start gap-1">
+                    <div class="text-xs text-slate-300 font-sans flex items-start gap-1">
                       <span class="text-emerald-400 font-mono shrink-0">[正]</span>
                       <span>${th.thesis}</span>
                     </div>
-                    <div class="text-[11px] text-slate-400 font-sans flex items-start gap-1">
+                    <div class="text-xs text-slate-400 font-sans flex items-start gap-1">
                       <span class="text-rose-400 font-mono shrink-0">[反]</span>
                       <span>${th.antithesis}</span>
                     </div>
@@ -1540,7 +1815,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
 
         container.innerHTML = `
           <div class="space-y-4">
-            <div class="text-[11px] font-mono text-gold/80 flex items-center justify-between px-1">
+            <div class="text-xs font-mono text-gold/80 flex items-center justify-between px-1">
               <span>分卷与大幕流变导航 (Summary LOD 2 · 5分钟透析)</span>
               <span>共 ${volumeMap.size} 个宏观叙事单元</span>
             </div>
@@ -1556,7 +1831,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                     <div class="absolute inset-0 z-20 backdrop-blur-md bg-obsidian-deep/85 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
                       <span class="text-gold text-base mb-1">${getIcon('shield', 'w-5 h-5')}</span>
                       <p class="font-serif text-xs text-amber-200 font-bold mb-1">${volName} · 篇章剧透防护</p>
-                      <p class="text-[10px] font-mono text-slate-400 mb-2">包含第 ${volChaps[0]?.chapterIndex} 至 ${volChaps[volChaps.length - 1]?.chapterIndex} 章剧情</p>
+                      <p class="text-xs font-mono text-slate-400 mb-2">包含第 ${volChaps[0]?.chapterIndex} 至 ${volChaps[volChaps.length - 1]?.chapterIndex} 章剧情</p>
                       <button onclick="unlockDossierSpoiler()"
                               class="px-3 py-1 rounded-lg bg-gold/20 hover:bg-gold/30 text-gold text-xs font-serif border border-gold/40 transition">
                         点击解除遮罩
@@ -1565,12 +1840,12 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                   ` : ''}
                   <div class="flex items-start justify-between gap-2">
                     <div>
-                      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-gold/15 text-gold border border-gold/30">
+                      <span class="text-xs font-mono px-2 py-0.5 rounded bg-gold/15 text-gold border border-gold/30">
                         VOL 0${idx + 1}
                       </span>
                       <h4 class="font-serif font-black text-sm text-parchment mt-1">${volName}</h4>
                     </div>
-                    <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30 text-[11px] font-mono">
+                    <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30 text-xs font-mono">
                       极性流变: ${startVal} -> ${endVal}
                     </span>
                   </div>
@@ -1582,7 +1857,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                   </p>
 
                   <div class="pt-2 border-t border-white/5 flex items-center justify-between text-xs gap-2">
-                    <span class="text-slate-400 font-mono text-[11px]">${volChaps.length} 个章节 · ${allNodeIds.length} 处事件</span>
+                    <span class="text-slate-400 font-mono text-xs">${volChaps.length} 个章节 · ${allNodeIds.length} 处事件</span>
                     <div class="flex items-center gap-1.5">
                       <button onclick="setCompanionLOD(3); openChapterCompanionAndFocus('${firstChapId}')"
                               class="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-serif transition">
@@ -1605,7 +1880,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
         // LOD 3: Chapter-by-Chapter
         container.innerHTML = `
           <div class="space-y-4">
-            <div class="text-[11px] font-mono text-gold/80 flex items-center justify-between px-1">
+            <div class="text-xs font-mono text-gold/80 flex items-center justify-between px-1">
               <span>逐章流光伴读 (Summary LOD 3)</span>
               <span>共 ${chapters.length} 章</span>
             </div>
@@ -1619,7 +1894,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                     <div class="absolute inset-0 z-20 backdrop-blur-md bg-obsidian-deep/85 rounded-xl border border-dashed border-gold/40 flex flex-col items-center justify-center p-4 text-center">
                       <span class="text-gold text-base mb-1">${getIcon('shield', 'w-5 h-5')}</span>
                       <p class="font-serif text-xs text-amber-200 font-bold mb-1">第 ${ch.chapterIndex} 章 · 剧情剧透防护</p>
-                      <p class="text-[10px] font-mono text-slate-400 mb-2">当前设定阅读进度为第 ${state.spoilerChapter} 章</p>
+                      <p class="text-xs font-mono text-slate-400 mb-2">当前设定阅读进度为第 ${state.spoilerChapter} 章</p>
                       <button onclick="unlockSingleChapter('${ch.id}')"
                               class="px-3 py-1 rounded-lg bg-gold/20 hover:bg-gold/30 text-gold text-xs font-serif border border-gold/40 transition">
                         点击解除遮罩
@@ -1636,7 +1911,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                       <h4 class="font-serif font-black text-sm text-parchment">${ch.title}</h4>
                     </div>
                     ${ch.volumeOrAct ? `
-                      <span class="text-[10px] font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded truncate max-w-[120px]">
+                      <span class="text-xs font-mono text-slate-400 bg-white/5 px-2 py-0.5 rounded truncate max-w-[120px]">
                         ${ch.volumeOrAct}
                       </span>
                     ` : ''}
@@ -1644,7 +1919,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
 
                   <!-- Chronotopes (时空锚标) -->
                   ${ch.chronotopes && ch.chronotopes.length > 0 ? `
-                    <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-300">
+                    <div class="flex flex-wrap gap-1.5 text-xs font-mono text-slate-300">
                       ${ch.chronotopes.map(ct => `
                         <span class="px-2 py-0.5 rounded bg-black/40 border border-white/5 flex items-center gap-1">
                           <span class="text-gold">${getIcon('clock', 'w-3 h-3')}</span> ${ct.timeSpan}
@@ -1674,15 +1949,15 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                   ` : `
                     <div class="space-y-2 text-xs">
                       <div class="flex items-center justify-between p-2 rounded bg-black/30 border border-white/5">
-                        <span class="text-slate-400 font-mono text-[11px]">麦基价值跃迁:</span>
+                        <span class="text-slate-400 font-mono text-xs">麦基价值跃迁:</span>
                         <span class="font-mono text-gold font-bold">${ch.valueChargeShift || 'N/A'}</span>
                       </div>
                       ${ch.hooks && ch.hooks.length > 0 ? `
                         <div class="space-y-1">
-                          <div class="text-[10px] font-mono text-slate-400 uppercase">跨章伏笔契约:</div>
+                          <div class="text-xs font-mono text-slate-400 uppercase">跨章伏笔契约:</div>
                           ${ch.hooks.map(hk => `
-                            <div class="p-2 rounded bg-black/40 border border-white/5 text-[11px] font-sans flex items-start gap-1.5">
-                              <span class="px-1 py-0.2 rounded font-mono text-[10px] ${hk.type === 'setup' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">
+                            <div class="p-2 rounded bg-black/40 border border-white/5 text-xs font-sans flex items-start gap-1.5">
+                              <span class="px-1 py-0.2 rounded font-mono text-xs ${hk.type === 'setup' ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}">
                                 ${hk.type === 'setup' ? '埋下悬念' : '回收伏笔'}
                               </span>
                               <span class="text-slate-300">${hk.description}</span>
@@ -1701,7 +1976,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                         const thObj = (dossier.dialecticalThemes || []).find(t => t.id === thId);
                         const name = thObj ? thObj.name : thId;
                         return `
-                          <span class="px-1.5 py-0.5 rounded text-[10px] font-serif border border-white/10" style="color: ${color}; background-color: ${color}15;">
+                          <span class="px-1.5 py-0.5 rounded text-xs font-serif border border-white/10" style="color: ${color}; background-color: ${color}15;">
                             ${name}
                           </span>
                         `;
@@ -1823,7 +2098,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                 </div>
               ` : ''}
               <div class="p-3.5 rounded-lg bg-gold/10 border border-gold/30 mb-4">
-                <div class="text-[11px] font-mono text-gold mb-1">控制观念论断公式：</div>
+                <div class="text-xs font-mono text-gold mb-1">控制观念论断公式：</div>
                 <p class="font-serif text-sm text-amber-100 font-semibold mb-2">
                   “${dossier.controllingIdea.statement}”
                 </p>
@@ -1872,8 +2147,8 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                       ${getIcon(parseTotemOrSymbol(sym.totem).key, 'w-3.5 h-3.5')}
                       <span>${parseTotemOrSymbol(sym.totem).text || '象征信物'}</span>
                     </div>
-                    <div class="text-[11px] text-slate-300"><strong>表层指代：</strong>${sym.literalMeaning}</div>
-                    <div class="text-[11px] text-amber-200/90"><strong>深层隐喻：</strong>${sym.symbolicMeaning}</div>
+                    <div class="text-xs text-slate-300"><strong>表层指代：</strong>${sym.literalMeaning}</div>
+                    <div class="text-xs text-amber-200/90"><strong>深层隐喻：</strong>${sym.symbolicMeaning}</div>
                   </div>
                 `).join('')}
               </div>
@@ -1942,9 +2217,10 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
         dash.classList.toggle('hidden', !state.analyticsOpen);
       }
       const rail = document.getElementById('left-control-rail');
-      if (rail) {
+      if (rail && !isMobileLayout()) {
         rail.style.top = state.analyticsOpen ? '196px' : '80px';
       }
+      if (isMobileLayout()) closeMobileRailIfOpen();
       if (state.analyticsOpen) {
         renderDramaticAnalytics();
       }
@@ -1958,8 +2234,8 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       if (!ch) return;
       tooltip.innerHTML = `
         <div class="font-bold text-amber-200">Ch.${ch.chapterIndex} · ${ch.title}</div>
-        <div class="text-[10px] text-slate-300 mt-0.5">麦基极性: <span class="font-mono text-gold">${ch.valueChargeShift || 'N/A'}</span> (极性值: ${scoreLabel})</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">点击飞渡定位节点并呼出伴读</div>
+        <div class="text-xs text-slate-300 mt-0.5">麦基极性: <span class="font-mono text-gold">${ch.valueChargeShift || 'N/A'}</span> (极性值: ${scoreLabel})</div>
+        <div class="text-xs text-slate-400 mt-0.5">点击飞渡定位节点并呼出伴读</div>
       `;
       tooltip.classList.remove('hidden');
       moveAnalyticsTooltip(event);
@@ -1970,8 +2246,8 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       if (!tooltip) return;
       tooltip.innerHTML = `
         <div class="flex items-center gap-1.5 font-bold text-purple-200">${getIcon('convergence', 'w-3.5 h-3.5')}<span>跨章伏笔张力弦</span></div>
-        <div class="text-[10px] text-slate-300 mt-0.5"><span class="text-amber-400">埋下:</span> ${setupTitle} -> <span class="text-emerald-400">回收:</span> ${payoffTitle}</div>
-        <div class="text-[10px] text-slate-400 mt-0.5">${desc}</div>
+        <div class="text-xs text-slate-300 mt-0.5"><span class="text-amber-400">埋下:</span> ${setupTitle} -> <span class="text-emerald-400">回收:</span> ${payoffTitle}</div>
+        <div class="text-xs text-slate-400 mt-0.5">${desc}</div>
       `;
       tooltip.classList.remove('hidden');
       moveAnalyticsTooltip(event);
@@ -2104,6 +2380,11 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       points.forEach((p, idx) => {
         const color = p.score > 0 ? '#34d399' : (p.score < 0 ? '#f43f5e' : '#fbbf24');
         const scoreLabel = p.score > 0 ? `+${p.score}` : `${p.score}`;
+        // Dense chapters on narrow screens: rotate captions so they stop colliding
+        const dense = stepX < 34;
+        const caption = dense
+          ? `<text x="${p.x + 4}" y="${height - 4}" font-size="12" fill="rgba(255,255,255,0.7)" font-family="monospace" text-anchor="end" transform="rotate(-55 ${p.x + 4} ${height - 4})">${p.ch.chapterIndex}</text>`
+          : `<text x="${p.x}" y="${height - 5}" font-size="12" fill="rgba(255,255,255,0.7)" font-family="monospace" text-anchor="middle">Ch.${p.ch.chapterIndex}</text>`;
         svgHtml += `
           <g class="cursor-pointer"
              onclick="handleAnalyticsPointClick(${idx})"
@@ -2112,9 +2393,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
              onmouseleave="hideAnalyticsTooltip()">
             <circle cx="${p.x}" cy="${p.y}" r="5" fill="${color}" stroke="#06070b" stroke-width="1.8"
                     class="hover:r-7 transition-all drop-shadow-[0_0_6px_${color}]" />
-            <text x="${p.x}" y="${height - 5}" font-size="9" fill="rgba(255,255,255,0.5)" font-family="monospace" text-anchor="middle">
-              Ch.${p.ch.chapterIndex}
-            </text>
+            ${caption}
           </g>
         `;
       });
@@ -2345,6 +2624,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
             </button>
           `).join('')}
           <button onclick="toggleOnlyConvergence()" class="px-2.5 py-1 rounded-full text-xs font-serif text-cyan-300 bg-cyan-500/10 shrink-0">交汇点</button>
+          <button onclick="toggleChronology()" class="px-2.5 py-1 rounded-full text-xs font-serif text-gold bg-gold/10 border border-gold/20 shrink-0"><span id="mobile-chrono-label">${(state.chronology === 'fabula') ? '物理时序' : '叙事时序'}</span></button>
         `;
       }
     }
@@ -2616,6 +2896,9 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                onclick="handleNodeClick('${node.id}', event)"
                class="storyline-node-group absolute -translate-x-1/2 -translate-y-1/2 z-10 flex items-center justify-center cursor-pointer ${isMasked ? 'spoiler-masked' : ''}">
 
+            <!-- Expanded invisible tap target for touch devices -->
+      <div class="node-hit-area absolute rounded-full" style="width: 44px; height: 44px; left: 50%; top: 50%; transform: translate(-50%, -50%);"></div>
+
             <!-- Triple Concentric Radiant Node -->
             <div id="node-halo-${node.id}"
                  style="width: ${outerSize}px; height: ${outerSize}px; border-color: ${haloColor};"
@@ -2637,11 +2920,11 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                  class="node-card-pill absolute top-1/2 -translate-y-1/2 p-2.5 rounded-xl border border-white/10 transition-all duration-300">
               
               <div class="flex items-center justify-between mb-1">
-                <span class="text-[9px] font-mono font-bold text-gold/80 tracking-wide truncate max-w-[100px]">
+                <span class="text-xs font-mono font-bold text-gold/80 tracking-wide truncate max-w-[100px]">
                   ${node.chapCode}
                 </span>
                 ${isConvergence ? `
-                  <span class="text-[9px] font-serif font-bold text-cyan-300 flex items-center gap-0.5">
+                  <span class="text-xs font-serif font-bold text-cyan-300 flex items-center gap-0.5">
                     ${getIcon('convergence', 'w-2.5 h-2.5')} 汇聚
                   </span>
                 ` : `
@@ -2653,7 +2936,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
                 ${node.shortTitle || node.title}
               </h4>
 
-              <div class="flex items-center gap-1 text-[10px] text-slate-300/90 font-serif">
+              <div class="flex items-center gap-1 text-xs text-slate-300/90 font-serif">
                 <span class="text-gold shrink-0">${getIcon(totemKey, 'w-3 h-3')}</span>
                 <span class="truncate">${totemCleanText || primaryTrack.name}</span>
               </div>
@@ -2671,25 +2954,26 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
     function renderLeftVerticalRuler(sortedNodes) {
       const ruler = document.getElementById('storyline-left-ruler');
       if (!ruler) return;
-      const { rulerLeft } = getResponsiveLayout();
+      const { rulerLeft, rulerWidth, isMobile } = getResponsiveLayout();
       const viewport = document.getElementById('storyline-viewport');
       const scrollLeft = viewport ? (viewport.scrollLeft || 0) : 0;
       ruler.style.left = `${rulerLeft + scrollLeft}px`;
-      ruler.style.width = "160px";
+      ruler.style.width = `${rulerWidth}px`;
 
       const z = state.zoomLevel;
       const eras = getNormalizedEras(sortedNodes);
       const erasHtml = eras.map(era => {
         const top = (getRowY(era.startRow) - 50) * z;
         const height = Math.max(80, ((era.endRow - era.startRow + 1) * ROW_GAP) * z);
+        const pad = isMobile ? 'p-1.5' : 'p-2.5';
         return `
           <div style="top: ${top}px; height: ${height}px;"
-               class="absolute left-0 w-full rounded-lg border border-gold/20 bg-gold/5 p-2.5 flex flex-col justify-between pointer-events-auto shadow-sm backdrop-blur-[2px]">
+               class="absolute left-0 w-full rounded-lg border border-gold/20 bg-gold/5 ${pad} flex flex-col justify-between pointer-events-auto shadow-sm backdrop-blur-[2px]">
             <div>
-              <div class="font-cinzel text-xs font-black text-gold mb-0.5">ERA ${era.roman}</div>
-              <div class="font-serif font-bold text-xs text-parchment leading-tight truncate">${era.name}</div>
+              <div class="font-cinzel text-xs font-black text-gold mb-0.5">${isMobile ? '' : 'ERA '}${era.roman}</div>
+              <div class="font-serif font-bold text-xs text-parchment leading-tight ${isMobile ? 'line-clamp-2' : 'truncate'}">${era.name}</div>
             </div>
-            <div class="font-mono text-[10px] text-gold/70 truncate">${era.sub}</div>
+            ${isMobile ? '' : `<div class="font-mono text-xs text-gold/70 truncate">${era.sub}</div>`}
           </div>
         `;
       }).join('');
@@ -2700,9 +2984,14 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
         const y = getRowY(r) * z;
         const node = sortedNodes[r];
         const chapShort = node ? node.chapCode : '';
+        // On the slim mobile ruler, era-card titles occupy the card top;
+        // suppress colliding tick labels over that band.
+        if (isMobile && eras.some(era => r >= era.startRow && (y - ((getRowY(era.startRow) - 50) * z)) < 64)) {
+          continue;
+        }
         ticksHtml += `
           <div style="top: ${y}px;" class="absolute right-0 flex items-center gap-2 -translate-y-1/2">
-            <span class="font-mono text-[10px] text-slate-400 truncate max-w-[80px]">${chapShort}</span>
+            <span class="font-mono text-xs text-slate-400 truncate ${isMobile ? 'max-w-[56px]' : 'max-w-[80px]'}">${chapShort}</span>
             <div class="w-2.5 h-[1.5px] bg-gold/40"></div>
           </div>
         `;
@@ -2832,6 +3121,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
     let popoverHideTimer = null;
 
     function handleNodeHover(nodeId, event) {
+      if (isMobileLayout()) return;
       if (popoverHideTimer) {
         clearTimeout(popoverHideTimer);
         popoverHideTimer = null;
@@ -2870,13 +3160,27 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
         clearTimeout(popoverHideTimer);
         popoverHideTimer = null;
       }
-      state.pinnedNodeId = null;
-      hideNodePopover();
 
       // Locate chapter and jump to chapter companion card
       const sortedNodes = getSortedNodes();
       const node = sortedNodes.find(n => n.id === nodeId);
       if (!node) return;
+
+      // On touch devices a tap pins the detail bottom-sheet instead of jumping
+      // straight into the full-screen companion sidebar.
+      if (isMobileLayout()) {
+        state.pinnedNodeId = nodeId;
+        showNodePopover(nodeId, event, true);
+        const nodeElTap = document.getElementById(`node-el-${node.id}`);
+        if (nodeElTap) {
+          nodeElTap.classList.add('node-pulse-highlight');
+          setTimeout(() => nodeElTap.classList.remove('node-pulse-highlight'), 2200);
+        }
+        return;
+      }
+
+      state.pinnedNodeId = null;
+      hideNodePopover();
 
       let targetChapId = node.chapterId;
       if (!targetChapId) {
@@ -2934,7 +3238,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       tracksContainer.innerHTML = (node.tracks || [node.hostTrack]).map(tid => {
         const t = TRACKS.find(tr => tr.id === tid);
         if (!t) return '';
-        return `<span class="px-1.5 py-0.5 rounded text-[10px] font-serif border ${t.badgeClass}">${t.name}</span>`;
+        return `<span class="px-1.5 py-0.5 rounded text-xs font-serif border ${t.badgeClass}">${t.name}</span>`;
       }).join('');
 
       const pinBadge = document.getElementById('pop-pin-badge');
@@ -2966,7 +3270,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       if (sumEl) {
         if (isThisNodeMasked) {
           sumEl.innerHTML = `
-            <div class="p-2 mb-2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-200 text-[11px] font-mono flex items-center gap-1.5">
+            <div class="p-2 mb-2 rounded bg-amber-500/15 border border-amber-500/40 text-amber-200 text-xs font-mono flex items-center gap-1.5">
               <span class="flex items-center gap-1">${getIcon('shield', 'w-3.5 h-3.5')} 防剧透保护中 (第 ${state.spoilerChapter} 章后节点)</span>
             </div>
             <div class="text-slate-300">${node.summary}</div>
@@ -3001,6 +3305,18 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       const clickX = event.clientX;
       const clickY = event.clientY;
 
+      if (isMobileLayout()) {
+        // Bottom-sheet presentation on phones: CSS pins geometry, a pinned
+        // backdrop provides the dismiss affordance.
+        popover.classList.add('mobile-sheet');
+        popover.style.left = '';
+        popover.style.top = '';
+        backdrop?.classList.remove('hidden');
+        popover.classList.remove('hidden');
+        return;
+      }
+
+      popover.classList.remove('mobile-sheet');
       const sidebar = document.getElementById('right-docked-sidebar');
       const sidebarWidth = (sidebar && !sidebar.classList.contains('hidden')) ? sidebar.offsetWidth : 0;
       const maxAvailableWidth = window.innerWidth - sidebarWidth;
@@ -3100,13 +3416,13 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
           <div onclick="openCharacterModal('${c.id}')"
                class="p-3.5 rounded-xl obsidian-glass hover:border-gold/50 cursor-pointer transition">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] font-mono text-gold px-1.5 py-0.5 rounded bg-gold/10 border border-gold/30">
+              <span class="text-xs font-mono text-gold px-1.5 py-0.5 rounded bg-gold/10 border border-gold/30 whitespace-nowrap shrink-0 max-w-[54%] overflow-hidden text-ellipsis">
                 ${c.faction || c.genLabel || '人物档案'}
               </span>
-              <span class="text-[10px] font-mono text-slate-400">${c.lifespan || c.arc || c.epitaph || ''}</span>
+              <span class="text-xs font-mono text-slate-400 char-card-mobile-meta text-right">${c.lifespan || c.arc || c.epitaph || ''}</span>
             </div>
             <h4 class="font-serif font-black text-sm text-parchment">${c.name}</h4>
-            <div class="text-[10px] font-cinzel text-gold/70 mb-2">${c.spanish || c.en || ''}</div>
+            <div class="text-xs font-cinzel text-gold/70 mb-2">${c.spanish || c.en || ''}</div>
             <div class="text-xs text-slate-300 flex items-center gap-1.5 mb-2">
               <span class="text-gold">${getIcon(symbolKey, 'w-3.5 h-3.5')}</span>
               <span class="truncate">${symbolText || '标志信物'}</span>
@@ -3213,7 +3529,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       const storyDataObj = (typeof STORY_DATA !== 'undefined' && STORY_DATA) ? STORY_DATA : (window.__STORY_DATA__ || {});
       const workbenchUrl = storyDataObj.genealogyWorkbench || (storyDataObj.id ? `./${storyDataObj.id}_genealogy.html` : null);
       if (workbenchUrl) {
-        window.open(workbenchUrl, '_blank');
+        window.location.href = workbenchUrl;
         if (event) {
           event.preventDefault();
           event.stopPropagation();
@@ -3544,15 +3860,15 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
 
       const eras = getNormalizedEras(sortedNodes);
       container.innerHTML = `
-        <div class="text-[9px] font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
+        <div class="text-xs font-cinzel font-bold text-gold/80 tracking-[0.2em] px-2 py-1 uppercase border-b border-white/5 flex items-center justify-between mb-0.5">
           <span>章节目录</span>
-          <span class="text-[8px] font-mono text-slate-500">INDEX</span>
+          <span class="text-xs font-mono text-slate-500">INDEX</span>
         </div>
         <div class="flex flex-col gap-1 max-h-56 overflow-y-auto no-scrollbar">
         ` + eras.map((era, idx) => `
           <div class="chapter-nav-item ${idx === 0 ? 'active' : ''}" onclick="scrollToEra(${era.id})" title="${era.name}">
-            <span class="text-[9px] font-cinzel text-gold font-bold">${era.roman} · ${era.sub || ''}</span>
-            <span class="text-[11px] font-serif text-slate-300 truncate">${era.name}</span>
+            <span class="text-xs font-cinzel text-gold font-bold">${era.roman} · ${era.sub || ''}</span>
+            <span class="text-xs font-serif text-slate-300 truncate">${era.name}</span>
           </div>
         `).join('') + `
         </div>`;
@@ -3563,6 +3879,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       const eras = getNormalizedEras(sortedNodes);
       const era = eras.find(e => e.id === eraId);
       if (!era) return;
+      closeMobileRailIfOpen();
       const targetY = getRowY(era.startRow) - 100;
       document.getElementById('storyline-viewport')?.scrollTo({
         top: Math.max(0, targetY),
@@ -3593,6 +3910,7 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       state.activeCharTrajectory = charId || null;
       const select = document.getElementById('char-trajectory-select');
       if (select) select.value = charId || '';
+      if (charId && isMobileLayout()) closeMobileRailIfOpen();
       updateActiveVisuals();
     }
 
@@ -3600,17 +3918,30 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       state.chronology = (state.chronology === 'fabula') ? 'syuzhet' : 'fabula';
       const label = document.getElementById('chrono-label');
       if (label) label.innerText = (state.chronology === 'fabula') ? '物理时序' : '叙事时序';
+      const mobileLabel = document.getElementById('mobile-chrono-label');
+      if (mobileLabel) mobileLabel.innerText = (state.chronology === 'fabula') ? '物理时序' : '叙事时序';
       renderAll();
     }
 
     function changeZoom(delta) {
-      state.zoomLevel = Math.max(0.6, Math.min(1.6, state.zoomLevel + delta));
+      const { min, max } = getZoomRange();
+      state.zoomLevel = Math.max(min, Math.min(max, state.zoomLevel + delta));
       applyZoom();
     }
 
     function resetZoom() {
-      state.zoomLevel = 1.0;
+      state.zoomLevel = isMobileLayout() ? 0.8 : 1.0;
       applyZoom();
+    }
+
+    function isMobileLayout() {
+      const viewport = document.getElementById('storyline-viewport');
+      const w = (viewport && viewport.clientWidth > 0) ? viewport.clientWidth : window.innerWidth;
+      return w < 768;
+    }
+
+    function getZoomRange() {
+      return isMobileLayout() ? { min: 0.5, max: 2.0 } : { min: 0.6, max: 1.6 };
     }
 
     function applyZoom() {
@@ -3622,6 +3953,31 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       const sortedNodes = getSortedNodes();
       renderLeftVerticalRuler(sortedNodes);
       syncTrackHeadersPosition();
+    }
+
+    // Zoom centered on a viewport point: keeps the visual anchor stable by
+    // compensating scroll offsets after the scale transform is applied.
+    function applyZoomAnchored(vpX, vpY) {
+      const viewport = document.getElementById('storyline-viewport');
+      const stage = document.getElementById('storyline-stage');
+      if (!viewport || !stage) { applyZoom(); return; }
+      const oldZ = state.zoomLevel;
+      const originX = parseFloat((stage.style.transformOrigin || '0').split('px')[0]) || 0;
+      const contentX = (viewport.scrollLeft + vpX - originX) / oldZ;
+      const contentY = (viewport.scrollTop + vpY) / oldZ;
+      return { contentX, contentY, originX, vpX, vpY };
+    }
+
+    function setZoomAnchored(newZ, anchor) {
+      const viewport = document.getElementById('storyline-viewport');
+      if (!viewport) return;
+      const { min, max } = getZoomRange();
+      state.zoomLevel = Math.max(min, Math.min(max, newZ));
+      applyZoom();
+      const z = state.zoomLevel;
+      const rect = viewport.getBoundingClientRect();
+      viewport.scrollLeft = anchor.contentX * z + anchor.originX - anchor.vpX;
+      viewport.scrollTop = anchor.contentY * z - anchor.vpY;
     }
 
     function mountStaticIcons() {
@@ -3756,6 +4112,186 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       initChapterQuickNav(sortedNodes);
       updateActiveVisuals(sortedNodes);
       syncTrackHeadersPosition();
+      applyZoom();
+    }
+
+    // ============================================================================
+    // MOBILE RAIL SHEET & TOUCH PINCH-ZOOM
+    // ============================================================================
+    function toggleMobileRail(forceOpen) {
+      const rail = document.getElementById('left-control-rail');
+      if (!rail) return;
+      if (typeof forceOpen === 'boolean') {
+        rail.classList.toggle('mobile-open', forceOpen);
+      } else {
+        rail.classList.toggle('mobile-open');
+      }
+    }
+
+    function closeMobileRailIfOpen() {
+      if (!isMobileLayout()) return;
+      toggleMobileRail(false);
+    }
+
+    let pendingPinchZoom = null;
+    let pinchRaf = null;
+
+    // Wire touch gestures: one finger pans (native scroll), two fingers pinch-zoom
+    // the storyline stage around the pinch midpoint.
+    function initTouchGestures() {
+      const viewport = document.getElementById('storyline-viewport');
+      if (!viewport) return;
+
+      let pinchStartDist = 0;
+      let pinchStartZoom = 1;
+      let pinchAnchor = null;
+
+      const getPinchInfo = (touches) => {
+        const dx = touches[0].clientX - touches[1].clientX;
+        const dy = touches[0].clientY - touches[1].clientY;
+        const rect = viewport.getBoundingClientRect();
+        return {
+          dist: Math.hypot(dx, dy),
+          midX: (touches[0].clientX + touches[1].clientX) / 2 - rect.left,
+          midY: (touches[0].clientY + touches[1].clientY) / 2 - rect.top
+        };
+      };
+
+      viewport.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          const info = getPinchInfo(e.touches);
+          pinchStartDist = info.dist;
+          pinchStartZoom = state.zoomLevel;
+          pinchAnchor = applyZoomAnchored(info.midX, info.midY);
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && pinchStartDist > 0 && pinchAnchor) {
+          e.preventDefault();
+          const info = getPinchInfo(e.touches);
+          const scale = info.dist / pinchStartDist;
+          pinchAnchor.vpX = info.midX;
+          pinchAnchor.vpY = info.midY;
+          // rAF-throttle zoom application; the full ruler re-render inside
+           // applyZoom is too expensive to run per touchmove event.
+          pendingPinchZoom = pinchStartZoom * scale;
+          if (!pinchRaf) {
+            pinchRaf = requestAnimationFrame(() => {
+              pinchRaf = null;
+              if (pendingPinchZoom !== null && pinchAnchor) {
+                setZoomAnchored(pendingPinchZoom, pinchAnchor);
+              }
+            });
+          }
+        }
+      }, { passive: false });
+
+      const endPinch = (e) => {
+        if (!e.touches || e.touches.length < 2) {
+          pinchStartDist = 0;
+          pinchAnchor = null;
+        }
+      };
+      viewport.addEventListener('touchend', endPinch, { passive: true });
+      viewport.addEventListener('touchcancel', endPinch, { passive: true });
+
+      // Backdrop semantics for the mobile rail sheet: tapping the canvas while
+      // the sheet is open closes it instead of triggering canvas interactions.
+      viewport.addEventListener('click', (e) => {
+        const rail = document.getElementById('left-control-rail');
+        if (rail && rail.classList.contains('mobile-open') && isMobileLayout()) {
+          toggleMobileRail(false);
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      }, true);
+
+      // Double-tap zoom: toggles between the fit-level and a reading-level zoom,
+      // anchored on the tapped point. Suppressed when the tap hits a node.
+      let lastTapTime = 0;
+      let lastTapX = 0;
+      let lastTapY = 0;
+      viewport.addEventListener('touchend', (e) => {
+        if (!isMobileLayout()) return;
+        if (e.touches.length > 0) return;
+        const t = e.changedTouches[0];
+        if (!t) return;
+        const now = Date.now();
+        const rect = viewport.getBoundingClientRect();
+        const hitNode = document.elementFromPoint(t.clientX, t.clientY)?.closest?.('[id^="node-el-"]');
+        if (!hitNode && now - lastTapTime < 320 && Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY) < 40) {
+          lastTapTime = 0;
+          const anchor = applyZoomAnchored(t.clientX - rect.left, t.clientY - rect.top);
+          if (anchor) {
+            const target = state.zoomLevel < 1.15 ? 1.4 : 0.8;
+            setZoomAnchored(target, anchor);
+          }
+        } else {
+          lastTapTime = now;
+          lastTapX = t.clientX;
+          lastTapY = t.clientY;
+        }
+      }, { passive: true });
+    }
+
+    // Bottom-sheet swipe-to-dismiss: vertical drag on the sheet handle area
+    // translates the sheet, releasing past a threshold closes it.
+    function initSheetSwipeDismiss() {
+      const popover = document.getElementById('node-popover');
+      const handle = document.getElementById('sheet-drag-handle');
+      if (!popover || !handle) return;
+      let startY = 0;
+      let dy = 0;
+      let dragging = false;
+
+      handle.addEventListener('touchstart', (e) => {
+        if (!isMobileLayout()) return;
+        dragging = true;
+        dy = 0;
+        startY = e.touches[0].clientY;
+        popover.style.transition = 'none';
+      }, { passive: true });
+
+      handle.addEventListener('touchmove', (e) => {
+        if (!dragging) return;
+        dy = Math.max(0, e.touches[0].clientY - startY);
+        popover.style.transform = `translateY(${dy}px)`;
+        if (dy > 10) e.preventDefault();
+      }, { passive: false });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        popover.style.transition = '';
+        if (dy > 70) {
+          popover.style.transform = '';
+          unpinNodePopover();
+        } else {
+          popover.style.transform = '';
+        }
+        dy = 0;
+      };
+      handle.addEventListener('touchend', endDrag, { passive: true });
+      handle.addEventListener('touchcancel', endDrag, { passive: true });
+    }
+
+    // First paint on phones: fit-friendly zoom and scroll the first track column
+    // into view instead of leaving it hidden in the desktop-oriented left padding.
+    function initMobileInitialView() {
+      if (!isMobileLayout()) return;
+      if (!state._mobileInitApplied) {
+        state._mobileInitApplied = true;
+        state.zoomLevel = 0.8;
+        applyZoom();
+      }
+      const viewport = document.getElementById('storyline-viewport');
+      if (!viewport) return;
+      const { startTrackX, rulerWidth } = getResponsiveLayout();
+      const z = state.zoomLevel;
+      const targetLeft = Math.max(0, startTrackX * z - rulerWidth - 24);
+      viewport.scrollLeft = targetLeft;
+      syncLeftRulerPosition();
     }
 
     // ============================================================================
@@ -3768,6 +4304,9 @@ TEMPLATE_HTML = r'''<!DOCTYPE html>
       initCharacterRoster();
       renderAll();
       initSceneryEffects();
+      initTouchGestures();
+      initSheetSwipeDismiss();
+      initMobileInitialView();
 
       const sortedNodes = getSortedNodes();
       initEraMasterCardObserver(sortedNodes);
